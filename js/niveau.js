@@ -50,12 +50,15 @@ function nvRepondre(o,el){
 function nvFin(){
   const tot=NV.th.reduce((s,k)=>s+nvReperes(k).length,0),p=NV.ok/tot,niv=p<.25?'d':p<.65?'m':'a',A={};
   Object.entries(NV.max).forEach(([k,r])=>parTheme(k).slice(0,r+1).forEach(l=>A[l.id]=true));
-  S.acquis=A;S.niveau=niv;delete S.nvAFaire;sauver();NV=null;const n=Object.keys(A).length;
+  S.acquis=nvBloc(A);S.niveau=niv;delete S.nvAFaire;sauver();NV=null;const n=Object.keys(A).length;
   $('e-niveau').innerHTML=`<div class="carte" style="text-align:center"><div class="pastille" style="margin:0 auto 10px">${ic('cible')}</div>
     <h2>${t('nv_res',{n:t('nv_'+niv)})}</h2><p class="doux">${n?t('nv_resT',{n}):t('nv_res0')}</p></div>
     <button class="btn" onclick="aller('accueil')">${t('nv_fin')}</button>`;
   aller('niveau');
 }
+// Le chemin mélange les thèmes : les leçons validées deviennent un seul bloc depuis le début du chemin
+// (autant de leçons que le test en a validé), pour que le parcours reprenne d'un seul tenant là où est la personne.
+function nvBloc(A){return Object.fromEntries(ORDRE.slice(0,Object.keys(A).length).map(id=>[id,true]))}
 function nvPasser(){S.niveau='d';S.acquis={};delete S.nvAFaire;sauver();aller('accueil')}
 
 // Leçons acquises : ouvertes, et elles ouvrent la suivante du thème ; la prochaine leçon proposée les saute
@@ -71,4 +74,5 @@ ouvrirParametres=function(s){_nvParam(s);const c=$('e-parametres').querySelector
   if(c)c.insertAdjacentHTML('beforeend',`<label>${t('nv_titre')}${S.niveau?' · '+t('nv_'+S.niveau):''}</label>
     <button class="btn sec" onclick="nvIntro()">${t('nv_refaire')}</button><p class="petit">${t('nv_refaireT')}</p>`)};
 
+if(S.acquis){const B=nvBloc(S.acquis);if(Object.keys(B).some(id=>!S.acquis[id])){S.acquis=B;sauver()}}   // anciens tests : remis en bloc
 if(S.nvAFaire&&S.niveau===undefined)nvIntro();   // appli fermée pendant le test : on le reprend
