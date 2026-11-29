@@ -1184,10 +1184,18 @@ html[data-theme="terre"] .carte.dh-carte{background:rgba(60,15,5,.3);color:#fffd
 .dv-zone{margin:4px 0 12px;text-align:center}.dv-bouton{width:100%;display:flex;align-items:center;justify-content:center;gap:8px}.dv-bouton.actif{border-color:var(--or);box-shadow:0 0 0 calc(var(--dv,0) * 8px) var(--bord);transition:box-shadow .08s}
 /* 2026-11-29 : loupe en verre qui glisse sur le mot attendu */
 .dv-zone-lue{position:relative}
-.dv-m{display:inline-block;position:relative;z-index:1;cursor:pointer;transition:transform .3s}.dv-m.ici{transform:scale(1.1)}
-.dv-verre{position:absolute;left:0;top:0;z-index:0;border-radius:999px;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,0));border:1px solid rgba(255,255,255,.45);box-shadow:inset 0 1px 1px rgba(255,255,255,.6),inset 0 -6px 12px rgba(0,0,0,.12),0 6px 18px rgba(0,0,0,.25);transition:transform .4s cubic-bezier(.3,.7,.2,1),width .4s,height .4s}
-/* 2026-11-29 : pastille des adhkar après la prière */
-.pr-pastille{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 92px);z-index:50;display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;border:0;background:var(--or);color:#251a05;font:600 14px/1.2 inherit;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer;animation:pr-pulse 2s ease-in-out infinite}
-.pr-pastille i{width:8px;height:8px;border-radius:50%;background:#251a05}
-@keyframes pr-pulse{0%,100%{box-shadow:0 0 0 0 rgba(169,78,45,.55),0 4px 14px rgba(0,0,0,.25)}50%{box-shadow:0 0 0 10px rgba(169,78,45,0),0 4px 14px rgba(0,0,0,.25)}}
-@media (prefers-reduced-motion:reduce){.pr-pastille{animation:none}}
+.dv-m{display:inline-block;position:relative;z-index:1;cursor:pointer;transition:transform .15s}.dv-m.ici{transform:scale(1.1)}
+.dv-verre{position:absolute;left:0;top:0;z-index:0;border-radius:999px;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,0));border:1px solid rgba(255,255,255,.45);box-shadow:inset 0 1px 1px rgba(255,255,255,.6),inset 0 -6px 12px rgba(0,0,0,.12),0 6px 18px rgba(0,0,0,.25);transition:transform .16s ease-out,width .16s,height .16s}
+/* 2026-11-29 : pastille des adhkar après la prière (à côté du logo sur l'Accueil, en haut de Découvrir) */
+.pr-pastille{position:fixed;left:0;right:0;margin:0 auto;width:max-content;max-width:calc(100% - 32px);top:calc(env(safe-area-inset-top,0px) + 10px);z-index:50;display:flex;align-items:center;gap:7px;padding:9px 15px;border-radius:999px;border:0;background:var(--or);color:var(--nuit);font:600 14px/1.2 inherit;cursor:pointer;animation:pr-pulse 1.8s ease-in-out infinite}
+.pr-pastille.dans{position:relative;top:auto;left:auto;right:auto;margin:0 8px;flex:0 1 auto;min-width:0;max-width:none;font-size:13px;padding:8px 12px}
+.pr-pastille span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pr-pastille svg{flex:none}
+.pr-pastille i{flex:none;width:8px;height:8px;border-radius:50%;background:currentColor;animation:pr-point 1.8s ease-in-out infinite}
+@keyframes pr-pulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(169,78,45,.6),0 4px 14px rgba(0,0,0,.25)}50%{transform:scale(1.06);box-shadow:0 0 0 12px rgba(169,78,45,0),0 4px 14px rgba(0,0,0,.25)}}
+@keyframes pr-point{0%,100%{opacity:1}50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.pr-pastille,.pr-pastille i{animation:none}}
+/* 2026-11-29 : phonétique masquable (Paramètres) */
+.sans-ph .ph{display:none}
+/* 2026-11-29 : Basmala seule sur sa ligne, en tête de sourate ; contexte des hadiths */
+.basmala{display:block;white-space:nowrap;text-align:center;font-family:var(--arabe);font-size:min(calc((100vw - 84px) / 11.7),34px);font-size:min(calc(100cqi / 11.7),34px);line-height:1.6;margin:0 0 6px}.inv-ar:has(.basmala){container-type:inline-size}
+.contexte{margin:6px 0 10px;padding:10px 12px;border-left:3px solid var(--or);border-radius:8px}.contexte p{margin:0 0 6px}

@@ -42,8 +42,11 @@ function prMaintenant(){const L=lieuQibla();if(!L)return null;const H=prHeures(n
 function prMaj(){
   const vue=['accueil','decouvrir'].find(e=>$('e-'+e).classList.contains('actif')),p=vue&&S.demarre?prMaintenant():null;let b=$('pr-pastille');
   if(!p){if(b)b.remove();return}
-  if(!b){document.body.insertAdjacentHTML('beforeend','<button class="pr-pastille" id="pr-pastille"></button>');b=$('pr-pastille')}
-  b.innerHTML=`<i></i>${ic('doua','sm')} ${t('pr_pastille',{p:t('dh_'+p)})}`;
+  const logo=vue==='accueil'&&document.querySelector('#e-accueil .marque h1');   // Accueil : à côté du logo ; Découvrir : en haut de l'écran
+  if(!b||(!!logo)!==b.classList.contains('dans')){if(b)b.remove();
+    if(logo)logo.insertAdjacentHTML('afterend','<button class="pr-pastille dans" id="pr-pastille"></button>');
+    else document.body.insertAdjacentHTML('beforeend','<button class="pr-pastille" id="pr-pastille"></button>');b=$('pr-pastille')}
+  b.innerHTML=`<i></i>${ic('doua','sm')}<span>${t('pr_pastille',{p:t('dh_'+p)})}</span>`;
   b.onclick=()=>{DH_RETOUR=vue==='decouvrir'?'retourFil()':"aller('accueil')";ouvrirCompteur(p)};
 }
 const _prAller=aller;

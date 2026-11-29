@@ -3,6 +3,9 @@
    Les nombres viennent des hadiths ; sans nombre rapporté (libre), pas d'objectif. Pas de points : c'est une adoration, pas un jeu.
    Sur le téléphone : S.dhikr = {j: jour, c: {clé: nombre}}, remis à zéro chaque jour. Chargé après app.js et decouvrir.js. */
 'use strict';
+// 2026-11-29 : la source colle la Basmala au verset 1 de certaines sourates ; on l'enlève, l'affichage la pose seule sur sa ligne
+const BASMALA=QURAN['1:1'].ar.replace(/^\uFEFF/,'');
+Object.keys(QURAN).forEach(k=>{const v=QURAN[k];if(v.v===1&&v.s!==1&&v.ar.startsWith(BASMALA))v.ar=v.ar.slice(BASMALA.length).trim()});
 const DHIKR_F={
  sub:{ar:"سُبْحَانَ اللَّهِ",ph:"Subḥâna llâh."},
  ham:{ar:"الْحَمْدُ لِلَّهِ",ph:"Al-ḥamdu lillâh."},
@@ -84,7 +87,7 @@ const dhTous=()=>DHIKR.flatMap(g=>g.l),dhTrouve=id=>dhTous().find(d=>d.id===id);
 const dhAFaire=()=>dhTous().filter(d=>!dhLibre(d)),dhEtape=d=>{const i=d.p.findIndex(([,n],k)=>n===0||dhN(d,k)<n);return i<0?d.p.length-1:i};
 function dhFormule(k){const f=DHIKR_F[k];
   if(f.v){const V=f.v.map(c=>QURAN[c]),n=x=>x.toString().replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
-    return {coran:true,ar:(f.b?QURAN['1:1'].ar+'\n':'')+V.map(v=>v.ar+' ﴿'+n(v.v)+'﴾').join(' '),ph:(f.b?(S.langue==='tr'?QURAN['1:1'].tl.tr:QURAN['1:1'].tl.en)+' — ':'')+V.map(v=>S.langue==='tr'?v.tl.tr:v.tl.en).join(' '),sens:S.langue==='ar'?'':V.map(v=>v.tr[S.langue]||v.tr.en).join(' ')}}
+    return {coran:true,ar:V.map((v,i)=>((v.v===1&&v.s!==1&&v.s!==9)||(i===0&&f.b)?(i?'\n':'')+BASMALA+'\n':(i&&V[i-1].s!==v.s?'\n':i?' ':''))+v.ar+' ﴿'+n(v.v)+'﴾').join(''),ph:(f.b?(S.langue==='tr'?QURAN['1:1'].tl.tr:QURAN['1:1'].tl.en)+' — ':'')+V.map(v=>S.langue==='tr'?v.tl.tr:v.tl.en).join(' '),sens:S.langue==='ar'?'':V.map(v=>v.tr[S.langue]||v.tr.en).join(' ')}}
   if(!f.inv)return {ar:f.ar,ph:f.ph,sens:S.langue==='ar'?'':(DH_SENS[S.langue]||{})[k]||DH_SENS.en[k]};
   const x=listeInv().find(y=>y.id===f.inv);return {ar:x.ar,ph:x.ph,sens:S.langue==='ar'?'':x.sens,titre:x.titre}}
 const dhTitre=d=>d.titre?t('dh_'+d.titre):(x=>x.titre||(S.langue==='ar'?x.ar.split('،')[0]:x.ph.split(',')[0].replace(/\.$/,'')))(dhFormule(d.p[0][0]));
@@ -116,7 +119,7 @@ function ouvrirDhikr(retour){
 /* ---------- Compteur ---------- */
 function dhCorps(d){
   const i=dhEtape(d),[k,q]=d.p[i],f=dhFormule(k),c=dhN(d,i),fini=dhFini(d);
-  return `<p class="ar inv-ar ${f.ar.length>90?'long':''}" lang="ar" dir="rtl">${esc(f.ar).replace(/\n/g,'<br>')}</p>${S.langue!=='ar'?`<p class="ph" dir="ltr">${esc(f.ph)}</p><p class="tr">${esc(f.sens)}</p>`:''}
+  return `<p class="ar inv-ar ${f.ar.length>90?'long':''}" lang="ar" dir="rtl">${f.ar.split('\n').map(l=>l===BASMALA?`<span class="basmala" role="img" aria-label="${esc(l)}">\uFDFD</span>`:esc(l)).join('<br>').replace(/<\/span><br>/g,'</span>')}</p>${S.langue!=='ar'?`<p class="ph" dir="ltr">${esc(f.ph)}</p><p class="tr">${esc(f.sens)}</p>`:''}
     <button class="dh-cercle ${fini?'fini':''}" data-compte="${d.id}" onclick="dhCompter('${d.id}',this)" aria-label="${t('toucherCompter')}">${dhAnneau(q?c/q:0)}<span>${fini?ic('check','lg'):`<b>${c}</b>${q?`<small>/ ${q}</small>`:''}`}</span></button>
     ${d.p.length>1?`<div class="dh-phases" dir="ltr">${d.p.map(([,n],x)=>`<i class="${dhN(d,x)>=n?'ok':x===i?'ici':''}">${n}</i>`).join('')}</div>`:''}`;
 }

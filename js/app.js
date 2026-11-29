@@ -78,7 +78,7 @@ function rendreSource(cle){
   if(type==='h'){
     const h=HADITHS[a];if(!h)return'';
     const coll=h.refs[0][0];
-    const resume=(contenu().resumes||{})[a];
+    const resume=(contenu().resumes||{})[a],cx=(contenu().contextes||{})[a],cxT=contenu().contextesTitres;
     let lg=S.langue==='ar'?null:(h.txt[S.langue]?S.langue:'en');
     const credit=lg===null?'':lg==='en'&&S.langue!=='en'?t('tradAnglaise',{t:TRAD_HADITHS.en[coll]}):
       t('tradHadith',{t:(TRAD_HADITHS[lg]&&TRAD_HADITHS[lg][coll])||t('tradInconnue')});
@@ -90,7 +90,8 @@ function rendreSource(cle){
       <details><summary>${t('lireHadith')}</summary><p class="tr">${esc(texte)}</p><div class="credit">${esc(credit)}</div>${arabe}</details>`;
     else corps=pliable(`<p class="tr">${esc(texte)}</p>`,texte.length>420)+`<div class="credit">${esc(credit)}</div>
       <details><summary>${t('texteArabe')}</summary>${arabe}</details>`;
-    return `<div class="source h"><div class="src-tete">${ic('parchemin','sm')} ${t('hadith')} · ${esc(refsHadith(h.refs))}</div>${corps}</div>`;
+    const ctx=cx&&cxT?`<div class="contexte"><p class="tr"><b>${esc(cxT[0])} :</b> ${esc(cx[0])}</p><p class="tr"><b>${esc(cxT[1])} :</b> ${esc(cx[1])}</p><p class="credit">${esc(cxT[2])}</p></div>`:'';   // 2026-11-29 : quand, pourquoi, et pourquoi on le dit
+    return `<div class="source h"><div class="src-tete">${ic('parchemin','sm')} ${t('hadith')} · ${esc(refsHadith(h.refs))}</div>${ctx}${corps}</div>`;
   }
   if(type==='f'){
     const f=(contenu().faits||{})[a]||CONTENU.fr.faits[a];if(!f)return'';

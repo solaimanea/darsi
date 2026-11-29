@@ -31,9 +31,11 @@ function dvPreparer(){
   const z=DV&&DV.zone();if(!z)return;let k=0;
   const deja=z.querySelectorAll('.dv-m');
   if(deja.length)DV.E=[...deja].map(s=>dvMots(s.textContent).join(''));
-  else{DV.E=[];z.querySelectorAll('.inv-ar').forEach(p=>{p.innerHTML=Array.from(p.childNodes).map(n=>n.nodeType!==3?n.outerHTML:
+  else{DV.E=[];const morceler=el=>Array.from(el.childNodes).map(n=>n.nodeType===3?
     n.textContent.split(/(\s+)/).map(m=>{if(!m.trim())return m;const w=dvMots(m).join('');if(!w)return dvEsc(m);
-      DV.E.push(w);return `<span class="dv-m" data-k="${k}" onclick="dvRecaler(${k++})">${dvEsc(m)}</span>`}).join('')).join('')})}
+      DV.E.push(w);return `<span class="dv-m" data-k="${k}" onclick="dvRecaler(${k++})">${dvEsc(m)}</span>`}).join('')
+    :n.classList&&n.classList.contains('basmala')?(n.innerHTML=morceler(n),n.outerHTML):n.outerHTML).join('');
+    z.querySelectorAll('.inv-ar').forEach(p=>{p.innerHTML=morceler(p)})}
   if(!z.querySelector('.dv-verre'))z.insertAdjacentHTML('beforeend','<i class="dv-verre"></i>');
   z.classList.add('dv-zone-lue');dvSurligner();
 }
@@ -43,7 +45,7 @@ function dvSurligner(){
   const ici=S_[Math.min(DV.c,S_.length-1)],v=z.querySelector('.dv-verre');if(!ici||!v)return;
   const r=ici.getBoundingClientRect(),o=z.getBoundingClientRect();
   v.style.cssText=`width:${r.width+22}px;height:${r.height+6}px;transform:translate(${r.left-o.left-11}px,${r.top-o.top-3}px)`;
-  if(r.top<80||r.bottom>innerHeight-110)ici.scrollIntoView({block:'center',behavior:'smooth'});
+  if(r.top<80||r.bottom>innerHeight-110)ici.scrollIntoView({block:'center',behavior:DV.c?'smooth':'auto'});
 }
 function dvRecaler(k){if(!DV)return;DV.c=k;dvSurligner()}
 addEventListener('resize',()=>{if(DV)dvSurligner()});
@@ -51,15 +53,17 @@ addEventListener('resize',()=>{if(DV)dvSurligner()});
 /* ---------- Avancer dans le texte ---------- */
 function dvEntendu(h){
   const E=DV.E;if(!E.length)return;let j=-1;
-  for(let k=DV.c;k<Math.min(E.length,DV.c+4);k++)if(dvProche(h,E[k])){j=k;break}   // le service saute parfois un mot
+  for(let k=DV.c;k<Math.min(E.length,DV.c+(DV.c?6:2));k++)if(dvProche(h,E[k])){j=k;break}   // le service saute parfois un mot
   if(j<0&&DV.c>0&&DV.c>=E.length-1&&dvProche(h,E[0])){dvFinTexte();if(!DV)return;j=0}   // dernier mot pas entendu : on est déjà à la récitation suivante
   if(j<0)return;DV.c=j+1;
   if(DV.c>=E.length)dvFinTexte();else dvSurligner();
 }
 function dvFinTexte(){DV.c=0;DV.fin();if(DV){dvPreparer()}}
 // Résultats partiels : le dernier mot peut encore changer, on ne le prend qu'à la fin de la phrase
-function dvHyp(cle,txt,fin){if(!DV)return;DV.der=txt;const m=dvMots(txt),n=fin?m.length:m.length-1;
-  for(let i=DV.vus[cle]||0;i<n&&DV;i++)dvEntendu(m[i]);if(DV&&n>(DV.vus[cle]||0))DV.vus[cle]=n}
+function dvHyp(cle,txt,fin){if(!DV)return;DV.der=txt;const m=dvMots(txt);let i=DV.vus[cle]||0;
+  for(;i<m.length-1&&DV;i++)dvEntendu(m[i]);
+  if(DV&&i===m.length-1&&(fin||DV.E.length&&dvProche(m[i],DV.E[Math.min(DV.c,DV.E.length-1)]))){dvEntendu(m[i]);i++}   // dernier mot déjà juste : on avance sans attendre
+  if(DV&&i>(DV.vus[cle]||0))DV.vus[cle]=i}
 
 /* ---------- Service vocal ---------- */
 const dvNatif=()=>window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()&&Capacitor.Plugins&&Capacitor.Plugins.SpeechRecognition;
@@ -69,12 +73,12 @@ async function dvNatifDemarrer(){const P=dvNatif();
   if(!(await P.available()).available)throw 0;
   let p=await P.checkPermissions();if(p.speechRecognition!=='granted')p=await P.requestPermissions();if(p.speechRecognition!=='granted')throw 0;
   DV.ec=[await P.addListener('partialResults',d=>{if(DV&&d.matches&&d.matches[0])dvHyp('n'+DV.ses,d.matches[0],false)}),
-    await P.addListener('listeningState',s=>{if(DV&&s.status==='stopped'){dvHyp('n'+DV.ses,DV.der||'',true);DV.ses++;DV.der='';setTimeout(dvNatifTour,150)}})];
+    await P.addListener('listeningState',s=>{if(DV&&s.status==='stopped'){dvHyp('n'+DV.ses,DV.der||'',true);DV.ses++;DV.der='';setTimeout(dvNatifTour,60)}})];
   dvNatifTour()}
 function dvNatifTour(){if(DV)dvNatif().start({language:'ar-SA',maxResults:1,partialResults:true,popup:false}).catch(()=>{if(DV)setTimeout(dvNatifTour,600)})}
 function dvWebDemarrer(){const R=new (dvWeb())();R.lang='ar-SA';R.continuous=true;R.interimResults=true;DV.R=R;
   R.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)dvHyp('w'+DV.ses+'.'+i,e.results[i][0].transcript,e.results[i].isFinal)};
-  R.onend=()=>{if(DV&&DV.R===R){DV.ses++;try{R.start()}catch(x){}}};
+  R.onend=()=>{if(DV&&DV.R===R){DV.ses++;setTimeout(()=>{if(DV&&DV.R===R)try{R.start()}catch(x){}},60)}};
   R.onerror=e=>{if(/not-allowed|service-not-allowed/.test(e.error)){dvArreter();dvEtat('dv_refus')}};
   R.start()}
 
