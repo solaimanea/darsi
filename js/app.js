@@ -49,6 +49,7 @@ function dateLoc(iso){return new Intl.DateTimeFormat(S.langue+'-u-ca-gregory-nu-
 function dateGreg(){const s=new Intl.DateTimeFormat(S.langue+'-u-ca-gregory-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());return s.charAt(0).toUpperCase()+s.slice(1)}
 function dateHijri(){try{return hijriTexte(new Date())}catch(e){return ''}}   // 2026-11-20 : noms des mois à nous (Android)
 function fait(id){return S.lecons[id]!==undefined}
+function connu(id){return fait(id)||!!(S.acquis||{})[id]}   // faite au quiz, ou déjà sue d'après le test de niveau
 function parTheme(cat){return LECONS.filter(l=>l.cat===cat)}
 function ouverte(id){const m=LECONS.find(l=>l.id===id),arr=parTheme(m.cat),i=arr.indexOf(m);return DEMO||i===0||fait(arr[i-1].id)}
 function vibrer(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
@@ -229,12 +230,12 @@ function ouvrirDistinctions(){
 
 /* ---------- Thème ---------- */
 function ouvrirTheme(k){
-  const arr=parTheme(k),f=arr.filter(l=>fait(l.id)).length;
+  const arr=parTheme(k),f=arr.filter(l=>connu(l.id)).length;
   $('e-theme').innerHTML=boutonRetour("ouvrirParcours()")+`<div class="surtitre">${ic(CATS[k],'sm')} ${t('parcours')}</div><h2>${nomCat(k)}</h2>
     <p class="doux">${t('themeInfo',{f,t:arr.length})}</p>`+
-    arr.map((l,i)=>{const fa=fait(l.id),o=ouverte(l.id);
-      return `<button class="ligne-lecon ${fa?'fait':''} ${o?'':'verrou'}" ${o?`onclick="ouvrirLecon('${l.id}')"`:''}>
-        <span class="num">${fa?ic('check','sm'):o?i+1:ic('cadenas','sm')}</span><span style="flex:1">${esc(lecon(l.id).titre)}${fa?`<div class="petit">${t('score',{s:S.lecons[l.id],t:questionsDe(l.id).length})}</div>`:''}</span>${o?ic('droite','sm'):''}</button>`}).join('');
+    arr.map((l,i)=>{const fa=fait(l.id),cn=connu(l.id),o=ouverte(l.id);
+      return `<button class="ligne-lecon ${cn?'fait':''} ${o?'':'verrou'}" ${o?`onclick="ouvrirLecon('${l.id}')"`:''}>
+        <span class="num">${cn?ic('check','sm'):o?i+1:ic('cadenas','sm')}</span><span style="flex:1">${esc(lecon(l.id).titre)}${fa?`<div class="petit">${t('score',{s:S.lecons[l.id],t:questionsDe(l.id).length})}</div>`:cn?`<div class="petit">${t('nv_connue')}</div>`:''}</span>${o?ic('droite','sm'):''}</button>`}).join('');
   aller('theme');
 }
 

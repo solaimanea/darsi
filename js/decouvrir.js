@@ -214,9 +214,9 @@ function ouvrirChemin(){
   const N=ORDRE.length,proch=prochaineLecon(),pas=74,H=N*pas+40,W=340;
   const P=ORDRE.map((id,i)=>({id,x:W/2+105*Math.sin(i*.85),y:40+i*pas}));
   const seg=(a,b)=>`C${a.x},${(a.y+b.y)/2} ${b.x},${(a.y+b.y)/2} ${b.x},${b.y}`;
-  let tout=`M${P[0].x},${P[0].y}`,fait_=`M${P[0].x},${P[0].y}`;const nf=ORDRE.filter(fait).length;
-  for(let i=1;i<N;i++){tout+=seg(P[i-1],P[i]);if(fait(ORDRE[i])&&fait(ORDRE[i-1]))fait_+=seg(P[i-1],P[i])}
-  const noeuds=P.map((p,i)=>{const f=fait(p.id),c=p.id===proch,o=f||c||DEMO,m=LECONS.find(l=>l.id===p.id);
+  let tout=`M${P[0].x},${P[0].y}`,fait_=`M${P[0].x},${P[0].y}`;const nf=ORDRE.filter(connu).length;
+  for(let i=1;i<N;i++){tout+=seg(P[i-1],P[i]);if(connu(ORDRE[i])&&connu(ORDRE[i-1]))fait_+=seg(P[i-1],P[i])}
+  const noeuds=P.map((p,i)=>{const f=connu(p.id),c=p.id===proch,o=f||c||DEMO,m=LECONS.find(l=>l.id===p.id);
     return `<button class="ch-etape ${f?'faite':''} ${c?'courante':''}" style="left:${p.x/W*100}%;top:${p.y}px" ${o?`onclick="ouvrirLecon('${p.id}',null,'ouvrirChemin()')"`:'disabled'} aria-label="${esc(lecon(p.id).titre)}">
       ${f?ic(CATS[m.cat],'sm'):c?ic('droite','sm'):i+1}${c?`<span class="ch-bulle">${esc(lecon(p.id).titre)}</span>`:''}</button>`}).join('');
   $('e-parcours').innerHTML=boutonRetour("aller('accueil')")+`<div class="surtitre">${ic('chemin','sm')} ${t('cheminTitre')}</div>
@@ -224,9 +224,9 @@ function ouvrirChemin(){
     <div class="carte rappel-chemin">${rappelHTML(rappel('chemin'),true)}</div>
     <div class="chemin" style="height:${H+150}px"><svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" preserveAspectRatio="none">
       <path d="${tout}" class="ch-tout"/><path d="${fait_}" class="ch-fait"/></svg>${noeuds}
-      <div class="jardin" style="top:${H}px">${ic('palmier','lg')}${ic('palmier','lg')}${ic('palmier','lg')}<p>${t('cheminBout')}</p></div></div>
+      <div class="jardin" style="top:${H}px">${ic('palmier','lg')}${ic('palmier','lg')}${ic('palmier','lg')}<p>${t('cheminBout')}</p><p class="petit">${t('ch_bientot')}</p></div></div>
     <h3 class="titre-groupe">${t('parcours')}</h3>
-    <div class="grille-ic themes">${Object.keys(CATS).map((k,n)=>{const arr=parTheme(k),f=arr.filter(l=>fait(l.id)).length,p=Math.round(f/arr.length*100);
+    <div class="grille-ic themes">${Object.keys(CATS).map((k,n)=>{const arr=parTheme(k),f=arr.filter(l=>connu(l.id)).length,p=Math.round(f/arr.length*100);
       return `<button class="tuile-ic t-${['or','vert','azur','rose','violet'][n%5]}" onclick="ouvrirTheme('${k}')"><span class="rond-ic">${ic(CATS[k],'lg')}</span>
         <span class="lib">${nomCat(k)}</span><span class="petit">${t('nLecons',{f,t:arr.length})}</span><span class="barre"><i style="width:${p}%"></i></span></button>`}).join('')}</div>`;
   aller('parcours');
@@ -236,11 +236,11 @@ function ouvrirChemin(){
 /* ---------- Fin de quiz : le chemin avance, les erreurs reviendront ---------- */
 function blocFinQuiz(nbErr){
   let h='';
-  if(CTX.mode==='lecon'){const N=ORDRE.length,nf=ORDRE.filter(fait).length,proch=prochaineLecon();
+  if(CTX.mode==='lecon'){const N=ORDRE.length,nf=ORDRE.filter(connu).length,proch=prochaineLecon();
     h+=`<div class="carte fin-chemin" onclick="ouvrirChemin()"><div class="surtitre">${ic('chemin','sm')} ${t('cheminAvance')}</div>
       <b>${t('cheminEtape',{n:nf,t:N})}</b><div class="barre"><i style="width:${nf/N*100}%"></i></div>
       <div class="rappel-mini">${rappelHTML(rappel('chemin'),true)}</div>
-      ${proch?`<p class="petit">${ic('droite','sm')} ${esc(t('demain',{t:lecon(proch).titre}))}</p>`:''}</div>`}
+      ${proch?`<p class="petit">${ic('droite','sm')} ${esc(t('demain',{t:lecon(proch).titre}))}</p>`:`<p class="petit">${ic('calendrier','sm')} ${t('ch_bientot')}</p>`}</div>`}
   if(nbErr)h+=`<p class="petit centre">${ic('pousse','sm')} ${t('erreursReviennent',{n:nbErr})}</p>`;
   h+=`<button class="btn secondaire" onclick="retourFil()">${ic('decouvrir','sm')} ${t('continuerFil')}</button>`;
   return h;
