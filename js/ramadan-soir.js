@@ -117,5 +117,5 @@ function rsDemander(){
 const _rsCommencer=commencer;
 commencer=function(){_rsCommencer();setTimeout(rsDemander,350)};
 (function attendre(n){if(!rsPlugin()||!(S.demarre||S.prenom)||n>30)return;
-  if(document.querySelector('.op-skip'))return setTimeout(()=>attendre(n+1),1000);   // l'animation d'ouverture d'abord
+  if(document.getElementById('intro'))return setTimeout(()=>attendre(n+1),1000);   // l'animation d'ouverture d'abord
   rsDemander()})(0);

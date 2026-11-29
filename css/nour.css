@@ -633,7 +633,8 @@ body.avec-onglets .app{padding-bottom:calc(110px + var(--sb))}
 /* 2026-11-30 : vidéo Darsi verticale (720×1280, 4 s) en plein écran à la place du logo JINA */
 #intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;pointer-events:none}
 #intro video::-webkit-media-controls,#intro video::-webkit-media-controls-overlay-play-button,#intro video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
-#intro .op-skip{position:absolute;left:0;right:0;bottom:calc(22px + var(--sb));text-align:center;color:rgba(255,255,255,.55);font:600 13px var(--corps);opacity:0;animation:opSkip .5s ease-out 1.5s forwards}
+/* 2026-11-30 : « Touche pour passer » retiré (vidéo de 4 s) ; petite capsule JINA Studios (celle du menu de Bocaboz) en bas */
+#intro .op-jina{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(18px + var(--sb));width:104px;height:auto;pointer-events:none}
 @keyframes opSkip{to{opacity:1}}
 #intro.fin{opacity:0;pointer-events:none}
 
