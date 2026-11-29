@@ -1134,3 +1134,48 @@ html[data-theme="terre"] .grille-mois .jour.c-jeune{background:rgba(60,15,5,.4)!
 html[data-theme="vert"] .mois-tete .or{color:var(--or2)}
 html:not([data-theme]) :is(.nv-rond span,.source .tr){color:#5a3f33}
 html[data-theme="terre"] .grille-mois .jour:not(.c-fete):not(.c-blanc){background-color:rgba(60,15,5,.4);color:#fffdf9}
+
+/* ===================== 2026-11-25 : vendredis (case en forme de mihrab), jours blancs blancs partout, dhikr du jour ===================== */
+html .grille-mois .jour.vendredi{border-radius:50% 50% 11px 11px/58% 58% 11px 11px;border:2px solid var(--or);padding-top:3px;gap:0}
+.jour.vendredi .ic{width:13px;height:13px;color:var(--or);stroke-width:2;margin-bottom:1px}
+.jour.vendredi b{font-size:14px;font-weight:800}
+html .jour.vendredi:is(.c-fete,.c-blanc) .ic{color:inherit}
+html .grille-mois .jour.c-blanc,html .legende-cal i.c-blanc{background:#fff!important;border-color:#b98d3e;box-shadow:0 0 0 1px rgba(185,141,62,.35),0 2px 8px -2px rgba(90,60,20,.35)!important}
+html .grille-mois .jour.c-blanc,html .grille-mois .jour.c-blanc :is(b,span){color:#2b1d12!important}
+html .grille-mois .jour.c-blanc:not(.vendredi){border:1.5px solid #b98d3e}
+.legende-cal i.c-vendredi{border:2px solid var(--or);border-radius:50% 50% 3px 3px;background:none}
+.dh-entree{display:flex;align-items:center;gap:14px;width:100%;text-align:start;color:var(--texte);font:inherit;cursor:pointer;margin:12px 0}
+.dh-entree .milieu{flex:1}.dh-entree b,.dh-entree .petit{display:block}
+.dh-total{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:14px}.dh-total .barre{flex:1}
+.dh-groupe .titre-carte{display:flex;align-items:center;gap:8px}
+.dh-ligne{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 0;border:0;border-top:1px solid var(--bord);background:none;color:inherit;font:500 15.5px var(--corps);text-align:start;cursor:pointer}
+.dh-ligne b{white-space:nowrap;font-variant-numeric:tabular-nums;font-size:14px}
+.dh-nom{flex:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dh-rond{position:relative;width:28px;height:28px;flex:none;display:flex;align-items:center;justify-content:center}
+.dh-ligne.fait .dh-rond{border-radius:50%;background:#22683f;color:#fff}
+.dh-anneau{width:100%;height:100%;transform:rotate(-90deg)}.dh-anneau circle{fill:none;stroke-width:8}
+.dh-rail{stroke:currentColor;opacity:.16}.dh-arc{stroke:var(--or);stroke-linecap:round}
+.dh-rond .dh-anneau circle{stroke-width:14}.dh-arc[stroke-dashoffset="339.29200658769764"]{opacity:0}
+.dh-carte{text-align:center}.dh-carte .inv-ar.long{font-size:21px}
+.dh-cercle{position:relative;width:168px;height:168px;margin:16px auto 6px;display:block;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.dh-cercle:active{transform:scale(.96)}
+.dh-cercle span{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.dh-cercle b{font:700 46px/1 var(--titre);font-variant-numeric:tabular-nums}.dh-cercle small{font-size:15px;margin-top:4px}
+.dh-cercle.fini{color:var(--vert)}.dh-cercle.fini .dh-arc{stroke:var(--vert)}
+.dh-phases{display:flex;justify-content:center;gap:8px;margin-top:8px}
+.dh-phases i{min-width:38px;padding:4px 8px;border-radius:12px;border:1.5px solid var(--bord);font:600 13px var(--corps)}
+.dh-phases .ici{border-color:var(--or);border-width:2px}.dh-phases .ok{background:#22683f;border-color:#22683f;color:#fff}
+.dh-actions{display:flex;gap:10px}.dh-actions .btn{font-size:15px;padding:13px 8px}
+.dh-bravo{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;font-weight:600;text-align:center}
+.fcarte .dh-cercle{width:132px;height:132px;margin-top:10px}.fcarte .dh-carte .inv-ar{font-size:26px}.fcarte .dh-carte .inv-ar.long{font-size:19px;line-height:1.8}
+.fcarte .dh-carte .tr{font-size:14px;margin-top:6px}
+html[data-theme="terre2"] .dh-entree{color:#3a1a0f}html[data-theme="terre2"] .dh-groupe{--or:#a03f20;--vert:#22693f}html[data-theme="terre2"] .carte.dh-carte{--or:#a03f20;--vert:#22693f;--doux:#6f4a3a}
+html .dh-carte .tr{color:inherit}html[data-theme="terre2"] .dh-groupe .dh-ligne{color:#3a1a0f}
+html .sem,html .grille-mois{grid-template-columns:repeat(7,minmax(0,1fr))}html .grille-mois .jour{min-width:0}
+html .grille-mois .jour.vendredi{padding:0 0 4px}.jour.vendredi .ic{width:11px;height:11px;margin:0}.jour.vendredi b{font-size:13.5px}.jour.vendredi span{font-size:9px}
+html .grille-mois .jour.vendredi.c-jeune{border-color:var(--vert)}html .grille-mois .jour.vendredi.c-interdit{border-color:var(--rouge)}
+html .dh-carte .inv-ar{text-align:center}
+html[data-theme="terre"] .dh-carte{color:#fffdf9}
+.fcarte .dh-carte .inv-ar{font-size:23px;line-height:1.7;margin:0}@media (max-height:700px){.fcarte .dh-cercle{width:112px;height:112px;margin-top:6px}.fcarte .dh-cercle b{font-size:34px}.fcarte .dh-carte .inv-ar.long{font-size:17px}.fcarte .dh-carte .ph,.fcarte .dh-carte .tr{font-size:13px;line-height:1.4}}
+html[data-theme="terre"] .carte.dh-carte{background:rgba(60,15,5,.3);color:#fffdf9}html[data-theme="terre"] .dh-carte .tr{color:#fffdf9!important}
+.dh-phases{flex-wrap:wrap}.dh-phases i{min-width:30px}

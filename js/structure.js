@@ -58,7 +58,13 @@ const HADITHS_REFS={
   inv_manger:[['bukhari',5376]], inv_oubli_manger:[['abudawud',3767]], inv_apres_repas:[['abudawud',4023]], inv_sommeil:[['bukhari',6324]],
   inv_toilettes:[['bukhari',142],['muslim',375]], inv_sortir:[['abudawud',5095]], inv_mosquee:[['muslim',713]], inv_wudu:[['muslim',234]],
   inv_eternuement:[['bukhari',6224]], inv_pluie:[['bukhari',1032]], inv_rupture:[['abudawud',2357]], inv_istighfar:[['bukhari',6306]],
-  inv_detresse:[['bukhari',6346]], inv_tasbih:[['bukhari',6405]], inv_yunus:[['tirmidhi',3505]],
+  inv_detresse:[['bukhari',6346]], inv_tasbih:[['bukhari',6405]],
+  dh_priere:[['muslim',597]], dh_quatre:[['muslim',2695]], dh_tahlil:[['bukhari',3293],['muslim',2691]], dh_matinsoir:[['muslim',2692]], dh_istighfar:[['bukhari',6307]], dh_istighfar100:[['muslim',2702]],
+  dh_hawla:[['bukhari',6384]], dh_deux:[['bukhari',6406]], dh_salat:[['bukhari',3370]], dh_salat10:[['muslim',408]], dh_coucher:[['bukhari',3113]], dh_nuit:[['abudawud',5088]],
+  dh_quls:[['abudawud',5082]], dh_mulk:[['muslim',2723]], dh_bika:[['abudawud',5068]], dh_bika_soir:[['ibnmajah',3868]], dh_afwa:[['ibnmajah',3871]], dh_ghayb:[['abudawud',5067]], dh_afini:[['abudawud',5090]], dh_adada:[['muslim',2726]], dh_tahlil1:[['abudawud',5077]], dh_kalimat:[['tirmidhi',3604]],
+  dh_salam:[['muslim',591]], dh_mani:[['bukhari',844]], dh_aini:[['abudawud',1522]], dh_quls_priere:[['abudawud',1523]], dh_ilm:[['ibnmajah',925]], dh_raditu:[['abudawud',1529]],
+  dh_kursi:[['bukhari',2311]], dh_quls_nuit:[['bukhari',5017]], dh_baqara:[['bukhari',5009]], dh_janbi:[['bukhari',6320]], dh_qini:[['abudawud',5045]], dh_kafirun:[['abudawud',5055]], dh_aslamtu:[['bukhari',6313]],
+  inv_yunus:[['tirmidhi',3505]],
   // Rappels « pourquoi j'apprends » (fil Découvrir, chemin, fin de quiz)
   sav_chemin:[['muslim',2699]], sav_trois:[['muslim',1631]], sav_fiqh:[['bukhari',71],['muslim',1037]], sav_coran:[['bukhari',5027]],
   sav_indiquer:[['muslim',1893]], sav_appeler:[['muslim',2674]],
@@ -69,7 +75,7 @@ const HADITHS_REFS={
   misericorde:[['abudawud',4941],['tirmidhi',1924]], caractere:[['tirmidhi',1162],['abudawud',4682]],
   colere:[['bukhari',6116]], fort:[['bukhari',6114],['muslim',2609]], intention:[['bukhari',1],['muslim',1907]]
 };
-const RECUEILS={bukhari:'Sahih al-Bukhari',muslim:'Sahih Muslim',abudawud:'Sunan Abî Dâwûd',tirmidhi:'Sunan at-Tirmidhî'};
+const RECUEILS={bukhari:'Sahih al-Bukhari',muslim:'Sahih Muslim',abudawud:'Sunan Abî Dâwûd',tirmidhi:'Sunan at-Tirmidhî',ibnmajah:'Sunan Ibn Mâjah'};
 
 /* Semaines du défi Ramadan : révision + quiz chaque fin de semaine (jours 1-7, 8-14, 15-21, 22-28) */
 const SEMAINES_RAM=[[1,7],[8,14],[15,21],[22,28]];

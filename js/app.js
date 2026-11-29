@@ -612,10 +612,10 @@ function ouvrirCalendrier(dec){
   const jours=[...Array(7).keys()].map(i=>fmt(new Date(2024,0,1+i),{weekday:'narrow'}));   // 1er janvier 2024 = lundi
   let cases='';for(let i=0;i<decal;i++)cases+='<span></span>';
   for(let n=1;n<=nbJ;n++){const d=new Date(M.getFullYear(),M.getMonth(),n),k=dateCle(d),L=evtsDuJour(d);
-    cases+=`<button class="jour ${classeJour(L)} ${k===dateCle(auj)?'auj':''} ${k===JOUR_CAL?'sel':''}" onclick="JOUR_CAL='${k}';ouvrirCalendrier(0)" aria-label="${esc(fmt(d,{day:'numeric',month:'long'}))}">
-      <b>${n}</b><span>${hijriDe(d).day||''}</span></button>`}
-  const dj=new Date(JOUR_CAL+'T00:00:00'),LJ=evtsDuJour(dj);
-  const leg=[['c-blanc',t('cal_blancs')],['c-jeune',t('tag_jeune')],['c-fete',t('tag_fete')],['c-interdit',t('tag_interdit')],['c-periode',t('tag_periode')]];
+    cases+=`<button class="jour ${classeJour(L)} ${d.getDay()===5?'vendredi':''} ${k===dateCle(auj)?'auj':''} ${k===JOUR_CAL?'sel':''}" onclick="JOUR_CAL='${k}';ouvrirCalendrier(0)" aria-label="${esc(fmt(d,{day:'numeric',month:'long'}))}">
+      ${d.getDay()===5?ic('mosquee','sm'):''}<b>${n}</b><span>${hijriDe(d).day||''}</span></button>`}
+  const dj=new Date(JOUR_CAL+'T00:00:00'),LJ=evtsDuJour(dj).concat(new Date(JOUR_CAL+'T00:00:00').getDay()===5?[{f:{...FETES_SEMAINE.find(f=>f.id==='jumua'),type:'periode'},jumua:true}]:[]);
+  const leg=[['c-blanc',t('cal_blancs')],['c-jeune',t('tag_jeune')],['c-fete',t('tag_fete')],['c-interdit',t('tag_interdit')],['c-periode',t('tag_periode')],['c-vendredi',t('cal_vendredi')]];
   $('e-calendrier').innerHTML=boutonRetour("aller('accueil')")+`<div class="surtitre">${ic('calendrier','sm')} ${t('calendrier')}</div>
     <div class="carte mois">
       <div class="mois-tete"><button class="rond" ${ecart>0?'onclick="ouvrirCalendrier(-1)"':'disabled'} aria-label="${t('precedente')}">${ic('gauche','sm')}</button>
@@ -626,7 +626,7 @@ function ouvrirCalendrier(dec){
       <div class="legende-cal">${leg.map(([c,l])=>`<span><i class="${c}"></i>${l}</span>`).join('')}</div></div>
     <div class="carte jour-detail"><div class="surtitre">${ic('lune','sm')} ${esc(fmt(dj,{weekday:'long',day:'numeric',month:'long'}))}</div>
       <p class="or" style="margin-top:4px">${esc(hijriTexte(dj))}</p>
-      ${LJ.length?LJ.map(e=>`<div class="evt-jour"><b>${t('cal_'+e.f.id)}</b> <span class="tag-cal t-${e.f.type}">${t('tag_'+e.f.type)}</span>
+      ${LJ.length?LJ.map(e=>`<div class="evt-jour"><b>${t('cal_'+e.f.id)}</b>${e.jumua?'':` <span class="tag-cal t-${e.f.type}">${t('tag_'+e.f.type)}</span>`}
         <p class="explic">${esc(texteFete(e.f.id))}</p>${e.f.src?`<details><summary>${t('voirSource')}</summary>${rendreSources(e.f.src)}</details>`:''}</div>`).join('')
         :`<p class="petit">${t('aucunEvt')}</p>`}</div>
     <div class="carte"><h3 class="titre-carte">${t('chaqueSemaine')}</h3>${FETES_SEMAINE.map(f=>`<details class="evt"><summary><div class="pastille">${ic(f.ic)}</div>

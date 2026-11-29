@@ -106,6 +106,7 @@ function fabriquerCarte(){
   if(type==='eclair'||type==='vf'){const pool=parTheme(cat).flatMap(l=>questionsDe(l.id)).filter(x=>!x.m&&!FIL.vus.has(x.uid));
     if(pool.length){const q=moinsVues(pool)[0];id=q.uid.split('#')[0]}}
   const L=lecon(id),m=LECONS.find(l=>l.id===id);
+  if(n%5===1){const d=dhPourFil();if(d||n===1)return {type:'dhikr',id,cat:m.cat,d}}   // dhikr du jour : chaque jour, ceux qui restent à faire
   const C={type,id,cat:m.cat};
   if(type==='savoir'){const p=neuf(x=>id+'§'+x,()=>hasard(L.texte.map((_,i)=>i)));C.texte=L.texte[p];C.titre=L.titre}
   else if(type==='retenir'){C.texte=L.retenir;C.titre=L.titre}
@@ -118,9 +119,9 @@ function fabriquerCarte(){
   else if(type==='rappel'){C.r=RAPPELS[(n/MOTIF_FIL.length|0)%RAPPELS.length]}
   return C;
 }
-const ICONE_K={perle:'etoile8',savoir:'ampoule',retenir:'cle',eclair:'chrono',vf:'cible',revoir:'pousse',verset:'livre',inv:'doua',rappel:'chemin'};
+const ICONE_K={dhikr:'doua',perle:'etoile8',savoir:'ampoule',retenir:'cle',eclair:'chrono',vf:'cible',revoir:'pousse',verset:'livre',inv:'doua',rappel:'chemin'};
 function carteHTML(C,k){
-  const tete=`<div class="fc-tete"><span class="fc-tag">${ic(ICONE_K[C.type],'sm')} ${t('k_'+C.type)}</span>${C.cat&&!['verset','inv','rappel','perle'].includes(C.type)?`<span class="fc-cat">${ic(CATS[C.cat],'sm')} ${nomCat(C.cat)}</span>`:''}${C.q?boutonSignaler([C.q.uid]):''}@@P@@</div>`;
+  const tete=`<div class="fc-tete"><span class="fc-tag">${ic(ICONE_K[C.type],'sm')} ${C.type==='dhikr'?t('dh_titre'):t('k_'+C.type)}</span>${C.cat&&!['dhikr','verset','inv','rappel','perle'].includes(C.type)?`<span class="fc-cat">${ic(CATS[C.cat],'sm')} ${nomCat(C.cat)}</span>`:''}${C.q?boutonSignaler([C.q.uid]):''}@@P@@</div>`;
   let corps='',pied='',txt='';
   if(C.type==='savoir'||C.type==='retenir'){
     corps=`<p class="fc-titre">${esc(C.titre)}</p><p class="fc-texte ${C.type==='retenir'?'gros':''}">${esc(C.texte)}</p>`;txt=C.texte;
@@ -145,6 +146,7 @@ function carteHTML(C,k){
     corps=`<div class="fc-rappel">${rappelHTML(C.r)}</div><p class="fc-pas">${t('rappelPas')}</p><p class="fc-total">${ic('ampoule','sm')} <b>${apprisTotal()}</b> ${t('appris',{n:apprisTotal()})}</p>`;
     txt=(C.r.v?QURAN[C.r.v.slice(2)].ar:C.r.ar)+'\n\n'+(C.r.v?(QURAN[C.r.v.slice(2)].tr[S.langue]||''):sensRappel(C.r))+'\n'+refCourte(C.r.v||C.r.src);
   }
+  if(C.type==='dhikr'){corps=dhCarteFil(C.d);pied=`<button class="fc-lien" onclick="ouvrirDhikr('retourFil()')">${t('dh_tout')} ${ic('droite','sm')}</button>`}
   if(txt)FIL.cartes[k].partage=partieCarte(C,txt);
   const share=txt?`<button class="fc-partage" onclick="partager(FIL.cartes[${k}].partage)" aria-label="${t('partager')}">${ic('partage')}</button>`:'';
   return `<article class="fcarte k-${C.type}" data-k="${k}"><div class="fc-in">${tete.replace('@@P@@',()=>share)}${corps}<div class="fc-pied">${pied}</div></div>
@@ -174,7 +176,7 @@ function ouvrirDecouvrir(){
     if(e.isIntersecting){
       if(k>=FIL.n-3)ajouterCartes(5);
       // carte à lire : comptée « apprise » après 2,5 s à l'écran
-      if(!C.compte&&!C.q)minut[k]=setTimeout(()=>{if(C.compte)return;C.compte=true;
+      if(!C.compte&&!C.q&&C.type!=='dhikr')minut[k]=setTimeout(()=>{if(C.compte)return;C.compte=true;
         if(C.type==='perle'){S.perles=(S.perles||0)+1;son('perle');pluie();toast(t('perleTrouvee',{n:S.perles}));gagner(GAIN_PERLE,e.target.querySelector('.perle-gain'))}
         else gagner(GAIN_LECTURE);apprendre()},C.type==='perle'?1200:2500);
     }else clearTimeout(minut[k]);

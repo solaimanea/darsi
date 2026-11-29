@@ -461,7 +461,7 @@ it:{
 };
 // Crédits des traductions de hadiths (hadith-api)
 const TRAD_HADITHS={
-  en:{bukhari:'Muhsin Khan',muslim:'Abdul Hamid Siddiqui',abudawud:'Ahmad Hasan',tirmidhi:'Abu Khaliyl'},
+  en:{bukhari:'Muhsin Khan',muslim:'Abdul Hamid Siddiqui',abudawud:'Ahmad Hasan',tirmidhi:'Abu Khaliyl',ibnmajah:'Nasiruddin al-Khattab'},
   id:{bukhari:'Lidwa Pusaka',muslim:'Lidwa Pusaka',abudawud:'Lidwa Pusaka',tirmidhi:'Lidwa Pusaka'},
   fr:null, tr:null
 };
