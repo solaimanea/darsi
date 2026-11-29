@@ -99,7 +99,7 @@ function rsProgrammer(){return RS_FILE=RS_FILE.then(async()=>{
 if(rsPlugin()){
   setTimeout(rsProgrammer,3000);   // à chaque ouverture : date, position et langue à jour
   document.addEventListener('visibilitychange',()=>{if(S.rappelRam)rsProgrammer()});
-  rsPlugin().addListener('localNotificationActionPerformed',()=>{if(S.demarre)ouvrirRamadan()});
+  rsPlugin().addListener('localNotificationActionPerformed',a=>{if(S.demarre&&!(a&&a.notification&&a.notification.extra&&a.notification.extra.pr))ouvrirRamadan()});
 }
 
 /* ---------- Demande d'autorisation : juste après le prénom et la langue (une fois ; les joueurs déjà inscrits, à l'ouverture) ---------- */

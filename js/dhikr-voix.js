@@ -1,0 +1,118 @@
+/* Darsi — réciter à voix haute, mot à mot (2026-11-29).
+   Le service vocal du téléphone (Android : plugin SpeechRecognition ; navigateur : Web Speech) écoute en arabe.
+   Chaque mot entendu est comparé au mot attendu du texte (sans voyelles, petites fautes tolérées) :
+   il s'allume, la loupe montre où on en est, et le texte fini compte +1 (dhikr) ou une répétition (invocation).
+   Toucher un mot recale la lecture ; toucher le cercle compte toujours. */
+'use strict';
+ICONS.micro='<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>';
+const DV_TXT={
+ fr:{dv_go:"Réciter à voix haute",dv_stop:"Arrêter l'écoute",dv_ecoute:"Récite en arabe : chaque mot reconnu s'allume. Perdu ? Touche le mot où tu en es.",dv_refus:"Reconnaissance vocale indisponible. Autorise le micro dans les réglages du téléphone, ou touche le cercle.",dv_note:"La voix est reconnue par le service vocal du téléphone. Pas d'endroit pour parler ? Touche le cercle."},
+ en:{dv_go:"Recite out loud",dv_stop:"Stop listening",dv_ecoute:"Recite in Arabic: each recognised word lights up. Lost? Tap the word you are on.",dv_refus:"Speech recognition unavailable. Allow the microphone in your phone settings, or tap the circle.",dv_note:"Your voice is recognised by your phone's speech service. Can't speak here? Tap the circle."},
+ ar:{dv_go:"اقرأ بصوت مسموع",dv_stop:"إيقاف الاستماع",dv_ecoute:"اقرأ بالعربية: تُضاء كل كلمة يتعرّف عليها. ضعت؟ اضغط على الكلمة التي وصلت إليها.",dv_refus:"التعرّف على الصوت غير متاح. اسمح بالميكروفون في إعدادات الهاتف، أو اضغط على الدائرة.",dv_note:"يتعرّف على صوتك خدمةُ الصوت في هاتفك. لا يمكنك الكلام هنا؟ اضغط على الدائرة."},
+ id:{dv_go:"Baca dengan suara",dv_stop:"Berhenti mendengarkan",dv_ecoute:"Bacalah dalam bahasa Arab: setiap kata yang dikenali menyala. Tersesat? Ketuk kata yang sedang kamu baca.",dv_refus:"Pengenalan suara tidak tersedia. Izinkan mikrofon di pengaturan ponsel, atau ketuk lingkaran.",dv_note:"Suaramu dikenali oleh layanan suara ponsel. Tidak bisa bersuara di sini? Ketuk lingkaran."},
+ tr:{dv_go:"Sesli oku",dv_stop:"Dinlemeyi durdur",dv_ecoute:"Arapça oku: tanınan her kelime yanar. Kayboldun mu? Bulunduğun kelimeye dokun.",dv_refus:"Ses tanıma kullanılamıyor. Telefon ayarlarından mikrofona izin ver ya da daireye dokun.",dv_note:"Sesin telefonun ses hizmeti tarafından tanınır. Burada konuşamıyor musun? Daireye dokun."},
+ de:{dv_go:"Laut rezitieren",dv_stop:"Zuhören beenden",dv_ecoute:"Rezitiere auf Arabisch: Jedes erkannte Wort leuchtet auf. Verloren? Tippe auf das Wort, bei dem du bist.",dv_refus:"Spracherkennung nicht verfügbar. Erlaube das Mikrofon in den Telefoneinstellungen oder tippe auf den Kreis.",dv_note:"Deine Stimme wird vom Sprachdienst des Telefons erkannt. Kannst du hier nicht sprechen? Tippe auf den Kreis."},
+ nl:{dv_go:"Hardop reciteren",dv_stop:"Stoppen met luisteren",dv_ecoute:"Reciteer in het Arabisch: elk herkend woord licht op. Kwijt? Tik op het woord waar je bent.",dv_refus:"Spraakherkenning niet beschikbaar. Sta de microfoon toe in de telefooninstellingen of tik op de cirkel.",dv_note:"Je stem wordt herkend door de spraakdienst van je telefoon. Kun je hier niet praten? Tik op de cirkel."},
+ es:{dv_go:"Recitar en voz alta",dv_stop:"Dejar de escuchar",dv_ecoute:"Recita en árabe: cada palabra reconocida se ilumina. ¿Perdido? Toca la palabra en la que estás.",dv_refus:"Reconocimiento de voz no disponible. Permite el micrófono en los ajustes del teléfono o toca el círculo.",dv_note:"Tu voz la reconoce el servicio de voz del teléfono. ¿No puedes hablar aquí? Toca el círculo."},
+ it:{dv_go:"Recita a voce alta",dv_stop:"Smetti di ascoltare",dv_ecoute:"Recita in arabo: ogni parola riconosciuta si illumina. Ti sei perso? Tocca la parola a cui sei.",dv_refus:"Riconoscimento vocale non disponibile. Consenti il microfono nelle impostazioni del telefono o tocca il cerchio.",dv_note:"La tua voce è riconosciuta dal servizio vocale del telefono. Non puoi parlare qui? Tocca il cerchio."}
+};
+Object.keys(DV_TXT).forEach(l=>Object.assign(I18N[l],DV_TXT[l]));
+
+/* ---------- Comparer les mots ---------- */
+const dvNorm=s=>s.replace(/[ؐ-ًؚ-ٰٟۖ-ۭـ]/g,'').replace(/[إأآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[^ء-ي\s]/g,' ');
+const dvMots=s=>dvNorm(s).split(/\s+/).filter(Boolean);
+function dvEcart(a,b){let p=Array.from({length:b.length+1},(_,j)=>j);
+  for(let i=1;i<=a.length;i++){const q=[i];for(let j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=q}return p[b.length]}
+function dvProche(a,b){if(a===b)return true;const m=Math.max(a.length,b.length);return dvEcart(a,b)<=(m<=3?0:m<=6?1:2)}
+
+/* ---------- Loupe : un verre arrondi glisse sur le mot attendu, le texte reste affiché en entier ---------- */
+const dvEsc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function dvPreparer(){
+  const z=DV&&DV.zone();if(!z)return;let k=0;
+  const deja=z.querySelectorAll('.dv-m');
+  if(deja.length)DV.E=[...deja].map(s=>dvMots(s.textContent).join(''));
+  else{DV.E=[];z.querySelectorAll('.inv-ar').forEach(p=>{p.innerHTML=Array.from(p.childNodes).map(n=>n.nodeType!==3?n.outerHTML:
+    n.textContent.split(/(\s+)/).map(m=>{if(!m.trim())return m;const w=dvMots(m).join('');if(!w)return dvEsc(m);
+      DV.E.push(w);return `<span class="dv-m" data-k="${k}" onclick="dvRecaler(${k++})">${dvEsc(m)}</span>`}).join('')).join('')})}
+  if(!z.querySelector('.dv-verre'))z.insertAdjacentHTML('beforeend','<i class="dv-verre"></i>');
+  z.classList.add('dv-zone-lue');dvSurligner();
+}
+function dvSurligner(){
+  const z=DV&&DV.zone();if(!z)return;const S_=z.querySelectorAll('.dv-m');
+  S_.forEach(s=>{const k=+s.dataset.k;s.classList.toggle('lu',k<DV.c);s.classList.toggle('ici',k===DV.c)});
+  const ici=S_[Math.min(DV.c,S_.length-1)],v=z.querySelector('.dv-verre');if(!ici||!v)return;
+  const r=ici.getBoundingClientRect(),o=z.getBoundingClientRect();
+  v.style.cssText=`width:${r.width+22}px;height:${r.height+6}px;transform:translate(${r.left-o.left-11}px,${r.top-o.top-3}px)`;
+  if(r.top<80||r.bottom>innerHeight-110)ici.scrollIntoView({block:'center',behavior:'smooth'});
+}
+function dvRecaler(k){if(!DV)return;DV.c=k;dvSurligner()}
+addEventListener('resize',()=>{if(DV)dvSurligner()});
+
+/* ---------- Avancer dans le texte ---------- */
+function dvEntendu(h){
+  const E=DV.E;if(!E.length)return;let j=-1;
+  for(let k=DV.c;k<Math.min(E.length,DV.c+4);k++)if(dvProche(h,E[k])){j=k;break}   // le service saute parfois un mot
+  if(j<0&&DV.c>0&&DV.c>=E.length-1&&dvProche(h,E[0])){dvFinTexte();if(!DV)return;j=0}   // dernier mot pas entendu : on est déjà à la récitation suivante
+  if(j<0)return;DV.c=j+1;
+  if(DV.c>=E.length)dvFinTexte();else dvSurligner();
+}
+function dvFinTexte(){DV.c=0;DV.fin();if(DV){dvPreparer()}}
+// Résultats partiels : le dernier mot peut encore changer, on ne le prend qu'à la fin de la phrase
+function dvHyp(cle,txt,fin){if(!DV)return;DV.der=txt;const m=dvMots(txt),n=fin?m.length:m.length-1;
+  for(let i=DV.vus[cle]||0;i<n&&DV;i++)dvEntendu(m[i]);if(DV&&n>(DV.vus[cle]||0))DV.vus[cle]=n}
+
+/* ---------- Service vocal ---------- */
+const dvNatif=()=>window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()&&Capacitor.Plugins&&Capacitor.Plugins.SpeechRecognition;
+const dvWeb=()=>window.SpeechRecognition||window.webkitSpeechRecognition;
+const dvDispo=()=>!!(dvNatif()||dvWeb());
+async function dvNatifDemarrer(){const P=dvNatif();
+  if(!(await P.available()).available)throw 0;
+  let p=await P.checkPermissions();if(p.speechRecognition!=='granted')p=await P.requestPermissions();if(p.speechRecognition!=='granted')throw 0;
+  DV.ec=[await P.addListener('partialResults',d=>{if(DV&&d.matches&&d.matches[0])dvHyp('n'+DV.ses,d.matches[0],false)}),
+    await P.addListener('listeningState',s=>{if(DV&&s.status==='stopped'){dvHyp('n'+DV.ses,DV.der||'',true);DV.ses++;DV.der='';setTimeout(dvNatifTour,150)}})];
+  dvNatifTour()}
+function dvNatifTour(){if(DV)dvNatif().start({language:'ar-SA',maxResults:1,partialResults:true,popup:false}).catch(()=>{if(DV)setTimeout(dvNatifTour,600)})}
+function dvWebDemarrer(){const R=new (dvWeb())();R.lang='ar-SA';R.continuous=true;R.interimResults=true;DV.R=R;
+  R.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)dvHyp('w'+DV.ses+'.'+i,e.results[i][0].transcript,e.results[i].isFinal)};
+  R.onend=()=>{if(DV&&DV.R===R){DV.ses++;try{R.start()}catch(x){}}};
+  R.onerror=e=>{if(/not-allowed|service-not-allowed/.test(e.error)){dvArreter();dvEtat('dv_refus')}};
+  R.start()}
+
+let DV=null;
+async function dvDemarrer(o,apercu){
+  if(DV)return dvArreter();
+  DV={...o,E:[],c:0,vus:{},ses:0};dvPreparer();dvMaj();if(apercu)return;
+  DV.veille=setInterval(()=>{if(DV&&(!DV.ok()||document.hidden))dvArreter()},700);   // écran quitté
+  try{if(dvNatif())await dvNatifDemarrer();else dvWebDemarrer()}catch(e){dvArreter();dvEtat('dv_refus')}
+}
+function dvArreter(){const D=DV;if(!D)return;DV=null;clearInterval(D.veille);
+  if(D.R){D.R.onend=null;try{D.R.abort()}catch(e){}}
+  const P=dvNatif();if(P){P.stop().catch(()=>{});(D.ec||[]).forEach(l=>l.remove())}
+  const z=D.zone();if(z){z.querySelectorAll('.dv-m').forEach(e=>e.classList.remove('lu','ici'));const v=z.querySelector('.dv-verre');if(v)v.remove();z.classList.remove('dv-zone-lue')}
+  dvMaj()}
+function dvEtat(cle){const p=$('dv-etat');if(p)p.textContent=t(cle)}
+function dvMaj(){const b=$('dv-bouton');if(!b)return;b.classList.toggle('actif',!!DV);$('dv-lib').textContent=t(DV?'dv_stop':'dv_go');dvEtat(DV?'dv_ecoute':'dv_note')}
+const dvBouton=a=>`<div class="dv-zone"><button class="btn sec dv-bouton" id="dv-bouton" onclick="${a}">${ic('micro','sm')} <span id="dv-lib"></span></button><p class="petit" id="dv-etat"></p></div>`;
+
+/* ---------- Dhikr du jour ---------- */
+function dvDhikr(id,apercu){const d=dhTrouve(id);dvDemarrer({id,zone:()=>$('dh-corps'),
+  src:()=>dhFormule(d.p[dhEtape(d)][0]).ar,compte:()=>{const i=dhEtape(d),q=d.p[i][1];return dhN(d,i)+(q?' / '+q:'')},ok:()=>$('e-dhikr').classList.contains('actif')&&DH_ID===id,
+  fin(){const d=dhTrouve(id),el=document.querySelector('#dh-corps .dh-cercle');if(!el||dhFini(d))return dvArreter();
+    dhCompter(id,el);if(dhFini(d))dvArreter()}},apercu)}
+const _dvCompteur=ouvrirCompteur;
+ouvrirCompteur=function(id){
+  if(DV&&DV.id!==id)dvArreter();
+  _dvCompteur(id);if(!dvDispo()||dhFini(dhTrouve(id)))return dvArreter();
+  $('e-dhikr').querySelector('.dh-actions').insertAdjacentHTML('beforebegin',dvBouton(`dvDhikr('${id}')`));dvMaj();if(DV)dvPreparer();
+};
+
+/* ---------- Invocations ---------- */
+function dvInv(id){dvDemarrer({id,zone:()=>document.querySelector('#e-invocation .invocation.detail'),
+  src:()=>[...document.querySelectorAll('#e-invocation .invocation.detail .inv-ar')].map(p=>p.textContent).join('\n'),compte:()=>(COMPTE[id]||0)+' / '+(REPET[id]||1),ok:()=>$('e-invocation').classList.contains('actif'),
+  fin(){if($('cpt')){compter(id);if((COMPTE[id]||0)>=(REPET[id]||1))dvArreter()}else dvArreter()}})}
+const _dvInvocation=ouvrirInvocation;
+ouvrirInvocation=function(id){
+  if(DV&&DV.id!==id)dvArreter();
+  _dvInvocation(id);const c=document.querySelector('#e-invocation .invocation.detail');if(!dvDispo()||!c)return;
+  c.insertAdjacentHTML('afterend',dvBouton(`dvInv('${id}')`));dvMaj();if(DV)dvPreparer();
+};

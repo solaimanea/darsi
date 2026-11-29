@@ -1179,3 +1179,15 @@ html[data-theme="terre"] .dh-carte{color:#fffdf9}
 .fcarte .dh-carte .inv-ar{font-size:23px;line-height:1.7;margin:0}@media (max-height:700px){.fcarte .dh-cercle{width:112px;height:112px;margin-top:6px}.fcarte .dh-cercle b{font-size:34px}.fcarte .dh-carte .inv-ar.long{font-size:17px}.fcarte .dh-carte .ph,.fcarte .dh-carte .tr{font-size:13px;line-height:1.4}}
 html[data-theme="terre"] .carte.dh-carte{background:rgba(60,15,5,.3);color:#fffdf9}html[data-theme="terre"] .dh-carte .tr{color:#fffdf9!important}
 .dh-phases{flex-wrap:wrap}.dh-phases i{min-width:30px}
+
+/* 2026-11-29 : dhikr à voix haute */
+.dv-zone{margin:4px 0 12px;text-align:center}.dv-bouton{width:100%;display:flex;align-items:center;justify-content:center;gap:8px}.dv-bouton.actif{border-color:var(--or);box-shadow:0 0 0 calc(var(--dv,0) * 8px) var(--bord);transition:box-shadow .08s}
+/* 2026-11-29 : loupe en verre qui glisse sur le mot attendu */
+.dv-zone-lue{position:relative}
+.dv-m{display:inline-block;position:relative;z-index:1;cursor:pointer;transition:transform .3s}.dv-m.ici{transform:scale(1.1)}
+.dv-verre{position:absolute;left:0;top:0;z-index:0;border-radius:999px;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,0));border:1px solid rgba(255,255,255,.45);box-shadow:inset 0 1px 1px rgba(255,255,255,.6),inset 0 -6px 12px rgba(0,0,0,.12),0 6px 18px rgba(0,0,0,.25);transition:transform .4s cubic-bezier(.3,.7,.2,1),width .4s,height .4s}
+/* 2026-11-29 : pastille des adhkar après la prière */
+.pr-pastille{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 92px);z-index:50;display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;border:0;background:var(--or);color:#251a05;font:600 14px/1.2 inherit;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer;animation:pr-pulse 2s ease-in-out infinite}
+.pr-pastille i{width:8px;height:8px;border-radius:50%;background:#251a05}
+@keyframes pr-pulse{0%,100%{box-shadow:0 0 0 0 rgba(169,78,45,.55),0 4px 14px rgba(0,0,0,.25)}50%{box-shadow:0 0 0 10px rgba(169,78,45,0),0 4px 14px rgba(0,0,0,.25)}}
+@media (prefers-reduced-motion:reduce){.pr-pastille{animation:none}}

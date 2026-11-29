@@ -1,0 +1,74 @@
+/* Darsi — test de niveau au premier lancement (2026-11-29).
+   Par thème : une question de la 1re leçon, puis du milieu, puis de la dernière ; on s'arrête au premier échec.
+   Les leçons jusqu'au dernier repère réussi deviennent « acquises » : ouvertes et sautées par la prochaine leçon,
+   mais jamais notées (le score d'une leçon ne vient que de son vrai quiz). */
+'use strict';
+const NV_TXT={
+ fr:{nv_titre:"Ton point de départ",nv_intro:"Quelques questions pour adapter {app} à ce que tu sais déjà. Pas de points, pas de chrono : réponds seulement si tu sais.",nv_go:"Commencer le test",nv_passer:"Je débute, passer le test",nv_q:"Question {n}",nv_sais:"Je ne sais pas",nv_res:"Ton niveau : {n}",nv_d:"Débutant",nv_m:"Intermédiaire",nv_a:"Avancé",nv_resT:"Leçons déjà connues, ouvertes pour toi : {n}. Ton parcours commence plus loin.",nv_res0:"Ton parcours commence par les bases.",nv_fin:"Continuer",nv_refaire:"Refaire le test de niveau",nv_refaireT:"Tes scores restent. Seul le point de départ change."},
+ en:{nv_titre:"Your starting point",nv_intro:"A few questions to fit {app} to what you already know. No points, no timer: only answer if you know.",nv_go:"Start the test",nv_passer:"I'm a beginner, skip",nv_q:"Question {n}",nv_sais:"I don't know",nv_res:"Your level: {n}",nv_d:"Beginner",nv_m:"Intermediate",nv_a:"Advanced",nv_resT:"Lessons you already know, now open: {n}. Your path starts further on.",nv_res0:"Your path starts with the basics.",nv_fin:"Continue",nv_refaire:"Retake the level test",nv_refaireT:"Your scores stay. Only the starting point changes."},
+ ar:{nv_titre:"نقطة انطلاقك",nv_intro:"بعض الأسئلة لتكييف {app} مع ما تعرفه. بلا نقاط ولا وقت: أجب فقط إن كنت تعرف.",nv_go:"ابدأ الاختبار",nv_passer:"أنا مبتدئ، تخطَّ",nv_q:"السؤال {n}",nv_sais:"لا أعرف",nv_res:"مستواك: {n}",nv_d:"مبتدئ",nv_m:"متوسط",nv_a:"متقدم",nv_resT:"دروس تعرفها وأصبحت مفتوحة لك: {n}. يبدأ مسارك من نقطة أبعد.",nv_res0:"يبدأ مسارك بالأساسيات.",nv_fin:"متابعة",nv_refaire:"إعادة اختبار المستوى",nv_refaireT:"تبقى نتائجك كما هي. تتغيّر نقطة الانطلاق فقط."},
+ id:{nv_titre:"Titik awalmu",nv_intro:"Beberapa pertanyaan untuk menyesuaikan {app} dengan yang sudah kamu ketahui. Tanpa poin, tanpa waktu: jawab hanya jika kamu tahu.",nv_go:"Mulai tes",nv_passer:"Saya pemula, lewati",nv_q:"Pertanyaan {n}",nv_sais:"Saya tidak tahu",nv_res:"Tingkatmu: {n}",nv_d:"Pemula",nv_m:"Menengah",nv_a:"Mahir",nv_resT:"Pelajaran yang sudah kamu ketahui, kini terbuka: {n}. Jalurmu dimulai lebih jauh.",nv_res0:"Jalurmu dimulai dari dasar.",nv_fin:"Lanjut",nv_refaire:"Ulangi tes tingkat",nv_refaireT:"Skormu tetap. Hanya titik awal yang berubah."},
+ tr:{nv_titre:"Başlangıç noktan",nv_intro:"{app} uygulamasını bildiklerine göre ayarlamak için birkaç soru. Puan yok, süre yok: sadece biliyorsan cevap ver.",nv_go:"Teste başla",nv_passer:"Yeni başlıyorum, geç",nv_q:"Soru {n}",nv_sais:"Bilmiyorum",nv_res:"Seviyen: {n}",nv_d:"Başlangıç",nv_m:"Orta",nv_a:"İleri",nv_resT:"Zaten bildiğin ve açılan dersler: {n}. Yolun daha ileriden başlıyor.",nv_res0:"Yolun temel bilgilerle başlıyor.",nv_fin:"Devam",nv_refaire:"Seviye testini yeniden yap",nv_refaireT:"Puanların kalır. Yalnızca başlangıç noktası değişir."},
+ de:{nv_titre:"Dein Startpunkt",nv_intro:"Ein paar Fragen, um {app} an dein Wissen anzupassen. Keine Punkte, keine Zeit: antworte nur, wenn du es weißt.",nv_go:"Test starten",nv_passer:"Ich fange an, überspringen",nv_q:"Frage {n}",nv_sais:"Ich weiß es nicht",nv_res:"Dein Niveau: {n}",nv_d:"Anfänger",nv_m:"Fortgeschritten",nv_a:"Erfahren",nv_resT:"Lektionen, die du schon kennst, jetzt offen: {n}. Dein Weg beginnt weiter vorne.",nv_res0:"Dein Weg beginnt mit den Grundlagen.",nv_fin:"Weiter",nv_refaire:"Einstufungstest wiederholen",nv_refaireT:"Deine Ergebnisse bleiben. Nur der Startpunkt ändert sich."},
+ nl:{nv_titre:"Je startpunt",nv_intro:"Een paar vragen om {app} aan te passen aan wat je al weet. Geen punten, geen tijd: antwoord alleen als je het weet.",nv_go:"Test starten",nv_passer:"Ik begin net, overslaan",nv_q:"Vraag {n}",nv_sais:"Ik weet het niet",nv_res:"Je niveau: {n}",nv_d:"Beginner",nv_m:"Gevorderd",nv_a:"Ervaren",nv_resT:"Lessen die je al kent, nu open: {n}. Je route begint verderop.",nv_res0:"Je route begint bij de basis.",nv_fin:"Doorgaan",nv_refaire:"Niveautest opnieuw doen",nv_refaireT:"Je scores blijven. Alleen het startpunt verandert."},
+ es:{nv_titre:"Tu punto de partida",nv_intro:"Unas preguntas para adaptar {app} a lo que ya sabes. Sin puntos ni tiempo: responde solo si lo sabes.",nv_go:"Empezar el test",nv_passer:"Soy principiante, saltar",nv_q:"Pregunta {n}",nv_sais:"No lo sé",nv_res:"Tu nivel: {n}",nv_d:"Principiante",nv_m:"Intermedio",nv_a:"Avanzado",nv_resT:"Lecciones que ya conoces, ahora abiertas: {n}. Tu camino empieza más adelante.",nv_res0:"Tu camino empieza por lo básico.",nv_fin:"Continuar",nv_refaire:"Repetir el test de nivel",nv_refaireT:"Tus puntuaciones se mantienen. Solo cambia el punto de partida."},
+ it:{nv_titre:"Il tuo punto di partenza",nv_intro:"Qualche domanda per adattare {app} a ciò che sai già. Niente punti, niente tempo: rispondi solo se lo sai.",nv_go:"Inizia il test",nv_passer:"Sono principiante, salta",nv_q:"Domanda {n}",nv_sais:"Non lo so",nv_res:"Il tuo livello: {n}",nv_d:"Principiante",nv_m:"Intermedio",nv_a:"Avanzato",nv_resT:"Lezioni che conosci già, ora aperte: {n}. Il tuo percorso parte più avanti.",nv_res0:"Il tuo percorso parte dalle basi.",nv_fin:"Continua",nv_refaire:"Rifai il test di livello",nv_refaireT:"I tuoi punteggi restano. Cambia solo il punto di partenza."}
+};
+Object.keys(NV_TXT).forEach(l=>Object.assign(I18N[l],NV_TXT[l]));
+
+const nvThemes=()=>Object.keys(CATS).filter(k=>parTheme(k).length);
+const nvReperes=k=>{const n=parTheme(k).length;return [...new Set([0,n>>1,n-1])]};
+const nvQ=id=>lecon(id).quiz.find(q=>Array.isArray(q.c)&&typeof q.b==='number');
+let NV=null;
+
+function nvIntro(){
+  $('e-niveau').innerHTML=`<div class="carte" style="text-align:center"><div class="pastille" style="margin:0 auto 10px">${ic('cible')}</div>
+    <h2>${t('nv_titre')}</h2><p class="doux">${t('nv_intro',{app:NOM_APP})}</p></div>
+    <button class="btn" onclick="nvLancer()">${t('nv_go')}</button>
+    <button class="btn sec" style="margin-top:10px" onclick="nvPasser()">${t('nv_passer')}</button>`;
+  aller('niveau');
+}
+function nvLancer(){NV={th:nvThemes(),ti:0,st:0,n:0,ok:0,max:{}};nvQuestion()}
+function nvQuestion(){
+  const k=NV.th[NV.ti],r=nvReperes(k)[NV.st],q=nvQ(parTheme(k)[r].id);
+  if(!q)return nvRepondre(-1);
+  NV.q={k,r,bon:q.b};NV.n++;
+  $('e-niveau').innerHTML=`<div class="surtitre">${ic(CATS[k],'sm')} ${esc(nomCat(k))}</div><div class="compteur">${t('nv_q',{n:NV.n})}</div>
+    <div class="question" dir="auto">${esc(q.q)}</div>
+    <div id="nv-choix">${melanger(q.c.map((_,i)=>i)).map((o,i)=>`<button class="choix" onclick="nvRepondre(${o},this)"><span class="lettre">${'ABCDEF'[i]}</span><span dir="auto">${esc(q.c[o])}</span></button>`).join('')}</div>
+    <button class="btn sec" style="margin-top:16px" onclick="nvRepondre(-1,this)">${t('nv_sais')}</button>`;
+  aller('niveau');
+}
+function nvRepondre(o,el){
+  document.querySelectorAll('#e-niveau button').forEach(b=>b.disabled=true);
+  if(el)el.classList.add('sel');   // pas de bonne réponse affichée : c'est un test, pas une leçon
+  const k=NV.q?NV.q.k:NV.th[NV.ti];
+  if(NV.q&&o===NV.q.bon){NV.ok++;NV.max[k]=NV.q.r;NV.st++}else NV.st=99;
+  if(NV.st>=nvReperes(k).length){NV.ti++;NV.st=0}
+  NV.q=null;setTimeout(NV.ti<NV.th.length?nvQuestion:nvFin,el?350:0);
+}
+function nvFin(){
+  const tot=NV.th.reduce((s,k)=>s+nvReperes(k).length,0),p=NV.ok/tot,niv=p<.25?'d':p<.65?'m':'a',A={};
+  Object.entries(NV.max).forEach(([k,r])=>parTheme(k).slice(0,r+1).forEach(l=>A[l.id]=true));
+  S.acquis=A;S.niveau=niv;delete S.nvAFaire;sauver();NV=null;const n=Object.keys(A).length;
+  $('e-niveau').innerHTML=`<div class="carte" style="text-align:center"><div class="pastille" style="margin:0 auto 10px">${ic('cible')}</div>
+    <h2>${t('nv_res',{n:t('nv_'+niv)})}</h2><p class="doux">${n?t('nv_resT',{n}):t('nv_res0')}</p></div>
+    <button class="btn" onclick="aller('accueil')">${t('nv_fin')}</button>`;
+  aller('niveau');
+}
+function nvPasser(){S.niveau='d';S.acquis={};delete S.nvAFaire;sauver();aller('accueil')}
+
+// Leçons acquises : ouvertes, et elles ouvrent la suivante du thème ; la prochaine leçon proposée les saute
+const _nvOuverte=ouverte;
+ouverte=function(id){if(_nvOuverte(id))return true;const A=S.acquis||{};if(A[id])return true;
+  const arr=parTheme(LECONS.find(l=>l.id===id).cat),i=arr.findIndex(l=>l.id===id);return i>0&&!!A[arr[i-1].id]};
+prochaineLecon=function(){const A=S.acquis||{};return ORDRE.find(id=>!fait(id)&&!A[id])||ORDRE.find(id=>!fait(id))||null};
+
+const _nvCommencer=commencer;
+commencer=function(){S.nvAFaire=true;_nvCommencer();nvIntro()};
+const _nvParam=ouvrirParametres;
+ouvrirParametres=function(s){_nvParam(s);const c=$('e-parametres').querySelector('.carte');
+  if(c)c.insertAdjacentHTML('beforeend',`<label>${t('nv_titre')}${S.niveau?' · '+t('nv_'+S.niveau):''}</label>
+    <button class="btn sec" onclick="nvIntro()">${t('nv_refaire')}</button><p class="petit">${t('nv_refaireT')}</p>`)};
+
+if(S.nvAFaire&&S.niveau===undefined)nvIntro();   // appli fermée pendant le test : on le reprend

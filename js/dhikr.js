@@ -93,7 +93,8 @@ function dhOrdre(){const h=new Date().getHours(),o=h<4?['coucher','soir','priere
   return o.flatMap(m=>DHIKR.find(g=>g.m===m).l).filter(d=>!dhFini(d))}
 const dhSuivant=()=>dhOrdre()[0]||null;
 // Fil : chaque dhikr pas encore fait passe à son tour, puis on recommence ; tout revient le lendemain
-function dhPourFil(){const L=dhOrdre();if(!L.length)return null;
+function dhPourFil(){const L=dhOrdre().filter(d=>!DHIKR.find(g=>g.m==='priere').l.includes(d));   // 2026-11-29 : ceux des prières viennent par la pastille après chaque prière
+if(!L.length)return null;
   let d=L.find(x=>!FIL.vus.has('dh:'+x.id));if(!d){L.forEach(x=>FIL.vus.delete('dh:'+x.id));d=L[0]}
   FIL.vus.add('dh:'+d.id);return d}
 function dhAnneau(p){const L=2*Math.PI*54;return `<svg class="dh-anneau" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" class="dh-rail"/><circle cx="60" cy="60" r="54" class="dh-arc" stroke-dasharray="${L}" stroke-dashoffset="${L*(1-Math.min(1,p))}"/></svg>`}
