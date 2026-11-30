@@ -1166,7 +1166,8 @@ html .grille-mois .jour.c-blanc:not(.vendredi){border:1.5px solid #b98d3e}
 .dh-cercle:active{transform:scale(.96)}
 .dh-cercle span{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .dh-cercle b{font:700 46px/1 var(--titre);font-variant-numeric:tabular-nums}.dh-cercle small{font-size:15px;margin-top:4px}
-.dh-cercle.fini{color:var(--vert)}.dh-cercle.fini .dh-arc{stroke:var(--vert)}
+.dh-cercle.fini{color:var(--vert)}.dh-cercle.fini .dh-arc{stroke:var(--vert)!important}
+.dh-arc{transition:stroke-dashoffset .25s ease,stroke .25s ease}   /* anneau rouge → vert (couleur dans dhAnneau) */
 .dh-phases{display:flex;justify-content:center;gap:8px;margin-top:8px}
 .dh-phases i{min-width:38px;padding:4px 8px;border-radius:12px;border:1.5px solid var(--bord);font:600 13px var(--corps)}
 .dh-phases .ici{border-color:var(--or);border-width:2px}.dh-phases .ok{background:#22683f;border-color:#22683f;color:#fff}

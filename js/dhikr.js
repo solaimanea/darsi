@@ -100,7 +100,7 @@ function dhPourFil(){const L=dhOrdre().filter(d=>!DHIKR.find(g=>g.m==='priere').
 if(!L.length)return null;
   let d=L.find(x=>!FIL.vus.has('dh:'+x.id));if(!d){L.forEach(x=>FIL.vus.delete('dh:'+x.id));d=L[0]}
   FIL.vus.add('dh:'+d.id);return d}
-function dhAnneau(p){const L=2*Math.PI*54;return `<svg class="dh-anneau" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" class="dh-rail"/><circle cx="60" cy="60" r="54" class="dh-arc" stroke-dasharray="${L}" stroke-dashoffset="${L*(1-Math.min(1,p))}"/></svg>`}
+function dhAnneau(p){const L=2*Math.PI*54;return `<svg class="dh-anneau" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" class="dh-rail"/><circle cx="60" cy="60" r="54" class="dh-arc" style="stroke:hsl(${Math.round(Math.min(1,p)*125)} 68% 42%)" stroke-dasharray="${L}" stroke-dashoffset="${L*(1-Math.min(1,p))}"/></svg>`}
 
 /* ---------- Liste ---------- */
 let DH_RETOUR='ouvrirInvocations()',DH_ID=null,DH_CRET=null;   // DH_CRET : retour du compteur quand il est ouvert depuis une carte Découvrir
