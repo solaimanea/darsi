@@ -1302,7 +1302,7 @@ button.lunette:active{transform:scale(.92)}
 @media (prefers-reduced-motion:reduce){#plus-offre,.po-in,.po-liste li{animation:none}}
 /* Marques dans l'appli */
 .pl-badge{display:inline-block;margin-inline-start:8px;padding:2px 8px;border-radius:999px;font:700 11px var(--corps);letter-spacing:.04em;color:#2a1606;background:linear-gradient(135deg,#f7dca0,#e8be6e);vertical-align:middle;flex:none}
-.ligne-lecon.pl-verrou{opacity:.92}
+.ligne-lecon.pl-verrou{opacity:1}
 .ligne-lecon.pl-verrou .num{color:var(--or)}
 .ch-etape.pl-verrou{opacity:.8}
 .case.pl-verrou{position:relative}
