@@ -16,7 +16,9 @@ const NV_TXT={
 };
 Object.keys(NV_TXT).forEach(l=>Object.assign(I18N[l],NV_TXT[l]));
 
-const nvThemes=()=>Object.keys(CATS).filter(k=>parTheme(k).length);
+// Leçons ajoutées après le test de niveau : jamais « déjà connues », sinon le bloc des acquis glisse sur elles (bug du 2026-11-30)
+const NV_HORS=new Set(['a-gagner','a-riba','a-depenser','a-commerce']);
+const nvThemes=()=>Object.keys(CATS).filter(k=>parTheme(k).length&&!parTheme(k).some(l=>NV_HORS.has(l.id)));
 const nvReperes=k=>{const n=parTheme(k).length;return [...new Set([0,n>>1,n-1])]};
 const nvQ=id=>lecon(id).quiz.find(q=>Array.isArray(q.c)&&typeof q.b==='number');
 let NV=null;
@@ -58,7 +60,7 @@ function nvFin(){
 }
 // Le chemin mélange les thèmes : les leçons validées deviennent un seul bloc depuis le début du chemin
 // (autant de leçons que le test en a validé), pour que le parcours reprenne d'un seul tenant là où est la personne.
-function nvBloc(A){return Object.fromEntries(ORDRE.slice(0,Object.keys(A).length).map(id=>[id,true]))}
+function nvBloc(A){return Object.fromEntries(ORDRE.filter(id=>!NV_HORS.has(id)).slice(0,Object.keys(A).length).map(id=>[id,true]))}
 function nvPasser(){S.niveau='d';S.acquis={};delete S.nvAFaire;sauver();aller('accueil')}
 
 // Leçons acquises : ouvertes, et elles ouvrent la suivante du thème ; la prochaine leçon proposée les saute
