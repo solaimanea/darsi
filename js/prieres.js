@@ -16,6 +16,17 @@ const PR_TXT={
  it:{pr_pastille:"Adhkar dopo {p}",pr_corps:"Qualche minuto per gli adhkar dopo la preghiera.",pr_rappel:"Adhkar dopo ogni preghiera, mattina e sera",pr_rappelT:"Una notifica circa 20 minuti dopo ogni preghiera, più una per gli adhkar del mattino e della sera. Orari calcolati in base alla tua posizione, a titolo indicativo.",pr_matin:"Adhkar del mattino",pr_soir:"Adhkar della sera",pr_matinC:"È il momento degli adhkar del mattino.",pr_soirC:"È il momento degli adhkar della sera."}
 };
 Object.keys(PR_TXT).forEach(l=>Object.assign(I18N[l],PR_TXT[l]));
+const PR_JTX={
+ fr:{pr_j1:"Lâ ilâha illa Allâh, 100 fois",pr_j1C:"Lâ ilâha illa Allâhu wahdahu lâ sharîka lah… : tes 100 de la journée t'attendent.",pr_j2:"Astaghfirullah wa atûbu ilayh, 100 fois",pr_j2C:"Ton istighfar de la journée : 100 fois, quand tu as un moment."},
+ en:{pr_j1:"Lā ilāha illa Allāh, 100 times",pr_j1C:"Lā ilāha illa Allāhu waḥdahu lā sharīka lah…: your 100 of the day are waiting.",pr_j2:"Astaghfirullah wa atūbu ilayh, 100 times",pr_j2C:"Your istighfar of the day: 100 times, whenever you have a moment."},
+ ar:{pr_j1:"لا إله إلا الله، 100 مرة",pr_j1C:"لا إله إلا الله وحده لا شريك له…: مئة اليوم في انتظارك.",pr_j2:"أستغفر الله وأتوب إليه، 100 مرة",pr_j2C:"استغفار اليوم: 100 مرة، متى وجدت لحظة."},
+ id:{pr_j1:"Lā ilāha illallāh, 100 kali",pr_j1C:"Lā ilāha illallāhu waḥdahu lā syarīka lah…: 100 kali hari ini menunggumu.",pr_j2:"Astagfirullāh wa atūbu ilaih, 100 kali",pr_j2C:"Istigfar hari ini: 100 kali, saat kamu punya waktu."},
+ tr:{pr_j1:"Lâ ilâhe illallah, 100 kez",pr_j1C:"Lâ ilâhe illallâhu vahdehû lâ şerîke leh…: günün 100'ü seni bekliyor.",pr_j2:"Estağfirullah ve etûbu ileyh, 100 kez",pr_j2C:"Günün istiğfarı: bir anın olduğunda 100 kez."},
+ de:{pr_j1:"Lā ilāha illa Allāh, 100 Mal",pr_j1C:"Lā ilāha illa Allāhu waḥdahu lā scharīka lah…: deine 100 des Tages warten.",pr_j2:"Astaghfirullah wa atūbu ilaih, 100 Mal",pr_j2C:"Dein Istighfar des Tages: 100 Mal, wann immer du einen Moment hast."},
+ nl:{pr_j1:"Lā ilāha illa Allāh, 100 keer",pr_j1C:"Lā ilāha illa Allāhu waḥdahu lā sharīka lah…: je 100 van vandaag wachten.",pr_j2:"Astaghfirullah wa atūbu ilayh, 100 keer",pr_j2C:"Je istighfar van vandaag: 100 keer, wanneer je even tijd hebt."},
+ es:{pr_j1:"Lā ilāha illa Allāh, 100 veces",pr_j1C:"Lā ilāha illa Allāhu waḥdahu lā sharīka lah…: tus 100 del día te esperan.",pr_j2:"Astaghfirullah wa atūbu ilayh, 100 veces",pr_j2C:"Tu istighfar del día: 100 veces, cuando tengas un momento."},
+ it:{pr_j1:"Lā ilāha illa Allāh, 100 volte",pr_j1C:"Lā ilāha illa Allāhu waḥdahu lā sharīka lah…: le tue 100 del giorno ti aspettano.",pr_j2:"Astaghfirullah wa atūbu ilayh, 100 volte",pr_j2C:"Il tuo istighfar del giorno: 100 volte, quando hai un momento."}};
+Object.keys(PR_JTX).forEach(l=>Object.assign(I18N[l],PR_JTX[l]));
 
 /* ---------- Heures du jour ---------- */
 function prHeures(jour,lat,lon){
@@ -33,13 +44,13 @@ function prHeures(jour,lat,lon){
   return {fajr:h(fajr),lever:h(lever),dhuhr:h(midi),asr:h(asr),maghrib:h(coucher),isha:h(isha)};
 }
 const PR_NOMS=['fajr','dhuhr','asr','maghrib','isha'];
-// Matin : de Fajr à Dhuhr ; soir : d'Asr à Isha (2026-11-30). Les adhkar de la prière passent d'abord.
+// Matin : de Fajr à Dhuhr ; soir : de Maghrib à Isha (Asr → Maghrib le 2026-11-30, trop tôt à 16 h 53). Les adhkar de la prière passent d'abord.
 const prGroupe=m=>DHIKR.find(g=>g.m===m).l,prGroupeFini=m=>prGroupe(m).every(dhFini);
 function prMaintenant(){const L=lieuQibla();if(!L)return null;const H=prHeures(new Date(),L.lat,L.lon),n=new Date();
   for(const p of PR_NOMS){const fin=Math.min(+H[p]+90*6e4,p==='fajr'?+H.lever:Infinity);
     if(n>=H[p]&&n<fin&&!dhFini(dhTrouve(p)))return p}
   if(n>=H.fajr&&n<H.dhuhr&&!prGroupeFini('matin'))return 'matin';
-  if(n>=H.asr&&n<H.isha&&!prGroupeFini('soir'))return 'soir';
+  if(n>=H.maghrib&&n<Math.max(+H.isha+60*6e4,+H.maghrib+2*36e5)&&!prGroupeFini('soir'))return 'soir';
   return null}
 const prTitre=p=>p==='matin'||p==='soir'?t('pr_'+p):t('pr_pastille',{p:t('dh_'+p)});
 function prOuvrir(p){if(p==='matin'||p==='soir'){const d=prGroupe(p).find(x=>!dhFini(x))||prGroupe(p)[0];ouvrirCompteur(d.id)}else ouvrirCompteur(p)}
@@ -67,9 +78,15 @@ function prListe(){const L=lieuQibla();if(!L)return [];const n=new Date(),out=[]
   for(let j=0;j<PR_JOURS;j++){const jour=new Date(n.getFullYear(),n.getMonth(),n.getDate()+j),H=prHeures(jour,L.lat,L.lon);
     PR_NOMS.forEach((p,k)=>{const at=new Date(+H[p]+PR_APRES*6e4);if(at<=n||(j===0&&dhFini(dhTrouve(p))))return;
       out.push({id:PR_ID+j*10+k,isExactNotification:false,title:t('pr_pastille',{p:t('dh_'+p)}),body:t('pr_corps'),schedule:{at,allowWhileIdle:true},extra:{pr:p}})});
-    [['matin',H.fajr,5],['soir',H.asr,6]].forEach(([m,h,k])=>{const at=new Date(+h+PR_MS*6e4);if(at<=n||(j===0&&prGroupeFini(m)))return;   // après la notification de la prière
-      out.push({id:PR_ID+j*10+k,isExactNotification:false,title:t('pr_'+m),body:t('pr_'+m+'C'),schedule:{at,allowWhileIdle:true},extra:{pr:m}})})}
+    [['matin',H.fajr,5],['soir',H.maghrib,6]].forEach(([m,h,k])=>{const at=new Date(+h+PR_MS*6e4);if(at<=n||(j===0&&prGroupeFini(m)))return;   // après la notification de la prière
+      out.push({id:PR_ID+j*10+k,isExactNotification:false,title:t('pr_'+m),body:t('pr_'+m+'C'),schedule:{at,allowWhileIdle:true},extra:{pr:m}})});
+    // 100 tahlil et 100 istighfar : une heure au hasard dans la journée, fixe pour un jour donné (2026-11-30)
+    const de=+H.lever+90*6e4,a=+H.maghrib-60*6e4;
+    if(a>de)[['j1',7],['j2',8]].forEach(([id,k])=>{const at=new Date(de+prHasard(jour,k)*(a-de));at.setSeconds(0,0);
+      if(at<=n||(j===0&&dhFini(dhTrouve(id))))return;
+      out.push({id:PR_ID+j*10+k,isExactNotification:false,title:t('pr_'+id),body:t('pr_'+id+'C'),schedule:{at,allowWhileIdle:true},extra:{pr:id}})})}
   return out}
+function prHasard(jour,k){let x=(jour.getFullYear()*372+jour.getMonth()*31+jour.getDate())*7919+k*104729;x=Math.imul(x^(x>>>15),2246822507);x=Math.imul(x^(x>>>13),3266489909);return ((x^(x>>>16))>>>0)/4294967296}
 let PR_FILE=Promise.resolve();
 function prProgrammer(){return PR_FILE=PR_FILE.then(async()=>{const P=rsPlugin();if(!P)return;
   try{await P.cancel({notifications:Array.from({length:PR_JOURS*10},(_,k)=>({id:PR_ID+k}))});

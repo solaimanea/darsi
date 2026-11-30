@@ -95,8 +95,12 @@ const dhTitre=d=>d.titre?t('dh_'+d.titre):(x=>x.titre||(S.langue==='ar'?x.ar.spl
 function dhOrdre(){const h=new Date().getHours(),o=h<4?['coucher','soir','priere','jour','reveil','matin']:h<12?['reveil','matin','priere','jour','soir','coucher']:h<16?['priere','jour','matin','reveil','soir','coucher']:h<21?['soir','priere','jour','coucher','matin','reveil']:['coucher','soir','priere','jour','matin','reveil'];
   return o.flatMap(m=>DHIKR.find(g=>g.m===m).l).filter(d=>!dhFini(d))}
 const dhSuivant=()=>dhOrdre()[0]||null;
+// « Suivant » reste dans le même groupe (2026-11-30) : jamais de l'ʿAsr vers le soir ; après chaque prière, retour à la liste
+const dhGroupe=d=>DHIKR.find(g=>g.l.includes(d));
+function dhSuivantDe(d){const g=dhGroupe(d);if(g.m==='priere')return null;const i=g.l.indexOf(d);
+  return [...g.l.slice(i+1),...g.l.slice(0,i)].find(x=>!dhLibre(x)&&!dhFini(x))||null}
 // Fil : chaque dhikr pas encore fait passe à son tour, puis on recommence ; tout revient le lendemain
-function dhPourFil(){const L=dhOrdre().filter(d=>!DHIKR.find(g=>g.m==='priere').l.includes(d));   // 2026-11-29 : ceux des prières viennent par la pastille après chaque prière
+function dhPourFil(){const L=dhOrdre().filter(d=>!DHIKR.find(g=>g.m==='priere').l.includes(d)&&dhOuvert(dhGroupe(d).m));   // 2026-11-29 : ceux des prières viennent par la pastille après chaque prière
 if(!L.length)return null;
   let d=L.find(x=>!FIL.vus.has('dh:'+x.id));if(!d){L.forEach(x=>FIL.vus.delete('dh:'+x.id));d=L[0]}
   FIL.vus.add('dh:'+d.id);return d}
@@ -110,7 +114,7 @@ function ouvrirDhikr(retour){
     <p class="doux">${n===A.length?t('dh_fini'):t('dh_sous')}</p>
     <div class="dh-total"><div class="barre"><i style="width:${n/A.length*100}%"></i></div><b>${t('dh_fait',{n,m:A.length})}</b></div>
     ${S.langue==='fr'?'':`<p class="avis">${t('aRelire')}</p>`}
-    ${DHIKR.map(g=>`<div class="carte dh-groupe"><h3 class="titre-carte">${ic(g.ic,'sm')} ${t('dh_'+g.m)}</h3>${g.l.map(d=>{const f=dhFini(d),tot=d.p.reduce((s,x)=>s+x[1],0),c=d.p.reduce((s,[,q],i)=>s+(q?Math.min(q,dhN(d,i)):dhN(d,i)),0);
+    ${DHIKR.map(g=>`<div class="carte dh-groupe"><h3 class="titre-carte">${ic(g.ic,'sm')} ${t('dh_'+g.m)}${dhOuvert(g.m)?'':` <small class="dh-des">${t('dh_des',{h:dhHeure(g.m==='soir'?dhBornes().maghrib:dhBornes().fajr)})}</small>`}</h3>${g.l.map(d=>{const f=dhFini(d),tot=d.p.reduce((s,x)=>s+x[1],0),c=d.p.reduce((s,[,q],i)=>s+(q?Math.min(q,dhN(d,i)):dhN(d,i)),0);
       return `<button class="dh-ligne ${f?'fait':''}" data-dh="${d.id}" onclick="ouvrirCompteur('${d.id}')"><span class="dh-rond">${f?ic('check','sm'):dhAnneau(tot?c/tot:0)}</span><span class="dh-nom" ${d.titre?'':'dir="auto"'}>${esc(dhTitre(d))}</span><b dir="ltr">${dhLibre(d)?c:c+' / '+tot}</b></button>`}).join('')}</div>`).join('')}
     <p class="petit" style="text-align:center;margin-top:12px">${t('dh_note')}</p>`;
   aller('dhikr');
@@ -132,8 +136,8 @@ function ouvrirCompteur(id){
     <div class="carte"><p class="ref-inv">${d.s.map(s=>esc(refCourte(s))).join('<br>')}</p><p class="credit">${[d.p.some(([k])=>DHIKR_F[k].v)?t('tradCoran',{t:TRADUCTEURS_CORAN[S.langue]||TRADUCTEURS_CORAN.en}):'',d.p.some(([k])=>!DHIKR_F[k].v)&&S.langue!=='ar'?t('sensEquipe'):''].filter(Boolean).map(esc).join('<br>')}</p><details><summary>${t('voirSource')}</summary>${rendreSources(d.s)}</details></div>`;
   aller('dhikr');
 }
-function dhSuiteHTML(d){if(!dhFini(d))return '';const s=dhSuivant();
-  return s?`<button class="btn" onclick="ouvrirCompteur('${s.id}')">${t('dh_suite')} ${ic('droite','sm')}</button>`:`<p class="dh-bravo">${ic('check','sm')} ${t('dh_fini')}</p>`}
+function dhSuiteHTML(d){if(!dhFini(d))return '';const s=dhSuivantDe(d);
+  return s?`<button class="btn" onclick="ouvrirCompteur('${s.id}')">${t('dh_suite')} ${ic('droite','sm')}</button>`:`<p class="dh-bravo">${ic('check','sm')} ${t(dhAFaire().every(dhFini)?'dh_fini':'dh_groupeFini')}</p><button class="btn" onclick="${DH_CRET||'ouvrirDhikr()'}">${t('dh_liste')}</button>`}
 function dhPoser(d,i,n){const c=dhC();if(n>0)c[dhCle(d,i)]=n;else delete c[dhCle(d,i)];sauver()}
 function dhCompter(id,el){
   const d=dhTrouve(id);if(dhFini(d))return;
@@ -152,7 +156,7 @@ const _dhInv=ouvrirInvocations;
 ouvrirInvocations=function(){_dhInv();$('e-invocations').querySelector('.tete-inv').insertAdjacentHTML('afterend',dhBandeau('ouvrirInvocations()'))};
 function dhCarteFil(d){return d?`<p class="fc-titre ca-ligne"><span>${esc(t('dh_'+DHIKR.find(g=>g.l.includes(d)).m))}${d.titre?' · '+esc(dhTitre(d)):''}</span><span class="fc-boutons">${dhFormule(d.p[dhEtape(d)][0]).coran?caBouton(DHIKR_F[d.p[dhEtape(d)][0]].v,DHIKR_F[d.p[dhEtape(d)][0]].b):''}${typeof dvMicroFil==='function'?dvMicroFil(d):''}</span></p><div class="dh-carte${dhFormule(d.p[dhEtape(d)][0]).ar.length>90?' fil-long':''}" data-fil="${d.id}">${dhCorps(d)}</div>`:`<p class="fc-titre">${t('dh_fini')}</p>`}
 // Compteur ouvert depuis une carte Découvrir : « retour » ramène à la carte du fil (demande du 2026-11-30)
-function dhDepuisFil(id,voix){DH_RETOUR='retourFil()';DH_CRET='retourFil()';ouvrirCompteur(id);if(voix&&typeof dvDhikr==='function')dvDhikr(id)}
+function dhDepuisFil(id,voix){DH_RETOUR='retourFil()';DH_CRET='retourFil()';ouvrirCompteur(id);if(voix&&DH_ID===id&&typeof dvDhikr==='function')dvDhikr(id)}
 const _dhAller=aller;aller=function(e){if(e!=='dhikr')DH_CRET=null;return _dhAller.apply(this,arguments)};
 // Nouveau jour pendant que le fil est resté ouvert : compteurs à zéro et cartes du jour de retour
 let DH_JOUR=dateCle();
@@ -160,3 +164,48 @@ function dhNouveauJour(){if(DH_JOUR===dateCle())return;DH_JOUR=dateCle();
   if($('e-dhikr').classList.contains('actif')){if(!DH_ID)ouvrirDhikr();else ouvrirCompteur(DH_ID)}
   const actif=$('e-decouvrir').classList.contains('actif');$('e-decouvrir').innerHTML='';FIL.n=0;if(actif)ouvrirDecouvrir()}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)dhNouveauJour()});setInterval(dhNouveauJour,60000);
+
+/* ---------- Heures des adhkar du matin et du soir (2026-11-30) ----------
+   Matin : du Fajr au Maghrib ; soir : du Maghrib au Fajr. Sans position : 4 h et 17 h.
+   Hors de ces heures, le compteur dit « trop tôt » et propose de revenir plus tard (on peut quand même les faire). */
+const DH_HTX={
+ fr:{dh_groupeFini:"Ces adhkar sont terminés. Qu'Allah les accepte.",dh_liste:"Retour aux adhkar",dh_des:"dès {h}",dh_quand:"Les faire quand même",dh_totSoir:"Il est encore trop tôt pour les adhkar du soir : ils commencent au Maghrib, vers {h}. Reviens plus tard, in shâ' Allah.",dh_totMatin:"Il est encore trop tôt pour les adhkar du matin : ils commencent au Fajr, vers {h}. Reviens plus tard, in shâ' Allah.",dh_tardMatin:"Le soir est arrivé : place aux adhkar du soir. Ceux du matin reviennent demain au Fajr."},
+ en:{dh_groupeFini:"These adhkar are complete. May Allah accept them.",dh_liste:"Back to adhkar",dh_des:"from {h}",dh_quand:"Do them anyway",dh_totSoir:"It is still too early for the evening adhkar: they start at Maghrib, around {h}. Come back later, in shā' Allah.",dh_totMatin:"It is still too early for the morning adhkar: they start at Fajr, around {h}. Come back later, in shā' Allah.",dh_tardMatin:"Evening has come: time for the evening adhkar. The morning ones return tomorrow at Fajr."},
+ ar:{dh_groupeFini:"اكتملت هذه الأذكار. تقبّلها الله.",dh_liste:"العودة إلى الأذكار",dh_des:"من {h}",dh_quand:"أذكرها الآن على أي حال",dh_totSoir:"ما زال الوقت مبكرًا لأذكار المساء: تبدأ عند المغرب، نحو {h}. عُد لاحقًا إن شاء الله.",dh_totMatin:"ما زال الوقت مبكرًا لأذكار الصباح: تبدأ عند الفجر، نحو {h}. عُد لاحقًا إن شاء الله.",dh_tardMatin:"حلّ المساء: هذا وقت أذكار المساء. تعود أذكار الصباح غدًا عند الفجر."},
+ id:{dh_groupeFini:"Zikir ini sudah selesai. Semoga Allah menerimanya.",dh_liste:"Kembali ke zikir",dh_des:"mulai {h}",dh_quand:"Tetap baca sekarang",dh_totSoir:"Masih terlalu awal untuk zikir petang: dimulai saat Magrib, sekitar {h}. Kembali nanti, insyaallah.",dh_totMatin:"Masih terlalu awal untuk zikir pagi: dimulai saat Subuh, sekitar {h}. Kembali nanti, insyaallah.",dh_tardMatin:"Sudah petang: saatnya zikir petang. Zikir pagi kembali besok saat Subuh."},
+ tr:{dh_groupeFini:"Bu zikirler tamamlandı. Allah kabul etsin.",dh_liste:"Zikirlere dön",dh_des:"{h} itibarıyla",dh_quand:"Yine de oku",dh_totSoir:"Akşam zikirleri için henüz erken: akşam namazı vaktinde, yaklaşık {h}'de başlar. İnşallah sonra gel.",dh_totMatin:"Sabah zikirleri için henüz erken: sabah namazı vaktinde, yaklaşık {h}'de başlar. İnşallah sonra gel.",dh_tardMatin:"Akşam oldu: akşam zikirlerinin vakti. Sabah zikirleri yarın sabah namazında döner."},
+ de:{dh_groupeFini:"Diese Adhkar sind abgeschlossen. Möge Allah sie annehmen.",dh_liste:"Zurück zu den Adhkar",dh_des:"ab {h}",dh_quand:"Trotzdem sprechen",dh_totSoir:"Für die Abend-Adhkar ist es noch zu früh: Sie beginnen mit Maghrib, gegen {h}. Komm später wieder, in schā' Allah.",dh_totMatin:"Für die Morgen-Adhkar ist es noch zu früh: Sie beginnen mit Fadschr, gegen {h}. Komm später wieder, in schā' Allah.",dh_tardMatin:"Der Abend ist da: Zeit für die Abend-Adhkar. Die Morgen-Adhkar kommen morgen mit Fadschr wieder."},
+ nl:{dh_groupeFini:"Deze adhkar zijn voltooid. Moge Allah ze aanvaarden.",dh_liste:"Terug naar de adhkar",dh_des:"vanaf {h}",dh_quand:"Toch nu doen",dh_totSoir:"Het is nog te vroeg voor de avond-adhkar: ze beginnen bij Maghrib, rond {h}. Kom later terug, in shā' Allah.",dh_totMatin:"Het is nog te vroeg voor de ochtend-adhkar: ze beginnen bij Fajr, rond {h}. Kom later terug, in shā' Allah.",dh_tardMatin:"Het is avond: tijd voor de avond-adhkar. De ochtend-adhkar komen morgen bij Fajr terug."},
+ es:{dh_groupeFini:"Estos adhkar están completados. Que Allah los acepte.",dh_liste:"Volver a los adhkar",dh_des:"desde las {h}",dh_quand:"Hacerlos igualmente",dh_totSoir:"Aún es pronto para los adhkar de la tarde: empiezan en el Magrib, hacia las {h}. Vuelve más tarde, in shā' Allah.",dh_totMatin:"Aún es pronto para los adhkar de la mañana: empiezan en el Fayr, hacia las {h}. Vuelve más tarde, in shā' Allah.",dh_tardMatin:"Ya es de noche: es el momento de los adhkar de la tarde. Los de la mañana vuelven mañana con el Fayr."},
+ it:{dh_groupeFini:"Questi adhkar sono completati. Che Allah li accetti.",dh_liste:"Torna agli adhkar",dh_des:"dalle {h}",dh_quand:"Farli comunque",dh_totSoir:"È ancora presto per gli adhkar della sera: iniziano al Maghrib, verso le {h}. Torna più tardi, in shā' Allah.",dh_totMatin:"È ancora presto per gli adhkar del mattino: iniziano al Fajr, verso le {h}. Torna più tardi, in shā' Allah.",dh_tardMatin:"È arrivata la sera: è il momento degli adhkar della sera. Quelli del mattino tornano domani al Fajr."}};
+Object.keys(DH_HTX).forEach(l=>Object.assign(I18N[l],DH_HTX[l]));
+function dhBornes(){const n=new Date(),L=typeof lieuQibla==='function'&&lieuQibla();
+  if(L&&typeof prHeures==='function'){const H=prHeures(n,L.lat,L.lon);return {fajr:H.fajr,maghrib:H.maghrib}}
+  const j=h=>new Date(n.getFullYear(),n.getMonth(),n.getDate(),h);return {fajr:j(4),maghrib:j(17)}}
+const dhHeure=d=>d.toLocaleTimeString(S.langue==='ar'?'ar':S.langue,{hour:'2-digit',minute:'2-digit'});
+let DH_FORCE={};   // « les faire quand même » : vaut jusqu'à la fermeture de l'appli
+function dhOuvert(m){if(m!=='matin'&&m!=='soir')return true;if(DH_FORCE[m])return true;
+  const n=new Date(),B=dhBornes(),soir=n>=B.maghrib||n<B.fajr;return m==='soir'?soir:!soir}
+const _dhOC=ouvrirCompteur;
+ouvrirCompteur=function(id){const d=dhTrouve(id),m=dhGroupe(d).m;if(dhOuvert(m))return _dhOC(id);
+  const B=dhBornes(),n=new Date(),ret=DH_CRET||'ouvrirDhikr()',
+    msg=m==='soir'?t('dh_totSoir',{h:dhHeure(B.maghrib)}):n<B.fajr?t('dh_totMatin',{h:dhHeure(B.fajr)}):t('dh_tardMatin');
+  DH_ID=null;
+  $('e-dhikr').innerHTML=boutonRetour(ret)+`<div class="surtitre">${ic('doua','sm')} ${t('dh_'+m)}</div>
+    <div class="carte dh-tot"><span class="pastille">${ic(m==='soir'?'lune':'lanterne')}</span><p>${esc(msg)}</p>
+    <button class="btn" onclick="${ret}">${t('dh_liste')}</button>
+    <button class="btn sec" onclick="DH_FORCE['${m}']=1;ouvrirCompteur('${id}')">${t('dh_quand')}</button></div>`;
+  aller('dhikr')};
+
+/* ---------- Écran allumé pendant le dhikr (2026-11-30) ----------
+   Compteur ouvert ou micro allumé : l'écran ne se met pas en veille (Android : plugin KeepAwake ; web : Wake Lock). */
+let DH_WL=null,DH_EV=false;
+function dhGarderEcran(){
+  const besoin=!document.hidden&&((typeof DV!=='undefined'&&!!DV)||($('e-dhikr').classList.contains('actif')&&!!DH_ID));
+  const K=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.KeepAwake;
+  if(K){if(besoin!==DH_EV){DH_EV=besoin;(besoin?K.keepAwake():K.allowSleep()).catch(()=>{})}return}
+  if(!('wakeLock' in navigator))return;
+  if(besoin&&!DH_WL){DH_WL='attente';navigator.wakeLock.request('screen').then(w=>{DH_WL=w;w.addEventListener('release',()=>{if(DH_WL===w)DH_WL=null})}).catch(()=>{DH_WL=null})}
+  else if(!besoin&&DH_WL&&DH_WL!=='attente'){const w=DH_WL;DH_WL=null;w.release().catch(()=>{})}}
+setInterval(dhGarderEcran,2000);document.addEventListener('visibilitychange',dhGarderEcran);
+const _dhAllerEc=aller;aller=function(){const r=_dhAllerEc.apply(this,arguments);dhGarderEcran();return r};

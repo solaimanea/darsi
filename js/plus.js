@@ -1,5 +1,5 @@
 /* Darsi Plus (2026-11-30) : l'appli est gratuite à découvrir, Darsi Plus débloque le reste (achat unique).
-   Gratuit pour toujours : heures de prière, Qibla, lune, invocations et adhkar, Découvrir, la 1re leçon de chaque sujet,
+   Gratuit pour toujours : invocations et adhkar, Découvrir, Qibla, lune, la 1re leçon de chaque sujet,
    les 3 premiers jours du défi Ramadan, rejoindre le groupe de famille d'un proche.
    Darsi Plus : toutes les autres leçons, le défi Ramadan en entier (jours 4 à 30, quiz des semaines, grand quiz),
    créer un groupe de famille, les 8 couleurs, les questions de rappel dans le quiz d'une leçon.

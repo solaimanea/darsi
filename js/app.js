@@ -1204,17 +1204,14 @@ function compter(id){
 /* ---------- Démarrage ---------- */
 /* Téléphones modestes (≤ 4 Go de mémoire ou ≤ 4 cœurs) : effets coûteux coupés (flou, étoiles qui scintillent, animations d'écran). */
 if((navigator.deviceMemory&&navigator.deviceMemory<=4)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4))document.documentElement.classList.add('leger');
-/* Animation d'ouverture (media/intro.mp4, 6 s) : se joue en entier puis s'efface ; un appui la passe.
-   Si la vidéo ne peut pas se lire, on entre tout de suite dans l'appli. */
+/* Animation d'ouverture (2026-11-30) : logo Darsi dans un halo doré qui tourne (CSS), 2,8 s puis fondu ; un appui la passe.
+   Remplace la vidéo media/intro.mp4 (pixelisée, D coupé). */
 (function(){
-  const z=$('intro'),v=$('intro-v');if(!z)return;
-  const sk=z.querySelector('.op-skip');if(sk)sk.textContent=t('touchePasser');   // « Touche pour passer » dans la langue choisie
+  const z=$('intro');if(!z)return;
   let fini=false;
   const finIntro=()=>{if(fini)return;fini=true;z.classList.add('fin');setTimeout(()=>z.remove(),650)};
-  v.addEventListener('ended',finIntro);v.addEventListener('error',finIntro);z.addEventListener('click',finIntro);
-  const p=v.play();if(p&&p.catch)p.catch(finIntro);
-  setTimeout(finIntro,9000);   // sécurité
-  let lance=false;v.addEventListener('playing',()=>{lance=true});setTimeout(()=>{if(!lance)finIntro()},2500);   // vidéo qui ne démarre pas : pas d'écran noir
+  z.addEventListener('click',finIntro);
+  setTimeout(finIntro,matchMedia('(prefers-reduced-motion: reduce)').matches?900:2800);
 })();
 dessinerCiel();appliquerLangue();dessinerOnglets();
 if(S.demarre||S.prenom)aller('accueil');else dessinerBienvenue();

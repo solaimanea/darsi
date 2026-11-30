@@ -111,7 +111,7 @@ const dvBouton=a=>`<div class="dv-zone"><button class="btn sec dv-bouton" id="dv
 function dvDhikr(id,apercu){const d=dhTrouve(id);dvDemarrer({id,dh:1,zone:()=>$('dh-corps'),
   src:()=>dhFormule(d.p[dhEtape(d)][0]).ar,compte:()=>{const i=dhEtape(d),q=d.p[i][1];return dhN(d,i)+(q?' / '+q:'')},ok:()=>$('e-dhikr').classList.contains('actif')&&DH_ID===id,
   fin(){const d=dhTrouve(id),el=document.querySelector('#dh-corps .dh-cercle');if(!el)return dvArreter();
-    if(!dhFini(d))dhCompter(id,el);if(dhFini(d)){if(dhSuivant())DV.attente=true;else dvArreter()}}},apercu)}
+    if(!dhFini(d))dhCompter(id,el);if(dhFini(d)){if(dhSuivantDe(d))DV.attente=true;else dvArreter()}}},apercu)}
 /* ---------- Carte « dhikr du jour » du fil Découvrir : petit micro sur la carte (2026-11-30) ---------- */
 const dvFait=()=>`<span class="dv-fait" role="img" aria-label="${esc(t('dh_fini'))}">${ic('check','sm')}</span>`;
 const dvMicroFil=d=>dhFini(d)?dvFait():!dvDispo()?'':`<button class="ca-btn dv-mini" data-dv="${d.id}" onclick="event.stopPropagation();dvFil('${d.id}')" aria-label="${t('dv_go')}" title="${esc(t('dv_go'))}">${ic('micro','sm')}</button>`;
@@ -134,7 +134,7 @@ const _dvCompteur=ouvrirCompteur;
 ouvrirCompteur=function(id){
   const suite=DV&&DV.id!==id&&DV.dh;   // micro allumé dans le compteur : il reste allumé sur le dhikr suivant
   if(DV&&DV.id!==id&&!suite)dvArreter();
-  _dvCompteur(id);if(!dvDispo()||dhFini(dhTrouve(id)))return dvArreter();
+  _dvCompteur(id);if(!dvDispo()||dhFini(dhTrouve(id))||DH_ID!==id)return dvArreter();   // DH_ID vide : écran « trop tôt »
   $('e-dhikr').querySelector('.dh-actions').insertAdjacentHTML('beforebegin',dvBouton(`dvDhikr('${id}')`));
   if(suite)dvDhikr(id);else{dvMaj();if(DV)dvPreparer()}
 };
