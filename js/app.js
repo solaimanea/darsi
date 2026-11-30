@@ -2,7 +2,7 @@
 'use strict';
 const DEMO=location.search.includes('demo');            // ?demo = tout débloqué
 const DEMO_RAMADAN=location.search.includes('ramadan'); // ?ramadan = simule le jour 5 du Ramadan
-const MAX_MEMBRES=12,POINTS_BONNE=10,BONUS_SERIE=5,NB_FINAL=40,SECONDES_FINAL=20,NB_REVISION=5,NB_BILAN_THEME=3,NB_DEFI=5,NB_SEMAINE=14,NB_HEBDO=10;
+const MAX_MEMBRES=12,POINTS_BONNE=10,BONUS_SERIE=5,NB_FINAL=40,SECONDES_FINAL=20,NB_REVISION=5,NB_BILAN_THEME=3,NB_DEFI=5,NB_SEMAINE=14,NB_HEBDO=10,NB_RAPPEL=4;
 const COULEURS=['#e8be6e','#4cc7a0','#7d9bff','#e48aa8','#b896ff','#f2a066','#6fd0e0','#d9d4c7'];
 
 /* ---------- Sauvegarde ---------- */
@@ -278,8 +278,8 @@ function ouvrirLecon(id,ram=null,retour=null){
     ${L.texte.map(p=>`<p class="txt">${esc(p)}</p>`).join('')}
     <div class="retenir">${ic('ampoule')}<div>${t('aRetenir')}<br><span style="font-weight:500">${esc(L.retenir)}</span></div></div>
     <div class="surtitre" style="margin-top:22px">${ic('parchemin','sm')} ${t('sources')}</div>${rendreSources(L.sources)}</div>
-    <div class="bas"><button class="btn" id="btn-quiz">${t('passerQuiz')} · ${questionsDe(id).length}</button></div>`;
-  $('btn-quiz').onclick=()=>lancerQuiz(questionsDe(id),L.titre,{mode:'lecon',id,ram});
+    <div class="bas"><button class="btn" id="btn-quiz">${t('passerQuiz')} · ${questionsDe(id).length+rappelsDe(id,ram).length}</button></div>`;
+  $('btn-quiz').onclick=()=>lancerQuiz(questionsDe(id).concat(rappelsDe(id,ram,true)),L.titre,{mode:'lecon',id,ram});
   aller('lecon');
 }
 
@@ -305,8 +305,26 @@ function varier(qs){
   }
   return out;
 }
+/* 2026-11-30 : le quiz d'une leçon repose aussi des questions des leçons déjà connues (jusqu'à NB_RAPPEL),
+   pour vérifier qu'on a retenu. Priorité : questions ratées, puis les moins vues ; une seule par leçon ; pendant
+   le Ramadan, d'abord les jours passés. Questions expert seulement si la leçon a été réussie sans faute (niveau).
+   Elles ne comptent pas dans le score de la leçon (S.lecons), seulement dans les points. */
+let RAPPELS_CACHE=null;
+function rappelsDe(id,ram,neuf){
+  if(!neuf&&RAPPELS_CACHE&&RAPPELS_CACHE.id===id)return RAPPELS_CACHE.qs;
+  const avant=ram?PROG_RAMADAN.slice(0,Math.max(0,ram.jour-1)):[];
+  const ids=LECONS.map(l=>l.id).filter(x=>x!==id&&(connu(x)||avant.includes(x)));
+  const E=S.erreurs||{},parfait=x=>S.lecons[x]!==undefined&&S.lecons[x]>=questionsDe(x).length;
+  const cands=ids.flatMap(x=>questionsDe(x).filter(q=>!q.m||parfait(x)));
+  const rang=q=>(E[q.uid]?0:2)+(avant.includes(q.uid.split('#')[0])?0:1);
+  const tri=moinsVues(cands).sort((a,b)=>rang(a)-rang(b)),pris=[],lecons=new Set();
+  for(const q of tri){const l=q.uid.split('#')[0];if(lecons.has(l))continue;lecons.add(l);pris.push({...q,rappel:lecon(l).titre});if(pris.length>=NB_RAPPEL)break}
+  RAPPELS_CACHE={id,qs:pris};return pris;
+}
 function lancerQuiz(questions,titre,ctx){
-  if(ctx.mode==='lecon')questions=varier(questions);
+  if(ctx.mode==='lecon'){const rap=questions.filter(q=>q.rappel);questions=varier(questions.filter(q=>!q.rappel));
+    // rappels glissés au hasard dans le quiz, jamais en premier
+    rap.forEach(q=>questions.splice(1+Math.floor(Math.random()*questions.length),0,q))}
   Q=questions;TOT=Q.reduce((a,it)=>a+poids(it),0);qi=0;bonnes=0;PTS=0;CTX=ctx;JOUEUR=ctx.joueur||'moi';REP=[];
   const icone={defi:'cible',bilan:'graphe',revision:'cible',final:'trophee',semaine:'calendrier',hebdo:'calendrier'}[ctx.mode]||'livre';
   $('e-quiz').innerHTML=`<div class="quiz-tete">${boutonRetour("aller('accueil')",'quitter')}<span class="chrono" id="chrono"></span></div>
@@ -344,8 +362,10 @@ function afficherQuestion(){
   if(q.paires)return afficherPaires(q);
   if(q.vf!==undefined)return afficherVF(q);
   if(q.m)$('q-compteur').innerHTML+=` <span class="tag-expert">${ic('etoile','sm')} ${t('expert')}</span>`;
+  if(q.rappel){$('q-compteur').innerHTML+=` <span class="tag-expert tag-rappel">${ic('chemin','sm')} ${t('qRappel')}</span>`;
+}
   $('q-texte').textContent=q.q;
-  $('q-consigne').textContent=q.m?t('consigneMulti'):'';
+  $('q-consigne').textContent=q.m?t('consigneMulti'):q.rappel?t('qRappelDe',{t:q.rappel}):'';
   ORDRE_CHOIX=melanger([...Array(q.c.length).keys()]);SEL=new Set();  // réponses mélangées à chaque affichage
   const z=$('q-choix');z.innerHTML='';
   ORDRE_CHOIX.forEach((orig,i)=>{const b=document.createElement('button');b.className='choix';
@@ -427,8 +447,9 @@ function finir(){
     const nouvelle=!fait(CTX.id),nouveauJour=CTX.ram&&ramDonnees(CTX.ram.an).jours[CTX.ram.jour]===undefined;
     if(nouvelle||nouveauJour)gagnes=PTS*POINTS_BONNE+activite();
     if(nouvelle)(S.datesLecons=S.datesLecons||{})[CTX.id]=dateCle();
-    S.lecons[CTX.id]=nouvelle?bonnes:Math.max(S.lecons[CTX.id],bonnes);
-    if(nouveauJour)ramDonnees(CTX.ram.an).jours[CTX.ram.jour]=bonnes;
+    const bl=REP.filter(x=>!x.q.rappel&&x.juste).length;   // score de la leçon : sans les questions de rappel
+    S.lecons[CTX.id]=nouvelle?bl:Math.max(S.lecons[CTX.id],bl);
+    if(nouveauJour)ramDonnees(CTX.ram.an).jours[CTX.ram.jour]=bl;
     texte=gagnes?gainTxt():t('dejaValide');if(CTX.ram)suite='ouvrirRamadan()';
   }else if(CTX.mode==='revision'){
     if(S.revision!==dateCle()){gagnes=PTS*POINTS_BONNE+activite();S.revision=dateCle();texte=gainTxt()}else texte=t('entrLibre');
