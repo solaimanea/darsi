@@ -32,7 +32,7 @@ function caBouton(cles,basmala){if(!cles||!cles.length)return '';const L=caCles(
   return `<button class="ca-btn${on?' joue':''}" data-ca="${L}" onclick="event.stopPropagation();caBasculer(this)" aria-label="${t(on?'ca_pause':'ca_ecouter')}" title="${esc(t('ca_titre'))}">${caIcone(on)}</button>`}
 const caIcone=on=>`<svg viewBox="0 0 24 24" aria-hidden="true" class="ic sm">${on?'<rect x="6.5" y="5" width="3.6" height="14" rx="1"/><rect x="13.9" y="5" width="3.6" height="14" rx="1"/>':'<path d="M7.5 5.2v13.6a.8.8 0 0 0 1.2.7l10.6-6.8a.8.8 0 0 0 0-1.4L8.7 4.5a.8.8 0 0 0-1.2.7z"/>'}</svg>`;
 function caEtat(){const on=!CA.a.paused&&!!CA.liste;
-  document.querySelectorAll('.ca-btn').forEach(b=>{const j=on&&b.dataset.ca===CA.liste;b.classList.toggle('joue',j);b.innerHTML=caIcone(j);b.setAttribute('aria-label',t(j?'ca_pause':'ca_ecouter'))})}
+  document.querySelectorAll('.ca-btn:not(.dv-mini)').forEach(b=>{const j=on&&b.dataset.ca===CA.liste;b.classList.toggle('joue',j);b.innerHTML=caIcone(j);b.setAttribute('aria-label',t(j?'ca_pause':'ca_ecouter'))})}
 function caArreter(){CA.jeton++;CA.a.pause();CA.liste=null;if(CA.url&&CA.url.startsWith('blob:'))URL.revokeObjectURL(CA.url);CA.url=null;caEtat()}
 async function caJouer(i){const j=++CA.jeton,L=CA.liste.split(',');CA.i=i;
   try{const u=await caFichier(L[i]);if(j!==CA.jeton)return;

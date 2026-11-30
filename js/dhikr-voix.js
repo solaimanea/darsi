@@ -36,7 +36,7 @@ function dvPreparer(){
       DV.E.push(w);return `<span class="dv-m" data-k="${k}" onclick="dvRecaler(${k++})">${dvEsc(m)}</span>`}).join('')
     :n.classList&&n.classList.contains('basmala')?(n.innerHTML=morceler(n),n.outerHTML):n.outerHTML).join('');
     z.querySelectorAll('.inv-ar,.fc-ar').forEach(p=>{p.innerHTML=morceler(p)})}
-  if(!z.querySelector('.dv-verre'))z.insertAdjacentHTML('beforeend','<i class="dv-verre"></i>');
+  if(!z.querySelector('.dv-verre'))z.insertAdjacentHTML('beforeend','<i class="dv-verre saut"></i>');
   z.classList.add('dv-zone-lue');dvSurligner();
 }
 function dvSurligner(){
@@ -44,7 +44,9 @@ function dvSurligner(){
   S_.forEach(s=>{const k=+s.dataset.k;s.classList.toggle('lu',k<DV.c);s.classList.toggle('ici',k===DV.c)});
   const ici=S_[Math.min(DV.c,S_.length-1)],v=z.querySelector('.dv-verre');if(!ici||!v)return;
   const r=ici.getBoundingClientRect(),o=z.getBoundingClientRect();
+  const k=Math.min(DV.c,S_.length-1);if(DV.kv!=null&&k<DV.kv)v.classList.add('saut');DV.kv=k;   // loupe neuve ou retour au 1er mot : pas de glissé à travers la carte
   v.style.cssText=`width:${r.width+22}px;height:${r.height+6}px;transform:translate(${r.left-o.left-11}px,${r.top-o.top-3}px)`;
+  if(v.classList.contains('saut')){void v.offsetWidth;v.classList.remove('saut')}
   if(r.top<80||r.bottom>innerHeight-110)ici.scrollIntoView({block:'center',behavior:DV.c?'smooth':'auto'});
 }
 function dvRecaler(k){if(!DV)return;DV.c=k;dvSurligner()}

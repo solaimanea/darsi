@@ -1251,3 +1251,5 @@ html[data-theme="terre"] .carte.dh-carte{background:rgba(60,15,5,.3);color:#fffd
 .dv-fait{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--vert);color:var(--nuit)}
 .dv-fait svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4}
 .dv-nb{font-size:13px;font-weight:600;color:var(--doux)}
+
+.dv-verre.saut{transition:none}
