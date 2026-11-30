@@ -175,7 +175,7 @@ function blocDecompte(){
 function prochaineLecon(){return ORDRE.find(id=>!fait(id))||null}
 function dessinerAccueil(){
   const R=ramadanCourant();
-  let h=`<div class="marque"><h1><img src="pwa/logo-darsi.png" alt="${NOM_APP} — درسي" class="logo-darsi petit"></h1><span class="lunette">${illuLune(46)}</span></div>
+  let h=`<div class="marque"><h1><img src="pwa/logo-darsi.png" alt="${NOM_APP} — درسي" class="logo-darsi petit"></h1><button class="lunette" onclick="ouvrirLune()" aria-label="${t('lu_titre')}">${typeof luneSVG==='function'?luneSVG(46):illuLune(46)}</button></div>
     <div class="ligne-salam"><div class="salam">${esc(S.prenom?t('salam',{n:S.prenom}):t('salamSeul'))}</div>
       <div class="entete-boutons"><button class="rond" onclick="ouvrirParametres()" aria-label="${t('parametres')}">${ic('reglages')}</button></div></div>`+bandeau();
   if(R&&(R.etat==='pendant'||R.etat==='fini')){

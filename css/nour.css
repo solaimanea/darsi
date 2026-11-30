@@ -1040,7 +1040,7 @@ body.ecran-accueil #haut{display:block}
 body::before,body::after{content:"";position:fixed;left:0;right:0;z-index:25;background:var(--nuit-haut);pointer-events:none}
 body::before{top:0;height:var(--st)}body::after{display:none}   /* 2026-11-30 : plus de bande sombre en bas (barre d'onglets jusqu'au bord) */
 body.ecran-accueil::before{background:transparent}   /* accueil : le bandeau #haut passe sous l'heure, sans bordure */
-body.ecran-accueil .app{padding-top:0}
+body.ecran-accueil .app{padding-top:6px}
 .ciel circle,.scintille{opacity:0!important;animation:none!important}
 .marque .lunette svg{filter:brightness(0) invert(.9) sepia(.3)}
 .btn:not(.sec):not(.danger):not(.secondaire),.filtre.actif,.jouer,.jour-court .jouer{background:linear-gradient(180deg,#b65532,#9a3f22)!important;color:var(--ivoire)!important}
@@ -1259,3 +1259,10 @@ body.ecran-fil.avec-pastille .fil{top:calc(var(--st) + 46px + 46px)}
 .dv-nb{font-size:13px;font-weight:600;color:var(--doux)}
 
 .dv-verre.saut{transition:none}
+
+/* 2026-11-30 : lune de l'accueil = phase réelle, cliquable */
+button.lunette{background:none;border:0;padding:4px;margin:-4px;cursor:pointer;line-height:0;border-radius:50%}
+button.lunette:active{transform:scale(.92)}
+.lu-grande{display:flex;justify-content:center;margin:10px 0 4px;filter:drop-shadow(0 0 24px color-mix(in srgb,var(--j1) 45%,transparent))}
+.lu-ligne{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--bord)}.lu-ligne:last-child{border-bottom:0}
+.lu-ligne b{text-align:end}
