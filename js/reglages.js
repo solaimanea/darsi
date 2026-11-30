@@ -22,3 +22,22 @@ const _phParam=ouvrirParametres;
 ouvrirParametres=function(s){_phParam(s);if(S.langue==='ar')return;   // en arabe, la phonétique n'est jamais affichée
   const c=$('e-parametres').querySelector('.carte');if(c)c.insertAdjacentHTML('beforeend',phCase())};
 phAppliquer();
+
+/* Paramètres > Thème et miniature : choix de l'icône de l'appli (2026-11-30). Fichiers pwa/ic-<nom>-*.png, manifestes pwa/manifest-<nom>.webmanifest. */
+const MI_TXT={
+ fr:{mi_titre:"Thème et miniature",mi_mini:"Miniature",mi_nuit:"Nuit",mi_info:"La miniature est l'icône de Darsi sur l'écran d'accueil. Elle change quand tu ajoutes Darsi à l'écran d'accueil : si Darsi y est déjà, retire-la puis ajoute-la de nouveau."},
+ en:{mi_titre:"Theme and icon",mi_mini:"App icon",mi_nuit:"Night",mi_info:"The app icon is the Darsi icon on your home screen. It changes when you add Darsi to your home screen: if Darsi is already there, remove it and add it again."},
+ ar:{mi_titre:"المظهر والأيقونة",mi_mini:"الأيقونة",mi_nuit:"ليل",mi_info:"الأيقونة هي صورة درسي على الشاشة الرئيسية. تتغيّر عند إضافة درسي إلى الشاشة الرئيسية: إن كانت موجودة، احذفها ثم أضفها من جديد."},
+ id:{mi_titre:"Tema dan ikon",mi_mini:"Ikon aplikasi",mi_nuit:"Malam",mi_info:"Ikon aplikasi adalah ikon Darsi di layar utama. Ikon berubah saat kamu menambahkan Darsi ke layar utama: jika sudah ada, hapus lalu tambahkan lagi."},
+ tr:{mi_titre:"Tema ve simge",mi_mini:"Uygulama simgesi",mi_nuit:"Gece",mi_info:"Simge, ana ekrandaki Darsi simgesidir. Darsi'yi ana ekrana eklediğinde değişir: zaten ekliyse kaldırıp yeniden ekle."},
+ de:{mi_titre:"Design und Symbol",mi_mini:"App-Symbol",mi_nuit:"Nacht",mi_info:"Das App-Symbol ist das Darsi-Symbol auf deinem Startbildschirm. Es ändert sich, wenn du Darsi zum Startbildschirm hinzufügst: Ist Darsi schon dort, entferne es und füge es neu hinzu."},
+ nl:{mi_titre:"Thema en icoon",mi_mini:"App-icoon",mi_nuit:"Nacht",mi_info:"Het app-icoon is het Darsi-icoon op je beginscherm. Het verandert wanneer je Darsi aan je beginscherm toevoegt: staat Darsi er al, verwijder het dan en voeg het opnieuw toe."},
+ es:{mi_titre:"Tema e icono",mi_mini:"Icono de la app",mi_nuit:"Noche",mi_info:"El icono es el de Darsi en tu pantalla de inicio. Cambia cuando añades Darsi a la pantalla de inicio: si ya está, quítalo y vuelve a añadirlo."},
+ it:{mi_titre:"Tema e icona",mi_mini:"Icona dell'app",mi_nuit:"Notte",mi_info:"L'icona è quella di Darsi nella schermata Home. Cambia quando aggiungi Darsi alla schermata Home: se c'è già, rimuovila e aggiungila di nuovo."}
+};
+Object.keys(MI_TXT).forEach(l=>Object.assign(I18N[l],MI_TXT[l]));
+const miNatif=()=>window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform();
+function miniatures(){if(miNatif())return '';   // appli Android : icône fixe pour l'instant
+  return `<label>${t('mi_mini')}</label><div class="themes-grille mini-grille" id="choix-icone" role="radiogroup" aria-label="${t('mi_mini')}">${THEME.ICONES.map(k=>
+    `<button role="radio" aria-checked="${THEME.icone()===k}" data-ic="${k}" onclick="choisirIcone('${k}')"><img src="pwa/ic-${k}-180.png" alt="" width="60" height="60" loading="lazy"><small>${t(k==='nuit'?'mi_nuit':'th_'+k)}</small></button>`).join('')}</div><p class="petit">${t('mi_info')}</p>`}
+function choisirIcone(k){THEME.choisirIcone(k);vibrer(12);document.querySelectorAll('#choix-icone button').forEach(b=>b.setAttribute('aria-checked',b.dataset.ic===k))}

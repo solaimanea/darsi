@@ -778,7 +778,9 @@ function ouvrirParametres(section){
       <div class="rangee"><input id="p-prenom" value="${esc(S.prenom)}" maxlength="20" placeholder="${t('prenom')}" autocomplete="off">
       <button class="btn mini" id="p-ok" onclick="enregistrerPrenom()">${t('enregistrer')}</button></div>
       <label>${t('langue')}</label>${selecteurLangue()}
-      <label>${t('th_titre')}</label><div class="themes-grille" id="choix-theme" role="radiogroup" aria-label="${t('th_titre')}">${THEME.noms.map(k=>{const [a,b]=THEME.VUE[k]||['',''];return `<button role="radio" aria-checked="${THEME.lire()===k}" data-th="${k}" onclick="choisirTheme('${k}')"><span class="th-rond" style="background:${k==='auto'?'linear-gradient(120deg,#f1e6da 50%,#2d1832 50%)':a}"><i style="background:${k==='auto'?'#c98f5a':b}"></i></span><small>${t('th_'+k)}</small></button>`}).join('')}</div><p class="petit">${t('th_info')}</p></div>
+</div>
+    <div class="carte" id="p-apparence"><h3 class="titre-carte">${t('mi_titre')}</h3>
+      <label>${t('th_titre')}</label><div class="themes-grille" id="choix-theme" role="radiogroup" aria-label="${t('th_titre')}">${THEME.noms.map(k=>{const [a,b]=THEME.VUE[k]||['',''];return `<button role="radio" aria-checked="${THEME.lire()===k}" data-th="${k}" onclick="choisirTheme('${k}')"><span class="th-rond" style="background:${k==='auto'?'linear-gradient(120deg,#f1e6da 50%,#2d1832 50%)':a}"><i style="background:${k==='auto'?'#c98f5a':b}"></i></span><small>${t('th_'+k)}</small></button>`}).join('')}</div><p class="petit">${t('th_info')}</p>${miniatures()}</div>
     <div class="carte"><h3 class="titre-carte">${t('informations')}</h3>${DOCS_LISTE.map(([k,i])=>`<div class="ligne-theme" onclick="ouvrirDoc('${k}')">
       <div class="pastille">${ic(i)}</div><div class="milieu"><b>${t('doc_'+k)}</b></div>${ic('droite','sm')}</div>`).join('')}</div>
     ${carteEspaceImam()}

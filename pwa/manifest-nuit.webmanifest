@@ -1,0 +1,36 @@
+{
+  "name": "Darsi — apprendre l'islam au quotidien",
+  "short_name": "Darsi",
+  "description": "Leçons, quiz, invocations, calendrier hégirien et direction de la Qibla, même sans réseau.",
+  "lang": "fr",
+  "start_url": "../",
+  "scope": "../",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f1e6da",
+  "theme_color": "#160b18",
+  "categories": [
+    "education",
+    "lifestyle"
+  ],
+  "icons": [
+    {
+      "src": "ic-nuit-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "ic-nuit-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "ic-nuit-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

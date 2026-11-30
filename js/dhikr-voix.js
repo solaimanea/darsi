@@ -23,7 +23,11 @@ const dvNorm=s=>s.replace(/[ؐ-ًؚ-ٰٟۖ-ۭـ]/g,'').replace(/[إأآٱ]/g,'ا
 const dvMots=s=>dvNorm(s).split(/\s+/).filter(Boolean);
 function dvEcart(a,b){let p=Array.from({length:b.length+1},(_,j)=>j);
   for(let i=1;i<=a.length;i++){const q=[i];for(let j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=q}return p[b.length]}
-function dvProche(a,b){if(a===b)return true;const m=Math.max(a.length,b.length);return dvEcart(a,b)<=(m<=3?0:m<=6?1:2)}
+// Fin de mot dite sans sa voyelle (arrêt, waqf) : -a/-i/-u, tanwin, ة/ه/ت, alif ou ya final ne comptent pas (2026-11-30)
+const dvRac=w=>w.length>2?w.replace(/[اويهتى]+$/,'')||w:w;
+function dvTol(a,b){const m=Math.max(a.length,b.length);return dvEcart(a,b)<=(m<=3?0:m<=6?1:2)}
+function dvProche(a,b){if(a===b||dvTol(a,b))return true;const x=dvRac(a),y=dvRac(b);
+  return x.length>1&&(x===y||dvTol(x,y)||(y.length>=4&&x.length>=y.length-1&&y.startsWith(x)))}
 
 /* ---------- Loupe : un verre arrondi glisse sur le mot attendu, le texte reste affiché en entier ---------- */
 const dvEsc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
@@ -54,7 +58,7 @@ addEventListener('resize',()=>{if(DV)dvSurligner()});
 
 /* ---------- Avancer dans le texte ---------- */
 function dvEntendu(h){
-  const E=DV.E;if(!E.length)return;let j=-1;
+  const E=DV.E;if(!E.length||DV.attente)return;let j=-1;
   for(let k=DV.c;k<Math.min(E.length,DV.c+(DV.c?6:2));k++)if(dvProche(h,E[k])){j=k;break}   // le service saute parfois un mot
   if(j<0&&DV.c>0&&DV.c>=E.length-1&&dvProche(h,E[0])){dvFinTexte();if(!DV)return;j=0}   // dernier mot pas entendu : on est déjà à la récitation suivante
   if(j<0)return;DV.c=j+1;
@@ -75,17 +79,20 @@ async function dvNatifDemarrer(){const P=dvNatif();
   if(!(await P.available()).available)throw 0;
   let p=await P.checkPermissions();if(p.speechRecognition!=='granted')p=await P.requestPermissions();if(p.speechRecognition!=='granted')throw 0;
   DV.ec=[await P.addListener('partialResults',d=>{if(DV&&d.matches&&d.matches[0]){DV.vide=0;dvHyp('n'+DV.ses,d.matches[0],false)}}),
-    await P.addListener('listeningState',s=>{if(DV&&s.status==='stopped'){if(++DV.vide>=3)return dvArreter();dvHyp('n'+DV.ses,DV.der||'',true);DV.ses++;DV.der='';setTimeout(dvNatifTour,60)}})];
+    await P.addListener('listeningState',s=>{if(DV&&s.status==='stopped'){if(++DV.vide>=(DV.attente?12:4))return dvArreter();dvHyp('n'+DV.ses,DV.der||'',true);DV.ses++;DV.der='';setTimeout(dvNatifTour,60)}})];
   dvNatifTour()}
 function dvNatifTour(){if(DV)dvNatif().start({language:'ar-SA',maxResults:1,partialResults:true,popup:false}).catch(()=>{if(DV)setTimeout(dvNatifTour,600)})}
 function dvWebDemarrer(){const R=new (dvWeb())();R.lang='ar-SA';R.continuous=true;R.interimResults=true;DV.R=R;
   R.onresult=e=>{DV.vide=0;for(let i=e.resultIndex;i<e.results.length;i++)dvHyp('w'+DV.ses+'.'+i,e.results[i][0].transcript,e.results[i].isFinal)};
-  R.onend=()=>{if(DV&&DV.R===R){if(++DV.vide>=3)return dvArreter();DV.ses++;setTimeout(()=>{if(DV&&DV.R===R)try{R.start()}catch(x){}},60)}};
+  R.onend=()=>{if(DV&&DV.R===R){if(++DV.vide>=(DV.attente?12:4))return dvArreter();DV.ses++;setTimeout(()=>{if(DV&&DV.R===R)try{R.start()}catch(x){}},60)}};
   R.onerror=e=>{if(/not-allowed|service-not-allowed/.test(e.error)){dvArreter();dvEtat('dv_refus')}};
   R.start()}
 
 let DV=null;
 async function dvDemarrer(o,apercu){
+  // Micro déjà allumé sur un autre texte (bouton « Suivant ») : on garde l'écoute, seul le texte change (2026-11-30)
+  if(DV&&DV.id!==o.id&&!apercu){const z=DV.zone();if(z){const v=z.querySelector('.dv-verre');if(v)v.remove();z.classList.remove('dv-zone-lue')}
+    Object.assign(DV,o,{E:[],c:0,kv:null,attente:false});DV.vide=0;dvPreparer();dvMaj();return}
   if(DV)return dvArreter();
   DV={...o,E:[],c:0,vus:{},ses:0,vide:0};dvPreparer();dvMaj();if(apercu)return;
   DV.veille=setInterval(()=>{if(DV&&(!DV.ok()||document.hidden))dvArreter()},700);   // écran quitté
@@ -101,10 +108,10 @@ function dvMaj(){document.querySelectorAll('.dv-mini').forEach(m=>{const on=!!DV
 const dvBouton=a=>`<div class="dv-zone"><button class="btn sec dv-bouton" id="dv-bouton" onclick="${a}">${ic('micro','sm')} <span id="dv-lib"></span></button><p class="petit" id="dv-etat"></p></div>`;
 
 /* ---------- Dhikr du jour ---------- */
-function dvDhikr(id,apercu){const d=dhTrouve(id);dvDemarrer({id,zone:()=>$('dh-corps'),
+function dvDhikr(id,apercu){const d=dhTrouve(id);dvDemarrer({id,dh:1,zone:()=>$('dh-corps'),
   src:()=>dhFormule(d.p[dhEtape(d)][0]).ar,compte:()=>{const i=dhEtape(d),q=d.p[i][1];return dhN(d,i)+(q?' / '+q:'')},ok:()=>$('e-dhikr').classList.contains('actif')&&DH_ID===id,
-  fin(){const d=dhTrouve(id),el=document.querySelector('#dh-corps .dh-cercle');if(!el||dhFini(d))return dvArreter();
-    dhCompter(id,el);if(dhFini(d))dvArreter()}},apercu)}
+  fin(){const d=dhTrouve(id),el=document.querySelector('#dh-corps .dh-cercle');if(!el)return dvArreter();
+    if(!dhFini(d))dhCompter(id,el);if(dhFini(d)){if(dhSuivant())DV.attente=true;else dvArreter()}}},apercu)}
 /* ---------- Carte « dhikr du jour » du fil Découvrir : petit micro sur la carte (2026-11-30) ---------- */
 const dvFait=()=>`<span class="dv-fait" role="img" aria-label="${esc(t('dh_fini'))}">${ic('check','sm')}</span>`;
 const dvMicroFil=d=>dhFini(d)?dvFait():!dvDispo()?'':`<button class="ca-btn dv-mini" data-dv="${d.id}" onclick="event.stopPropagation();dvFil('${d.id}')" aria-label="${t('dv_go')}" title="${esc(t('dv_go'))}">${ic('micro','sm')}</button>`;
@@ -125,18 +132,22 @@ function dvFilInv(id){const zone=()=>document.querySelector(`#fil .inv-fil[data-
       if(COMPTE[id]>=n){dvArreter();if(b)b.remove();const m=document.querySelector(`.dv-mini[data-dv="${id}"]`);if(m)m.outerHTML=dvFait()}}})}
 const _dvCompteur=ouvrirCompteur;
 ouvrirCompteur=function(id){
-  if(DV&&DV.id!==id)dvArreter();
+  const suite=DV&&DV.id!==id&&DV.dh;   // micro allumé dans le compteur : il reste allumé sur le dhikr suivant
+  if(DV&&DV.id!==id&&!suite)dvArreter();
   _dvCompteur(id);if(!dvDispo()||dhFini(dhTrouve(id)))return dvArreter();
-  $('e-dhikr').querySelector('.dh-actions').insertAdjacentHTML('beforebegin',dvBouton(`dvDhikr('${id}')`));dvMaj();if(DV)dvPreparer();
+  $('e-dhikr').querySelector('.dh-actions').insertAdjacentHTML('beforebegin',dvBouton(`dvDhikr('${id}')`));
+  if(suite)dvDhikr(id);else{dvMaj();if(DV)dvPreparer()}
 };
 
 /* ---------- Invocations ---------- */
-function dvInv(id){dvDemarrer({id,zone:()=>document.querySelector('#e-invocation .invocation.detail'),
+function dvInv(id){dvDemarrer({id,inv:1,zone:()=>document.querySelector('#e-invocation .invocation.detail'),
   src:()=>[...document.querySelectorAll('#e-invocation .invocation.detail .inv-ar')].map(p=>p.textContent).join('\n'),compte:()=>(COMPTE[id]||0)+' / '+(REPET[id]||1),ok:()=>$('e-invocation').classList.contains('actif'),
-  fin(){if($('cpt')){compter(id);if((COMPTE[id]||0)>=(REPET[id]||1))dvArreter()}else dvArreter()}})}
+  fin(){if($('cpt')){if((COMPTE[id]||0)<(REPET[id]||1))compter(id);if((COMPTE[id]||0)>=(REPET[id]||1))DV.attente=true}else dvArreter()}})}
 const _dvInvocation=ouvrirInvocation;
 ouvrirInvocation=function(id){
-  if(DV&&DV.id!==id)dvArreter();
-  _dvInvocation(id);const c=document.querySelector('#e-invocation .invocation.detail');if(!dvDispo()||!c)return;
-  c.insertAdjacentHTML('afterend',dvBouton(`dvInv('${id}')`));dvMaj();if(DV)dvPreparer();
+  const suite=DV&&DV.id!==id&&DV.inv;
+  if(DV&&DV.id!==id&&!suite)dvArreter();
+  _dvInvocation(id);const c=document.querySelector('#e-invocation .invocation.detail');if(!dvDispo()||!c)return dvArreter();
+  c.insertAdjacentHTML('afterend',dvBouton(`dvInv('${id}')`));
+  if(suite)dvInv(id);else{dvMaj();if(DV)dvPreparer()}
 };

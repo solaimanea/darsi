@@ -21,5 +21,12 @@ var THEME=(function(){
   if(mq.addEventListener)mq.addEventListener('change',appliquer);else if(mq.addListener)mq.addListener(appliquer);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)appliquer()});
   appliquer();
-  return {lire,VUE,noms:['auto',...Object.keys(VUE)],choisir(v){try{v==='auto'?localStorage.removeItem(CLE):localStorage.setItem(CLE,v)}catch(e){}appliquer()}};
+  /* Miniature (icône de l'appli) choisie dans Paramètres (2026-11-30) : figue par défaut. Le téléphone la prend quand on ajoute Darsi à l'écran d'accueil. */
+  const ICONES=['figue','sable','vert','grenade','cafe','nuit'],CLE_IC='darsi-icone';
+  const icone=()=>{try{const v=localStorage.getItem(CLE_IC);return ICONES.includes(v)?v:'figue'}catch(e){return 'figue'}};
+  function poserIcone(){const n=icone(),q=s=>document.querySelector(s);
+    const a=q('link[rel=apple-touch-icon]'),f=q('link[rel=icon]'),m=q('link[rel=manifest]');
+    if(a)a.href='pwa/ic-'+n+'-180.png';if(f)f.href='pwa/ic-'+n+'-192.png';if(m)m.href='pwa/manifest-'+n+'.webmanifest'}
+  poserIcone();
+  return {ICONES,icone,choisirIcone(v){try{localStorage.setItem(CLE_IC,v)}catch(e){}poserIcone()},lire,VUE,noms:['auto',...Object.keys(VUE)],choisir(v){try{v==='auto'?localStorage.removeItem(CLE):localStorage.setItem(CLE,v)}catch(e){}appliquer()}};
 })();
