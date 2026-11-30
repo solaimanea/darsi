@@ -17,7 +17,7 @@ const CA_TXT={
 };
 Object.keys(CA_TXT).forEach(l=>Object.assign(I18N[l],CA_TXT[l]));
 
-const CA={a:new Audio(),liste:null,i:0,url:null,jeton:0};
+const CA={a:new Audio(),liste:null,i:0,url:null,jeton:0};CA.a.crossOrigin='anonymous';   // nécessaire pour le fondu Web Audio
 const caPad=n=>String(n).padStart(3,'0');
 const caAdresse=c=>{const[s,v]=c.split(':');return `https://everyayah.com/data/Alafasy_128kbps/${caPad(s)}${caPad(v)}.mp3`};
 // Clés « s:v » à lire ; la basmala (1:1) passe devant le 1er verset d'une sourate quand le texte l'affiche
@@ -42,7 +42,14 @@ async function caJouer(i){const j=++CA.jeton,L=CA.liste.split(',');CA.i=i;
   caEtat()}
 function caBasculer(b){const L=b.dataset.ca;
   if(CA.liste===L){if(CA.a.paused)CA.a.play().catch(()=>{});else CA.a.pause();return caEtat()}
-  caArreter();CA.liste=L;caJouer(0)}
+  caArreter();const g=caGain();if(g){if(CA.ctx.state==='suspended')CA.ctx.resume();g.gain.setValueAtTime(1,CA.ctx.currentTime)}CA.liste=L;caJouer(0)}
+// Fondu (2026-11-30) : sur iPhone, audio.volume est ignoré → passage par Web Audio (gain), créé au premier appui
+function caGain(){if(CA.g!==undefined)return CA.g;CA.g=null;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;
+  CA.ctx=new C();const s=CA.ctx.createMediaElementSource(CA.a);CA.g=CA.ctx.createGain();s.connect(CA.g).connect(CA.ctx.destination)}catch(e){CA.g=null}return CA.g}
+function caFondu(ms=1100){if(!CA.liste||CA.a.paused){if(CA.liste)caArreter();return}const j=CA.jeton,g=CA.g;
+  if(g){const n=CA.ctx.currentTime;g.gain.cancelScheduledValues(n);g.gain.setValueAtTime(g.gain.value,n);g.gain.linearRampToValueAtTime(0,n+ms/1000)}
+  else{const v0=CA.a.volume,t0=performance.now();(function pas(){if(j!==CA.jeton)return;const p=(performance.now()-t0)/ms;CA.a.volume=Math.max(0,v0*(1-p));if(p<1)requestAnimationFrame(pas)})()}
+  setTimeout(()=>{if(j!==CA.jeton)return;caArreter();CA.a.volume=1;if(g)g.gain.setValueAtTime(1,CA.ctx.currentTime)},ms+40)}
 CA.a.addEventListener('ended',()=>{const L=CA.liste&&CA.liste.split(',');if(L&&CA.i+1<L.length)caJouer(CA.i+1);else caArreter()});
 CA.a.addEventListener('pause',caEtat);CA.a.addEventListener('play',caEtat);
 // Changer d'écran arrête la lecture

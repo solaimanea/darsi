@@ -180,7 +180,7 @@ function ouvrirDecouvrir(){
       if(!C.compte&&!C.q&&C.type!=='dhikr')minut[k]=setTimeout(()=>{if(C.compte)return;C.compte=true;
         if(C.type==='perle'){S.perles=(S.perles||0)+1;son('perle');pluie();toast(t('perleTrouvee',{n:S.perles}));gagner(GAIN_PERLE,e.target.querySelector('.perle-gain'))}
         else gagner(GAIN_LECTURE);apprendre()},C.type==='perle'?1200:2500);
-    }else clearTimeout(minut[k]);
+    }else{clearTimeout(minut[k]);if(typeof caFondu==='function'&&CA.liste&&e.target.querySelector(`.ca-btn[data-ca="${CA.liste}"]`))caFondu()}
   }),{threshold:.6});
   aller('decouvrir');ajouterCartes(6);majTeteFil();
 }

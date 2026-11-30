@@ -47,6 +47,7 @@ function prOuvrir(p){if(p==='matin'||p==='soir'){const d=prGroupe(p).find(x=>!dh
 /* ---------- Pastille ---------- */
 function prMaj(){
   const vue=['accueil','decouvrir'].find(e=>$('e-'+e).classList.contains('actif')),p=vue&&S.demarre?prMaintenant():null;let b=$('pr-pastille');
+  document.body.classList.toggle('avec-pastille',!!p&&vue==='decouvrir');
   if(!p){if(b)b.remove();return}
   const logo=vue==='accueil'&&document.querySelector('#e-accueil .marque h1');   // Accueil : à côté du logo ; Découvrir : en haut de l'écran
   if(!b||(!!logo)!==b.classList.contains('dans')){if(b)b.remove();

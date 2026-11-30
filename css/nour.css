@@ -1234,9 +1234,14 @@ html[data-theme="terre"] .carte.dh-carte{background:rgba(60,15,5,.3);color:#fffd
 @keyframes dv-pulse{50%{box-shadow:0 0 0 6px rgba(233,196,106,.25)}}
 @media (prefers-reduced-motion:reduce){.ca-btn.dv-mini.joue{animation:none}}
 /* Carte dhikr du fil avec un long texte (Âyat al-Kursî…) : le texte défile dans la carte, le cercle reste visible */
-.fcarte .dh-carte.fil-long .inv-ar{max-height:30vh;overflow-y:auto;overscroll-behavior:contain}
-.fcarte .dh-carte.fil-long .ph{max-height:13vh;overflow-y:auto;overscroll-behavior:contain;margin-top:6px}
-.fcarte .dh-carte.fil-long .tr{display:none}
+.fcarte .dh-carte .dh-textes{max-height:calc(100dvh - var(--st) - var(--sb) - 395px);overflow-y:auto;overscroll-behavior:contain;
+  -webkit-mask-image:linear-gradient(#000 calc(100% - 18px),transparent);mask-image:linear-gradient(#000 calc(100% - 18px),transparent);padding-bottom:12px}
+body.avec-pastille .fcarte .dh-carte .dh-textes{max-height:calc(100dvh - var(--st) - var(--sb) - 435px)}
+.fcarte .dh-cercle{width:100px;height:100px;margin:8px auto 4px}.fcarte .dh-cercle b{font-size:30px}.fcarte .dh-cercle small{font-size:12px}
+@media (max-height:700px){.fcarte .dh-cercle{width:86px;height:86px}.fcarte .dh-cercle b{font-size:26px}.fcarte .dh-carte .dh-textes{max-height:calc(100dvh - var(--st) - var(--sb) - 300px)}body.avec-pastille .fcarte .dh-carte .dh-textes{max-height:calc(100dvh - var(--st) - var(--sb) - 340px)}}
+/* Pastille « Adhkar » dans Découvrir : juste sous la barre de score, le fil descend d'autant (2026-11-30) */
+body.ecran-fil .pr-pastille:not(.dans){top:calc(var(--st) + 48px)}
+body.ecran-fil.avec-pastille .fil{top:calc(var(--st) + 46px + 46px)}
 /* Carte dhikr du fil : play et micro côte à côte dans la ligne du titre */
 .fc-boutons{display:inline-flex;gap:8px;flex:none;align-items:center}
 .fc-boutons .ca-btn{margin:0}
