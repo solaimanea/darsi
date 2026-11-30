@@ -1,0 +1,144 @@
+/* Fabriqué par outils/theme_sablefigue.py — ne pas modifier à la main */
+html[data-theme="sablefigue"]{--verre:rgba(97,42,83,.045);--bord:rgba(136,56,115,.16);--or:#883873;--or2:#883873;--texte:#331f2e;--doux:#604659;--vert:#604659}
+html[data-theme="sablefigue"] .pastille{background:linear-gradient(160deg,rgba(136,56,115,.22),rgba(136,56,115,.06))}
+html[data-theme="sablefigue"] .btn{box-shadow:0 10px 30px -10px rgba(136,56,115,.55),inset 0 1px 0 rgba(97,42,83,.5)}
+html[data-theme="sablefigue"] .jour-du{background:linear-gradient(150deg,rgba(136,56,115,.16),rgba(97,42,83,.03) 60%)}
+html[data-theme="sablefigue"] .case{background:rgba(97,42,83,.04);border:1px solid rgba(97,42,83,.06)}
+html[data-theme="sablefigue"] .badge .medaillon{background:radial-gradient(circle at 35% 30%,rgba(136,56,115,.35),rgba(136,56,115,.08))}
+html[data-theme="sablefigue"] .badge.non .medaillon{background:rgba(97,42,83,.03);border:1.5px dashed rgba(97,42,83,.15);color:rgba(97,42,83,.25)}
+html[data-theme="sablefigue"] .lecon p.txt{color:#331f2e}
+html[data-theme="sablefigue"] .retenir{background:rgba(136,56,115,.1)}
+html[data-theme="sablefigue"] .source{border:1px solid rgba(97,42,83,.07)}
+html[data-theme="sablefigue"] .ar{color:#331f2e}
+html[data-theme="sablefigue"] .tr{color:#883873}
+html[data-theme="sablefigue"] .barre{background:rgba(97,42,83,.07)}
+html[data-theme="sablefigue"] .choix{border:1px solid rgba(97,42,83,.08)}
+html[data-theme="sablefigue"] .choix.bon{background:rgba(146,60,123,.14)}
+html[data-theme="sablefigue"] .explic{color:#883873}
+html[data-theme="sablefigue"] .membre{border-bottom:1px solid rgba(97,42,83,.06)}
+html[data-theme="sablefigue"] .puce{background:rgba(97,42,83,.05)}
+html[data-theme="sablefigue"] .ligne-theme{border-bottom:1px solid rgba(97,42,83,.06)}
+html[data-theme="sablefigue"] .ligne-lecon{border:1px solid rgba(97,42,83,.08)}
+html[data-theme="sablefigue"] .ligne-lecon.verrou .num{border-color:rgba(97,42,83,.2)}
+html[data-theme="sablefigue"] .ramadan-grand{background:linear-gradient(150deg,rgba(136,56,115,.22),rgba(233,217,200,.5) 70%);border-color:rgba(136,56,115,.4)}
+html[data-theme="sablefigue"] [dir=rtl] .source{border-left:1px solid rgba(97,42,83,.07)}
+html[data-theme="sablefigue"] .avis{background:rgba(136,56,115,.1);border:1px solid rgba(136,56,115,.3)}
+html[data-theme="sablefigue"] .choix.sel{background:rgba(136,56,115,.12)}
+html[data-theme="sablefigue"] .doc p{color:#883873}
+html[data-theme="sablefigue"] .decompte{background:linear-gradient(150deg,rgba(136,56,115,.24),rgba(233,217,200,.55) 70%);border-color:rgba(136,56,115,.45)}
+html[data-theme="sablefigue"] .compteur-ram b{text-shadow:0 0 26px rgba(136,56,115,.35)}
+html[data-theme="sablefigue"] .cor-choix.bon{background:rgba(96,70,89,.12);border-color:rgba(96,70,89,.45)}
+html[data-theme="sablefigue"] .prochain{background:linear-gradient(150deg,rgba(136,56,115,.22),rgba(233,217,200,.55) 70%);border-color:rgba(136,56,115,.45)}
+html[data-theme="sablefigue"] .evt{border-bottom:1px solid rgba(97,42,83,.06)}
+html[data-theme="sablefigue"] .evt-date{background:linear-gradient(160deg,rgba(136,56,115,.22),rgba(136,56,115,.06))}
+html[data-theme="sablefigue"] .t-jeune{border-color:rgba(96,70,89,.5)}
+html[data-theme="sablefigue"] .t-repere{border-color:rgba(97,42,83,.15)}
+html[data-theme="sablefigue"] .onglet.actif .ic{filter:drop-shadow(0 0 8px rgba(136,56,115,.45))}
+html[data-theme="sablefigue"] .bandeau{border:1px solid rgba(136,56,115,.4);background:linear-gradient(120deg,rgba(136,56,115,.2),rgba(233,217,200,.45) 70%)}
+html[data-theme="sablefigue"] .boussole-carte.aligne{box-shadow:0 0 30px -8px rgba(96,70,89,.6)}
+html[data-theme="sablefigue"] .decompte2{background:linear-gradient(150deg,rgba(136,56,115,.24),rgba(233,217,200,.55) 70%);border-color:rgba(136,56,115,.45)}
+html[data-theme="sablefigue"] .carre{background:linear-gradient(160deg,rgba(136,56,115,.22),rgba(241,232,222,.6));box-shadow:0 12px 30px -12px rgba(136,56,115,.5)}
+html[data-theme="sablefigue"] .carre b{text-shadow:0 0 24px rgba(136,56,115,.35)}
+html[data-theme="sablefigue"] .mini-carre.m-jeune{border-color:rgba(96,70,89,.45)}
+html[data-theme="sablefigue"] .cadran-svg .etoile-g{fill:rgba(97,42,83,.03)}
+html[data-theme="sablefigue"] .liste-langues button.sel{background:rgba(136,56,115,.12)}
+html[data-theme="sablefigue"] .bd-priere{border:1px solid rgba(136,56,115,.2)}
+html[data-theme="sablefigue"] .inv-grille .tuile{border:1px solid rgba(97,42,83,.07)}
+html[data-theme="sablefigue"] .inv-grille .tuile-ic{background:linear-gradient(160deg,rgba(136,56,115,.2),rgba(136,56,115,.05))}
+html[data-theme="sablefigue"] .inv-liste .tuile{border-bottom:1px solid rgba(97,42,83,.06)}
+html[data-theme="sablefigue"] .inv-liste .tuile-ic{background:rgba(136,56,115,.1)}
+html[data-theme="sablefigue"] .fav{color:rgba(97,42,83,.35)}
+html[data-theme="sablefigue"] .rosace polygon{fill:rgba(136,56,115,.08)}
+html[data-theme="sablefigue"] .jour-court{background:linear-gradient(150deg,rgba(136,56,115,.18),rgba(97,42,83,.03) 60%)}
+html[data-theme="sablefigue"] .jouer{box-shadow:0 8px 22px -8px rgba(136,56,115,.7)}
+html[data-theme="sablefigue"] .tuile-ic{border:1px solid rgba(97,42,83,.08)}
+html[data-theme="sablefigue"] .t-or{--c:#883873}
+html[data-theme="sablefigue"] .t-vert{--c:#604659}
+html[data-theme="sablefigue"] .t-orange{--c:#883873}
+html[data-theme="sablefigue"] .jour{background:rgba(97,42,83,.035)}
+html[data-theme="sablefigue"] .jour.c-blanc{background:#331f2e;box-shadow:0 0 14px -4px rgba(97,42,83,.55)}
+html[data-theme="sablefigue"] .jour.c-blanc span{color:#923c7b}
+html[data-theme="sablefigue"] .jour.c-jeune{background:rgba(96,70,89,.1)}
+html[data-theme="sablefigue"] .jour.c-periode{background:rgba(136,56,115,.14)}
+html[data-theme="sablefigue"] .jour.c-repere{border-color:rgba(97,42,83,.25)}
+html[data-theme="sablefigue"] .legende-cal i{background:rgba(97,42,83,.05)}
+html[data-theme="sablefigue"] .legende-cal i.c-blanc{background:#331f2e}
+html[data-theme="sablefigue"] .legende-cal i.c-periode{background:rgba(136,56,115,.3)}
+html[data-theme="sablefigue"] .evt-jour{border-top:1px solid rgba(97,42,83,.06)}
+html[data-theme="sablefigue"] .bd-grille div{background:rgba(97,42,83,.04)}
+html[data-theme="sablefigue"] .bd-grille span{color:#604659}
+html[data-theme="sablefigue"] .rep-boite{border-top:1px solid rgba(97,42,83,.06)}
+html[data-theme="sablefigue"] .reponse-imam{background:rgba(136,56,115,.07)}
+html[data-theme="sablefigue"] .etat-attente{border-color:rgba(96,70,89,.4)}
+html[data-theme="sablefigue"] .etat-repondue{border-color:rgba(96,70,89,.45)}
+html[data-theme="sablefigue"] .boussole-zone.aligne{box-shadow:0 0 44px -6px rgba(96,70,89,.55)}
+html[data-theme="sablefigue"] .q-styles .vignette{border:2px solid rgba(97,42,83,.12)}
+html[data-theme="sablefigue"] .cadran-svg .zel.z1{fill:#923c7b}
+html[data-theme="sablefigue"] .cadran-svg .zel.z2{fill:#331f2e}
+html[data-theme="sablefigue"] #e-qibla .boussole-zone.aligne .cadran{box-shadow:0 0 44px -6px rgba(96,70,89,.55)}
+html[data-theme="sablefigue"] .q-diag{color:#604659}
+html[data-theme="sablefigue"] .fil-obj{background:rgba(97,42,83,.1)}
+html[data-theme="sablefigue"] .k-verset .fc-in,html[data-theme="sablefigue"] .k-inv .fc-in{border-color:rgba(136,56,115,.4)}
+html[data-theme="sablefigue"] .k-rappel .fc-in{background:radial-gradient(120% 80% at 50% 0%,rgba(136,56,115,.32),rgba(239,228,217,.96) 70%)}
+html[data-theme="sablefigue"] .fc-tag{background:rgba(136,56,115,.14)}
+html[data-theme="sablefigue"] .fc-partage{background:rgba(97,42,83,.06)}
+html[data-theme="sablefigue"] .vf-prop{background:rgba(136,56,115,.07)}
+html[data-theme="sablefigue"] .paire-r{background:rgba(136,56,115,.1)}
+html[data-theme="sablefigue"] .ch-tout{stroke:rgba(136,56,115,.22)}
+html[data-theme="sablefigue"] .ch-etape{border:2px solid rgba(136,56,115,.35)}
+html[data-theme="sablefigue"] .ch-etape.courante{box-shadow:0 0 0 0 rgba(96,70,89,.6)}
+html[data-theme="sablefigue"] .ft-barre{background:rgba(97,42,83,.1)}
+html[data-theme="sablefigue"] .combo.c4,html[data-theme="sablefigue"] .combo.c5{background:linear-gradient(180deg,#883873,#f2a066)}
+html[data-theme="sablefigue"] .niveau-up>div{background:radial-gradient(120% 90% at 50% 0%,rgba(136,56,115,.45),#ede0d2 70%)}
+html[data-theme="sablefigue"] .k-perle .fc-in{background:radial-gradient(130% 90% at 50% 0%,rgba(136,56,115,.5),rgba(185,141,62,.25) 40%,rgba(239,228,217,.96) 75%);box-shadow:0 0 40px rgba(136,56,115,.25),0 18px 40px rgba(0,0,0,.3)}
+html[data-theme="sablefigue"] .nv-rond{background:linear-gradient(160deg,rgba(136,56,115,.2),rgba(185,141,62,.08))}
+html[data-theme="sablefigue"] .pf-parts .on{background:rgba(136,56,115,.12)}
+html[data-theme="sablefigue"] .pf-teintes button{border:2px solid rgba(97,42,83,.25)}
+html[data-theme="sablefigue"] .pf-teintes .on{box-shadow:0 0 0 2px rgba(136,56,115,.35)}
+html[data-theme="sablefigue"] #tirer.pret .tr-etoile{filter:drop-shadow(0 0 5px rgba(136,56,115,.75))}
+html[data-theme="sablefigue"] .pod-haut .avatar.grand{box-shadow:0 0 0 3px var(--or),0 0 26px rgba(136,56,115,.45)}
+html[data-theme="sablefigue"] .pod1 .pod-marche{background:linear-gradient(180deg,#883873,#8d6a2c)}
+html[data-theme="sablefigue"] .pod2 .pod-marche{background:linear-gradient(180deg,#604659,#923c7b)}
+html[data-theme="sablefigue"] .pod3 .pod-marche{background:linear-gradient(180deg,#883873,#5a2b4d);color:#210e1c}
+html[data-theme="sablefigue"]{--or:#732b60;--or2:#682556;--or-fonce:#612251;--doux:#5d4256;--texte:#2e1427;--nuit-haut:#591e49}
+html[data-theme="sablefigue"] #haut{background:linear-gradient(180deg,#591e49 0,#712b5e calc(var(--st) + 38px),rgba(121,50,102,.93) calc(var(--st) + 70px),rgba(172,87,149,.55) calc(var(--st) + 103px),rgba(226,184,152,.2) calc(var(--st) + 123px),rgba(239,226,209,0) calc(var(--st) + 136px))}
+html[data-theme="sablefigue"] .btn:not(.sec):not(.danger):not(.secondaire),html[data-theme="sablefigue"] .filtre.actif,html[data-theme="sablefigue"] .jouer,html[data-theme="sablefigue"] .jour-court .jouer{background:linear-gradient(180deg,#933e7c,#7b2e67)!important}
+html[data-theme="sablefigue"] .pod3 .pod-marche{background:linear-gradient(180deg,#d49a6a,#753965);color:#260c1f}
+html[data-theme="sablefigue"] .avatar{color:#260c1f}
+html[data-theme="sablefigue"] #tirer.pret .tr-etoile{filter:drop-shadow(0 0 4px rgba(135,54,114,.5))}
+html[data-theme="sablefigue"] body:has(#e-bienvenue.actif) #haut{background:linear-gradient(180deg,#591e49 0,#712b5e calc(var(--st) + 340px),rgba(239,226,209,0) 100%)}
+html[data-theme="sablefigue"] #e-bienvenue .logo-titre+p{color:#fff4e6}
+html[data-theme="sablefigue"] #e-bienvenue .etapes{background:#f5ebdf}
+html[data-theme="sablefigue"] .t-orange{--c:#762861}
+html[data-theme="sablefigue"] .q-wudu{background:rgba(136,56,115,.1)}
+html[data-theme="sablefigue"] .fam-inv{background:rgba(136,56,115,.1)}
+html[data-theme="sablefigue"] .fam-jour{background:linear-gradient(160deg,#591e49,#81356d);box-shadow:0 14px 30px -14px rgba(75,25,62,.6)}
+html[data-theme="sablefigue"] .fam-jour #gl-jouer{color:#612251!important}
+html[data-theme="sablefigue"] .fam-jour #gl-jouer .ic{color:#612251!important}
+html[data-theme="sablefigue"]{--j0:#883873;--j1:#331f2e;--j2:#883873;--q-or:#883873}
+html[data-theme="sablefigue"] .tag-expert{color:#fff4e6;background:#732b60}
+html[data-theme="sablefigue"] :is(.case.ok,html[data-theme="sablefigue"] .ligne-lecon.fait .num,html[data-theme="sablefigue"] .tag-expert,html[data-theme="sablefigue"] .t-fete,html[data-theme="sablefigue"] .bd-grille .proch span,html[data-theme="sablefigue"] .bd-grille .proch b,html[data-theme="sablefigue"] .jour.c-fete,html[data-theme="sablefigue"] .jour.c-fete span,html[data-theme="sablefigue"] .ft-niv,html[data-theme="sablefigue"] .k-perle .fc-tag,html[data-theme="sablefigue"] .pf-formats .on){color:var(--ivoire)}
+html[data-theme="sablefigue"] .explic{color:#682556}
+html[data-theme="sablefigue"] .jour.c-blanc span{color:#f0c3ac}
+html[data-theme="sablefigue"] .combo{color:var(--ivoire)}
+html[data-theme="sablefigue"] :is(.combo.c4,html[data-theme="sablefigue"] .combo.c5,html[data-theme="sablefigue"] .combo.c6){color:#251a05}
+html[data-theme="sablefigue"][data-theme="terre2"] .tag-cal.t-fete{background:#6e255a;border-color:#6e255a}
+@media (max-height:700px){html[data-theme="sablefigue"] body:has(#e-bienvenue.actif) #haut{background:linear-gradient(180deg,#591e49 0,#712b5e calc(var(--st) + 225px),rgba(239,226,209,0) 100%)}}
+html[data-theme="sablefigue"] .explic{color:#5a1f4b}
+html[data-theme="sablefigue"][data-theme="terre"] .jour.c-jeune{background:rgba(49,16,40,.22)}
+html[data-theme="sablefigue"][data-theme="terre"] .grille-mois .jour.c-jeune{background:rgba(49,16,40,.4)!important}
+html[data-theme="sablefigue"] :is(.nv-rond span,html[data-theme="sablefigue"] .source .tr){color:#4c3345}
+html[data-theme="sablefigue"][data-theme="terre"] .grille-mois .jour:not(.c-fete):not(.c-blanc){background-color:rgba(49,16,40,.4)}
+html[data-theme="sablefigue"] .grille-mois .jour.c-blanc,html[data-theme="sablefigue"] .grille-mois .jour.c-blanc :is(b,html[data-theme="sablefigue"] span){color:#281623!important}
+html[data-theme="sablefigue"][data-theme="terre2"] .dh-entree{color:#34152c}
+html[data-theme="sablefigue"][data-theme="terre2"] .dh-groupe{--or:#802d6a}
+html[data-theme="sablefigue"][data-theme="terre2"] .carte.dh-carte{--or:#802d6a;--doux:#5d3b54}
+html[data-theme="sablefigue"][data-theme="terre2"] .dh-groupe .dh-ligne{color:#34152c}
+html[data-theme="sablefigue"][data-theme="terre"] .carte.dh-carte{background:rgba(49,16,40,.3)}
+html[data-theme="sablefigue"] .badge.tr-bronze .medaillon{border-color:#90477d;color:#90477d}
+html[data-theme="sablefigue"] .tr-cadenas{border:1px solid rgba(97,42,83,.25)}
+html[data-theme="sablefigue"] .tr-prog{background:rgba(97,42,83,.15)}
+html[data-theme="sablefigue"][data-theme="sable"] body .ecran .ligne-lecon.fait .petit{color:#41293a!important}
+html[data-theme="sablefigue"] #haut{background:linear-gradient(180deg,#3a1d37 0,#4e2447 calc(var(--st) + 40px),rgba(78,36,71,.6) calc(var(--st) + 58px),rgba(239,226,209,0) calc(var(--st) + 76px))}
+html[data-theme="sablefigue"] body:has(#e-bienvenue.actif) #haut{background:linear-gradient(180deg,#3a1d37 0,#4e2447 calc(var(--st) + 340px),rgba(239,226,209,0) 100%)}
+@media (max-height:700px){html[data-theme="sablefigue"] body:has(#e-bienvenue.actif) #haut{background:linear-gradient(180deg,#3a1d37 0,#4e2447 calc(var(--st) + 225px),rgba(239,226,209,0) 100%)}}

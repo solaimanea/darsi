@@ -721,3 +721,7 @@ for(const l in I18N_TH)["titre", "auto", "sable", "figue", "vert", "terracotta",
 /* Questions de rappel dans le quiz d'une leçon (2026-11-30) */
 const I18N_RAP={fr:["Rappel","Leçon déjà vue : {t}"],en:["Review","Lesson already seen: {t}"],ar:["مراجعة","درس سابق: {t}"],id:["Ulangan","Pelajaran yang sudah dipelajari: {t}"],tr:["Tekrar","Daha önce görülen ders: {t}"],de:["Wiederholung","Bereits gelernte Lektion: {t}"],nl:["Herhaling","Eerder geleerde les: {t}"],es:["Repaso","Lección ya vista: {t}"],it:["Ripasso","Lezione già vista: {t}"]};
 for(const l in I18N_RAP)if(I18N[l]){I18N[l].qRappel=I18N_RAP[l][0];I18N[l].qRappelDe=I18N_RAP[l][1]}
+
+/* Thème « Sable et figue » (2026-11-30, premier jet) */
+const I18N_SF={fr:'Sable et figue',en:'Sand and fig',ar:'رمل وتين',id:'Pasir dan ara',tr:'Kum ve incir',de:'Sand und Feige',nl:'Zand en vijg',es:'Arena e higo',it:'Sabbia e fico'};
+for(const l in I18N_SF)if(I18N[l])I18N[l].th_sablefigue=I18N_SF[l];

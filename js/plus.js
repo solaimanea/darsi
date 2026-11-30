@@ -9,7 +9,7 @@
 'use strict';
 const PLUS_CLE='darsi-plus',PLUS_PRIX={fr:'9,99 €',en:'€9.99',ar:'9,99 €',id:'€9,99',tr:'9,99 €',de:'9,99 €',nl:'€ 9,99',es:'9,99 €',it:'9,99 €'};
 const PLUS_EMPREINTES=['4caf77b74b07611adaa1092abe167a8254e053012a74c25694d254dc4e9519dd','0204623eca96247cb9d5c0a088c6dda87a0649d9242dd654891f2e83f42d63f0','11be88f2a9382d62879fc19c025d3bb3dcb481270f9c05975a4f3df0b390bcd1','b7a71babecc440b247c5043d0e5960e314f1f41b55cee40f8bec97717338561c','c621be08aefdf07a68d137abdb3a8e0ddcd7e3227e239a8e65a52d2a53aa54be'];
-const PLUS_COULEURS=['auto','sable','figue'];   // couleurs gratuites
+const PLUS_COULEURS=['auto','sable','figue','sablefigue'];   // couleurs gratuites
 const PLUS_MINIS=['figue'];                        // miniature gratuite
 // Les 41 leçons du lancement restent gratuites pour toujours. Une leçon ajoutée plus tard (absente d'ici) = Darsi Plus.
 const LECONS_GRATUITES=new Set(['r-bienvenue','r-jeuner','r-rompt','r-suhur','r-merites','r-nuits','r-qadr','r-aid','p-piliers','p-shahada','p-priere','p-ablutions','p-zakat','p-hajj','c-coran','c-sourates','c-ikhlas','pr-adam','pr-ibrahim','pr-yunus','pr-musa','pr-isa','pr-muhammad','pr-livres','h-khadija','h-hegire','h-badr','h-fath','h-califes','f-iman','f-tawhid','f-anges','f-dernier','m-parents','m-parole','m-autres','m-colere','a-gagner','a-riba','a-depenser','a-commerce']);

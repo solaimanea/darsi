@@ -2,8 +2,8 @@
    Chargé en tête de page ; seul le fichier du thème utilisé est lu (css/themes/<nom>.css, fabriqué par outils/themes.mjs). */
 'use strict';
 var THEME=(function(){
-  const CLE='darsi-theme',FOND={sable:'#6f2a15',figue:'#160b18',vert:'#03211a',terracotta:'#1c0b06',cafe:'#150e09',grenade:'#1b060b',terre:'#6a2913',terre2:'#6a2913'};
-  const VUE={sable:['#f1e6da','#a8482a'],figue:['#2d1832','#e8be6e'],vert:['#0a5640','#e8be6e'],terracotta:['#5a2413','#e8be6e'],cafe:['#4a3624','#e8be6e'],grenade:['#6b1a2c','#e8be6e'],terre:['#93401f','#f3dfc2'],terre2:['#93401f','#f5e8d6']};
+  const CLE='darsi-theme',FOND={sable:'#6f2a15',sablefigue:'#3a1d37',figue:'#160b18',vert:'#03211a',terracotta:'#1c0b06',cafe:'#150e09',grenade:'#1b060b',terre:'#6a2913',terre2:'#6a2913'};
+  const VUE={sable:['#f1e6da','#a8482a'],sablefigue:['#f1e6da','#7b2f63'],figue:['#2d1832','#e8be6e'],vert:['#0a5640','#e8be6e'],terracotta:['#5a2413','#e8be6e'],cafe:['#4a3624','#e8be6e'],grenade:['#6b1a2c','#e8be6e'],terre:['#93401f','#f3dfc2'],terre2:['#93401f','#f5e8d6']};
   const mq=matchMedia('(prefers-color-scheme: dark)'),ver=(document.currentScript&&document.currentScript.src.split('?')[1])||'';
   const lire=()=>{try{let v=localStorage.getItem(CLE);if(v==='clair')v='sable';if(v==='sombre')v='figue';return FOND[v]?v:'auto'}catch(e){return 'auto'}};
   let lien=null,actuel=null;
