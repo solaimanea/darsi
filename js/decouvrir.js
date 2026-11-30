@@ -61,6 +61,7 @@ function son(type,n=1){
       g.gain.setValueAtTime(0,t0+d0);g.gain.linearRampToValueAtTime(vol,t0+d0+.012);g.gain.exponentialRampToValueAtTime(.0008,t0+d0+d);
       o.connect(g);g.connect(A.destination);o.start(t0+d0);o.stop(t0+d0+d+.05)};
     if(type==='bon'){const b=587*Math.pow(2,Math.min(n-1,8)/12);note(b,0,.16);note(b*1.5,.07,.32)}
+    else if(type==='coche'){note(880,0,.09,.05);note(1320,.05,.16,.045)}   // petit « cochage » doux (dhikr compté à la voix)
     else if(type==='faux')note(185,0,.28,.09,'triangle');
     else [523,659,784,1047,1319].slice(0,type==='perle'?4:5).forEach((f,i)=>note(f,i*.085,.4,.1));
   }catch(e){}

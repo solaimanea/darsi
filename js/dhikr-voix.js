@@ -58,7 +58,7 @@ function dvEntendu(h){
   if(j<0)return;DV.c=j+1;
   if(DV.c>=E.length)dvFinTexte();else dvSurligner();
 }
-function dvFinTexte(){DV.c=0;DV.fin();if(DV){dvPreparer()}}
+function dvFinTexte(){DV.c=0;son('coche');DV.fin();if(DV){dvPreparer()}}
 // Résultats partiels : le dernier mot peut encore changer, on ne le prend qu'à la fin de la phrase
 function dvHyp(cle,txt,fin){if(!DV)return;DV.der=txt;const m=dvMots(txt);let i=DV.vus[cle]||0;
   for(;i<m.length-1&&DV;i++)dvEntendu(m[i]);
@@ -72,20 +72,20 @@ const dvDispo=()=>!!(dvNatif()||dvWeb());
 async function dvNatifDemarrer(){const P=dvNatif();
   if(!(await P.available()).available)throw 0;
   let p=await P.checkPermissions();if(p.speechRecognition!=='granted')p=await P.requestPermissions();if(p.speechRecognition!=='granted')throw 0;
-  DV.ec=[await P.addListener('partialResults',d=>{if(DV&&d.matches&&d.matches[0])dvHyp('n'+DV.ses,d.matches[0],false)}),
-    await P.addListener('listeningState',s=>{if(DV&&s.status==='stopped'){dvHyp('n'+DV.ses,DV.der||'',true);DV.ses++;DV.der='';setTimeout(dvNatifTour,60)}})];
+  DV.ec=[await P.addListener('partialResults',d=>{if(DV&&d.matches&&d.matches[0]){DV.vide=0;dvHyp('n'+DV.ses,d.matches[0],false)}}),
+    await P.addListener('listeningState',s=>{if(DV&&s.status==='stopped'){if(++DV.vide>=3)return dvArreter();dvHyp('n'+DV.ses,DV.der||'',true);DV.ses++;DV.der='';setTimeout(dvNatifTour,60)}})];
   dvNatifTour()}
 function dvNatifTour(){if(DV)dvNatif().start({language:'ar-SA',maxResults:1,partialResults:true,popup:false}).catch(()=>{if(DV)setTimeout(dvNatifTour,600)})}
 function dvWebDemarrer(){const R=new (dvWeb())();R.lang='ar-SA';R.continuous=true;R.interimResults=true;DV.R=R;
-  R.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)dvHyp('w'+DV.ses+'.'+i,e.results[i][0].transcript,e.results[i].isFinal)};
-  R.onend=()=>{if(DV&&DV.R===R){DV.ses++;setTimeout(()=>{if(DV&&DV.R===R)try{R.start()}catch(x){}},60)}};
+  R.onresult=e=>{DV.vide=0;for(let i=e.resultIndex;i<e.results.length;i++)dvHyp('w'+DV.ses+'.'+i,e.results[i][0].transcript,e.results[i].isFinal)};
+  R.onend=()=>{if(DV&&DV.R===R){if(++DV.vide>=3)return dvArreter();DV.ses++;setTimeout(()=>{if(DV&&DV.R===R)try{R.start()}catch(x){}},60)}};
   R.onerror=e=>{if(/not-allowed|service-not-allowed/.test(e.error)){dvArreter();dvEtat('dv_refus')}};
   R.start()}
 
 let DV=null;
 async function dvDemarrer(o,apercu){
   if(DV)return dvArreter();
-  DV={...o,E:[],c:0,vus:{},ses:0};dvPreparer();dvMaj();if(apercu)return;
+  DV={...o,E:[],c:0,vus:{},ses:0,vide:0};dvPreparer();dvMaj();if(apercu)return;
   DV.veille=setInterval(()=>{if(DV&&(!DV.ok()||document.hidden))dvArreter()},700);   // écran quitté
   try{if(dvNatif())await dvNatifDemarrer();else dvWebDemarrer()}catch(e){dvArreter();dvEtat('dv_refus')}
 }
