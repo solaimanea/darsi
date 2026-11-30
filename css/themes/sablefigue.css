@@ -141,6 +141,6 @@ html[data-theme="sablefigue"] .tr-prog{background:rgba(97,42,83,.15)}
 html[data-theme="sablefigue"][data-theme="sable"] body .ecran .ligne-lecon.fait .petit{color:#41293a!important}
 html[data-theme="sablefigue"] #haut{background:linear-gradient(180deg,#3a1d37 0,#3a1d37 var(--st),rgb(78,36,71) calc(var(--st) + 56px),rgba(78,36,71,0.86) calc(var(--st) + 64px),rgba(78,36,71,0.66) calc(var(--st) + 72px),rgba(78,36,71,0.45) calc(var(--st) + 80px),rgba(78,36,71,0.26) calc(var(--st) + 88px),rgba(78,36,71,0.12) calc(var(--st) + 96px),rgba(78,36,71,0.04) calc(var(--st) + 104px),rgba(78,36,71,0) calc(var(--st) + 110px))}
 html[data-theme="sablefigue"] body.ecran-accueil::before{background:#3a1d37}
-html[data-theme="sablefigue"]{background:#3a1d37;color-scheme:dark}html[data-theme="sablefigue"] body{background:var(--nuit);color-scheme:light}
+html[data-theme="sablefigue"]{background:#3a1d37}html[data-theme="sablefigue"] body{background:var(--nuit)}
 html[data-theme="sablefigue"] body:has(#e-bienvenue.actif) #haut{background:linear-gradient(180deg,#3a1d37 0,#4e2447 calc(var(--st) + 340px),rgba(239,226,209,0) 100%)}
 @media (max-height:700px){html[data-theme="sablefigue"] body:has(#e-bienvenue.actif) #haut{background:linear-gradient(180deg,#3a1d37 0,#4e2447 calc(var(--st) + 225px),rgba(239,226,209,0) 100%)}}
