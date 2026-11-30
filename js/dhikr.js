@@ -103,9 +103,9 @@ if(!L.length)return null;
 function dhAnneau(p){const L=2*Math.PI*54;return `<svg class="dh-anneau" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" class="dh-rail"/><circle cx="60" cy="60" r="54" class="dh-arc" stroke-dasharray="${L}" stroke-dashoffset="${L*(1-Math.min(1,p))}"/></svg>`}
 
 /* ---------- Liste ---------- */
-let DH_RETOUR='ouvrirInvocations()',DH_ID=null;
+let DH_RETOUR='ouvrirInvocations()',DH_ID=null,DH_CRET=null;   // DH_CRET : retour du compteur quand il est ouvert depuis une carte Découvrir
 function ouvrirDhikr(retour){
-  if(retour)DH_RETOUR=retour;DH_ID=null;const A=dhAFaire(),n=A.filter(dhFini).length;
+  if(retour)DH_RETOUR=retour;DH_ID=null;DH_CRET=null;const A=dhAFaire(),n=A.filter(dhFini).length;
   $('e-dhikr').innerHTML=boutonRetour(DH_RETOUR)+`<div class="surtitre">${ic('doua','sm')} ${t('tab_invocations')}</div><h2>${t('dh_titre')}</h2>
     <p class="doux">${n===A.length?t('dh_fini'):t('dh_sous')}</p>
     <div class="dh-total"><div class="barre"><i style="width:${n/A.length*100}%"></i></div><b>${t('dh_fait',{n,m:A.length})}</b></div>
@@ -125,7 +125,7 @@ function dhCorps(d){
 }
 function ouvrirCompteur(id){
   const d=dhTrouve(id);DH_ID=id;
-  $('e-dhikr').innerHTML=boutonRetour('ouvrirDhikr()')+`<div class="surtitre">${ic('doua','sm')} ${t('dh_'+DHIKR.find(g=>g.l.includes(d)).m)}</div>${d.titre?`<h2>${esc(dhTitre(d))}</h2>`:''}
+  $('e-dhikr').innerHTML=boutonRetour(DH_CRET||'ouvrirDhikr()')+`<div class="surtitre">${ic('doua','sm')} ${t('dh_'+DHIKR.find(g=>g.l.includes(d)).m)}</div>${d.titre?`<h2>${esc(dhTitre(d))}</h2>`:''}
     <div class="carte dh-carte" id="dh-corps">${dhCorps(d)}</div>
     <div class="dh-actions"><button class="btn sec" onclick="dhMoins('${id}')">${t('dh_moins')}</button><button class="btn sec" onclick="dhZero('${id}')">${t('dh_zero')}</button></div>
     <div id="dh-suite">${dhSuiteHTML(d)}</div>
@@ -150,7 +150,10 @@ function dhBandeau(retour){const A=dhAFaire(),n=A.filter(dhFini).length;
   return `<button class="carte dh-entree" onclick="ouvrirDhikr('${retour}')"><span class="pastille">${ic('doua')}</span><span class="milieu"><b>${t('dh_titre')}</b><span class="petit">${t('dh_fait',{n,m:A.length})}</span></span>${ic('droite','sm')}</button>`}
 const _dhInv=ouvrirInvocations;
 ouvrirInvocations=function(){_dhInv();$('e-invocations').querySelector('.tete-inv').insertAdjacentHTML('afterend',dhBandeau('ouvrirInvocations()'))};
-function dhCarteFil(d){return d?`<p class="fc-titre">${esc(t('dh_'+DHIKR.find(g=>g.l.includes(d)).m))}${d.titre?' · '+esc(dhTitre(d)):''}</p>${dhFormule(d.p[dhEtape(d)][0]).ar.length>90?`<p class="fc-texte gros" dir="auto">${esc(dhTitre(d))}</p><button class="btn" onclick="DH_RETOUR='retourFil()';ouvrirCompteur('${d.id}')">${t('dh_commencer')}</button>`:`<div class="dh-carte">${dhCorps(d)}</div>`}`:`<p class="fc-titre">${t('dh_fini')}</p>`}
+function dhCarteFil(d){return d?`<p class="fc-titre ca-ligne"><span>${esc(t('dh_'+DHIKR.find(g=>g.l.includes(d)).m))}${d.titre?' · '+esc(dhTitre(d)):''}</span>${typeof dvMicroFil==='function'?dvMicroFil(d):''}</p><div class="dh-carte${dhFormule(d.p[dhEtape(d)][0]).ar.length>90?' fil-long':''}" data-fil="${d.id}">${dhCorps(d)}</div>`:`<p class="fc-titre">${t('dh_fini')}</p>`}
+// Compteur ouvert depuis une carte Découvrir : « retour » ramène à la carte du fil (demande du 2026-11-30)
+function dhDepuisFil(id,voix){DH_RETOUR='retourFil()';DH_CRET='retourFil()';ouvrirCompteur(id);if(voix&&typeof dvDhikr==='function')dvDhikr(id)}
+const _dhAller=aller;aller=function(e){if(e!=='dhikr')DH_CRET=null;return _dhAller.apply(this,arguments)};
 // Nouveau jour pendant que le fil est resté ouvert : compteurs à zéro et cartes du jour de retour
 let DH_JOUR=dateCle();
 function dhNouveauJour(){if(DH_JOUR===dateCle())return;DH_JOUR=dateCle();

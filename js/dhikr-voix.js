@@ -94,8 +94,8 @@ function dvArreter(){const D=DV;if(!D)return;DV=null;clearInterval(D.veille);
   const P=dvNatif();if(P){P.stop().catch(()=>{});(D.ec||[]).forEach(l=>l.remove())}
   const z=D.zone();if(z){z.querySelectorAll('.dv-m').forEach(e=>e.classList.remove('lu','ici'));const v=z.querySelector('.dv-verre');if(v)v.remove();z.classList.remove('dv-zone-lue')}
   dvMaj()}
-function dvEtat(cle){const p=$('dv-etat');if(p)p.textContent=t(cle)}
-function dvMaj(){const b=$('dv-bouton');if(!b)return;b.classList.toggle('actif',!!DV);$('dv-lib').textContent=t(DV?'dv_stop':'dv_go');dvEtat(DV?'dv_ecoute':'dv_note')}
+function dvEtat(cle){const p=$('dv-etat');if(p)p.textContent=t(cle);else if(cle==='dv_refus')toast(t(cle))}
+function dvMaj(){document.querySelectorAll('.dv-mini').forEach(m=>{const on=!!DV&&DV.id===m.dataset.dv;m.classList.toggle('joue',on);m.setAttribute('aria-label',t(on?'dv_stop':'dv_go'))});const b=$('dv-bouton');if(!b)return;b.classList.toggle('actif',!!DV);$('dv-lib').textContent=t(DV?'dv_stop':'dv_go');dvEtat(DV?'dv_ecoute':'dv_note')}
 const dvBouton=a=>`<div class="dv-zone"><button class="btn sec dv-bouton" id="dv-bouton" onclick="${a}">${ic('micro','sm')} <span id="dv-lib"></span></button><p class="petit" id="dv-etat"></p></div>`;
 
 /* ---------- Dhikr du jour ---------- */
@@ -103,6 +103,14 @@ function dvDhikr(id,apercu){const d=dhTrouve(id);dvDemarrer({id,zone:()=>$('dh-c
   src:()=>dhFormule(d.p[dhEtape(d)][0]).ar,compte:()=>{const i=dhEtape(d),q=d.p[i][1];return dhN(d,i)+(q?' / '+q:'')},ok:()=>$('e-dhikr').classList.contains('actif')&&DH_ID===id,
   fin(){const d=dhTrouve(id),el=document.querySelector('#dh-corps .dh-cercle');if(!el||dhFini(d))return dvArreter();
     dhCompter(id,el);if(dhFini(d))dvArreter()}},apercu)}
+/* ---------- Carte « dhikr du jour » du fil Découvrir : petit micro sur la carte (2026-11-30) ---------- */
+const dvMicroFil=d=>!dvDispo()||dhFini(d)?'':`<button class="ca-btn dv-mini" data-dv="${d.id}" onclick="event.stopPropagation();dvFil('${d.id}')" aria-label="${t('dv_go')}" title="${esc(t('dv_go'))}">${ic('micro','sm')}</button>`;
+function dvFil(id){const d=dhTrouve(id);
+  const zone=()=>document.querySelector(`#fil .dh-carte[data-fil="${id}"]`);
+  dvDemarrer({id,zone,src:()=>dhFormule(d.p[dhEtape(d)][0]).ar,compte:()=>'',
+    ok:()=>{const z=zone();if(!z||!$('e-decouvrir').classList.contains('actif'))return false;const r=z.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight},
+    fin(){const z=zone(),el=z&&z.querySelector('.dh-cercle');if(!el||dhFini(d))return dvArreter();
+      dhCompter(id,el);if(dhFini(d)){dvArreter();const m=document.querySelector(`.dv-mini[data-dv="${id}"]`);if(m)m.remove()}}})}
 const _dvCompteur=ouvrirCompteur;
 ouvrirCompteur=function(id){
   if(DV&&DV.id!==id)dvArreter();

@@ -14,7 +14,7 @@ const LANGUES=[
 ];
 
 // Thèmes : clé → icône
-const CATS={foi:'foi',piliers:'mosquee',coran:'livre',prophetes:'etoile8',histoire:'parchemin',comportement:'coeur',ramadan:'lune'};   // 2026-11-24 : foi et comportement ajoutés ; le Ramadan n'est plus en tête
+const CATS={foi:'foi',piliers:'mosquee',coran:'livre',prophetes:'etoile8',histoire:'parchemin',comportement:'coeur',argent:'piece',ramadan:'lune'};   // 2026-11-24 : foi et comportement ajoutés ; le Ramadan n'est plus en tête
 
 // Leçons : identifiant + thème, dans l'ordre du parcours de chaque thème
 const LECONS=[
@@ -26,13 +26,14 @@ const LECONS=[
   ['pr-isa','prophetes'],['pr-muhammad','prophetes'],['pr-livres','prophetes'],
   ['h-khadija','histoire'],['h-hegire','histoire'],['h-badr','histoire'],['h-fath','histoire'],['h-califes','histoire'],
   ['f-iman','foi'],['f-tawhid','foi'],['f-anges','foi'],['f-dernier','foi'],
-  ['m-parents','comportement'],['m-parole','comportement'],['m-autres','comportement'],['m-colere','comportement']
+  ['m-parents','comportement'],['m-parole','comportement'],['m-autres','comportement'],['m-colere','comportement'],
+  ['a-gagner','argent'],['a-riba','argent'],['a-depenser','argent'],['a-commerce','argent']
 ].map(([id,cat])=>({id,cat}));
 
 // Ordre de la « leçon du jour » toute l'année (thèmes alternés, ordre interne respecté)
-const ORDRE=['f-iman','p-piliers','m-parents','c-coran','pr-adam','f-tawhid','h-khadija','p-shahada','m-parole','r-bienvenue',
-  'pr-ibrahim','f-anges','h-hegire','p-priere','m-autres','c-sourates','r-jeuner','pr-yunus','f-dernier','h-badr','p-ablutions','m-colere',
-  'r-rompt','pr-musa','c-ikhlas','h-fath','r-suhur','p-zakat','r-merites','pr-isa','h-califes','p-hajj','r-nuits','pr-muhammad','r-qadr','pr-livres','r-aid'];   // 2026-11-24 : la foi d'abord, le Ramadan n'ouvre plus le parcours
+const ORDRE=['f-iman','p-piliers','m-parents','c-coran','pr-adam','f-tawhid','h-khadija','p-shahada','m-parole','a-gagner','r-bienvenue',
+  'pr-ibrahim','f-anges','h-hegire','p-priere','m-autres','c-sourates','r-jeuner','pr-yunus','f-dernier','h-badr','p-ablutions','m-colere','a-riba',
+  'r-rompt','pr-musa','c-ikhlas','h-fath','r-suhur','p-zakat','r-merites','a-depenser','pr-isa','h-califes','p-hajj','r-nuits','pr-muhammad','a-commerce','r-qadr','pr-livres','r-aid'];   // 2026-11-24 : la foi d'abord, le Ramadan n'ouvre plus le parcours
 
 // Programme des 29 premiers jours du Ramadan (jour 30 = Grand Quiz)
 const PROG_RAMADAN=['r-bienvenue','r-jeuner','r-rompt','r-suhur','r-merites','p-piliers','p-shahada','p-priere','p-ablutions',
@@ -73,7 +74,11 @@ const HADITHS_REFS={
   parler_bien:[['muslim',47],['bukhari',6018]], verite:[['bukhari',6094],['muslim',2607]], ghiba:[['muslim',2589]],
   voisin:[['muslim',2624],['bukhari',6014]], frere_aime:[['bukhari',13],['muslim',45]], sourire:[['tirmidhi',1956]],
   misericorde:[['abudawud',4941],['tirmidhi',1924]], caractere:[['tirmidhi',1162],['abudawud',4682]],
-  colere:[['bukhari',6116]], fort:[['bukhari',6114],['muslim',2609]], intention:[['bukhari',1],['muslim',1907]]
+  colere:[['bukhari',6116]], fort:[['bukhari',6114],['muslim',2609]], intention:[['bukhari',1],['muslim',1907]],
+  // Argent & halal (2026-11-30)
+  travail_mains:[['bukhari',2072]], corde:[['bukhari',1471]], tayyib:[['muslim',1015]], biens_question:[['tirmidhi',2417]],
+  riba_maudits:[['muslim',1598]], sept_peches:[['bukhari',2766],['muslim',89]], aumone_diminue:[['muslim',2588]], deux_anges:[['bukhari',1442],['muslim',1010]],
+  bouchee:[['bukhari',56]], tromper:[['muslim',102]], vente_verite:[['bukhari',2079],['muslim',1532]], facile_vente:[['bukhari',2076]], dette_martyr:[['muslim',1886]]
 };
 const RECUEILS={bukhari:'Sahih al-Bukhari',muslim:'Sahih Muslim',abudawud:'Sunan Abî Dâwûd',tirmidhi:'Sunan at-Tirmidhî',ibnmajah:'Sunan Ibn Mâjah'};
 
