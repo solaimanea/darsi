@@ -1237,7 +1237,7 @@ html[data-theme="terre"] .carte.dh-carte{background:rgba(60,15,5,.3);color:#fffd
 @keyframes dv-pulse{50%{box-shadow:0 0 0 6px rgba(233,196,106,.25)}}
 @media (prefers-reduced-motion:reduce){.ca-btn.dv-mini.joue{animation:none}}
 /* Carte dhikr du fil avec un long texte (Âyat al-Kursî…) : le texte défile dans la carte, le cercle reste visible */
-.fcarte .dh-carte .dh-textes{max-height:calc(100dvh - var(--st) - var(--sb) - 395px);overflow-y:auto;overscroll-behavior:contain;
+.fcarte .dh-carte .dh-textes{max-height:calc(100dvh - var(--st) - var(--sb) - 395px);overflow-y:auto;
   -webkit-mask-image:linear-gradient(#000 calc(100% - 18px),transparent);mask-image:linear-gradient(#000 calc(100% - 18px),transparent);padding-bottom:12px}
 body.avec-pastille .fcarte .dh-carte .dh-textes{max-height:calc(100dvh - var(--st) - var(--sb) - 435px)}
 .fcarte .dh-cercle{width:100px;height:100px;margin:8px auto 4px}.fcarte .dh-cercle b{font-size:30px}.fcarte .dh-cercle small{font-size:12px}
@@ -1267,3 +1267,6 @@ button.lunette:active{transform:scale(.92)}
 .lu-grande{display:flex;justify-content:center;margin:10px 0 4px;filter:drop-shadow(0 0 24px color-mix(in srgb,var(--j1) 45%,transparent))}
 .lu-ligne{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--bord)}.lu-ligne:last-child{border-bottom:0}
 .lu-ligne b{text-align:end}
+
+.ca-recit{margin:2px 0 0;font-size:12px;color:var(--doux);opacity:.9}
+.fcarte .ca-recit{text-align:center;margin-top:-4px}

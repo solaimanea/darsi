@@ -74,7 +74,7 @@ function sensRappel(r){return (RAPPELS_SENS[S.langue]||{})[r.id]||(S.langue==='a
 function rappelHTML(r,compact=false){
   if(r.v){const v=QURAN[r.v.slice(2)];if(!v)return '';
     return `<p class="ar rap-ar" lang="ar" dir="rtl">${esc(v.ar)}</p>${phHTML(phVerset(r.v))}${S.langue!=='ar'?`<p class="rap-sens">${esc(v.tr[S.langue]||v.tr.en)}</p>`:''}
-      <p class="rap-ref ca-ligne">${esc(refCourte(r.v))}${caBouton([r.v.slice(2)])}</p>${compact?'':`<p class="credit">${esc(t('tradCoran',{t:TRADUCTEURS_CORAN[S.langue]||TRADUCTEURS_CORAN.en}))}</p>`}`}
+      <p class="rap-ref ca-ligne">${esc(refCourte(r.v))}${caBouton([r.v.slice(2)])}</p><p class="ca-recit">${esc(t('ca_titre'))}</p>${compact?'':`<p class="credit">${esc(t('tradCoran',{t:TRADUCTEURS_CORAN[S.langue]||TRADUCTEURS_CORAN.en}))}</p>`}`}
   const s=sensRappel(r);
   return `<p class="ar rap-ar" lang="ar" dir="rtl">${esc(r.ar)}</p>${phHTML(r.ph)}${s?`<p class="rap-sens">« ${esc(s)} »</p>`:''}
     <p class="rap-ref">${esc(refCourte(r.src))}</p>${compact||!s?'':`<p class="credit">${esc(t('sensEquipe'))}</p>`}`;
@@ -134,7 +134,7 @@ function carteHTML(C,k){
     corps=`<p class="fc-q">${esc(C.q.q)}</p><div class="vf-prop"><span>${t('propose')}</span><b></b></div>
       <div class="vf-boutons" dir="ltr"><button class="choix vf-b" data-v="f" onclick="repondreVF(${k},false,this)">${ic('croix')} ${t('faux')}</button><button class="choix vf-b" data-v="v" onclick="repondreVF(${k},true,this)">${ic('check')} ${t('vrai')}</button></div><div class="fc-explic" id="fx-${k}"></div>`;
   }else if(C.type==='verset'){const v=QURAN[C.v.slice(2)];
-    corps=`<p class="ar fc-ar" lang="ar" dir="rtl">${esc(v.ar)}</p>${phHTML(phVerset(C.v))}${S.langue!=='ar'?`<p class="fc-texte">${esc(v.tr[S.langue]||v.tr.en)}</p>`:''}<p class="rap-ref ca-ligne">${esc(refCourte(C.v))}${caBouton([C.v.slice(2)])}</p>`;
+    corps=`<p class="ar fc-ar" lang="ar" dir="rtl">${esc(v.ar)}</p>${phHTML(phVerset(C.v))}${S.langue!=='ar'?`<p class="fc-texte">${esc(v.tr[S.langue]||v.tr.en)}</p>`:''}<p class="rap-ref ca-ligne">${esc(refCourte(C.v))}${caBouton([C.v.slice(2)])}</p><p class="ca-recit">${esc(t('ca_titre'))}</p>`;
     txt=v.ar+(S.langue!=='ar'?'\n('+phVerset(C.v)+')':'')+'\n\n'+(S.langue!=='ar'?(v.tr[S.langue]||v.tr.en)+'\n':'')+refCourte(C.v);
   }else if(C.type==='inv'){const d=C.d,ar=d.v?QURAN[d.v.slice(2)].ar:d.ar,ph=d.v?phVerset(d.v):d.ph;
     corps=`<p class="fc-titre ca-ligne"><span>${esc(d.titre)}</span><span class="fc-boutons">${d.v?caBouton([d.v.slice(2)]):''}${typeof dvMicroInv==='function'?dvMicroInv(d.id):''}</span></p><div class="inv-fil" data-inv="${d.id}"><p class="ar fc-ar" lang="ar" dir="rtl">${esc(ar).replace(/\n/g,'<br>')}</p></div>${phHTML(ph)}${S.langue!=='ar'?`<p class="fc-texte">${esc(sensDe(d))}</p>`:''}`;
@@ -248,3 +248,15 @@ function blocFinQuiz(nbErr){
   h+=`<button class="btn secondaire" onclick="retourFil()">${ic('decouvrir','sm')} ${t('continuerFil')}</button>`;
   return h;
 }
+
+/* 2026-11-30 : carte longue qui défile à l'intérieur. Arrivé en bas (ou en haut) du texte, un nouveau glissé
+   passe à la carte suivante (ou précédente) : sans ça, le doigt restait coincé dans la carte. */
+(function(){let y0=null,sc=null,bas=false,haut=false,f0=0;
+  document.addEventListener('touchstart',e=>{const fil=document.getElementById('fil');if(!fil||!fil.contains(e.target)){y0=null;return}
+    sc=null;for(let n=e.target;n&&n!==fil;n=n.parentElement){if(n.scrollHeight>n.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(n).overflowY)){sc=n;break}}
+    if(!sc){y0=null;return}y0=e.touches[0].clientY;f0=fil.scrollTop;bas=sc.scrollTop+sc.clientHeight>=sc.scrollHeight-3;haut=sc.scrollTop<=2},{passive:true});
+  document.addEventListener('touchend',e=>{if(y0==null)return;const fil=document.getElementById('fil'),dy=e.changedTouches[0].clientY-y0;y0=null;
+    if(!fil||Math.abs(fil.scrollTop-f0)>8)return;   // le fil a déjà bougé tout seul
+    const h=fil.clientHeight,i=Math.round(fil.scrollTop/h);
+    if(dy<-45&&bas)fil.scrollTo({top:(i+1)*h,behavior:'smooth'});else if(dy>45&&haut)fil.scrollTo({top:Math.max(0,i-1)*h,behavior:'smooth'})},{passive:true});
+})();
