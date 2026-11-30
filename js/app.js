@@ -73,7 +73,7 @@ function rendreSource(cle){
     const tr=v.tr[S.langue]||v.tr.en, tl=S.langue==='tr'?v.tl.tr:v.tl.en;
     const corps=`<p class="ar" lang="ar" dir="rtl">${esc(v.ar)}</p>`+
       (S.langue!=='ar'?`<p class="ph" dir="ltr">${esc(tl)}</p>`:'')+`<p class="tr">${esc(tr)}</p>`;
-    return `<div class="source"><div class="src-tete">${ic('livre','sm')} ${t('coran')} · ${esc(t('refVerset',{nom,s:v.s,v:v.v}))}</div>
+    return `<div class="source"><div class="src-tete">${ic('livre','sm')} ${t('coran')} · ${esc(t('refVerset',{nom,s:v.s,v:v.v}))}${caBouton([a+':'+b])}</div>
       ${pliable(corps,(v.ar.length+tr.length)>420)}<div class="credit">${esc(t('tradCoran',{t:TRADUCTEURS_CORAN[S.langue]||TRADUCTEURS_CORAN.en}))}</div></div>`;
   }
   if(type==='h'){
@@ -1163,7 +1163,7 @@ function ouvrirInvocation(id){
       ${S.langue!=='ar'?`<p class="ph" dir="ltr">(${esc(ph)})</p>`:''}
       <p class="tr">${esc(sensDe(d))}</p>${d.note?`<p class="petit">${esc(d.note)}</p>`:''}<div class="credit">${esc(credit)}</div>
       <div class="ornement"><span></span><svg viewBox="0 0 24 24" class="orn">${ETOILE4}</svg><span></span></div>
-      <p class="ref-inv">${srcs.map(s=>esc(refCourte(s))).join('<br>')}</p>
+      <p class="ref-inv${d.v?' ca-ligne':''}">${srcs.map(s=>esc(refCourte(s))).join('<br>')}${d.v?caBouton([d.v.slice(2)]):''}</p>
       <div class="ornement"><span></span><svg viewBox="0 0 24 24" class="orn">${ETOILE4}</svg><span></span></div>
       <details><summary>${t('voirSource')}</summary>${rendreSources(srcs)}</details></div>
     <button class="compteur-inv ${c>=n?'fini':''}" id="cpt" onclick="compter('${id}')" aria-label="${t('toucherCompter')}">${rosace()}<span id="cpt-n">${c} / ${n}</span></button>

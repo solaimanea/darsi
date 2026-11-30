@@ -119,7 +119,7 @@ function ouvrirDhikr(retour){
 /* ---------- Compteur ---------- */
 function dhCorps(d){
   const i=dhEtape(d),[k,q]=d.p[i],f=dhFormule(k),c=dhN(d,i),fini=dhFini(d);
-  return `<p class="ar inv-ar ${f.ar.length>90?'long':''}" lang="ar" dir="rtl">${f.ar.split('\n').map(l=>l===BASMALA?`<span class="basmala" role="img" aria-label="${esc(l)}">\uFDFD</span>`:esc(l)).join('<br>').replace(/<\/span><br>/g,'</span>')}</p>${S.langue!=='ar'?`<p class="ph" dir="ltr">${esc(f.ph)}</p><p class="tr">${esc(f.sens)}</p>`:''}
+  return `${f.coran?`<div class="ca-haut">${caBouton(DHIKR_F[k].v,DHIKR_F[k].b)}</div>`:''}<p class="ar inv-ar ${f.ar.length>90?'long':''}" lang="ar" dir="rtl">${f.ar.split('\n').map(l=>l===BASMALA?`<span class="basmala" role="img" aria-label="${esc(l)}">\uFDFD</span>`:esc(l)).join('<br>').replace(/<\/span><br>/g,'</span>')}</p>${S.langue!=='ar'?`<p class="ph" dir="ltr">${esc(f.ph)}</p><p class="tr">${esc(f.sens)}</p>`:''}
     <button class="dh-cercle ${fini?'fini':''}" data-compte="${d.id}" onclick="dhCompter('${d.id}',this)" aria-label="${t('toucherCompter')}">${dhAnneau(q?c/q:0)}<span>${fini?ic('check','lg'):`<b>${c}</b>${q?`<small>/ ${q}</small>`:''}`}</span></button>
     ${d.p.length>1?`<div class="dh-phases" dir="ltr">${d.p.map(([,n],x)=>`<i class="${dhN(d,x)>=n?'ok':x===i?'ici':''}">${n}</i>`).join('')}</div>`:''}`;
 }
