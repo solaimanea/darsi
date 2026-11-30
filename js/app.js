@@ -197,12 +197,12 @@ function dessinerAccueil(){
   // Grille d'icônes : tout est à un toucher
   const R2=ramadanCourant(),nbB=badges().filter(b=>b[2]).length,revOk=S.revision===dateCle(),semN=leconsSemaine().length;
   const T=[
-    ['chemin','or',t('cheminTitre'),"ouvrirChemin()",Object.keys(S.lecons).length+'/'+LECONS.length],
+    ['chemin','or',t('cheminTitre'),"ouvrirChemin()",ORDRE.filter(connu).length+'/'+ORDRE.length],
     ['cible','vert',t('t_revision'),"lancerRevision()",revOk?'ok':''],
     ['calendrier','azur',t('t_semaine'),semN>=2?"ouvrirHebdo()":"",semN>=2?(S.hebdo===cleSemaine()?'ok':''):'verrou'],
     ['lanterne','rose',t('t_ramadan'),"ouvrirRamadan()",R2&&R2.etat==='pendant'?t('jourN',{n:Math.min(R2.jour,30)}):R2&&R2.reste>0?t('jMoins',{n:R2.reste}):''],
     ['graphe','violet',t('t_bilan'),"RETOUR='accueil';afficherBilan('moi')",''],
-    ['medaille','orange',t('distinctions'),"ouvrirDistinctions()",nbB+'/6']];
+    ['medaille','orange',t('distinctions'),"ouvrirDistinctions()",nbB+'/'+badges().length]];
   h+=`<div class="grille-ic">${T.map(([i2,c,lib,act,pastille])=>`<button class="tuile-ic t-${c} ${pastille==='verrou'?'verrou':''}" ${act?`onclick="${act}"`:'disabled'}>
       <span class="rond-ic">${ic(pastille==='verrou'?'cadenas':i2,'lg')}</span><span class="lib">${lib}</span>
       ${pastille&&pastille!=='verrou'?`<span class="pastille-num ${pastille==='ok'?'ok':''}">${pastille==='ok'?ic('check','sm'):esc(pastille)}</span>`:''}</button>`).join('')}</div>

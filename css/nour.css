@@ -1213,3 +1213,16 @@ html[data-theme="terre"] .carte.dh-carte{background:rgba(60,15,5,.3);color:#fffd
 .ca-ligne{display:flex;align-items:center;justify-content:center;gap:0}.fc-titre.ca-ligne{justify-content:space-between}
 .src-tete .ca-btn{margin-inline-start:auto}
 .ca-haut{display:flex;justify-content:flex-end;margin:-4px -4px 2px}
+/* 2026-11-30 : collection de distinctions (js/distinctions.js) */
+.badge{display:flex;flex-direction:column;align-items:center;gap:3px;line-height:1.25}
+.tr-m{position:relative;width:54px;margin:0 auto 4px}.tr-m .medaillon{margin:0}
+.badge.tr-bronze .medaillon{border-color:#b0703f;color:#b0703f}
+.badge.tr-argent .medaillon{border-color:#8f9aa3;color:#7d8a94;background:radial-gradient(circle at 35% 30%,rgba(200,210,220,.45),rgba(140,150,160,.1))}
+.badge.tr-or .medaillon{border-color:#c9952e;color:#b8841f;background:radial-gradient(circle at 35% 30%,rgba(240,200,90,.5),rgba(200,150,40,.12))}
+.badge.tr-diamant .medaillon{border-color:#4f9bb8;color:#3d8aa8;background:radial-gradient(circle at 35% 30%,rgba(150,220,240,.5),rgba(70,150,190,.12))}
+.badge.tr-rubis .medaillon{border-color:#b8324f;color:#b8324f;background:radial-gradient(circle at 35% 30%,rgba(240,120,150,.45),rgba(180,40,80,.12))}
+.badge.non .medaillon{filter:grayscale(1);opacity:.45}
+.tr-cadenas{position:absolute;right:-6px;bottom:-4px;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--carte,#fff);color:var(--doux);border:1px solid rgba(120,60,35,.25)}
+.tr-nom{font-weight:600}
+.tr-prog{display:block;width:70%;height:4px;border-radius:4px;background:rgba(120,60,35,.15);overflow:hidden;margin-top:2px}.tr-prog i{display:block;height:100%;background:var(--or)}
+.badge small{font-size:11px;color:var(--doux)}
