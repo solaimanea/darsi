@@ -212,11 +212,13 @@ function repondreVF(k,dit,b){const C=FIL.cartes[k];if(C.compte)return;const vrai
 
 /* ---------- Mon chemin : une étape par leçon, au bout le jardin ---------- */
 function ouvrirChemin(){
-  const N=ORDRE.length,proch=prochaineLecon(),pas=74,H=N*pas+40,W=340;
-  const P=ORDRE.map((id,i)=>({id,x:W/2+105*Math.sin(i*.85),y:40+i*pas}));
+  // 2026-11-30 : leçons connues d'abord (ordre du chemin), puis les autres : plus de trou entre deux étapes faites
+  const ORD=[...ORDRE.filter(connu),...ORDRE.filter(id=>!connu(id))];
+  const N=ORD.length,proch=prochaineLecon(),pas=74,H=N*pas+40,W=340;
+  const P=ORD.map((id,i)=>({id,x:W/2+105*Math.sin(i*.85),y:40+i*pas}));
   const seg=(a,b)=>`C${a.x},${(a.y+b.y)/2} ${b.x},${(a.y+b.y)/2} ${b.x},${b.y}`;
   let tout=`M${P[0].x},${P[0].y}`,fait_=`M${P[0].x},${P[0].y}`;const nf=ORDRE.filter(connu).length;
-  for(let i=1;i<N;i++){tout+=seg(P[i-1],P[i]);if(connu(ORDRE[i])&&connu(ORDRE[i-1]))fait_+=seg(P[i-1],P[i])}
+  for(let i=1;i<N;i++){tout+=seg(P[i-1],P[i]);if(connu(ORD[i])&&connu(ORD[i-1]))fait_+=seg(P[i-1],P[i])}
   const noeuds=P.map((p,i)=>{const f=connu(p.id),c=p.id===proch,o=f||c||DEMO,m=LECONS.find(l=>l.id===p.id);
     return `<button class="ch-etape ${f?'faite':''} ${c?'courante':''}" style="left:${p.x/W*100}%;top:${p.y}px" ${o?`onclick="ouvrirLecon('${p.id}',null,'ouvrirChemin()')"`:'disabled'} aria-label="${esc(lecon(p.id).titre)}">
       ${f?ic(CATS[m.cat],'sm'):c?ic('droite','sm'):i+1}${c?`<span class="ch-bulle">${esc(lecon(p.id).titre)}</span>`:''}</button>`}).join('');
