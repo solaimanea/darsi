@@ -1270,3 +1270,49 @@ button.lunette:active{transform:scale(.92)}
 
 .ca-recit{margin:2px 0 0;font-size:12px;color:var(--doux);opacity:.9}
 .fcarte .ca-recit{text-align:center;margin-top:-4px}
+
+/* ===== Darsi Plus (2026-11-30) : fenêtre toujours Figue et or, quel que soit le thème ===== */
+#plus-offre{position:fixed;inset:0;z-index:95;background:rgba(20,8,22,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;animation:po-voile .25s both}
+#plus-offre.sort{animation:po-voile .25s reverse both}
+.po-in{width:100%;max-width:440px;max-height:calc(100% - var(--st) - 12px);overflow-y:auto;background:linear-gradient(170deg,#3a1d37,#24112a 60%);color:#f3eee2;border:1px solid rgba(232,190,110,.4);border-bottom:0;border-radius:28px 28px 0 0;padding:26px 22px calc(var(--sb) + 18px);text-align:center;animation:po-monte .45s cubic-bezier(.2,.9,.25,1.1) both;box-shadow:0 -20px 60px rgba(0,0,0,.4)}
+@media (min-width:600px){#plus-offre{align-items:center}.po-in{border-radius:28px;border-bottom:1px solid rgba(232,190,110,.4)}}
+.po-logo{width:190px;height:auto;margin:0 auto 6px;display:block;filter:drop-shadow(0 6px 18px rgba(232,190,110,.25))}
+.po-raison{display:inline-flex;align-items:center;gap:7px;background:rgba(232,190,110,.14);color:#f7dca0;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;margin:6px 0 4px;line-height:1.35;text-align:start}
+.po-raison svg{flex:none}
+.po-sous{color:#e9dfcf;font-size:15px;line-height:1.5;margin:10px 0 14px}
+.po-liste{list-style:none;margin:0 0 18px;padding:0;text-align:start;display:grid;gap:4px}
+.po-liste li{display:flex;align-items:center;gap:12px;font-size:15px;padding:7px 4px;color:#f3eee2;animation:tu-entre .4s both;animation-delay:calc(var(--k)*.06s + .15s)}
+.po-liste li span{width:32px;height:32px;flex:none;border-radius:10px;display:grid;place-items:center;background:rgba(232,190,110,.16);color:#e8be6e}
+.po-btn{width:100%;border:0;border-radius:16px;padding:16px;font:700 16px var(--corps);color:#2a1606;background:linear-gradient(135deg,#f7dca0,#e8be6e 55%,#c99a45);box-shadow:0 8px 24px rgba(232,190,110,.3);cursor:pointer}
+.po-info{font-size:13.5px;color:#e9dfcf;line-height:1.45;margin:12px 0 0}
+.po-code{margin-top:14px;text-align:start}
+.po-code label{display:block;font-size:13px;color:#e9dfcf;margin-bottom:6px}
+.po-rangee{display:flex;gap:8px}
+.po-rangee input{flex:1;min-width:0;margin:0;background:rgba(243,238,226,.08);color:#f3eee2;border:1px solid rgba(232,190,110,.45);border-radius:12px;padding:12px;font:600 15px var(--corps);letter-spacing:.06em;text-transform:uppercase}
+.po-rangee input::placeholder{color:rgba(243,238,226,.6)}
+.po-rangee button{border:0;border-radius:12px;padding:0 16px;font:700 14px var(--corps);color:#2a1606;background:#e8be6e;cursor:pointer}
+.po-faux{color:#ffb4a8;font-size:13.5px;margin:8px 0 0}
+.po-lien{display:block;width:100%;background:none;border:0;color:#f7dca0;font:600 14.5px var(--corps);padding:12px 0 2px;cursor:pointer}
+.po-lien#po-fermer{color:#e9dfcf;font-weight:500}
+@keyframes po-voile{from{opacity:0}}
+@keyframes po-monte{from{transform:translateY(60px);opacity:0}}
+@media (prefers-reduced-motion:reduce){#plus-offre,.po-in,.po-liste li{animation:none}}
+/* Marques dans l'appli */
+.pl-badge{display:inline-block;margin-inline-start:8px;padding:2px 8px;border-radius:999px;font:700 11px var(--corps);letter-spacing:.04em;color:#2a1606;background:linear-gradient(135deg,#f7dca0,#e8be6e);vertical-align:middle;flex:none}
+.ligne-lecon.pl-verrou{opacity:.92}
+.ligne-lecon.pl-verrou .num{color:var(--or)}
+.ch-etape.pl-verrou{opacity:.8}
+.case.pl-verrou{position:relative}
+.case.pl-verrou::after{content:"";position:absolute;top:4px;inset-inline-end:4px;width:7px;height:7px;border-radius:50%;background:#e8be6e;box-shadow:0 0 0 1.5px rgba(42,22,6,.5)}
+#choix-theme .th-rond{position:relative}
+.pl-cad{position:absolute;inset-inline-end:-4px;bottom:-4px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:#24112a;color:#e8be6e;border:1px solid rgba(232,190,110,.6)}
+.pl-cad svg{width:11px;height:11px}
+.pl-param{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;background:linear-gradient(170deg,#3a1d37,#24112a)!important;border-color:rgba(232,190,110,.4)!important;color:#f3eee2}
+.pl-param .petit{color:#e9dfcf!important}
+.pl-param b{color:#f7dca0}
+.pl-param-logo{width:150px;height:auto}
+.pl-param .btn{background:linear-gradient(135deg,#f7dca0,#e8be6e 55%,#c99a45)!important;color:#2a1606!important;margin:0;width:100%}
+.jour-court.plus-carte .pastille{color:#e8be6e;background:#24112a}
+#plus-offre [hidden]{display:none!important}
+.ligne-lecon.pl-verrou>svg{display:none}
+.btn .pl-badge{background:#24112a;color:#f7dca0}
