@@ -725,3 +725,6 @@ for(const l in I18N_RAP)if(I18N[l]){I18N[l].qRappel=I18N_RAP[l][0];I18N[l].qRapp
 /* Thème « Sable et figue » (2026-11-30, premier jet) */
 const I18N_SF={fr:'Sable et figue',en:'Sand and fig',ar:'رمل وتين',id:'Pasir dan ara',tr:'Kum ve incir',de:'Sand und Feige',nl:'Zand en vijg',es:'Arena e higo',it:'Sabbia e fico'};
 for(const l in I18N_SF)if(I18N[l])I18N[l].th_sablefigue=I18N_SF[l];
+/* Thème « Monochrome » (2026-11-30) */
+const I18N_MONO={fr:'Monochrome',en:'Monochrome',ar:'أبيض وأسود',id:'Monokrom',tr:'Siyah beyaz',de:'Schwarz-Weiß',nl:'Zwart-wit',es:'Monocromo',it:'Monocromatico'};
+for(const l in I18N_MONO)if(I18N[l])I18N[l].th_mono=I18N_MONO[l];
