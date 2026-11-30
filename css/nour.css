@@ -1331,3 +1331,12 @@ html[data-theme="sable"] body .ecran .ligne-lecon.fait .petit{color:#4d3a28!impo
 
 /* Entrée : toujours Figue, quel que soit le thème (les fichiers css/themes/ mettaient du noir) */
 html #intro{background:radial-gradient(120% 80% at 50% 45%,#3a1d37,#24112a 55%,#160a18)!important}
+/* Darsi Plus : félicitations après l'achat (confettis + du'a), toujours Figue et or */
+#plus-merci{position:fixed;inset:0;z-index:96;background:rgba(20,8,22,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;animation:po-voile .3s both}
+#plus-merci.sort{animation:po-voile .3s reverse both}
+#plus-merci canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.pm-in{position:relative;z-index:1;width:100%;max-width:400px;background:linear-gradient(170deg,#3a1d37,#24112a 60%);color:#f3eee2;border:1px solid rgba(232,190,110,.45);border-radius:28px;padding:26px 22px 22px;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.5),0 0 60px rgba(232,190,110,.15);animation:pm-pop .55s cubic-bezier(.2,1.2,.3,1) both}
+.pm-in h2{font-family:var(--titre);color:#f7dca0;font-size:28px;margin:4px 0 10px}
+.pm-in p{color:#e9dfcf;font-size:15.5px;line-height:1.6;margin:0 0 20px}
+@keyframes pm-pop{from{opacity:0;transform:scale(.8) translateY(20px)}}
+@media (prefers-reduced-motion:reduce){#plus-merci,.pm-in{animation:none}}

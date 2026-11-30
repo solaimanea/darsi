@@ -26,6 +26,17 @@ de:['Darsi Plus','Darsi ist kostenlos. Darsi Plus ist ein kleines Extra für all
 nl:['Darsi Plus','Darsi is gratis. Darsi Plus is een kleine extra voor wie verder wil gaan en de app wil steunen.','Deze nieuwe les hoort bij Darsi Plus.','Dit pictogram hoort bij Darsi Plus.','Een familiegroep maken hoort bij Darsi Plus. Lid worden van de groep van een familielid blijft gratis.','Deze kleur hoort bij Darsi Plus.','Je hebt alle gratis lessen gedaan. Nieuwe lessen wachten op je.','Alle nieuwe lessen en komende onderwerpen','Je groep en de familiequiz maken','Alle 8 kleuren van de app','Alle 6 app-pictogrammen','Eén keer gekocht, voor altijd van jou: je prijs verandert nooit','Je steunt een klein team en nuttige kennis','Darsi Plus ontgrendelen · {p}','Kopen kan in de app zodra die in de stores verschijnt.','Ik heb een code','Darsi Plus-code','Bevestigen','Deze code wordt niet herkend.','Darsi Plus is ontgrendeld. Bedankt voor je steun!','Later','Ontdek Darsi Plus','Darsi Plus is actief','Bedankt dat je Darsi steunt.','Al de rest zit in Darsi Plus'],
 es:['Darsi Plus','Darsi es gratis. Darsi Plus es un pequeño extra para quien quiere ir más lejos y apoyar la app.','Esta nueva lección forma parte de Darsi Plus.','Este icono forma parte de Darsi Plus.','Crear un grupo familiar forma parte de Darsi Plus. Unirse al grupo de un familiar sigue siendo gratis.','Este color forma parte de Darsi Plus.','Has hecho todas las lecciones gratuitas. Las novedades te esperan.','Todas las nuevas lecciones y temas que vendrán','Crear tu grupo y el quiz familiar','Los 8 colores de la app','Los 6 iconos de la app','Comprado una vez, tuyo para siempre: tu precio nunca cambia','Apoyas a un pequeño equipo y un saber útil','Desbloquear Darsi Plus · {p}','La compra estará disponible en la app cuando salga en las tiendas.','Tengo un código','Código Darsi Plus','Confirmar','Este código no se reconoce.','Darsi Plus está desbloqueada. ¡Gracias por tu apoyo!','Más tarde','Descubrir Darsi Plus','Darsi Plus está activa','Gracias por apoyar Darsi.','Todo lo demás está en Darsi Plus'],
 it:['Darsi Plus','Darsi è gratuita. Darsi Plus è un piccolo extra per chi vuole andare oltre e sostenere l\'app.','Questa nuova lezione fa parte di Darsi Plus.','Questa icona fa parte di Darsi Plus.','Creare un gruppo di famiglia fa parte di Darsi Plus. Entrare nel gruppo di un parente resta gratis.','Questo colore fa parte di Darsi Plus.','Hai fatto tutte le lezioni gratuite. Le novità ti aspettano.','Tutte le nuove lezioni e gli argomenti in arrivo','Creare il tuo gruppo e il quiz di famiglia','Gli 8 colori dell\'app','Le 6 icone dell\'app','Comprato una volta, tuo per sempre: il prezzo non cambia mai','Sostieni una piccola squadra e un sapere utile','Sblocca Darsi Plus · {p}','L\'acquisto sarà disponibile nell\'app all\'uscita negli store.','Ho un codice','Codice Darsi Plus','Conferma','Questo codice non è riconosciuto.','Darsi Plus è sbloccata. Grazie per il tuo sostegno!','Più tardi','Scopri Darsi Plus','Darsi Plus è attiva','Grazie per sostenere Darsi.','Tutto il resto è in Darsi Plus']};
+const PLUS_MERCI={
+fr:['Bârak Allâhu fîk !',"Darsi Plus est à vous, pour toujours. En soutenant Darsi, vous aidez à transmettre une science utile à d'autres familles. Qu'Allah vous en récompense, place cela dans la balance de vos bonnes actions et bénisse votre apprentissage.",'Continuer à apprendre'],
+en:['Bārak Allāhu fīk!','Darsi Plus is yours, for life. By supporting Darsi, you help pass beneficial knowledge on to other families. May Allah reward you, place this on your scale of good deeds and bless your learning.','Keep learning'],
+ar:['بارك الله فيك!','درسي بلس لك مدى الحياة. بدعمك لدرسي تساهم في نشر علم نافع لعائلات أخرى. جزاك الله خيرًا، وجعل ذلك في ميزان حسناتك، وبارك في تعلّمك.','واصل التعلّم'],
+id:['Bārakallāhu fīk!','Darsi Plus milikmu selamanya. Dengan mendukung Darsi, kamu membantu menyebarkan ilmu yang bermanfaat kepada keluarga lain. Semoga Allah membalasmu, menjadikannya dalam timbangan amal baikmu, dan memberkahi belajarmu.','Lanjut belajar'],
+tr:['Bârekallâhu fîk!',"Darsi Plus ömür boyu senin. Darsi'yi destekleyerek faydalı ilmin başka ailelere ulaşmasına yardım ediyorsun. Allah seni mükâfatlandırsın, bunu iyiliklerinin terazisine koysun ve öğrenmeni bereketli kılsın.",'Öğrenmeye devam et'],
+de:['Bārak Allāhu fīk!','Darsi Plus gehört dir, für immer. Indem du Darsi unterstützt, hilfst du, nützliches Wissen an andere Familien weiterzugeben. Möge Allah dich belohnen, es auf die Waage deiner guten Taten legen und dein Lernen segnen.','Weiterlernen'],
+nl:['Bārak Allāhu fīk!','Darsi Plus is van jou, voor altijd. Door Darsi te steunen help je nuttige kennis door te geven aan andere gezinnen. Moge Allah je belonen, het op de weegschaal van je goede daden leggen en je leren zegenen.','Verder leren'],
+es:['¡Bārak Allāhu fīk!','Darsi Plus es tuyo, para siempre. Al apoyar Darsi, ayudas a transmitir un saber útil a otras familias. Que Allah te recompense, lo ponga en la balanza de tus buenas obras y bendiga tu aprendizaje.','Seguir aprendiendo'],
+it:['Bārak Allāhu fīk!','Darsi Plus è tuo, per sempre. Sostenendo Darsi aiuti a trasmettere un sapere utile ad altre famiglie. Che Allah ti ricompensi, lo ponga sulla bilancia delle tue buone azioni e benedica il tuo apprendimento.','Continua a imparare']};
+for(const l in PLUS_MERCI)if(I18N[l])['merciT','merciTxt','merciBtn'].forEach((k,i)=>{I18N[l]['pl_'+k]=PLUS_MERCI[l][i]});
 for(const l in PLUS_TXT)if(I18N[l])PLUS_K.forEach((k,i)=>{I18N[l]['pl_'+k]=PLUS_TXT[l][i]});
 
 const PLUS={
@@ -39,6 +50,25 @@ const PLUS={
     const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(c)))].map(b=>b.toString(16).padStart(2,'0')).join('');
     if(!PLUS_EMPREINTES.includes(h))return false;
     try{localStorage.setItem(PLUS_CLE,'1')}catch(e){}return true;
+  },
+  // Après le déblocage : confettis dorés + du'a (2026-11-30)
+  feliciter(){
+    vibrer([30,40,30]);const z=document.createElement('div');z.id='plus-merci';z.setAttribute('role','dialog');z.setAttribute('aria-modal','true');
+    z.innerHTML=`<canvas aria-hidden="true"></canvas><div class="pm-in"><img src="pwa/logo-darsi-plus.png" alt="" class="po-logo">
+      <h2>${esc(t('pl_merciT'))}</h2><p>${esc(t('pl_merciTxt'))}</p><button class="po-btn" id="pm-ok">${esc(t('pl_merciBtn'))}</button></div>`;
+    document.body.appendChild(z);
+    const fin=()=>{z.classList.add('sort');setTimeout(()=>z.remove(),300);const e=document.querySelector('.ecran.actif');if(e&&e.id==='e-accueil')dessinerAccueil();else if(e&&e.id==='e-parametres')ouvrirParametres()};
+    z.querySelector('#pm-ok').onclick=fin;
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const c=z.querySelector('canvas'),x=c.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1);
+    const W=c.width=innerWidth*dpr,H=c.height=innerHeight*dpr,COUL=['#e8be6e','#f7dca0','#c99a45','#f3eee2','#7b2f63'];
+    const P=Array.from({length:120},()=>({x:W/2+(Math.random()-.5)*W*.3,y:H*.35,vx:(Math.random()-.5)*14*dpr,vy:(-6-Math.random()*12)*dpr,
+      r:Math.random()*6.28,vr:(Math.random()-.5)*.3,w:(5+Math.random()*6)*dpr,h:(3+Math.random()*4)*dpr,c:COUL[Math.random()*COUL.length|0]}));
+    const t0=performance.now();
+    (function pas(now){if(!z.isConnected)return;const k=(now-t0)/1000;x.clearRect(0,0,W,H);
+      P.forEach(p=>{p.vy+=.32*dpr;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);
+        x.globalAlpha=Math.max(0,1-k/3.2);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,Math.abs(Math.cos(p.r*2))*p.h+1);x.restore()});
+      if(k<3.3)requestAnimationFrame(pas);else x.clearRect(0,0,W,H)})(t0);
   },
   // Fenêtre « Darsi Plus » : raison = lecon | ram | famille | couleurs | fin | null
   offre(raison){
@@ -67,7 +97,7 @@ const PLUS={
     z.querySelector('#po-jai').onclick=montrerCode;
     const valider=async()=>{const ok=await PLUS.essayer($('po-saisie').value);
       if(!ok){$('po-faux').hidden=false;vibrer([20,60,20]);return}
-      fermer();toast(t('pl_merci'));if(typeof pluie==='function')pluie();
+      fermer();setTimeout(()=>PLUS.feliciter(),260);
       const a=document.querySelector('.ecran.actif');if(a&&a.id==='e-accueil')dessinerAccueil();else if(a&&a.id==='e-parametres')ouvrirParametres();};
     z.querySelector('#po-valider').onclick=valider;
     z.querySelector('#po-saisie').addEventListener('keydown',e=>{if(e.key==='Enter')valider()});
@@ -126,7 +156,9 @@ ouvrirParametres=function(section){_plParam(section);
   const a=PLUS.actif(),carte=`<div class="carte pl-param ${a?'ok':''}" id="p-plus"><img src="pwa/logo-darsi-plus.png" alt="${t('pl_titre')}" class="pl-param-logo">
     ${a?`<p><b>${esc(t('pl_actif'))}</b><br><span class="petit">${esc(t('pl_actifT'))}</span></p>`
        :`<p class="petit">${esc(t('pl_sous'))}</p><button class="btn" onclick="PLUS.offre(null)">${esc(t('pl_voir'))}</button>`}</div>`;
-  const prof=document.querySelector('#e-parametres .carte');if(prof)prof.insertAdjacentHTML('afterend',carte);
+  // Achetée : la carte descend sous « Informations » (plus besoin de la voir en haut). Sinon, juste sous le profil.
+  const cartes=[...document.querySelectorAll('#e-parametres .carte')],info=cartes.find(c=>c.querySelector('[onclick^="ouvrirDoc"]'));
+  const ou=a&&info?info:cartes[0];if(ou)ou.insertAdjacentHTML('afterend',carte);
   if(!a)document.querySelectorAll('#choix-theme button').forEach(b=>{if(!PLUS.couleurLibre(b.dataset.th)&&!b.querySelector('.pl-cad')){b.classList.add('pl-verrou');b.querySelector('.th-rond').insertAdjacentHTML('beforeend',PL_CADENAS())}});
   if(!a)document.querySelectorAll('#choix-icone button').forEach(b=>{if(!PLUS.miniLibre(b.dataset.ic)&&!b.querySelector('.pl-cad')){b.classList.add('pl-verrou');b.style.position='relative';b.insertAdjacentHTML('beforeend',PL_CADENAS())}});
 };
