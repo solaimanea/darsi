@@ -35,7 +35,7 @@ function dvPreparer(){
     n.textContent.split(/(\s+)/).map(m=>{if(!m.trim())return m;const w=dvMots(m).join('');if(!w)return dvEsc(m);
       DV.E.push(w);return `<span class="dv-m" data-k="${k}" onclick="dvRecaler(${k++})">${dvEsc(m)}</span>`}).join('')
     :n.classList&&n.classList.contains('basmala')?(n.innerHTML=morceler(n),n.outerHTML):n.outerHTML).join('');
-    z.querySelectorAll('.inv-ar').forEach(p=>{p.innerHTML=morceler(p)})}
+    z.querySelectorAll('.inv-ar,.fc-ar').forEach(p=>{p.innerHTML=morceler(p)})}
   if(!z.querySelector('.dv-verre'))z.insertAdjacentHTML('beforeend','<i class="dv-verre"></i>');
   z.classList.add('dv-zone-lue');dvSurligner();
 }
@@ -104,13 +104,23 @@ function dvDhikr(id,apercu){const d=dhTrouve(id);dvDemarrer({id,zone:()=>$('dh-c
   fin(){const d=dhTrouve(id),el=document.querySelector('#dh-corps .dh-cercle');if(!el||dhFini(d))return dvArreter();
     dhCompter(id,el);if(dhFini(d))dvArreter()}},apercu)}
 /* ---------- Carte « dhikr du jour » du fil Découvrir : petit micro sur la carte (2026-11-30) ---------- */
-const dvMicroFil=d=>!dvDispo()||dhFini(d)?'':`<button class="ca-btn dv-mini" data-dv="${d.id}" onclick="event.stopPropagation();dvFil('${d.id}')" aria-label="${t('dv_go')}" title="${esc(t('dv_go'))}">${ic('micro','sm')}</button>`;
+const dvFait=()=>`<span class="dv-fait" role="img" aria-label="${esc(t('dh_fini'))}">${ic('check','sm')}</span>`;
+const dvMicroFil=d=>dhFini(d)?dvFait():!dvDispo()?'':`<button class="ca-btn dv-mini" data-dv="${d.id}" onclick="event.stopPropagation();dvFil('${d.id}')" aria-label="${t('dv_go')}" title="${esc(t('dv_go'))}">${ic('micro','sm')}</button>`;
 function dvFil(id){const d=dhTrouve(id);
   const zone=()=>document.querySelector(`#fil .dh-carte[data-fil="${id}"]`);
   dvDemarrer({id,zone,src:()=>dhFormule(d.p[dhEtape(d)][0]).ar,compte:()=>'',
     ok:()=>{const z=zone();if(!z||!$('e-decouvrir').classList.contains('actif'))return false;const r=z.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight},
     fin(){const z=zone(),el=z&&z.querySelector('.dh-cercle');if(!el||dhFini(d))return dvArreter();
-      dhCompter(id,el);if(dhFini(d)){dvArreter();const m=document.querySelector(`.dv-mini[data-dv="${id}"]`);if(m)m.remove()}}})}
+      dhCompter(id,el);if(dhFini(d)){dvArreter();const m=document.querySelector(`.dv-mini[data-dv="${id}"]`);if(m)m.outerHTML=dvFait()}}})}
+/* ---------- Carte « invocation » du fil : même petit micro, chaque récitation compte une répétition ---------- */
+const dvInvFini=id=>(COMPTE[id]||0)>=(REPET[id]||1);
+const dvMicroInv=id=>dvInvFini(id)?dvFait():!dvDispo()?'':`${(REPET[id]||1)>1?`<span class="dv-nb" data-nb="${id}">${COMPTE[id]||0}/${REPET[id]}</span>`:''}<button class="ca-btn dv-mini" data-dv="${id}" onclick="event.stopPropagation();dvFilInv('${id}')" aria-label="${t('dv_go')}" title="${esc(t('dv_go'))}">${ic('micro','sm')}</button>`;
+function dvFilInv(id){const zone=()=>document.querySelector(`#fil .inv-fil[data-inv="${id}"]`);
+  dvDemarrer({id,zone,src:()=>{const z=zone();return z?z.textContent:''},compte:()=>'',
+    ok:()=>{const z=zone();if(!z||!$('e-decouvrir').classList.contains('actif'))return false;const r=z.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight},
+    fin(){const n=REPET[id]||1;COMPTE[id]=Math.min(n,(COMPTE[id]||0)+1);vibrer(COMPTE[id]>=n?[30,40,60]:12);
+      const b=document.querySelector(`.dv-nb[data-nb="${id}"]`);if(b)b.textContent=COMPTE[id]+'/'+n;
+      if(COMPTE[id]>=n){dvArreter();if(b)b.remove();const m=document.querySelector(`.dv-mini[data-dv="${id}"]`);if(m)m.outerHTML=dvFait()}}})}
 const _dvCompteur=ouvrirCompteur;
 ouvrirCompteur=function(id){
   if(DV&&DV.id!==id)dvArreter();

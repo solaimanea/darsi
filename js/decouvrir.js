@@ -137,7 +137,7 @@ function carteHTML(C,k){
     corps=`<p class="ar fc-ar" lang="ar" dir="rtl">${esc(v.ar)}</p>${phHTML(phVerset(C.v))}${S.langue!=='ar'?`<p class="fc-texte">${esc(v.tr[S.langue]||v.tr.en)}</p>`:''}<p class="rap-ref ca-ligne">${esc(refCourte(C.v))}${caBouton([C.v.slice(2)])}</p>`;
     txt=v.ar+(S.langue!=='ar'?'\n('+phVerset(C.v)+')':'')+'\n\n'+(S.langue!=='ar'?(v.tr[S.langue]||v.tr.en)+'\n':'')+refCourte(C.v);
   }else if(C.type==='inv'){const d=C.d,ar=d.v?QURAN[d.v.slice(2)].ar:d.ar,ph=d.v?phVerset(d.v):d.ph;
-    corps=`<p class="fc-titre${d.v?' ca-ligne':''}">${esc(d.titre)}${d.v?caBouton([d.v.slice(2)]):''}</p><p class="ar fc-ar" lang="ar" dir="rtl">${esc(ar).replace(/\n/g,'<br>')}</p>${phHTML(ph)}${S.langue!=='ar'?`<p class="fc-texte">${esc(sensDe(d))}</p>`:''}`;
+    corps=`<p class="fc-titre ca-ligne"><span>${esc(d.titre)}</span><span class="fc-boutons">${d.v?caBouton([d.v.slice(2)]):''}${typeof dvMicroInv==='function'?dvMicroInv(d.id):''}</span></p><div class="inv-fil" data-inv="${d.id}"><p class="ar fc-ar" lang="ar" dir="rtl">${esc(ar).replace(/\n/g,'<br>')}</p></div>${phHTML(ph)}${S.langue!=='ar'?`<p class="fc-texte">${esc(sensDe(d))}</p>`:''}`;
     txt=d.titre+'\n\n'+ar+(S.langue!=='ar'&&ph?'\n('+ph+')':'')+(S.langue!=='ar'?'\n\n'+sensDe(d):'');
     pied=`<button class="fc-lien" onclick="INV_RETOUR='retourFil()';ouvrirInvocation('${d.id}')">${t('ouvrirInv')} ${ic('droite','sm')}</button>`;
   }else if(C.type==='perle'){

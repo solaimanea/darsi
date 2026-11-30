@@ -1246,3 +1246,8 @@ html[data-theme="terre"] .carte.dh-carte{background:rgba(60,15,5,.3);color:#fffd
 #glisser-retour svg{width:20px;height:20px;fill:none;stroke:var(--or);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 #glisser-retour.pret{background:var(--or)}#glisser-retour.pret svg{stroke:var(--nuit)}
 [dir=rtl] #glisser-retour{left:auto;right:0}[dir=rtl] #glisser-retour svg{transform:scaleX(-1)}
+
+/* Fil Découvrir : dhikr / invocation déjà fait = coche ; compteur de répétitions à côté du micro (2026-11-30) */
+.dv-fait{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--vert);color:var(--nuit)}
+.dv-fait svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4}
+.dv-nb{font-size:13px;font-weight:600;color:var(--doux)}
