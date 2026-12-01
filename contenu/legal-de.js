@@ -44,7 +44,7 @@ confidentialite:{titre:"Datenschutzerklärung",maj:"2026-11-25",sections:[
  {h:"Kontakt",p:["Verantwortlicher für die Verarbeitung: JINA Studios, [Adresse zu ergänzen]. Kontakt: jinastudios.support@gmail.com. Du kannst dich auch an die CNIL (cnil.fr) wenden."]}
 ]},
 mentions:{titre:"Impressum",maj:"2026-11-18",sections:[
- {h:"Herausgeber",p:["JINA Studios – [Rechtsform, Adresse, SIREN/SIRET-Nummer zu ergänzen].","Verantwortlich für die Veröffentlichung: [Name zu ergänzen].","Kontakt: jinastudios.support@gmail.com."]},
+ {h:"Herausgeber",p:["JINA Studios – Einzelunternehmen (französisches Kleinunternehmen), 173 rue de Courcelles, 75017 Paris, Frankreich, SIRET 984 481 937 00030.","Verantwortlich für die Veröffentlichung: Solaiman EL ASSAOUI.","Kontakt: jinastudios.support@gmail.com."]},
  {h:"Hosting und Vertrieb",p:["App vertrieben über den App Store (Apple) und Google Play (Google). [Zu ergänzen: Hosting-Anbieter, falls Online-Funktionen hinzukommen.]"]}
 ]},
 reglement:{titre:"Teilnahmebedingungen des großen Quiz",maj:"2026-11-18",sections:[

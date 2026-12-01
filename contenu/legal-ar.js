@@ -43,7 +43,7 @@ confidentialite:{titre:"سياسة الخصوصية",maj:"2026-11-25",sections:[
  {h:"التواصل",p:["المسؤول عن المعالجة: JINA Studios، [العنوان، يُستكمل]. التواصل: jinastudios.support@gmail.com. ويمكنك أيضًا اللجوء إلى CNIL (cnil.fr)."]}
 ]},
 mentions:{titre:"البيانات القانونية",maj:"2026-11-18",sections:[
- {h:"الناشر",p:["JINA Studios — [الشكل القانوني، العنوان، رقم SIREN/SIRET، يُستكمل].","مدير النشر: [الاسم، يُستكمل].","التواصل: jinastudios.support@gmail.com."]},
+ {h:"الناشر",p:["JINA Studios — مقاولة فردية (مقاولة صغيرة، فرنسا)، 173 rue de Courcelles, 75017 Paris، SIRET 984 481 937 00030.","مدير النشر: Solaiman EL ASSAOUI.","التواصل: jinastudios.support@gmail.com."]},
  {h:"الاستضافة والتوزيع",p:["يُوزَّع التطبيق عبر App Store (Apple) وGoogle Play (Google). [يُستكمل: جهة الاستضافة، إذا أُضيفت وظائف عبر الإنترنت.]"]}
 ]},
 reglement:{titre:"نظام المسابقة الكبرى",maj:"2026-11-18",sections:[

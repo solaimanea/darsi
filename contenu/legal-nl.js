@@ -44,7 +44,7 @@ confidentialite:{titre:"Privacybeleid",maj:"2026-11-25",sections:[
  {h:"Contact",p:["Verwerkingsverantwoordelijke: JINA Studios, [adres aan te vullen]. Contact: jinastudios.support@gmail.com. Je kunt ook een klacht indienen bij de CNIL (cnil.fr)."]}
 ]},
 mentions:{titre:"Juridische informatie",maj:"2026-11-18",sections:[
- {h:"Uitgever",p:["JINA Studios — [rechtsvorm, adres, SIREN/SIRET-nummer aan te vullen].","Verantwoordelijke uitgever: [naam aan te vullen].","Contact: jinastudios.support@gmail.com."]},
+ {h:"Uitgever",p:["JINA Studios — eenmanszaak (Franse micro-onderneming), 173 rue de Courcelles, 75017 Paris, Frankrijk, SIRET 984 481 937 00030.","Verantwoordelijke uitgever: Solaiman EL ASSAOUI.","Contact: jinastudios.support@gmail.com."]},
  {h:"Hosting en distributie",p:["App verspreid via de App Store (Apple) en Google Play (Google). [Aan te vullen: hostingprovider, als er onlinefuncties worden toegevoegd.]"]}
 ]},
 reglement:{titre:"Reglement van de Grote Quiz",maj:"2026-11-18",sections:[

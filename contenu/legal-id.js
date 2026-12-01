@@ -43,7 +43,7 @@ confidentialite:{titre:"Kebijakan privasi",maj:"2026-11-25",sections:[
  {h:"Kontak",p:["Pengendali data: JINA Studios, [alamat perlu dilengkapi]. Kontak: jinastudios.support@gmail.com. Kamu juga dapat mengajukan pengaduan kepada CNIL (cnil.fr), otoritas perlindungan data Prancis."]}
 ]},
 mentions:{titre:"Informasi hukum",maj:"2026-11-18",sections:[
- {h:"Penerbit",p:["JINA Studios — [bentuk badan hukum, alamat, nomor SIREN/SIRET perlu dilengkapi].","Penanggung jawab publikasi: [nama perlu dilengkapi].","Kontak: jinastudios.support@gmail.com."]},
+ {h:"Penerbit",p:["JINA Studios — usaha perseorangan (usaha mikro Prancis), 173 rue de Courcelles, 75017 Paris, Prancis, SIRET 984 481 937 00030.","Penanggung jawab publikasi: Solaiman EL ASSAOUI.","Kontak: jinastudios.support@gmail.com."]},
  {h:"Hosting dan distribusi",p:["Aplikasi didistribusikan melalui App Store (Apple) dan Google Play (Google). [Perlu dilengkapi: penyedia hosting, jika fitur daring ditambahkan.]"]}
 ]},
 reglement:{titre:"Peraturan Kuis Akbar",maj:"2026-11-18",sections:[

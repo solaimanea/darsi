@@ -45,7 +45,7 @@ confidentialite:{titre:"Politique de confidentialité",maj:"2026-11-25",sections
  {h:"Contact",p:["Responsable du traitement : JINA Studios, [adresse à compléter]. Contact : jinastudios.support@gmail.com. Vous pouvez aussi saisir la CNIL (cnil.fr)."]}
 ]},
 mentions:{titre:"Mentions légales",maj:"2026-11-18",sections:[
- {h:"Éditeur",p:["JINA Studios — [forme juridique, adresse, numéro SIREN/SIRET à compléter].","Directeur de la publication : [nom à compléter].","Contact : jinastudios.support@gmail.com."]},
+ {h:"Éditeur",p:["JINA Studios — entreprise individuelle (micro-entreprise) exploitée par Solaiman EL ASSAOUI, 173 rue de Courcelles, 75017 Paris, France, SIRET 984 481 937 00030.","Directeur de la publication : Solaiman EL ASSAOUI.","Contact : jinastudios.support@gmail.com."]},
  {h:"Hébergement et distribution",p:["Application distribuée via l'App Store (Apple) et Google Play (Google). [À compléter : hébergeur, si des fonctions en ligne sont ajoutées.]"]}
 ]},
 reglement:{titre:"Règlement du Grand Quiz",maj:"2026-11-18",sections:[

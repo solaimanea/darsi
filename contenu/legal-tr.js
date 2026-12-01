@@ -36,7 +36,7 @@ confidentialite:{titre:"Gizlilik politikası",maj:"2026-11-25",sections:[
  {h:"İletişim",p:["Veri sorumlusu: JINA Studios, [adres doldurulacak]. İletişim: jinastudios.support@gmail.com. Fransız veri koruma kurumu CNIL'e de (cnil.fr) başvurabilirsin."]}
 ]},
 mentions:{titre:"Yasal bilgiler",maj:"2026-11-18",sections:[
- {h:"Yayıncı",p:["JINA Studios — [hukuki statü, adres, SIREN/SIRET numarası doldurulacak].","Yayın sorumlusu: [ad doldurulacak].","İletişim: jinastudios.support@gmail.com."]},
+ {h:"Yayıncı",p:["JINA Studios — şahıs işletmesi (Fransız mikro işletmesi), 173 rue de Courcelles, 75017 Paris, Fransa, SIRET 984 481 937 00030.","Yayın sorumlusu: Solaiman EL ASSAOUI.","İletişim: jinastudios.support@gmail.com."]},
  {h:"Barındırma ve dağıtım",p:["Uygulama App Store (Apple) ve Google Play (Google) üzerinden dağıtılır. [Doldurulacak: çevrim içi işlevler eklenirse barındırma sağlayıcısı.]"]}
 ]},
 reglement:{titre:"Büyük Yarışma Yönetmeliği",maj:"2026-11-18",sections:[
