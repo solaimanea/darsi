@@ -100,8 +100,16 @@ const dhGroupe=d=>DHIKR.find(g=>g.l.includes(d));
 function dhSuivantDe(d){const g=dhGroupe(d);if(g.m==='priere')return null;const i=g.l.indexOf(d);
   return [...g.l.slice(i+1),...g.l.slice(0,i)].find(x=>!dhLibre(x)&&!dhFini(x))||null}
 // Fil : chaque dhikr pas encore fait passe à son tour, puis on recommence ; tout revient le lendemain
-function dhPourFil(){const L=dhOrdre().filter(d=>!DHIKR.find(g=>g.m==='priere').l.includes(d)&&dhOuvert(dhGroupe(d).m));   // 2026-11-29 : ceux des prières viennent par la pastille après chaque prière
-if(!L.length)return null;
+// 2026-12-01 : le fil ne propose que les adhkar du MOMENT — juste après une prière (1 h 30) ceux de cette prière ;
+// du Fajr au Maghrib : réveil (3 premières heures), matin, journée ; du Maghrib au Fajr : soir, puis coucher après l'Isha. Faits = plus proposés.
+function dhDuMoment(){const n=new Date(),L=typeof lieuQibla==='function'&&lieuQibla(),B=dhBornes(),R=[],G=m=>DHIKR.find(g=>g.m===m).l;
+  const H=L&&typeof prHeures==='function'?prHeures(n,L.lat,L.lon):null;
+  if(H){const p=['isha','maghrib','asr','dhuhr','fajr'].find(x=>n>=H[x]);if(p&&n-H[p]<90*60000)R.push(...G('priere').filter(d=>d.id===p))}
+  const soir=n>=B.maghrib||n<B.fajr;
+  if(!soir){if(n-B.fajr<3*3600000)R.push(...G('reveil'));R.push(...G('matin'),...G('jour'))}
+  else{R.push(...G('soir'));if(n<B.fajr||(H?n>=H.isha:n.getHours()>=21))R.push(...G('coucher'))}
+  return R.filter(d=>!dhLibre(d)&&!dhFini(d))}
+function dhPourFil(){const L=dhDuMoment();if(!L.length)return null;
   let d=L.find(x=>!FIL.vus.has('dh:'+x.id));if(!d){L.forEach(x=>FIL.vus.delete('dh:'+x.id));d=L[0]}
   FIL.vus.add('dh:'+d.id);return d}
 function dhAnneau(p){const L=2*Math.PI*54;return `<svg class="dh-anneau" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" class="dh-rail"/><circle cx="60" cy="60" r="54" class="dh-arc" style="stroke:hsl(${Math.round(Math.min(1,p)*125)} 68% 42%)" stroke-dasharray="${L}" stroke-dashoffset="${L*(1-Math.min(1,p))}"/></svg>`}
@@ -158,10 +166,8 @@ function dhBandeau(retour){const A=dhAFaire(),n=A.filter(dhFini).length;
   return `<button class="carte dh-entree" onclick="ouvrirDhikr('${retour}')"><span class="pastille">${ic('doua')}</span><span class="milieu"><b>${t('dh_titre')}</b><span class="petit">${t('dh_fait',{n,m:A.length})}</span></span>${ic('droite','sm')}</button>`}
 const _dhInv=ouvrirInvocations;
 // 2026-12-01 : plus de bandeau Adhkar dans Invocations (ils ont leur onglet)
-// 2026-12-01 : dans Découvrir, plus de compteur dans la carte — un rappel qui envoie vers l'onglet Adhkar
-function dhCarteFil(d){if(!d)return `<p class="fc-titre">${t('dh_fini')}</p>`;
-  const g=dhGroupe(d),L=g.l.filter(x=>!dhLibre(x)),f=L.filter(dhFini).length;
-  return `<div class="dh-rappel"><span class="pastille">${ic('tasbih','lg')}</span><p class="fc-titre">${esc(t('dh_pense'))}</p><p class="petit">${esc(t('dh_'+g.m))} · ${esc(t('dh_faits',{n:f,m:L.length}))}</p><button class="btn" onclick="ouvrirDhikr(null)">${ic('tasbih','sm')} ${esc(t('dh_aller'))}</button></div>`}
+// 2026-12-01 (soir) : le compteur revient dans la carte Découvrir (demande de l'utilisateur)
+function dhCarteFil(d){return d?`<p class="fc-titre ca-ligne"><span>${esc(t('dh_'+DHIKR.find(g=>g.l.includes(d)).m))}${d.titre?' · '+esc(dhTitre(d)):''}</span><span class="fc-boutons">${dhFormule(d.p[dhEtape(d)][0]).coran?caBouton(DHIKR_F[d.p[dhEtape(d)][0]].v,DHIKR_F[d.p[dhEtape(d)][0]].b):''}${typeof dvMicroFil==='function'?dvMicroFil(d):''}</span></p><div class="dh-carte${dhFormule(d.p[dhEtape(d)][0]).ar.length>90?' fil-long':''}" data-fil="${d.id}">${dhCorps(d)}</div>`:`<p class="fc-titre">${t('dh_fini')}</p>`}
 // Compteur ouvert depuis une carte Découvrir : « retour » ramène à la carte du fil (demande du 2026-11-30)
 function dhDepuisFil(id,voix){DH_RETOUR='retourFil()';DH_CRET='retourFil()';ouvrirCompteur(id);if(voix&&DH_ID===id&&typeof dvDhikr==='function')dvDhikr(id)}
 const _dhAller=aller;aller=function(e){if(e!=='dhikr')DH_CRET=null;return _dhAller.apply(this,arguments)};
