@@ -20,7 +20,7 @@ methode:{titre:"Sources et méthode",maj:"2026-11-19",sections:[
  {h:"Les leçons et les questions",p:["Les leçons et les questions sont rédigées par l'équipe de {APP} à partir de ces sources, en s'en tenant aux points qui font consensus.",
      "[À compléter : nom et qualité de la personne ou de l'institution qui a relu et validé le contenu religieux.]"]},
  {h:"Les dates",p:["La date hégirienne affichée est calculée selon le calendrier Umm al-Qura. Elle peut différer d'un jour de la date annoncée localement, qui dépend de l'observation du croissant. Les dates du Ramadan sont des estimations et ne remplacent pas l'annonce de votre mosquée ou de votre pays."]},
-  {h:"Signaler une erreur",p:["Une erreur, une source à préciser, une traduction à améliorer ? Écrivez-nous : jinastudios.support@gmail.com. Chaque signalement est vérifié."]}
+  {h:"Signaler une erreur",p:["Une erreur, une source à préciser, une traduction à améliorer ? Écrivez-nous : support@getdarsi.com. Chaque signalement est vérifié."]}
 ]},
 cgu:{titre:"Conditions générales d'utilisation",maj:"2026-11-18",sections:[
  {h:"1. Objet",p:["Les présentes conditions encadrent l'utilisation de l'application {APP}, éditée par JINA Studios (ci-après « l'Éditeur »). Utiliser l'application vaut acceptation de ces conditions."]},
@@ -42,10 +42,10 @@ confidentialite:{titre:"Politique de confidentialité",maj:"2026-11-25",sections
  {h:"Services tiers",p:["Les polices sont intégrées à l'application : rien n'est demandé à Google. Les fonctions en ligne utilisent Supabase. L'invitation ouvre WhatsApp seulement si vous touchez le bouton."]},
  {h:"Quiz à distance",p:["Si vous créez ou rejoignez un groupe, notre serveur (hébergé par Supabase) enregistre le nom du groupe, votre pseudo, une couleur, vos scores et votre temps de réponse. Les membres du groupe les voient. Un pseudo suffit : n'utilisez pas votre nom complet. Comme pour tout service en ligne, votre adresse IP est transmise au serveur lors de la connexion. Les questions que vous écrivez pour le groupe y sont aussi enregistrées, visibles par ses membres, et effacées si vous le quittez. « Quitter le groupe » efface votre pseudo et vos scores du groupe. Réinitialiser ou supprimer l'application ne les efface pas : quittez d'abord le groupe."]},
  {h:"Signalement d'une question",p:["Si vous signalez une question, nous recevons son numéro, son texte, la langue, le motif et votre commentaire. Selon la version, l'envoi se fait par votre application e-mail (votre adresse nous est alors visible) ou par notre serveur, sans nom ni compte. Ces informations servent uniquement à corriger le contenu. N'y écrivez pas de données personnelles."]},
- {h:"Contact",p:["Responsable du traitement : JINA Studios, [adresse à compléter]. Contact : jinastudios.support@gmail.com. Vous pouvez aussi saisir la CNIL (cnil.fr)."]}
+ {h:"Contact",p:["Responsable du traitement : JINA Studios, 173 rue de Courcelles, 75017 Paris. Contact : contact@getdarsi.com. Vous pouvez aussi saisir la CNIL (cnil.fr)."]}
 ]},
 mentions:{titre:"Mentions légales",maj:"2026-11-18",sections:[
- {h:"Éditeur",p:["JINA Studios — entreprise individuelle (micro-entreprise) exploitée par Solaiman EL ASSAOUI, 173 rue de Courcelles, 75017 Paris, France, SIRET 984 481 937 00030.","Directeur de la publication : Solaiman EL ASSAOUI.","Contact : jinastudios.support@gmail.com."]},
+ {h:"Éditeur",p:["JINA Studios — entreprise individuelle (micro-entreprise) exploitée par Solaiman EL ASSAOUI, 173 rue de Courcelles, 75017 Paris, France, SIRET 984 481 937 00030.","Directeur de la publication : Solaiman EL ASSAOUI.","Contact : contact@getdarsi.com."]},
  {h:"Hébergement et distribution",p:["Application distribuée via l'App Store (Apple) et Google Play (Google). [À compléter : hébergeur, si des fonctions en ligne sont ajoutées.]"]}
 ]},
 reglement:{titre:"Règlement du Grand Quiz",maj:"2026-11-18",sections:[

@@ -18,7 +18,7 @@ methode:{titre:"Sumber dan metode",maj:"2026-11-19",sections:[
  {h:"Pelajaran dan soal",p:["Pelajaran dan soal disusun oleh tim {APP} berdasarkan sumber-sumber tersebut, dengan berpegang pada hal-hal yang disepakati para ulama.",
      "[Perlu dilengkapi: nama dan kedudukan orang atau lembaga yang telah meninjau dan memvalidasi konten keagamaan.]"]},
  {h:"Tanggal",p:["Tanggal Hijriah yang ditampilkan dihitung menurut kalender Umm al-Qura. Tanggal ini bisa berbeda satu hari dari tanggal yang diumumkan di daerahmu, yang bergantung pada rukyat hilal. Tanggal Ramadan adalah perkiraan dan tidak menggantikan pengumuman dari masjid atau pemerintah di negaramu."]},
-  {h:"Laporkan kesalahan",p:["Menemukan kesalahan, sumber yang perlu diperjelas, atau terjemahan yang bisa diperbaiki? Tulislah kepada kami: jinastudios.support@gmail.com. Setiap laporan akan diperiksa."]}
+  {h:"Laporkan kesalahan",p:["Menemukan kesalahan, sumber yang perlu diperjelas, atau terjemahan yang bisa diperbaiki? Tulislah kepada kami: support@getdarsi.com. Setiap laporan akan diperiksa."]}
 ]},
 cgu:{titre:"Syarat dan ketentuan penggunaan",maj:"2026-11-18",sections:[
  {h:"1. Tujuan",p:["Syarat dan ketentuan ini mengatur penggunaan aplikasi {APP}, yang diterbitkan oleh JINA Studios (selanjutnya disebut “Penerbit”). Dengan menggunakan aplikasi ini, kamu dianggap menerima syarat dan ketentuan ini."]},
@@ -40,10 +40,10 @@ confidentialite:{titre:"Kebijakan privasi",maj:"2026-11-25",sections:[
  {h:"Layanan pihak ketiga",p:["Fon sudah disertakan dalam aplikasi: tidak ada yang diminta dari Google. Fitur daring menggunakan Supabase. Undangan membuka WhatsApp hanya jika kamu menekan tombolnya."]},
  {h:"Kuis jarak jauh",p:["Jika kamu membuat atau bergabung dengan grup, server kami (dihosting oleh Supabase) menyimpan nama grup, nama samaranmu, sebuah warna, skormu, dan waktu menjawabmu. Anggota grup dapat melihatnya. Nama samaran sudah cukup: jangan gunakan nama lengkapmu. Seperti layanan daring lainnya, alamat IP-mu dikirim ke server saat terhubung. Pertanyaan yang kamu tulis untuk grup juga disimpan, terlihat oleh anggota, dan dihapus jika kamu keluar. Keluar dari grup menghapus nama samaran dan skormu dari grup. Mengatur ulang atau menghapus aplikasi tidak menghapusnya: keluarlah dari grup dahulu."]},
  {h:"Melaporkan pertanyaan",p:["Jika Anda melaporkan pertanyaan, kami menerima nomor, teks, bahasa, alasan, dan komentar Anda. Tergantung versinya, laporan dikirim lewat aplikasi email Anda (alamat Anda terlihat oleh kami) atau server kami, tanpa nama atau akun. Informasi ini hanya untuk memperbaiki konten. Jangan menulis data pribadi."]},
- {h:"Kontak",p:["Pengendali data: JINA Studios, [alamat perlu dilengkapi]. Kontak: jinastudios.support@gmail.com. Kamu juga dapat mengajukan pengaduan kepada CNIL (cnil.fr), otoritas perlindungan data Prancis."]}
+ {h:"Kontak",p:["Pengendali data: JINA Studios, 173 rue de Courcelles, 75017 Paris. Kontak: contact@getdarsi.com. Kamu juga dapat mengajukan pengaduan kepada CNIL (cnil.fr), otoritas perlindungan data Prancis."]}
 ]},
 mentions:{titre:"Informasi hukum",maj:"2026-11-18",sections:[
- {h:"Penerbit",p:["JINA Studios — usaha perseorangan (usaha mikro Prancis), 173 rue de Courcelles, 75017 Paris, Prancis, SIRET 984 481 937 00030.","Penanggung jawab publikasi: Solaiman EL ASSAOUI.","Kontak: jinastudios.support@gmail.com."]},
+ {h:"Penerbit",p:["JINA Studios — usaha perseorangan (usaha mikro Prancis), 173 rue de Courcelles, 75017 Paris, Prancis, SIRET 984 481 937 00030.","Penanggung jawab publikasi: Solaiman EL ASSAOUI.","Kontak: contact@getdarsi.com."]},
  {h:"Hosting dan distribusi",p:["Aplikasi didistribusikan melalui App Store (Apple) dan Google Play (Google). [Perlu dilengkapi: penyedia hosting, jika fitur daring ditambahkan.]"]}
 ]},
 reglement:{titre:"Peraturan Kuis Akbar",maj:"2026-11-18",sections:[

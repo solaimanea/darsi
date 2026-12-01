@@ -19,7 +19,7 @@ methode:{titre:"Fonti e metodo",maj:"2026-11-19",sections:[
  {h:"Le lezioni e le domande",p:["Le lezioni e le domande sono redatte dal team di {APP} a partire da queste fonti, attenendosi ai punti su cui c'è consenso.",
      "[Da completare: nome e qualifica della persona o dell'istituzione che ha riletto e convalidato il contenuto religioso.]"]},
  {h:"Le date",p:["La data dell'Egira mostrata è calcolata secondo il calendario Umm al-Qura. Può differire di un giorno dalla data annunciata localmente, che dipende dall'avvistamento della falce di luna. Le date del Ramadan sono stime e non sostituiscono l'annuncio della tua moschea o del tuo paese."]},
-  {h:"Segnalare un errore",p:["Un errore, una fonte da precisare, una traduzione da migliorare? Scrivici: jinastudios.support@gmail.com. Ogni segnalazione viene verificata."]}
+  {h:"Segnalare un errore",p:["Un errore, una fonte da precisare, una traduzione da migliorare? Scrivici: support@getdarsi.com. Ogni segnalazione viene verificata."]}
 ]},
 cgu:{titre:"Condizioni generali d'uso",maj:"2026-11-18",sections:[
  {h:"1. Oggetto",p:["Le presenti condizioni regolano l'uso dell'applicazione {APP}, pubblicata da JINA Studios (di seguito «l'Editore»). L'uso dell'applicazione comporta l'accettazione di queste condizioni."]},
@@ -41,10 +41,10 @@ confidentialite:{titre:"Informativa sulla privacy",maj:"2026-11-25",sections:[
  {h:"Servizi di terzi",p:["I caratteri sono integrati nell'applicazione: nulla viene richiesto a Google. Le funzioni online usano Supabase. L'invito apre WhatsApp solo se tocchi il pulsante."]},
  {h:"Quiz a distanza",p:["Se crei un gruppo o vi entri, il nostro server (ospitato da Supabase) salva il nome del gruppo, il tuo soprannome, un colore, i tuoi punteggi e il tuo tempo di risposta. I membri del gruppo li vedono. Basta un soprannome: non usare il tuo nome completo. Come per ogni servizio online, il tuo indirizzo IP viene trasmesso al server quando ti colleghi. Anche le domande che scrivi per il gruppo vengono salvate, sono visibili ai membri e cancellate se esci. Uscire dal gruppo cancella dal gruppo il tuo soprannome e i tuoi punteggi. Azzerare o eliminare l'applicazione non li cancella: esci prima dal gruppo."]},
  {h:"Segnalare una domanda",p:["Se segnala una domanda, riceviamo il numero, il testo, la lingua, il motivo e il suo commento. Secondo la versione, l'invio avviene con la sua app e-mail (vediamo il suo indirizzo) o con il nostro server, senza nome né account. Serve solo a correggere i contenuti. Non scriva dati personali."]},
- {h:"Contatti",p:["Titolare del trattamento: JINA Studios, [indirizzo da completare]. Contatto: jinastudios.support@gmail.com. Puoi anche rivolgerti alla CNIL (cnil.fr)."]}
+ {h:"Contatti",p:["Titolare del trattamento: JINA Studios, 173 rue de Courcelles, 75017 Paris. Contatto: contact@getdarsi.com. Puoi anche rivolgerti alla CNIL (cnil.fr)."]}
 ]},
 mentions:{titre:"Note legali",maj:"2026-11-18",sections:[
- {h:"Editore",p:["JINA Studios — impresa individuale (microimpresa francese), 173 rue de Courcelles, 75017 Paris, Francia, SIRET 984 481 937 00030.","Direttore della pubblicazione: Solaiman EL ASSAOUI.","Contatto: jinastudios.support@gmail.com."]},
+ {h:"Editore",p:["JINA Studios — impresa individuale (microimpresa francese), 173 rue de Courcelles, 75017 Paris, Francia, SIRET 984 481 937 00030.","Direttore della pubblicazione: Solaiman EL ASSAOUI.","Contatto: contact@getdarsi.com."]},
  {h:"Hosting e distribuzione",p:["Applicazione distribuita tramite l'App Store (Apple) e Google Play (Google). [Da completare: fornitore di hosting, se verranno aggiunte funzioni online.]"]}
 ]},
 reglement:{titre:"Regolamento del Grande Quiz",maj:"2026-11-18",sections:[

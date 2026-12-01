@@ -2,7 +2,7 @@
    Serveur branché (js/en_ligne.js) : envoi anonyme par dz_signaler (serveur/signalements.sql) ; sans réseau, gardé puis renvoyé.
    Serveur non branché : e-mail prérempli, que l'utilisateur relit et envoie lui-même. */
 'use strict';
-const EMAIL_SIGNALEMENT='jinastudios.support@gmail.com';
+const EMAIL_SIGNALEMENT='support@getdarsi.com';
 const MOTIFS=['faux','source','formulation','difficile','facile','langue','autre'];
 function boutonSignaler(uids){
   const L=uids.filter(Boolean);

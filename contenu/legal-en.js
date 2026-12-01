@@ -19,7 +19,7 @@ methode:{titre:"Sources and method",maj:"2026-11-19",sections:[
  {h:"The lessons and questions",p:["The lessons and questions are written by the {APP} team based on these sources, sticking to points on which there is consensus.",
      "[To be completed: name and credentials of the person or institution that reviewed and approved the religious content.]"]},
  {h:"Dates",p:["The Hijri date shown is calculated according to the Umm al-Qura calendar. It may differ by one day from the date announced locally, which depends on sighting the crescent moon. Ramadan dates are estimates and do not replace the announcement of your mosque or your country."]},
-  {h:"Report an error",p:["Found an error, a source that needs clarifying, or a translation that could be improved? Write to us: jinastudios.support@gmail.com. Every report is checked."]}
+  {h:"Report an error",p:["Found an error, a source that needs clarifying, or a translation that could be improved? Write to us: support@getdarsi.com. Every report is checked."]}
 ]},
 cgu:{titre:"Terms of use",maj:"2026-11-18",sections:[
  {h:"1. Purpose",p:["These terms govern the use of the {APP} app, published by JINA Studios (hereinafter “the Publisher”). Using the app means you accept these terms."]},
@@ -41,10 +41,10 @@ confidentialite:{titre:"Privacy policy",maj:"2026-11-25",sections:[
  {h:"Third-party services",p:["Fonts are built into the app: nothing is requested from Google. Online features use Supabase. The invitation opens WhatsApp only if you tap the button."]},
  {h:"Remote quiz",p:["If you create or join a group, our server (hosted by Supabase) stores the group name, your nickname, a colour, your scores and your response time. Group members can see them. A nickname is enough: do not use your full name. As with any online service, your IP address is sent to the server when you connect. Questions you write for the group are also stored, visible to its members, and erased if you leave. “Leave the group” erases your nickname and scores from the group. Resetting or deleting the app does not erase them: leave the group first."]},
  {h:"Reporting a question",p:["If you report a question, we receive its number, text, language, reason and your comment. Depending on the version, it is sent through your email app (we then see your address) or through our server, without name or account. This is used only to correct content. Do not include personal data."]},
- {h:"Contact",p:["Data controller: JINA Studios, [address to be completed]. Contact: jinastudios.support@gmail.com. You can also contact the CNIL, the French data protection authority (cnil.fr)."]}
+ {h:"Contact",p:["Data controller: JINA Studios, 173 rue de Courcelles, 75017 Paris. Contact: contact@getdarsi.com. You can also contact the CNIL, the French data protection authority (cnil.fr)."]}
 ]},
 mentions:{titre:"Legal notice",maj:"2026-11-18",sections:[
- {h:"Publisher",p:["JINA Studios — sole proprietorship (French micro-enterprise), 173 rue de Courcelles, 75017 Paris, France, SIRET 984 481 937 00030.","Publication director: Solaiman EL ASSAOUI.","Contact: jinastudios.support@gmail.com."]},
+ {h:"Publisher",p:["JINA Studios — sole proprietorship (French micro-enterprise), 173 rue de Courcelles, 75017 Paris, France, SIRET 984 481 937 00030.","Publication director: Solaiman EL ASSAOUI.","Contact: contact@getdarsi.com."]},
  {h:"Hosting and distribution",p:["App distributed via the App Store (Apple) and Google Play (Google). [To be completed: hosting provider, if online features are added.]"]}
 ]},
 reglement:{titre:"Grand Quiz rules",maj:"2026-11-18",sections:[

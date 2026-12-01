@@ -12,7 +12,7 @@ methode:{titre:"Kaynaklar ve yöntem",maj:"2026-11-19",sections:[
  {h:"Dualar",p:["Her duanın Arapça metni, belirtilen hadisten veya âyetten kelimesi kelimesine aktarılır, ardından otomatik olarak kontrol edilir. Âyetler için çeviri, yukarıda belirtilen kabul görmüş meâldir. Hadisler için anlam çevirisi {APP} ekibi tarafından yazılmış ve bu şekilde işaretlenmiştir; gözden geçirilmesi beklenmektedir. Hadisin metni ve referans çevirisi \"Kaynağı gör\" bölümünden erişilebilir durumda kalır."]},
  {h:"Dersler ve sorular",p:["Dersler ve sorular, {APP} ekibi tarafından bu kaynaklardan yola çıkarak, üzerinde görüş birliği bulunan konularla sınırlı kalınarak yazılmıştır.","[Doldurulacak: dinî içeriği gözden geçirip onaylayan kişinin veya kurumun adı ve unvanı.]"]},
  {h:"Tarihler",p:["Gösterilen Hicri tarih, Ümmü'l-Kurâ takvimine göre hesaplanır. Hilalin gözlenmesine bağlı olarak yerel olarak ilan edilen tarihten bir gün farklı olabilir. Ramazan tarihleri tahminidir ve camisinin ya da ülkenin yaptığı duyurunun yerini tutmaz."]},
-  {h:"Hata bildir",p:["Bir hata, netleştirilmesi gereken bir kaynak, iyileştirilmesi gereken bir çeviri mi var? Bize yaz: jinastudios.support@gmail.com. Her bildirim kontrol edilir."]}
+  {h:"Hata bildir",p:["Bir hata, netleştirilmesi gereken bir kaynak, iyileştirilmesi gereken bir çeviri mi var? Bize yaz: support@getdarsi.com. Her bildirim kontrol edilir."]}
 ]},
 cgu:{titre:"Kullanım koşulları",maj:"2026-11-18",sections:[
  {h:"1. Konu",p:["Bu koşullar, JINA Studios (bundan sonra \"Yayıncı\") tarafından yayımlanan {APP} uygulamasının kullanımını düzenler. Uygulamayı kullanmak, bu koşulların kabulü anlamına gelir."]},
@@ -33,10 +33,10 @@ confidentialite:{titre:"Gizlilik politikası",maj:"2026-11-25",sections:[
  {h:"Üçüncü taraf hizmetleri",p:["Yazı tipleri uygulamaya dahildir: Google'dan hiçbir şey istenmez. Çevrim içi işlevler Supabase kullanır. Davet, yalnızca düğmeye dokunursan WhatsApp'ı açar."]},
  {h:"Uzaktan yarışma",p:["Bir grup kurar veya bir gruba katılırsan, sunucumuz (Supabase'de barındırılır) grup adını, takma adını, bir rengi, puanlarını ve yanıt süreni kaydeder. Grup üyeleri bunları görür. Takma ad yeterlidir: tam adını kullanma. Her çevrim içi hizmette olduğu gibi, bağlanırken IP adresin sunucuya iletilir. Grup için yazdığın sorular da kaydedilir, üyeler tarafından görülür ve ayrılırsan silinir. Gruptan ayrılmak takma adını ve puanlarını gruptan siler. Uygulamayı sıfırlamak veya silmek bunları silmez: önce gruptan ayrıl."]},
  {h:"Soru bildirme",p:["Bir soruyu bildirdiğinizde numarasını, metnini, dilini, nedenini ve yorumunuzu alırız. Sürüme göre bildirim e-posta uygulamanızla (adresinizi görürüz) ya da sunucumuzla, ad ve hesap olmadan gönderilir. Bu bilgiler yalnızca içeriği düzeltmek için kullanılır. Kişisel veri yazmayın."]},
- {h:"İletişim",p:["Veri sorumlusu: JINA Studios, [adres doldurulacak]. İletişim: jinastudios.support@gmail.com. Fransız veri koruma kurumu CNIL'e de (cnil.fr) başvurabilirsin."]}
+ {h:"İletişim",p:["Veri sorumlusu: JINA Studios, 173 rue de Courcelles, 75017 Paris. İletişim: contact@getdarsi.com. Fransız veri koruma kurumu CNIL'e de (cnil.fr) başvurabilirsin."]}
 ]},
 mentions:{titre:"Yasal bilgiler",maj:"2026-11-18",sections:[
- {h:"Yayıncı",p:["JINA Studios — şahıs işletmesi (Fransız mikro işletmesi), 173 rue de Courcelles, 75017 Paris, Fransa, SIRET 984 481 937 00030.","Yayın sorumlusu: Solaiman EL ASSAOUI.","İletişim: jinastudios.support@gmail.com."]},
+ {h:"Yayıncı",p:["JINA Studios — şahıs işletmesi (Fransız mikro işletmesi), 173 rue de Courcelles, 75017 Paris, Fransa, SIRET 984 481 937 00030.","Yayın sorumlusu: Solaiman EL ASSAOUI.","İletişim: contact@getdarsi.com."]},
  {h:"Barındırma ve dağıtım",p:["Uygulama App Store (Apple) ve Google Play (Google) üzerinden dağıtılır. [Doldurulacak: çevrim içi işlevler eklenirse barındırma sağlayıcısı.]"]}
 ]},
 reglement:{titre:"Büyük Yarışma Yönetmeliği",maj:"2026-11-18",sections:[

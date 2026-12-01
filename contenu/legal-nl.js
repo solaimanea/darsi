@@ -19,7 +19,7 @@ methode:{titre:"Bronnen en methode",maj:"2026-11-19",sections:[
  {h:"De lessen en de vragen",p:["De lessen en de vragen zijn geschreven door het team van {APP} op basis van deze bronnen, waarbij we ons houden aan de punten waarover consensus bestaat.",
      "[Aan te vullen: naam en hoedanigheid van de persoon of instelling die de religieuze inhoud heeft nagelezen en goedgekeurd.]"]},
  {h:"De data",p:["De getoonde Hidjri-datum wordt berekend volgens de Umm al-Qura-kalender. Die kan één dag afwijken van de plaatselijk aangekondigde datum, die afhangt van de waarneming van de maansikkel. De data van Ramadan zijn schattingen en vervangen niet de aankondiging van je moskee of je land."]},
-  {h:"Een fout melden",p:["Een fout, een bron die preciezer moet, een vertaling die beter kan? Schrijf ons: jinastudios.support@gmail.com. Elke melding wordt gecontroleerd."]}
+  {h:"Een fout melden",p:["Een fout, een bron die preciezer moet, een vertaling die beter kan? Schrijf ons: support@getdarsi.com. Elke melding wordt gecontroleerd."]}
 ]},
 cgu:{titre:"Algemene gebruiksvoorwaarden",maj:"2026-11-18",sections:[
  {h:"1. Doel",p:["Deze voorwaarden regelen het gebruik van de app {APP}, uitgegeven door JINA Studios (hierna “de Uitgever”). Door de app te gebruiken, aanvaard je deze voorwaarden."]},
@@ -41,10 +41,10 @@ confidentialite:{titre:"Privacybeleid",maj:"2026-11-25",sections:[
  {h:"Diensten van derden",p:["De lettertypen zitten in de app: er wordt niets bij Google opgevraagd. Onlinefuncties gebruiken Supabase. De uitnodiging opent WhatsApp alleen als je op de knop tikt."]},
  {h:"Quiz op afstand",p:["Als je een groep maakt of eraan deelneemt, bewaart onze server (gehost door Supabase) de groepsnaam, je bijnaam, een kleur, je scores en je antwoordtijd. Groepsleden zien die. Een bijnaam volstaat: gebruik niet je volledige naam. Zoals bij elke onlinedienst wordt je IP-adres bij het verbinden naar de server gestuurd. Vragen die je voor de groep schrijft, worden ook bewaard, zijn zichtbaar voor de leden en worden gewist als je vertrekt. De groep verlaten wist je bijnaam en scores uit de groep. De app resetten of verwijderen wist ze niet: verlaat eerst de groep."]},
  {h:"Een vraag melden",p:["Als u een vraag meldt, ontvangen wij het nummer, de tekst, de taal, de reden en uw opmerking. Afhankelijk van de versie gaat dit via uw e-mailapp (wij zien uw adres) of via onze server, zonder naam of account. Dit dient alleen om de inhoud te verbeteren. Schrijf geen persoonsgegevens."]},
- {h:"Contact",p:["Verwerkingsverantwoordelijke: JINA Studios, [adres aan te vullen]. Contact: jinastudios.support@gmail.com. Je kunt ook een klacht indienen bij de CNIL (cnil.fr)."]}
+ {h:"Contact",p:["Verwerkingsverantwoordelijke: JINA Studios, 173 rue de Courcelles, 75017 Paris. Contact: contact@getdarsi.com. Je kunt ook een klacht indienen bij de CNIL (cnil.fr)."]}
 ]},
 mentions:{titre:"Juridische informatie",maj:"2026-11-18",sections:[
- {h:"Uitgever",p:["JINA Studios — eenmanszaak (Franse micro-onderneming), 173 rue de Courcelles, 75017 Paris, Frankrijk, SIRET 984 481 937 00030.","Verantwoordelijke uitgever: Solaiman EL ASSAOUI.","Contact: jinastudios.support@gmail.com."]},
+ {h:"Uitgever",p:["JINA Studios — eenmanszaak (Franse micro-onderneming), 173 rue de Courcelles, 75017 Paris, Frankrijk, SIRET 984 481 937 00030.","Verantwoordelijke uitgever: Solaiman EL ASSAOUI.","Contact: contact@getdarsi.com."]},
  {h:"Hosting en distributie",p:["App verspreid via de App Store (Apple) en Google Play (Google). [Aan te vullen: hostingprovider, als er onlinefuncties worden toegevoegd.]"]}
 ]},
 reglement:{titre:"Reglement van de Grote Quiz",maj:"2026-11-18",sections:[
