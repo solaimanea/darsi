@@ -107,7 +107,7 @@ function fabriquerCarte(){
   if(type==='eclair'||type==='vf'){const pool=parTheme(cat).flatMap(l=>questionsDe(l.id)).filter(x=>!x.m&&!FIL.vus.has(x.uid));
     if(pool.length){const q=moinsVues(pool)[0];id=q.uid.split('#')[0]}}
   const L=lecon(id),m=LECONS.find(l=>l.id===id);
-  if(n%5===1){const d=dhPourFil();if(d||n===1)return {type:'dhikr',id,cat:m.cat,d}}   // dhikr du jour : chaque jour, ceux qui restent à faire
+  if(n%5===1&&FIL.dhRap!==dateCle()){const d=dhPourFil();if(d||n===1){FIL.dhRap=dateCle();return {type:'dhikr',id,cat:m.cat,d}}}   // 2026-12-01 : un seul rappel Adhkar par jour dans le fil   // dhikr du jour : chaque jour, ceux qui restent à faire
   const C={type,id,cat:m.cat};
   if(type==='savoir'){const p=neuf(x=>id+'§'+x,()=>hasard(L.texte.map((_,i)=>i)));C.texte=L.texte[p];C.titre=L.titre}
   else if(type==='retenir'){C.texte=L.retenir;C.titre=L.titre}
@@ -147,7 +147,7 @@ function carteHTML(C,k){
     corps=`<div class="fc-rappel">${rappelHTML(C.r)}</div><p class="fc-pas">${t('rappelPas')}</p><p class="fc-total">${ic('ampoule','sm')} <b>${apprisTotal()}</b> ${t('appris',{n:apprisTotal()})}</p>`;
     txt=(C.r.v?QURAN[C.r.v.slice(2)].ar:C.r.ar)+'\n\n'+(C.r.v?(QURAN[C.r.v.slice(2)].tr[S.langue]||''):sensRappel(C.r))+'\n'+refCourte(C.r.v||C.r.src);
   }
-  if(C.type==='dhikr'){corps=dhCarteFil(C.d);pied=`<button class="fc-lien" onclick="ouvrirDhikr('retourFil()')">${t('dh_tout')} ${ic('droite','sm')}</button>`}
+  if(C.type==='dhikr'){corps=dhCarteFil(C.d);pied=''}
   if(txt)FIL.cartes[k].partage=partieCarte(C,txt);
   const share=txt?`<button class="fc-partage" onclick="partager(FIL.cartes[${k}].partage)" aria-label="${t('partager')}">${ic('partage')}</button>`:'';
   return `<article class="fcarte k-${C.type}" data-k="${k}"><div class="fc-in">${tete.replace('@@P@@',()=>share)}${corps}<div class="fc-pied">${pied}</div></div>

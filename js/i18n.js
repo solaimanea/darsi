@@ -728,3 +728,16 @@ for(const l in I18N_SF)if(I18N[l])I18N[l].th_sablefigue=I18N_SF[l];
 /* Thème « Monochrome » (2026-11-30) */
 const I18N_MONO={fr:'Monochrome',en:'Monochrome',ar:'أبيض وأسود',id:'Monokrom',tr:'Siyah beyaz',de:'Schwarz-Weiß',nl:'Zwart-wit',es:'Monocromo',it:'Monocromatico'};
 for(const l in I18N_MONO)if(I18N[l])I18N[l].th_mono=I18N_MONO[l];
+
+// 2026-12-01 : rappel Adhkar dans Découvrir
+Object.entries({
+ fr:["N'oublie pas tes adhkar","{n} sur {m} faits","Les faire dans Adhkar"],
+ en:["Don't forget your adhkar","{n} of {m} done","Do them in Adhkar"],
+ ar:["لا تنسَ أذكارك","{n} من {m}","أدِّها في الأذكار"],
+ id:["Jangan lupa zikirmu","{n} dari {m} selesai","Lakukan di Zikir"],
+ tr:["Zikirlerini unutma","{m} zikirden {n} tanesi tamam","Zikirler sekmesinde yap"],
+ de:["Vergiss deine Adhkar nicht","{n} von {m} erledigt","Im Tab Adhkar machen"],
+ nl:["Vergeet je adhkar niet","{n} van {m} gedaan","Doe ze in Adhkar"],
+ es:["No olvides tus adhkar","{n} de {m} hechos","Hazlos en Adhkar"],
+ it:["Non dimenticare i tuoi adhkar","{n} su {m} fatti","Falli in Adhkar"]
+}).forEach(([l,[a,b,c]])=>{if(I18N[l])Object.assign(I18N[l],{dh_pense:a,dh_faits:b,dh_aller:c})});

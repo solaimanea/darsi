@@ -155,15 +155,15 @@ function commencer(){S.prenom=$('prenom').value.trim();S.demarre=true;sauver();a
 const MAJEURS=['ramadan','aidFitr','arafa','aidAdha','nouvelAn','achoura','dixNuits','dixDhulHijja'];
 function aVenir(){const auj=aujourdhui(),vus=new Set();return evenements().filter(e=>e.d>auj&&!vus.has(e.f.id)&&vus.add(e.f.id))}
 function joursAvant(e){return Math.round((e.d-aujourdhui())/864e5)}
+// 2026-12-01 : la barre de points est dans Découvrir ; l'accueil garde le niveau (→ Découvrir) et la Qibla, côte à côte
 function carteNiveau(){const N=niveauDe(S.points);
-  return `<div class="carte niveau-carte" onclick="retourFil()"><div class="nv-rond"><b>${N.n}</b><span>${esc(t('niveauMot'))}</span></div>
-    <div class="nv-texte"><div class="surtitre">${ic('etoile8','sm')} ${esc(t('monNiveau'))}</div><div class="barre"><i style="width:${N.p}%"></i></div>
-    <p class="petit">${esc(t('avantNiveau',{n:N.reste,m:N.n+1}))}</p><b class="nv-go">${ic('decouvrir','sm')} ${t('continuerFil')}</b></div></div>`}
+  return `<div class="acc-raccourcis"><button class="carte acc-rac" onclick="retourFil()"><span class="nv-rond"><b>${N.n}</b><span>${esc(t('niveauMot'))}</span></span><span class="acc-nv"><span class="acc-nv-tete"><small>${esc(t('monNiveau'))}</small><small><b>${S.points}</b> ${esc(t('points'))}</small></span><span class="ft-barre acc-barre"><i style="width:${N.p}%"></i></span><b class="nv-go">${t('continuerFil')}</b></span></button>
+    <button class="carte acc-rac acc-qb" onclick="ouvrirQibla()"><span class="nv-rond qb">${ic('boussole','lg')}</span><b class="nv-go">${t('tab_qibla')}</b></button></div>`}
 function blocDecompte(){
   const L=aVenir();if(!L.length)return '';
   const M=L.find(e=>MAJEURS.includes(e.f.id))||L[0],n=joursAvant(M),ram=M.f.id==='ramadan';
-  if(n>30)return carteNiveau();   // 2026-11-24 : l'appli ne tourne plus autour du Ramadan (la date reste dans le bandeau et la tuile)
-  return `<div class="carte decompte2" onclick="${ram?'ouvrirRamadan()':'ouvrirCalendrier()'}"><div class="illu">${moucharabieh(150)}</div>
+  if(n>30)return carteNiveau();const rac=carteNiveau();   // 2026-11-24 : l'appli ne tourne plus autour du Ramadan (la date reste dans le bandeau et la tuile)
+  return rac+`<div class="carte decompte2" onclick="${ram?'ouvrirRamadan()':'ouvrirCalendrier()'}"><div class="illu">${moucharabieh(150)}</div>
       <div class="carre"><b>${n}</b><span>${t('uJours',{n})}</span></div>
       <div class="dc-texte"><div class="surtitre">${ic(M.f.ic,'sm')} ${t('decompteTitre')}</div><h2>${t('cal_'+M.f.id)}${ram?' '+hijriDe(M.d).year:''}</h2>
         <p class="petit">${esc(fmt(M.d,{weekday:'long',day:'numeric',month:'long'}))}<br>${esc(hijriTexte(M.d))}</p>
@@ -841,7 +841,7 @@ function dessinerOnglets(){
   $('onglets').innerHTML=ONGLETS.map(([k,i,a])=>`<button class="onglet" data-o="${k}" onclick="${a}">${ic(i)}<span>${t('tab_'+k)}</span></button>`).join('');
 }
 function majOnglets(nom){
-  if(nom==='qibla')nom='dhikr';   // 2026-12-01 : la Qibla est rangée dans l'onglet Adhkar
+  if(nom==='qibla')nom='accueil';   // 2026-12-01 : la Qibla s'ouvre depuis l'accueil
   const vis=ONGLETS.some(o=>o[0]===nom);
   document.body.classList.toggle('avec-onglets',vis);
   document.querySelectorAll('.onglet').forEach(b=>b.classList.toggle('actif',b.dataset.o===nom));
@@ -967,7 +967,7 @@ function ouvrirQibla(){
   const L=lieuQibla(),q=L?directionQibla(L.lat,L.lon):null,RQ=reglageQibla();
   // Mise en page inspirée des applis de prière : infos en haut, boussole, consigne, styles à faire glisser en bas (sans défiler)
   $('e-qibla').innerHTML=`<div class="q-ecran" style="--qa:${QCOULEURS[RQ.couleur]}">
-    <div class="q-tete">${boutonRetour('ouvrirDhikr()')}<div class="surtitre" onclick="tapDiag()">${ic('boussole','sm')} ${t('tab_qibla')}</div></div>
+    <div class="q-tete">${boutonRetour("aller('accueil')")}<div class="surtitre" onclick="tapDiag()">${ic('boussole','sm')} ${t('tab_qibla')}</div></div>
     <pre class="q-diag" id="q-diag" hidden></pre>
     <div class="q-puces" id="q-info">${infoQibla(L,q)}</div>
     ${rappelAblutions()}

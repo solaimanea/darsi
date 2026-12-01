@@ -60,6 +60,7 @@ addEventListener('resize',()=>{if(DV)dvSurligner()});
 function dvEntendu(h){
   const E=DV.E;if(!E.length||DV.attente)return;let j=-1;
   for(let k=DV.c;k<Math.min(E.length,DV.c+(DV.c?6:2));k++)if(dvProche(h,E[k])){j=k;break}   // le service saute parfois un mot
+  if(j<0&&h.length>=6)for(let k=DV.c;k<Math.min(E.length-1,DV.c+3);k++)if(dvProche(h,E[k]+E[k+1])){j=k+1;break}   // récitation rapide : deux mots entendus collés (« سبحانالله »)
   if(j<0&&DV.c>0&&DV.c>=E.length-1&&dvProche(h,E[0])){dvFinTexte();if(!DV)return;j=0}   // dernier mot pas entendu : on est déjà à la récitation suivante
   if(j<0)return;DV.c=j+1;
   if(DV.c>=E.length)dvFinTexte();else dvSurligner();

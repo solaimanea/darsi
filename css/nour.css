@@ -1351,3 +1351,49 @@ html #intro{background:radial-gradient(120% 80% at 50% 45%,#3a1d37,#24112a 55%,#
 .dh-qibla .milieu{flex:1}
 .q-tete .retour{padding:0}
 html[data-theme="vert"] .q-wudu small{color:#e9e2cf}
+
+/* 2026-12-01 : accueil, niveau et Qibla côte à côte */
+.acc-raccourcis{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.acc-rac{display:flex;flex-direction:column;align-items:center;gap:10px;margin:0;padding:16px 10px;cursor:pointer;color:var(--texte);font:inherit;text-align:center}
+.acc-rac .nv-rond{width:72px;height:72px}
+.acc-rac .nv-rond.qb .ic{color:var(--or2);width:38px;height:38px}
+.acc-rac .nv-go{margin-top:0;justify-content:center}
+html[data-theme="vert"] .acc-rac .nv-rond span{color:#e9e2cf}
+
+/* 2026-12-01 : compteur d'adhkar sans bouton Retour (geste retour gardé), tenu dans l'écran */
+.dh-haut2{align-items:flex-start}.dh-haut2 h2{margin-bottom:0}.dh-haut2 .dh-suivant{flex:none;margin-top:4px}
+#dh-corps .dh-textes.dh-coupe{overflow-y:auto;-webkit-mask-image:linear-gradient(#000 calc(100% - 18px),transparent);mask-image:linear-gradient(#000 calc(100% - 18px),transparent);padding-bottom:12px}
+#dh-corps .dh-cercle{width:132px;height:132px;margin:10px auto 4px}#dh-corps .dh-cercle b{font-size:38px}
+/* 2026-12-01 : tuiles Niveau/Qibla décollées de la carte du calendrier */
+html #e-accueil .acc-raccourcis{margin:16px 0 18px}
+/* 2026-12-01 : tuiles Niveau/Qibla compactes (rond à gauche, texte à droite) pour que l'accueil tienne sans défiler */
+html #e-accueil .acc-raccourcis{margin:12px 0}
+html #e-accueil .acc-rac{flex-direction:row;justify-content:flex-start;gap:10px;padding:10px 12px;text-align:left}
+html #e-accueil .acc-rac .nv-rond{width:52px;height:52px;flex:none}
+html #e-accueil .acc-rac .nv-rond b{font-size:22px}html #e-accueil .acc-rac .nv-rond span{font-size:8px}
+html #e-accueil .acc-rac .nv-rond.qb .ic{width:28px;height:28px}
+html #e-accueil .acc-rac .nv-go{justify-content:flex-start;font-size:14px;line-height:1.25}
+/* 2026-12-01 : accueil sans défilement sur iPhone — icônes de la grille selon la hauteur d'écran */
+#e-accueil .tuile-ic{gap:6px;padding:10px 6px}
+#e-accueil .tuile-ic .rond-ic{width:clamp(46px,min(17vw,7dvh),74px);height:clamp(46px,min(17vw,7dvh),74px);border-radius:18px}
+#e-accueil .tuile-ic .rond-ic .ic{width:28px;height:28px}
+#e-accueil .tuile-ic .lib{font-size:13.5px;line-height:1.15}
+#e-accueil .grille-ic{gap:10px}
+/* 2026-12-01 : tuile Niveau large avec barre de points, Qibla étroite à droite */
+html #e-accueil .acc-raccourcis{grid-template-columns:1fr auto}
+html #e-accueil .acc-qb{flex-direction:column;justify-content:center;gap:4px;padding:8px 14px;text-align:center}
+html #e-accueil .acc-qb .nv-rond{width:44px;height:44px}html #e-accueil .acc-qb .nv-go{justify-content:center;font-size:13px}
+.acc-nv{display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}
+.acc-nv .acc-barre{display:block;flex:none;width:100%;height:7px}
+.acc-nv .acc-barre i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--or),var(--or2))}
+.acc-nv small{font-size:12px;color:var(--doux)}
+html #e-accueil .acc-raccourcis{margin:8px 0 6px}#e-accueil .grille-ic{gap:8px}
+/* 2026-12-01 : « Suivant » n'apparaît qu'une fois le dhikr fini ; tuile Niveau : « Mon niveau » + points en haut */
+.dh-suivant.cache{visibility:hidden}
+.acc-nv-tete{display:flex;justify-content:space-between;gap:6px;font-size:12px;color:var(--doux);text-transform:uppercase;letter-spacing:.04em}
+.acc-nv-tete small{font-size:11px}.acc-nv-tete b{color:var(--or2)}
+/* 2026-12-01 : carte rappel Adhkar dans Découvrir */
+.dh-rappel{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:18px 6px}
+.dh-rappel .pastille{width:64px;height:64px;display:flex;align-items:center;justify-content:center}
+.dh-rappel .fc-titre{margin:0}.dh-rappel .petit{margin:0;color:var(--doux)}
+.dh-rappel .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:6px}

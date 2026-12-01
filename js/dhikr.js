@@ -111,7 +111,6 @@ let DH_RETOUR=null,DH_ID=null,DH_CRET=null;   // DH_CRET : retour du compteur qu
 function ouvrirDhikr(retour){
   if(retour!==undefined)DH_RETOUR=retour;DH_ID=null;DH_CRET=null;const A=dhAFaire(),n=A.filter(dhFini).length;
   $('e-dhikr').innerHTML=(DH_RETOUR?boutonRetour(DH_RETOUR):'')+`<div class="surtitre">${ic('tasbih','sm')} ${t('tab_dhikr')}</div><h2>${t('dh_titre')}</h2>
-    <button class="carte dh-entree dh-qibla" onclick="ouvrirQibla()"><span class="pastille">${ic('boussole')}</span><span class="milieu"><b>${t('tab_qibla')}</b></span>${ic('droite','sm')}</button>
     <p class="doux">${n===A.length?t('dh_fini'):t('dh_sous')}</p>
     <div class="dh-total"><div class="barre"><i style="width:${n/A.length*100}%"></i></div><b>${t('dh_fait',{n,m:A.length})}</b></div>
     ${S.langue==='fr'?'':`<p class="avis">${t('aRelire')}</p>`}
@@ -125,18 +124,18 @@ function ouvrirDhikr(retour){
 function dhCorps(d){
   const i=dhEtape(d),[k,q]=d.p[i],f=dhFormule(k),c=dhN(d,i),fini=dhFini(d);
   return `${f.coran?`<div class="ca-haut">${caBouton(DHIKR_F[k].v,DHIKR_F[k].b)}</div>`:''}<div class="dh-textes"><p class="ar inv-ar ${f.ar.length>90?'long':''}" lang="ar" dir="rtl">${f.ar.split('\n').map(l=>l===BASMALA?`<span class="basmala" role="img" aria-label="${esc(l)}">\uFDFD</span>`:esc(l)).join('<br>').replace(/<\/span><br>/g,'</span>')}</p>${S.langue!=='ar'?`<p class="ph" dir="ltr">${esc(f.ph)}</p><p class="tr">${esc(f.sens)}</p>`:''}</div>
-    <button class="dh-cercle ${fini?'fini':''}" data-compte="${d.id}" onclick="dhCompter('${d.id}',this)" aria-label="${t('toucherCompter')}">${dhAnneau(q?c/q:0)}<span>${fini?ic('check','lg'):`<b>${c}</b>${q?`<small>/ ${q}</small>`:''}`}</span></button>
+    <button class="dh-cercle ${fini?'fini':''}" data-compte="${d.id}" onclick="if(Date.now()-DH_PT>700)dhCompter('${d.id}',this)" aria-label="${t('toucherCompter')}">${dhAnneau(q?c/q:0)}<span>${fini?ic('check','lg'):`<b>${c}</b>${q?`<small>/ ${q}</small>`:''}`}</span></button>
     ${d.p.length>1?`<div class="dh-phases" dir="ltr">${d.p.map(([,n],x)=>`<i class="${dhN(d,x)>=n?'ok':x===i?'ici':''}">${n}</i>`).join('')}</div>`:''}`;
 }
 function ouvrirCompteur(id){
   const d=dhTrouve(id);DH_ID=id;
   const sv=dhSuivantDe(d);
-  $('e-dhikr').innerHTML=`<div class="dh-haut">${boutonRetour(DH_CRET||'ouvrirDhikr()')}${sv?`<button class="dh-suivant ${dhFini(d)?'pret':''}" id="dh-suivant" onclick="ouvrirCompteur('${sv.id}')">${t('dh_suite')} ${ic('droite','sm')}</button>`:''}</div><div class="surtitre">${ic('doua','sm')} ${t('dh_'+DHIKR.find(g=>g.l.includes(d)).m)}</div>${d.titre?`<h2>${esc(dhTitre(d))}</h2>`:''}
+  $('e-dhikr').innerHTML=`<div class="dh-haut dh-haut2"><div><span class="dh-retour-cache" hidden>${boutonRetour(DH_CRET||'ouvrirDhikr()')}</span><div class="surtitre">${ic('doua','sm')} ${t('dh_'+DHIKR.find(g=>g.l.includes(d)).m)}</div>${d.titre?`<h2>${esc(dhTitre(d))}</h2>`:''}</div>${sv?`<button class="dh-suivant ${dhFini(d)?'pret':'cache'}" aria-hidden="${!dhFini(d)}" id="dh-suivant" onclick="ouvrirCompteur('${sv.id}')">${t('dh_suite')} ${ic('droite','sm')}</button>`:''}</div>
     <div class="carte dh-carte" id="dh-corps">${dhCorps(d)}</div>
     <div class="dh-actions"><button class="btn sec" onclick="dhMoins('${id}')">${t('dh_moins')}</button><button class="btn sec" onclick="dhZero('${id}')">${t('dh_zero')}</button></div>
     <div id="dh-suite">${dhSuiteHTML(d)}</div>
     <div class="carte"><p class="ref-inv">${d.s.map(s=>esc(refCourte(s))).join('<br>')}</p><p class="credit">${[d.p.some(([k])=>DHIKR_F[k].v)?t('tradCoran',{t:TRADUCTEURS_CORAN[S.langue]||TRADUCTEURS_CORAN.en}):'',d.p.some(([k])=>!DHIKR_F[k].v)&&S.langue!=='ar'?t('sensEquipe'):''].filter(Boolean).map(esc).join('<br>')}</p><details><summary>${t('voirSource')}</summary>${rendreSources(d.s)}</details></div>`;
-  aller('dhikr');
+  aller('dhikr');requestAnimationFrame(()=>dhAjuster());
 }
 function dhSuiteHTML(d){if(!dhFini(d))return '';const s=dhSuivantDe(d);
   return s?'':`<p class="dh-bravo">${ic('check','sm')} ${t(dhAFaire().every(dhFini)?'dh_fini':'dh_groupeFini')}</p><button class="btn" onclick="${DH_CRET||'ouvrirDhikr()'}">${t('dh_liste')}</button>`}
@@ -146,9 +145,9 @@ function dhCompter(id,el){
   const i=dhEtape(d),q=d.p[i][1],n=dhN(d,i)+1;dhPoser(d,i,n);
   const bout=q&&n>=q;vibrer(dhFini(d)?[40,60,40,60,90]:bout?[30,40,60]:12);
   const z=el.closest('.dh-carte');if(z){const nv=document.createElement('div');nv.innerHTML=dhCorps(d);
-    if(dhEtape(d)===i||dhFini(d)){['.dh-cercle','.dh-phases'].forEach(c=>{const a=z.querySelector(c),b=nv.querySelector(c);if(a&&b)a.replaceWith(b)})}else z.innerHTML=nv.innerHTML;
-    const c=z.querySelector('.dh-cercle');if(c)c.focus({preventScroll:true})}
-  const sb=$('dh-suivant');if(sb&&DH_ID===id)sb.classList.toggle('pret',dhFini(d));
+    if(dhEtape(d)===i||dhFini(d)){const a=z.querySelector('.dh-cercle'),b=nv.querySelector('.dh-cercle');if(a&&b){a.className=b.className;a.innerHTML=b.innerHTML}const f=z.querySelector('.dh-phases'),g=nv.querySelector('.dh-phases');if(f&&g)f.replaceWith(g)}else z.innerHTML=nv.innerHTML;
+    const c=z.querySelector('.dh-cercle');if(c)c.focus({preventScroll:true});dhAjuster()}
+  const sb=$('dh-suivant');if(sb&&DH_ID===id){const f=dhFini(d);sb.classList.toggle('pret',f);sb.classList.toggle('cache',!f);sb.setAttribute('aria-hidden',!f)}
   if(bout&&$('dh-suite')&&DH_ID===id)$('dh-suite').innerHTML=dhSuiteHTML(d);
 }
 function dhMoins(id){const d=dhTrouve(id);let i=dhEtape(d);if(!dhN(d,i)&&i>0)i--;if(dhN(d,i))dhPoser(d,i,dhN(d,i)-1);ouvrirCompteur(id)}
@@ -158,8 +157,11 @@ function dhZero(id){const d=dhTrouve(id);if(!d.p.some((x,i)=>dhN(d,i))||!confirm
 function dhBandeau(retour){const A=dhAFaire(),n=A.filter(dhFini).length;
   return `<button class="carte dh-entree" onclick="ouvrirDhikr('${retour}')"><span class="pastille">${ic('doua')}</span><span class="milieu"><b>${t('dh_titre')}</b><span class="petit">${t('dh_fait',{n,m:A.length})}</span></span>${ic('droite','sm')}</button>`}
 const _dhInv=ouvrirInvocations;
-ouvrirInvocations=function(){_dhInv();$('e-invocations').querySelector('.tete-inv').insertAdjacentHTML('afterend',dhBandeau('ouvrirInvocations()'))};
-function dhCarteFil(d){return d?`<p class="fc-titre ca-ligne"><span>${esc(t('dh_'+DHIKR.find(g=>g.l.includes(d)).m))}${d.titre?' · '+esc(dhTitre(d)):''}</span><span class="fc-boutons">${dhFormule(d.p[dhEtape(d)][0]).coran?caBouton(DHIKR_F[d.p[dhEtape(d)][0]].v,DHIKR_F[d.p[dhEtape(d)][0]].b):''}${typeof dvMicroFil==='function'?dvMicroFil(d):''}</span></p><div class="dh-carte${dhFormule(d.p[dhEtape(d)][0]).ar.length>90?' fil-long':''}" data-fil="${d.id}">${dhCorps(d)}</div>`:`<p class="fc-titre">${t('dh_fini')}</p>`}
+// 2026-12-01 : plus de bandeau Adhkar dans Invocations (ils ont leur onglet)
+// 2026-12-01 : dans Découvrir, plus de compteur dans la carte — un rappel qui envoie vers l'onglet Adhkar
+function dhCarteFil(d){if(!d)return `<p class="fc-titre">${t('dh_fini')}</p>`;
+  const g=dhGroupe(d),L=g.l.filter(x=>!dhLibre(x)),f=L.filter(dhFini).length;
+  return `<div class="dh-rappel"><span class="pastille">${ic('tasbih','lg')}</span><p class="fc-titre">${esc(t('dh_pense'))}</p><p class="petit">${esc(t('dh_'+g.m))} · ${esc(t('dh_faits',{n:f,m:L.length}))}</p><button class="btn" onclick="ouvrirDhikr(null)">${ic('tasbih','sm')} ${esc(t('dh_aller'))}</button></div>`}
 // Compteur ouvert depuis une carte Découvrir : « retour » ramène à la carte du fil (demande du 2026-11-30)
 function dhDepuisFil(id,voix){DH_RETOUR='retourFil()';DH_CRET='retourFil()';ouvrirCompteur(id);if(voix&&DH_ID===id&&typeof dvDhikr==='function')dvDhikr(id)}
 const _dhAller=aller;aller=function(e){if(e!=='dhikr')DH_CRET=null;return _dhAller.apply(this,arguments)};
@@ -200,7 +202,7 @@ ouvrirCompteur=function(id){const d=dhTrouve(id),m=dhGroupe(d).m;if(dhOuvert(m))
     <div class="carte dh-tot"><span class="pastille">${ic(m==='soir'?'lune':'lanterne')}</span><p>${esc(msg)}</p>
     <button class="btn" onclick="${ret}">${t('dh_liste')}</button>
     <button class="btn sec" onclick="DH_FORCE['${m}']=1;ouvrirCompteur('${id}')">${t('dh_quand')}</button></div>`;
-  aller('dhikr')};
+  aller('dhikr');requestAnimationFrame(()=>centrerBloc($('e-dhikr').querySelector('.dh-tot')))};
 
 /* ---------- Écran allumé pendant le dhikr (2026-11-30) ----------
    Compteur ouvert ou micro allumé : l'écran ne se met pas en veille (Android : plugin KeepAwake ; web : Wake Lock). */
@@ -214,3 +216,27 @@ function dhGarderEcran(){
   else if(!besoin&&DH_WL&&DH_WL!=='attente'){const w=DH_WL;DH_WL=null;w.release().catch(()=>{})}}
 setInterval(dhGarderEcran,2000);document.addEventListener('visibilitychange',dhGarderEcran);
 const _dhAllerEc=aller;aller=function(){const r=_dhAllerEc.apply(this,arguments);dhGarderEcran();return r};
+
+/* 2026-12-01 : compteur tenu dans l'écran — le texte défile dans la carte si besoin, le cercle, les pastilles
+   et les boutons restent visibles au-dessus des onglets ; si tout tient, le bloc est centré verticalement. */
+function dhAjuster(){const e=$('e-dhikr'),carte=$('dh-corps');if(!e||!carte||!e.classList.contains('actif'))return;
+  const z=carte.querySelector('.dh-textes'),act=e.querySelector('.dh-actions'),fin=$('dh-suite');if(!z)return;
+  z.style.maxHeight='';z.classList.remove('dh-coupe');carte.style.marginTop='';
+  const ong=document.querySelector('.onglets'),bas=(ong&&ong.getBoundingClientRect().height?ong.getBoundingClientRect().top:innerHeight)-12;
+  const dernier=(fin&&fin.offsetHeight?fin:(act&&act.previousElementSibling)||carte).getBoundingClientRect().bottom;   // carte + bouton micro visibles ; « Corriger / Recommencer » juste dessous
+  const trop=dernier-bas;
+  if(trop>0){z.style.maxHeight=Math.max(140,z.offsetHeight-trop-14)+'px';z.classList.add('dh-coupe')}
+}   // carte en haut (pas centrée : demande du 2026-12-01)
+addEventListener('resize',()=>dhAjuster());
+/* Règle 2026-12-01 : une page courte est centrée verticalement entre son haut et la barre d'onglets */
+function centrerBloc(el){if(!el)return;el.style.marginTop='';const ong=document.querySelector('.onglets'),
+  bas=(ong&&ong.getBoundingClientRect().height?ong.getBoundingClientRect().top:innerHeight)-12,r=el.getBoundingClientRect(),
+  avant=el.previousElementSibling,haut=avant?avant.getBoundingClientRect().bottom:0,m=((bas-r.bottom)-(r.top-haut))/2;
+  if(m>0)el.style.marginTop=Math.round((parseFloat(getComputedStyle(el).marginTop)||0)+m)+'px'}
+/* 2026-12-01 : comptage rapide — on compte au relâcher du doigt (pointerup), sans attendre le « click » que l'iPhone
+   fusionne ou perd quand on tape vite ; le click qui suit est ignoré (DH_PT). Un glissé (> 12 px) ne compte pas. */
+let DH_PT=0,DH_PD=null;
+document.addEventListener('pointerdown',e=>{const c=e.target.closest&&e.target.closest('.dh-cercle[data-compte]');DH_PD=c?{c,x:e.clientX,y:e.clientY,id:e.pointerId}:null},true);
+document.addEventListener('pointerup',e=>{const p=DH_PD;DH_PD=null;if(!p||p.id!==e.pointerId||Math.hypot(e.clientX-p.x,e.clientY-p.y)>12||!p.c.isConnected)return;
+  DH_PT=Date.now();dhCompter(p.c.dataset.compte,p.c)},true);
+document.addEventListener('pointercancel',()=>{DH_PD=null},true);
