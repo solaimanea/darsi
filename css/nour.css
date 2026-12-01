@@ -1397,3 +1397,9 @@ html #e-accueil .acc-raccourcis{margin:8px 0 6px}#e-accueil .grille-ic{gap:8px}
 .dh-rappel .pastille{width:64px;height:64px;display:flex;align-items:center;justify-content:center}
 .dh-rappel .fc-titre{margin:0}.dh-rappel .petit{margin:0;color:var(--doux)}
 .dh-rappel .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:6px}
+
+/* 2026-12-01 : plus jamais de barre de défilement visible (iPhone, Android, web) */
+html,body{scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{display:none;width:0;height:0}
+/* Écran d'entrée (logo + halo) : la page derrière ne défile pas */
+html:has(#intro),body:has(#intro),html.intro-on,html.intro-on body{overflow:hidden!important;overscroll-behavior:none;height:100%}

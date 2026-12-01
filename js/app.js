@@ -1209,10 +1209,12 @@ if((navigator.deviceMemory&&navigator.deviceMemory<=4)||(navigator.hardwareConcu
    Remplace la vidéo media/intro.mp4 (pixelisée, D coupé). */
 (function(){
   const z=$('intro');if(!z)return;
-  let fini=false;
-  const finIntro=()=>{if(fini)return;fini=true;z.classList.add('fin');setTimeout(()=>z.remove(),650)};
+  let fini=false;const H=document.documentElement;H.classList.add('intro-on');scrollTo(0,0);   // 2026-12-01 : rien ne défile derrière l'entrée
+  z.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+  const finIntro=()=>{if(fini)return;fini=true;z.classList.add('fin');setTimeout(()=>{z.remove();H.classList.remove('intro-on')},650)};
   z.addEventListener('click',finIntro);
   setTimeout(finIntro,matchMedia('(prefers-reduced-motion: reduce)').matches?900:2800);
 })();
 dessinerCiel();appliquerLangue();dessinerOnglets();
 if(S.demarre||S.prenom)aller('accueil');else dessinerBienvenue();
+
