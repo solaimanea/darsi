@@ -836,11 +836,12 @@ function ouvrirDoc(k){
 
 /* ---------- Barre d'onglets (en bas) ---------- */
 const ONGLETS=[['accueil','maison',"aller('accueil')"],['invocations','doua','ouvrirInvocations()'],['decouvrir','decouvrir','retourFil()'],
-  ['qibla','boussole','ouvrirQibla()'],['famille','famille','ouvrirFamille()']];   // 2026-11-23 : Découvrir au centre, le calendrier s'ouvre depuis le bandeau
+  ['dhikr','tasbih','ouvrirDhikr(null)'],['famille','famille','ouvrirFamille()']];   // 2026-11-23 : Découvrir au centre, le calendrier s'ouvre depuis le bandeau
 function dessinerOnglets(){
   $('onglets').innerHTML=ONGLETS.map(([k,i,a])=>`<button class="onglet" data-o="${k}" onclick="${a}">${ic(i)}<span>${t('tab_'+k)}</span></button>`).join('');
 }
 function majOnglets(nom){
+  if(nom==='qibla')nom='dhikr';   // 2026-12-01 : la Qibla est rangée dans l'onglet Adhkar
   const vis=ONGLETS.some(o=>o[0]===nom);
   document.body.classList.toggle('avec-onglets',vis);
   document.querySelectorAll('.onglet').forEach(b=>b.classList.toggle('actif',b.dataset.o===nom));
@@ -966,7 +967,7 @@ function ouvrirQibla(){
   const L=lieuQibla(),q=L?directionQibla(L.lat,L.lon):null,RQ=reglageQibla();
   // Mise en page inspirée des applis de prière : infos en haut, boussole, consigne, styles à faire glisser en bas (sans défiler)
   $('e-qibla').innerHTML=`<div class="q-ecran" style="--qa:${QCOULEURS[RQ.couleur]}">
-    <div class="q-tete"><div class="surtitre" onclick="tapDiag()">${ic('boussole','sm')} ${t('tab_qibla')}</div></div>
+    <div class="q-tete">${boutonRetour('ouvrirDhikr()')}<div class="surtitre" onclick="tapDiag()">${ic('boussole','sm')} ${t('tab_qibla')}</div></div>
     <pre class="q-diag" id="q-diag" hidden></pre>
     <div class="q-puces" id="q-info">${infoQibla(L,q)}</div>
     ${rappelAblutions()}

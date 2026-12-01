@@ -107,10 +107,11 @@ if(!L.length)return null;
 function dhAnneau(p){const L=2*Math.PI*54;return `<svg class="dh-anneau" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" class="dh-rail"/><circle cx="60" cy="60" r="54" class="dh-arc" style="stroke:hsl(${Math.round(Math.min(1,p)*125)} 68% 42%)" stroke-dasharray="${L}" stroke-dashoffset="${L*(1-Math.min(1,p))}"/></svg>`}
 
 /* ---------- Liste ---------- */
-let DH_RETOUR='ouvrirInvocations()',DH_ID=null,DH_CRET=null;   // DH_CRET : retour du compteur quand il est ouvert depuis une carte Découvrir
+let DH_RETOUR=null,DH_ID=null,DH_CRET=null;   // DH_CRET : retour du compteur quand il est ouvert depuis une carte Découvrir
 function ouvrirDhikr(retour){
-  if(retour)DH_RETOUR=retour;DH_ID=null;DH_CRET=null;const A=dhAFaire(),n=A.filter(dhFini).length;
-  $('e-dhikr').innerHTML=boutonRetour(DH_RETOUR)+`<div class="surtitre">${ic('doua','sm')} ${t('tab_invocations')}</div><h2>${t('dh_titre')}</h2>
+  if(retour!==undefined)DH_RETOUR=retour;DH_ID=null;DH_CRET=null;const A=dhAFaire(),n=A.filter(dhFini).length;
+  $('e-dhikr').innerHTML=(DH_RETOUR?boutonRetour(DH_RETOUR):'')+`<div class="surtitre">${ic('tasbih','sm')} ${t('tab_dhikr')}</div><h2>${t('dh_titre')}</h2>
+    <button class="carte dh-entree dh-qibla" onclick="ouvrirQibla()"><span class="pastille">${ic('boussole')}</span><span class="milieu"><b>${t('tab_qibla')}</b></span>${ic('droite','sm')}</button>
     <p class="doux">${n===A.length?t('dh_fini'):t('dh_sous')}</p>
     <div class="dh-total"><div class="barre"><i style="width:${n/A.length*100}%"></i></div><b>${t('dh_fait',{n,m:A.length})}</b></div>
     ${S.langue==='fr'?'':`<p class="avis">${t('aRelire')}</p>`}
@@ -129,7 +130,8 @@ function dhCorps(d){
 }
 function ouvrirCompteur(id){
   const d=dhTrouve(id);DH_ID=id;
-  $('e-dhikr').innerHTML=boutonRetour(DH_CRET||'ouvrirDhikr()')+`<div class="surtitre">${ic('doua','sm')} ${t('dh_'+DHIKR.find(g=>g.l.includes(d)).m)}</div>${d.titre?`<h2>${esc(dhTitre(d))}</h2>`:''}
+  const sv=dhSuivantDe(d);
+  $('e-dhikr').innerHTML=`<div class="dh-haut">${boutonRetour(DH_CRET||'ouvrirDhikr()')}${sv?`<button class="dh-suivant ${dhFini(d)?'pret':''}" id="dh-suivant" onclick="ouvrirCompteur('${sv.id}')">${t('dh_suite')} ${ic('droite','sm')}</button>`:''}</div><div class="surtitre">${ic('doua','sm')} ${t('dh_'+DHIKR.find(g=>g.l.includes(d)).m)}</div>${d.titre?`<h2>${esc(dhTitre(d))}</h2>`:''}
     <div class="carte dh-carte" id="dh-corps">${dhCorps(d)}</div>
     <div class="dh-actions"><button class="btn sec" onclick="dhMoins('${id}')">${t('dh_moins')}</button><button class="btn sec" onclick="dhZero('${id}')">${t('dh_zero')}</button></div>
     <div id="dh-suite">${dhSuiteHTML(d)}</div>
@@ -137,13 +139,16 @@ function ouvrirCompteur(id){
   aller('dhikr');
 }
 function dhSuiteHTML(d){if(!dhFini(d))return '';const s=dhSuivantDe(d);
-  return s?`<button class="btn" onclick="ouvrirCompteur('${s.id}')">${t('dh_suite')} ${ic('droite','sm')}</button>`:`<p class="dh-bravo">${ic('check','sm')} ${t(dhAFaire().every(dhFini)?'dh_fini':'dh_groupeFini')}</p><button class="btn" onclick="${DH_CRET||'ouvrirDhikr()'}">${t('dh_liste')}</button>`}
+  return s?'':`<p class="dh-bravo">${ic('check','sm')} ${t(dhAFaire().every(dhFini)?'dh_fini':'dh_groupeFini')}</p><button class="btn" onclick="${DH_CRET||'ouvrirDhikr()'}">${t('dh_liste')}</button>`}
 function dhPoser(d,i,n){const c=dhC();if(n>0)c[dhCle(d,i)]=n;else delete c[dhCle(d,i)];sauver()}
 function dhCompter(id,el){
   const d=dhTrouve(id);if(dhFini(d))return;
   const i=dhEtape(d),q=d.p[i][1],n=dhN(d,i)+1;dhPoser(d,i,n);
   const bout=q&&n>=q;vibrer(dhFini(d)?[40,60,40,60,90]:bout?[30,40,60]:12);
-  const z=el.closest('.dh-carte');if(z){z.innerHTML=dhCorps(d);z.querySelector('.dh-cercle').focus({preventScroll:true})}
+  const z=el.closest('.dh-carte');if(z){const nv=document.createElement('div');nv.innerHTML=dhCorps(d);
+    if(dhEtape(d)===i||dhFini(d)){['.dh-cercle','.dh-phases'].forEach(c=>{const a=z.querySelector(c),b=nv.querySelector(c);if(a&&b)a.replaceWith(b)})}else z.innerHTML=nv.innerHTML;
+    const c=z.querySelector('.dh-cercle');if(c)c.focus({preventScroll:true})}
+  const sb=$('dh-suivant');if(sb&&DH_ID===id)sb.classList.toggle('pret',dhFini(d));
   if(bout&&$('dh-suite')&&DH_ID===id)$('dh-suite').innerHTML=dhSuiteHTML(d);
 }
 function dhMoins(id){const d=dhTrouve(id);let i=dhEtape(d);if(!dhN(d,i)&&i>0)i--;if(dhN(d,i))dhPoser(d,i,dhN(d,i)-1);ouvrirCompteur(id)}

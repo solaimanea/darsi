@@ -1193,7 +1193,8 @@ html[data-theme="terre"] .carte.dh-carte{background:rgba(60,15,5,.3);color:#fffd
 .dv-zone{margin:4px 0 12px;text-align:center}.dv-bouton{width:100%;display:flex;align-items:center;justify-content:center;gap:8px}.dv-bouton.actif{border-color:var(--or);box-shadow:0 0 0 calc(var(--dv,0) * 8px) var(--bord);transition:box-shadow .08s}
 /* 2026-11-29 : loupe en verre qui glisse sur le mot attendu */
 .dv-zone-lue{position:relative}
-.dv-m{display:inline-block;position:relative;z-index:1;cursor:pointer;transition:transform .15s}.dv-m.ici{transform:scale(1.1)}
+/* 2026-12-01 : plus de scale ni d'inline-block sur le mot lu (les points et voyelles arabes clignotaient sur iPhone) */
+.dv-m{position:relative;z-index:1;cursor:pointer}
 .dv-verre{position:absolute;left:0;top:0;z-index:0;border-radius:999px;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,0));border:1px solid rgba(255,255,255,.45);box-shadow:inset 0 1px 1px rgba(255,255,255,.6),inset 0 -6px 12px rgba(0,0,0,.12),0 6px 18px rgba(0,0,0,.25);transition:transform .16s ease-out,width .16s,height .16s}
 /* 2026-11-29 : pastille des adhkar après la prière (à côté du logo sur l'Accueil, en haut de Découvrir) */
 .pr-pastille{position:fixed;left:0;right:0;margin:0 auto;width:max-content;max-width:calc(100% - 32px);top:calc(env(safe-area-inset-top,0px) + 10px);z-index:50;display:flex;align-items:center;gap:7px;padding:9px 15px;border-radius:999px;border:0;background:var(--or);color:var(--nuit);font:600 14px/1.2 inherit;cursor:pointer;animation:pr-pulse 1.8s ease-in-out infinite}
@@ -1340,3 +1341,13 @@ html #intro{background:radial-gradient(120% 80% at 50% 45%,#3a1d37,#24112a 55%,#
 .pm-in p{color:#e9dfcf;font-size:15.5px;line-height:1.6;margin:0 0 20px}
 @keyframes pm-pop{from{opacity:0;transform:scale(.8) translateY(20px)}}
 @media (prefers-reduced-motion:reduce){#plus-merci,.pm-in{animation:none}}
+
+/* 2026-12-01 : « Suivant » en haut à droite du compteur ; ligne Qibla en haut de l'onglet Adhkar */
+.dh-haut{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dh-suivant{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--bord);background:none;color:var(--doux);font:600 16px var(--corps);cursor:pointer}
+.dh-suivant svg{fill:none;stroke:currentColor;stroke-width:2}
+.dh-suivant.pret{background:var(--or);border-color:var(--or);color:var(--nuit)}
+.dh-qibla{display:flex;align-items:center;gap:12px;width:100%;text-align:start;margin:4px 0 12px;cursor:pointer;color:inherit;font:inherit}
+.dh-qibla .milieu{flex:1}
+.q-tete .retour{padding:0}
+html[data-theme="vert"] .q-wudu small{color:#e9e2cf}
