@@ -58,6 +58,7 @@ const ICONS={
   grille:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/>',
   loupe:'<circle cx="10.8" cy="10.8" r="6.3"/><path d="M15.4 15.4 20.5 20.5"/>',
   maison:'<path d="M3.6 11.2 12 4.2l8.4 7"/><path d="M5.8 9.6V20h12.4V9.6"/><path d="M10 20v-4.6a2 2 0 0 1 4 0V20"/>',
+  tasbih:'<circle cx="7.8" cy="14.3" r="1"/><circle cx="5.5" cy="10.3" r="1"/><circle cx="6.3" cy="5.9" r="1"/><circle cx="9.7" cy="3.0" r="1"/><circle cx="14.3" cy="3.0" r="1"/><circle cx="17.7" cy="5.9" r="1"/><circle cx="18.5" cy="10.3" r="1"/><circle cx="16.2" cy="14.3" r="1"/><ellipse cx="12" cy="16.6" rx="1.2" ry="1.6"/><path d="M12 18.2v1.2M12 19.4l-1.7 2.2M12 19.4v2.4M12 19.4l1.7 2.2"/>',
   boussole:'<circle cx="12" cy="12" r="8.6"/><path d="M15.4 8.6l-2 4.8-4.8 2 2-4.8z"/><circle cx="12" cy="12" r=".6"/>',
   kaaba:'<path d="M4.5 8.2 12 4.6l7.5 3.6v8.4L12 20.2l-7.5-3.6z"/><path d="M4.5 8.2 12 11.8l7.5-3.6M12 11.8v8.4"/><path d="M4.5 10.6 12 14.2l7.5-3.6"/>',
   calendrier:'<rect x="3.6" y="5" width="16.8" height="15.4" rx="2.6"/><path d="M3.6 10h16.8M8 3v4M16 3v4"/><path d="M14.6 13.2a2.6 2.6 0 1 0 1.6 4.4 2.1 2.1 0 1 1-1.6-4.4z"/>',
