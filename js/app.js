@@ -124,7 +124,14 @@ function aller(nom){
   $('e-'+nom).classList.add('actif');scrollTo(0,0);majOnglets(nom);
   document.body.classList.toggle('ecran-qibla',nom==='qibla');document.body.classList.toggle('ecran-fil',nom==='decouvrir');document.body.classList.toggle('ecran-accueil',nom==='accueil');if(nom!=='qibla'&&typeof arreterBoussole==='function')arreterBoussole();
   if(nom==='accueil')dessinerAccueil();
+  accFixe();setTimeout(accFixe,800);
 }
+// 2026-12-01 : l'accueil ne défile pas (pas de barre à droite) quand tout tient au-dessus des onglets
+function accFixe(){const H=document.documentElement,e=$('e-accueil');H.classList.remove('acc-fixe');
+  if(!e||!e.classList.contains('actif'))return;
+  requestAnimationFrame(()=>{const o=document.querySelector('nav');let bas=0;for(const x of e.children){const r=x.getBoundingClientRect();if(r.height)bas=Math.max(bas,r.bottom+scrollY)}
+    const lim=o?o.getBoundingClientRect().top:innerHeight;H.classList.toggle('acc-fixe',bas<=lim+4)})}
+addEventListener('resize',()=>accFixe());
 function boutonRetour(action,cle='retour'){return `<button class="retour" onclick="${action}">${ic('gauche','sm')} ${t(cle)}</button>`}
 function selecteurLangue(compact=false){
   if(compact)return `<label class="langue compacte">${ic('globe','sm')}<span>${S.langue.toUpperCase()}</span><select onchange="changerLangue(this.value)" aria-label="${t('langue')}">
