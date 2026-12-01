@@ -23,7 +23,7 @@ cgu:{titre:"Kullanım koşulları",maj:"2026-11-18",sections:[
  {h:"6. Fikrî mülkiyet",p:["Uygulamanın yapısı, metinleri, çizimleri ve simgeleri, \"Emeği geçenler\" sayfasında belirtilen üçüncü taraf unsurları hariç Yayıncı'nın mülkiyetindedir. İzinsiz her türlü çoğaltma yasaktır. Kur'an metni ve meâller, sahiplerinin ve yayıncılarının koşullarına tabidir."]},
  {h:"7. Sorumluluk",p:["Uygulama olduğu gibi sunulur. Yayıncı, uygulamanın silinmesi, cihaz değişikliği veya telefon verilerinin silinmesi nedeniyle ilerlemenin kaybolmasından sorumlu tutulamaz."]},
  {h:"8. Büyük Yarışma ve ödüller",p:["Ramazan Büyük Yarışması'na katılım ücretsizdir ve satın alma zorunluluğu yoktur. Ödül sunulduğunda, koşullar uygulamada bulunan bir yönetmelikle belirlenir."]},
- {h:"9. Değişiklik ve uygulanacak hukuk",p:["Bu koşullar değişebilir; güncelleme tarihi bu sayfanın üst kısmında yer alır. Koşullar Fransız hukukuna tabidir. [Doldurulacak: yetkili mahkeme.]"]}
+ {h:"9. Değişiklik ve uygulanacak hukuk",p:["Bu koşullar değişebilir; güncelleme tarihi bu sayfanın üst kısmında yer alır. Koşullar Fransız hukukuna tabidir. Bir anlaşmazlık durumunda önce dostane bir çözüm aranır; bu mümkün olmazsa Grenoble (Fransa) mahkemeleri yetkilidir. Tüketiciysen her zaman ikamet ettiğin yerdeki mahkemeye başvurabilirsin."]}
 ]},
 confidentialite:{titre:"Gizlilik politikası",maj:"2026-11-25",sections:[
  {h:"Kısaca",p:["{APP} ne hesap, ne e-posta, ne de telefon numarası ister. İlerlemen cihazında kalır. Hiçbir veri satmıyoruz ve uygulamada reklam yoktur."]},
@@ -37,7 +37,7 @@ confidentialite:{titre:"Gizlilik politikası",maj:"2026-11-25",sections:[
 ]},
 mentions:{titre:"Yasal bilgiler",maj:"2026-11-18",sections:[
  {h:"Yayıncı",p:["JINA Studios — şahıs işletmesi (Fransız mikro işletmesi), 173 rue de Courcelles, 75017 Paris, Fransa, SIRET 984 481 937 00030.","Yayın sorumlusu: Solaiman EL ASSAOUI.","İletişim: contact@getdarsi.com."]},
- {h:"Barındırma ve dağıtım",p:["Uygulama App Store (Apple) ve Google Play (Google) üzerinden dağıtılır. [Doldurulacak: çevrim içi işlevler eklenirse barındırma sağlayıcısı.]"]}
+ {h:"Barındırma ve dağıtım",p:["Uygulama App Store (Apple) ve Google Play (Google) üzerinden dağıtılır. Web uygulaması (app.getdarsi.com) GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, ABD tarafından barındırılır. getdarsi.com sitesi Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, ABD tarafından barındırılır."]}
 ]},
 reglement:{titre:"Büyük Yarışma Yönetmeliği",maj:"2026-11-18",sections:[
  {p:["[Yönetmelik taslağı — herhangi bir ödül verilmeden önce tamamlanmalı ve gözden geçirilmelidir.]"]},

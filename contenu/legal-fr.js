@@ -32,7 +32,7 @@ cgu:{titre:"Conditions générales d'utilisation",maj:"2026-11-18",sections:[
  {h:"6. Propriété intellectuelle",p:["La structure de l'application, ses textes, ses illustrations et ses icônes sont la propriété de l'Éditeur, sauf les éléments de tiers cités dans la page « Crédits ». Toute reproduction sans autorisation est interdite. Le texte du Coran et les traductions restent soumis aux conditions de leurs auteurs et éditeurs."]},
  {h:"7. Responsabilité",p:["L'application est fournie en l'état. L'Éditeur ne saurait être tenu responsable d'une perte de progression liée à la suppression de l'application, au changement d'appareil ou à l'effacement des données du téléphone."]},
  {h:"8. Grand Quiz et récompenses",p:["La participation au Grand Quiz du Ramadan est gratuite et sans obligation d'achat. Lorsque des récompenses sont proposées, les modalités sont fixées par un règlement disponible dans l'application."]},
- {h:"9. Modification et droit applicable",p:["Ces conditions peuvent évoluer ; la date de mise à jour figure en haut de cette page. Elles sont soumises au droit français. [À compléter : juridiction compétente.]"]}
+ {h:"9. Modification et droit applicable",p:["Ces conditions peuvent évoluer ; la date de mise à jour figure en haut de cette page. Elles sont soumises au droit français. En cas de litige, une solution amiable sera recherchée en priorité ; à défaut, les tribunaux de Grenoble seront compétents. Si vous êtes consommateur, vous pouvez toujours saisir le tribunal de votre domicile."]}
 ]},
 confidentialite:{titre:"Politique de confidentialité",maj:"2026-11-25",sections:[
  {h:"En bref",p:["{APP} ne demande ni compte, ni e-mail, ni numéro de téléphone. Votre progression reste sur votre appareil. Nous ne vendons aucune donnée et l'application ne contient pas de publicité."]},
@@ -46,7 +46,7 @@ confidentialite:{titre:"Politique de confidentialité",maj:"2026-11-25",sections
 ]},
 mentions:{titre:"Mentions légales",maj:"2026-11-18",sections:[
  {h:"Éditeur",p:["JINA Studios — entreprise individuelle (micro-entreprise) exploitée par Solaiman EL ASSAOUI, 173 rue de Courcelles, 75017 Paris, France, SIRET 984 481 937 00030.","Directeur de la publication : Solaiman EL ASSAOUI.","Contact : contact@getdarsi.com."]},
- {h:"Hébergement et distribution",p:["Application distribuée via l'App Store (Apple) et Google Play (Google). [À compléter : hébergeur, si des fonctions en ligne sont ajoutées.]"]}
+ {h:"Hébergement et distribution",p:["Application distribuée via l'App Store (Apple) et Google Play (Google). Web app (app.getdarsi.com) hébergée par GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Site getdarsi.com hébergé par Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, États-Unis."]}
 ]},
 reglement:{titre:"Règlement du Grand Quiz",maj:"2026-11-18",sections:[
  {p:["[Projet de règlement — à finaliser et à faire relire avant toute remise de récompense.]"]},

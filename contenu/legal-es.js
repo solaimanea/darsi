@@ -31,7 +31,7 @@ cgu:{titre:"Condiciones generales de uso",maj:"2026-11-18",sections:[
  {h:"6. Propiedad intelectual",p:["La estructura de la aplicación, sus textos, sus ilustraciones y sus iconos son propiedad del Editor, salvo los elementos de terceros citados en la página «Créditos». Queda prohibida toda reproducción sin autorización. El texto del Corán y las traducciones siguen sujetos a las condiciones de sus autores y editores."]},
  {h:"7. Responsabilidad",p:["La aplicación se ofrece tal cual. El Editor no se hace responsable de la pérdida del progreso debida a la eliminación de la aplicación, al cambio de dispositivo o al borrado de los datos del teléfono."]},
  {h:"8. Gran Quiz y recompensas",p:["La participación en el Gran Quiz de Ramadán es gratuita y sin obligación de compra. Cuando se ofrezcan recompensas, las condiciones se fijarán en un reglamento disponible en la aplicación."]},
- {h:"9. Modificación y derecho aplicable",p:["Estas condiciones pueden cambiar; la fecha de actualización figura al principio de esta página. Se rigen por el derecho francés. [Por completar: jurisdicción competente.]"]}
+ {h:"9. Modificación y derecho aplicable",p:["Estas condiciones pueden cambiar; la fecha de actualización figura al principio de esta página. Se rigen por el derecho francés. En caso de litigio, se buscará primero una solución amistosa; en su defecto, serán competentes los tribunales de Grenoble (Francia). Si eres consumidor, siempre puedes acudir al tribunal de tu domicilio."]}
 ]},
 confidentialite:{titre:"Política de privacidad",maj:"2026-11-25",sections:[
  {h:"En resumen",p:["{APP} no pide ni cuenta, ni correo electrónico, ni número de teléfono. Tu progreso se queda en tu dispositivo. No vendemos ningún dato y la aplicación no contiene publicidad."]},
@@ -45,7 +45,7 @@ confidentialite:{titre:"Política de privacidad",maj:"2026-11-25",sections:[
 ]},
 mentions:{titre:"Aviso legal",maj:"2026-11-18",sections:[
  {h:"Editor",p:["JINA Studios — empresa individual (microempresa francesa), 173 rue de Courcelles, 75017 Paris, Francia, SIRET 984 481 937 00030.","Director de la publicación: Solaiman EL ASSAOUI.","Contacto: contact@getdarsi.com."]},
- {h:"Alojamiento y distribución",p:["Aplicación distribuida a través del App Store (Apple) y Google Play (Google). [Por completar: proveedor de alojamiento, si se añaden funciones en línea.]"]}
+ {h:"Alojamiento y distribución",p:["Aplicación distribuida a través del App Store (Apple) y Google Play (Google). Aplicación web (app.getdarsi.com) alojada por GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, EE. UU. Sitio getdarsi.com alojado por Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, EE. UU."]}
 ]},
 reglement:{titre:"Reglamento del Gran Quiz",maj:"2026-11-18",sections:[
  {p:["[Borrador de reglamento: por finalizar y revisar antes de entregar cualquier recompensa.]"]},

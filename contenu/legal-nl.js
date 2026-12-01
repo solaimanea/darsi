@@ -31,7 +31,7 @@ cgu:{titre:"Algemene gebruiksvoorwaarden",maj:"2026-11-18",sections:[
  {h:"6. Intellectueel eigendom",p:["De structuur van de app, de teksten, illustraties en iconen zijn eigendom van de Uitgever, behalve de elementen van derden die op de pagina “Credits” worden vermeld. Elke reproductie zonder toestemming is verboden. De tekst van de Koran en de vertalingen blijven onderworpen aan de voorwaarden van hun auteurs en uitgevers."]},
  {h:"7. Aansprakelijkheid",p:["De app wordt geleverd zoals hij is. De Uitgever kan niet aansprakelijk worden gesteld voor verlies van voortgang door het verwijderen van de app, het wisselen van apparaat of het wissen van de gegevens van de telefoon."]},
  {h:"8. Grote Quiz en beloningen",p:["Deelname aan de Grote Quiz van Ramadan is gratis en zonder aankoopverplichting. Wanneer er beloningen worden aangeboden, worden de voorwaarden vastgelegd in een reglement dat in de app beschikbaar is."]},
- {h:"9. Wijziging en toepasselijk recht",p:["Deze voorwaarden kunnen veranderen; de datum van bijwerking staat bovenaan deze pagina. Ze vallen onder het Franse recht. [Aan te vullen: bevoegde rechtbank.]"]}
+ {h:"9. Wijziging en toepasselijk recht",p:["Deze voorwaarden kunnen veranderen; de datum van bijwerking staat bovenaan deze pagina. Ze vallen onder het Franse recht. Bij een geschil wordt eerst een minnelijke oplossing gezocht; lukt dat niet, dan is de rechtbank van Grenoble (Frankrijk) bevoegd. Als consument kun je je altijd wenden tot de rechter van je woonplaats."]}
 ]},
 confidentialite:{titre:"Privacybeleid",maj:"2026-11-25",sections:[
  {h:"In het kort",p:["{APP} vraagt geen account, geen e-mailadres en geen telefoonnummer. Je voortgang blijft op je apparaat. We verkopen geen gegevens en de app bevat geen advertenties."]},
@@ -45,7 +45,7 @@ confidentialite:{titre:"Privacybeleid",maj:"2026-11-25",sections:[
 ]},
 mentions:{titre:"Juridische informatie",maj:"2026-11-18",sections:[
  {h:"Uitgever",p:["JINA Studios — eenmanszaak (Franse micro-onderneming), 173 rue de Courcelles, 75017 Paris, Frankrijk, SIRET 984 481 937 00030.","Verantwoordelijke uitgever: Solaiman EL ASSAOUI.","Contact: contact@getdarsi.com."]},
- {h:"Hosting en distributie",p:["App verspreid via de App Store (Apple) en Google Play (Google). [Aan te vullen: hostingprovider, als er onlinefuncties worden toegevoegd.]"]}
+ {h:"Hosting en distributie",p:["App verspreid via de App Store (Apple) en Google Play (Google). Web-app (app.getdarsi.com) gehost door GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, VS. Website getdarsi.com gehost door Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, VS."]}
 ]},
 reglement:{titre:"Reglement van de Grote Quiz",maj:"2026-11-18",sections:[
  {p:["[Conceptreglement — af te ronden en te laten nalezen vóór elke uitreiking van een beloning.]"]},

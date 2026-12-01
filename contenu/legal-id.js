@@ -30,7 +30,7 @@ cgu:{titre:"Syarat dan ketentuan penggunaan",maj:"2026-11-18",sections:[
  {h:"6. Hak kekayaan intelektual",p:["Struktur aplikasi, teks, ilustrasi, dan ikonnya adalah milik Penerbit, kecuali elemen pihak ketiga yang disebutkan di halaman “Kredit”. Segala bentuk reproduksi tanpa izin dilarang. Teks Al-Qur'an dan terjemahan-terjemahannya tetap tunduk pada ketentuan para penulis dan penerbitnya."]},
  {h:"7. Tanggung jawab",p:["Aplikasi ini disediakan apa adanya. Penerbit tidak bertanggung jawab atas hilangnya kemajuan belajar akibat penghapusan aplikasi, penggantian perangkat, atau penghapusan data ponsel."]},
  {h:"8. Kuis Akbar dan hadiah",p:["Keikutsertaan dalam Kuis Akbar Ramadan gratis dan tanpa kewajiban membeli apa pun. Jika hadiah ditawarkan, ketentuannya diatur dalam peraturan yang tersedia di dalam aplikasi."]},
- {h:"9. Perubahan dan hukum yang berlaku",p:["Syarat dan ketentuan ini dapat berubah; tanggal pembaruan tercantum di bagian atas halaman ini. Syarat dan ketentuan ini tunduk pada hukum Prancis. [Perlu dilengkapi: pengadilan yang berwenang.]"]}
+ {h:"9. Perubahan dan hukum yang berlaku",p:["Syarat dan ketentuan ini dapat berubah; tanggal pembaruan tercantum di bagian atas halaman ini. Syarat dan ketentuan ini tunduk pada hukum Prancis. Jika terjadi sengketa, penyelesaian secara damai akan diupayakan terlebih dahulu; jika tidak berhasil, pengadilan Grenoble (Prancis) yang berwenang. Jika kamu adalah konsumen, kamu selalu dapat mengajukan perkara ke pengadilan di tempat tinggalmu."]}
 ]},
 confidentialite:{titre:"Kebijakan privasi",maj:"2026-11-25",sections:[
  {h:"Secara singkat",p:["{APP} tidak meminta akun, e-mail, maupun nomor telepon. Kemajuan belajarmu tetap tersimpan di perangkatmu. Kami tidak menjual data apa pun dan aplikasi ini tidak berisi iklan."]},
@@ -44,7 +44,7 @@ confidentialite:{titre:"Kebijakan privasi",maj:"2026-11-25",sections:[
 ]},
 mentions:{titre:"Informasi hukum",maj:"2026-11-18",sections:[
  {h:"Penerbit",p:["JINA Studios — usaha perseorangan (usaha mikro Prancis), 173 rue de Courcelles, 75017 Paris, Prancis, SIRET 984 481 937 00030.","Penanggung jawab publikasi: Solaiman EL ASSAOUI.","Kontak: contact@getdarsi.com."]},
- {h:"Hosting dan distribusi",p:["Aplikasi didistribusikan melalui App Store (Apple) dan Google Play (Google). [Perlu dilengkapi: penyedia hosting, jika fitur daring ditambahkan.]"]}
+ {h:"Hosting dan distribusi",p:["Aplikasi didistribusikan melalui App Store (Apple) dan Google Play (Google). Aplikasi web (app.getdarsi.com) di-hosting oleh GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, AS. Situs getdarsi.com di-hosting oleh Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, AS."]}
 ]},
 reglement:{titre:"Peraturan Kuis Akbar",maj:"2026-11-18",sections:[
  {p:["[Rancangan peraturan — perlu difinalisasi dan ditinjau sebelum hadiah apa pun diberikan.]"]},

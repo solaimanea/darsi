@@ -31,7 +31,7 @@ cgu:{titre:"Terms of use",maj:"2026-11-18",sections:[
  {h:"6. Intellectual property",p:["The structure of the app, its texts, illustrations and icons are the property of the Publisher, except for third-party elements listed on the “Credits” page. Any reproduction without permission is prohibited. The text of the Qur'an and the translations remain subject to the terms of their authors and publishers."]},
  {h:"7. Liability",p:["The app is provided as is. The Publisher cannot be held responsible for any loss of progress resulting from deleting the app, changing devices or erasing the phone's data."]},
  {h:"8. Grand Quiz and rewards",p:["Taking part in the Ramadan Grand Quiz is free and requires no purchase. When rewards are offered, the terms are set out in rules available in the app."]},
- {h:"9. Changes and applicable law",p:["These terms may change; the date of the last update is shown at the top of this page. They are governed by French law. [To be completed: competent jurisdiction.]"]}
+ {h:"9. Changes and applicable law",p:["These terms may change; the date of the last update is shown at the top of this page. They are governed by French law. In the event of a dispute, an amicable solution will be sought first; failing that, the courts of Grenoble (France) shall have jurisdiction. If you are a consumer, you may always bring the matter before the court of your place of residence."]}
 ]},
 confidentialite:{titre:"Privacy policy",maj:"2026-11-25",sections:[
  {h:"In short",p:["{APP} does not ask for an account, an email address or a phone number. Your progress stays on your device. We do not sell any data and the app contains no advertising."]},
@@ -45,7 +45,7 @@ confidentialite:{titre:"Privacy policy",maj:"2026-11-25",sections:[
 ]},
 mentions:{titre:"Legal notice",maj:"2026-11-18",sections:[
  {h:"Publisher",p:["JINA Studios — sole proprietorship (French micro-enterprise), 173 rue de Courcelles, 75017 Paris, France, SIRET 984 481 937 00030.","Publication director: Solaiman EL ASSAOUI.","Contact: contact@getdarsi.com."]},
- {h:"Hosting and distribution",p:["App distributed via the App Store (Apple) and Google Play (Google). [To be completed: hosting provider, if online features are added.]"]}
+ {h:"Hosting and distribution",p:["App distributed via the App Store (Apple) and Google Play (Google). Web app (app.getdarsi.com) hosted by GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Website getdarsi.com hosted by Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA."]}
 ]},
 reglement:{titre:"Grand Quiz rules",maj:"2026-11-18",sections:[
  {p:["[Draft rules — to be finalised and reviewed before any reward is given.]"]},
