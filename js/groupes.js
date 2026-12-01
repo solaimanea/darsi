@@ -2,7 +2,7 @@
    Serveur : serveur/groupes.sql (fonctions dz_g_*). Chargé après app.js, en_ligne.js, imam.js.
    Sur le téléphone : S.gl = {jeton, code, nom, joue, attente}. Textes : français d'abord (repli automatique ailleurs). */
 'use strict';
-const NB_GROUPE=10,LIEN_GROUPE='https://solaimanea.github.io/darsi/?groupe=';
+const NB_GROUPE=10,LIEN_GROUPE='https://app.getdarsi.com/?groupe=';
 Object.assign(I18N.fr,{
  gl_titre:"Quiz à distance",gl_txt:"Chacun sur son téléphone, le même quiz chaque jour.",gl_ouvrir:"Jouer à distance",gl_creer:"Créer un groupe",gl_rejoindre:"Rejoindre un groupe",
  gl_code:"Code d'invitation",gl_pseudo:"Ton pseudo",gl_pseudoInfo:"Visible par le groupe. Un pseudo suffit, pas besoin de ton vrai nom.",gl_nom:"Nom du groupe",gl_inviter:"Inviter sur WhatsApp",gl_copier:"Copier le lien",gl_copie:"Lien copié",

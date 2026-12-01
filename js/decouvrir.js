@@ -4,7 +4,7 @@
    sauf contenu/rappels.js. Chargé AVANT js/app.js (les fonctions d'app.js ne sont appelées qu'à l'usage). */
 'use strict';
 const OBJECTIF_JOUR=10;                 // cartes à « apprendre » par jour
-const URL_APP='https://solaimanea.github.io/darsi/';
+const URL_APP='https://app.getdarsi.com/';
 const MOTIF_FIL=['savoir','eclair','verset','vf','retenir','eclair','inv','vf','rappel'];
 
 /* ---------- Compteur « choses apprises » ---------- */
