@@ -34,7 +34,7 @@ cgu:{titre:"Terms of use",maj:"2026-11-18",sections:[
  {h:"9. Changes and applicable law",p:["These terms may change; the date of the last update is shown at the top of this page. They are governed by French law. In the event of a dispute, an amicable solution will be sought first; failing that, the courts of Grenoble (France) shall have jurisdiction. If you are a consumer, you may always bring the matter before the court of your place of residence."]}
 ]},
 confidentialite:{titre:"Privacy policy",maj:"2026-11-25",sections:[
- {h:"In short",p:["{APP} does not ask for an account, an email address or a phone number. Your progress stays on your device. We do not sell any data and the app contains no advertising."]},
+ {h:"In short",p:["{APP} does not ask for an account, an email address or a phone number. Your progress stays on your device. The app contains no advertising."]},
  {h:"Data stored on your device",p:["Your first name (optional), the language you chose, your scores, your day streak, your statistics by topic and, if you use it, your family group (first names, colours and written questions). Apart from remote quizzes and reports, this data stays on your device."]},
  {h:"Location (Qibla)",p:["When you open the Qibla screen, the app asks for access to your location. The calculation is done on your device. Your location, rounded to about 1 km, is saved only on your phone and is not sent. If you refuse, an approximate location is deduced from the time zone.","The compass uses the phone's orientation sensor, with your consent; no data is saved."]},
  {h:"Your rights",p:["You can change your first name at any time in Settings, and erase all your progress with the “Reset my progress” button. Deleting the app also erases all this data."]},
