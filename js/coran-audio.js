@@ -43,9 +43,12 @@ async function caJouer(i){const j=++CA.jeton,L=CA.liste.split(',');CA.i=i;
   caEtat()}
 function caBasculer(b){const L=b.dataset.ca;
   if(CA.liste===L){if(CA.a.paused)CA.a.play().catch(()=>{});else CA.a.pause();return caEtat()}
-  caArreter();CA.zone=b.closest('.fc-in,.dh-carte,#dh-corps,.invocation,.source,.carte');const g=caGain();if(g){if(CA.ctx.state==='suspended')CA.ctx.resume();g.gain.setValueAtTime(1,CA.ctx.currentTime)}CA.liste=L;caSuiviPrep();caJouer(0)}
+  caArreter();CA.zone=b.closest('.fc-in,.dh-carte,#dh-corps,.invocation,.source,.carte');const g=caGain();if(g){if(CA.ctx.state==='suspended')CA.ctx.resume();g.gain.setValueAtTime(1,CA.ctx.currentTime)}CA.liste=L;caSession();caSuiviPrep();caJouer(0)}
 // Fondu (2026-11-30) : sur iPhone, audio.volume est ignoré → passage par Web Audio (gain), créé au premier appui
-function caGain(){if(CA.g!==undefined)return CA.g;CA.g=null;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;
+// 2026-12-02 : passé par Web Audio, le son est coupé par le mode silencieux de l'iPhone (catégorie « ambient ») → « playback » comme une vraie lecture
+function caSession(){try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch(e){}}
+function caGain(){if(CA.g!==undefined)return CA.g;CA.g=null;if(/iP(hone|ad|od)/.test(navigator.userAgent)&&!navigator.audioSession)return null;   // vieil iOS : pas de Web Audio (sinon muet en silencieux), coupure sans fondu
+  try{caSession();const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;
   CA.ctx=new C();const s=CA.ctx.createMediaElementSource(CA.a);CA.g=CA.ctx.createGain();s.connect(CA.g).connect(CA.ctx.destination)}catch(e){CA.g=null}return CA.g}
 function caFondu(ms=1100){if(!CA.liste||CA.a.paused){if(CA.liste)caArreter();return}const j=CA.jeton,g=CA.g;
   if(g){const n=CA.ctx.currentTime;g.gain.cancelScheduledValues(n);g.gain.setValueAtTime(g.gain.value,n);g.gain.linearRampToValueAtTime(0,n+ms/1000)}

@@ -60,6 +60,8 @@ addEventListener('resize',()=>{if(DV)dvSurligner()});
 function dvEntendu(h){
   const E=DV.E;if(!E.length||DV.attente)return;let j=-1;
   for(let k=DV.c;k<Math.min(E.length,DV.c+(DV.c?6:2));k++)if(dvProche(h,E[k])){j=k;break}   // le service saute parfois un mot
+  // dernier mot dit à l'arrêt (waqf) : « bi-ḥamdih » au lieu de « bi-ḥamdihi », le service ne rend parfois que le début du mot (2026-12-02)
+  if(j<0&&DV.c===E.length-1){const x=dvRac(h),y=dvRac(E[DV.c]),y2=y.replace(/^و/,'');if(x.length>=3&&(y.startsWith(x)||y2.startsWith(x))&&x.length>=Math.min(y.length,y2.length)-2)j=DV.c}
   if(j<0&&h.length>=6)for(let k=DV.c;k<Math.min(E.length-1,DV.c+3);k++)if(dvProche(h,E[k]+E[k+1])){j=k+1;break}   // récitation rapide : deux mots entendus collés (« سبحانالله »)
   if(j<0&&DV.c>0&&DV.c>=E.length-1&&dvProche(h,E[0])){dvFinTexte();if(!DV)return;j=0}   // dernier mot pas entendu : on est déjà à la récitation suivante
   if(j<0)return;DV.c=j+1;

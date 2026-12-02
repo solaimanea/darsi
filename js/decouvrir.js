@@ -97,61 +97,40 @@ function versetsLecons(){
 }
 // Tire un élément pas encore montré dans cette session (sinon accepte une répétition)
 function neuf(cle,tirer){for(let i=0;i<12;i++){const x=tirer();if(x!==undefined&&!FIL.vus.has(cle(x))){FIL.vus.add(cle(x));return x}}return tirer()}
+/* 2026-12-02 : plus jamais la même carte dans le fil, même après une heure ou d'un jour à l'autre (demande de l'utilisateur).
+   S.filV = {clé: nombre de fois montrée}, gardé ; on tire toujours parmi les moins montrées (thème choisi, sinon toute l'appli).
+   Seule la carte des adhkar du jour revient, tant qu'il en reste à faire. Les questions déjà répondues ne reviennent qu'une fois tout le reste montré. */
+const filVu=k=>((S.filV||{})[k]||0)+(FIL.vus.has(k)?1000:0);
+function filMarquer(k){const V=S.filV=S.filV||{};V[k]=(V[k]||0)+1;FIL.vus.add(k)}
+function frais(pool,cle,poids,large){poids=poids||(()=>0);if(!pool.length&&large)pool=large();if(!pool.length)return null;
+  const sc=x=>filVu(cle(x))+poids(x);let m=Infinity;pool.forEach(x=>{m=Math.min(m,sc(x))});
+  if(m>0&&large){const L=large();if(L.length){let m2=Infinity;L.forEach(x=>{m2=Math.min(m2,sc(x))});if(m2<m){pool=L;m=m2}}}
+  const x=hasard(pool.filter(y=>sc(y)===m));filMarquer(cle(x));return x}
+const filLecons=cat=>cat?parTheme(cat):LECONS;
+const filQuestions=cat=>filLecons(cat).flatMap(l=>questionsDe(l.id)).filter(x=>!x.m);
+const filParas=cat=>filLecons(cat).flatMap(l=>lecon(l.id).texte.map((_,i)=>({id:l.id,i})));
 function fabriquerCarte(){
   const n=FIL.n++;let type=MOTIF_FIL[n%MOTIF_FIL.length];
-  const rev=aRevoir();if(n%4===3&&rev.length)type='revoir';
   if((type==='savoir'||type==='rappel')&&n>2&&Math.random()<PERLE_CHANCE)type='perle';
-  // un thème au hasard (tous à égalité), puis une leçon de ce thème : le fil parle de toute la religion
-  const cat=hasard(Object.keys(CATS));
-  let id=n===0?(prochaineLecon()||hasard(parTheme(cat)).id):hasard(parTheme(cat)).id;
-  if(type==='eclair'||type==='vf'){const pool=parTheme(cat).flatMap(l=>questionsDe(l.id)).filter(x=>!x.m&&!FIL.vus.has(x.uid));
-    if(pool.length){const q=moinsVues(pool)[0];id=q.uid.split('#')[0]}}
-  const L=lecon(id),m=LECONS.find(l=>l.id===id);
-  if(n%5===1){const d=dhPourFil();if(d)return {type:'dhikr',id,cat:m.cat,d}}   // 2026-12-01 : adhkar du moment seulement, plus rien quand tout est fait   // 2026-12-01 : un seul rappel Adhkar par jour dans le fil   // dhikr du jour : chaque jour, ceux qui restent à faire
-  const C={type,id,cat:m.cat};
-  if(type==='savoir'){const p=neuf(x=>id+'§'+x,()=>hasard(L.texte.map((_,i)=>i)));C.texte=L.texte[p];C.titre=L.titre}
-  else if(type==='retenir'){C.texte=L.retenir;C.titre=L.titre}
-  else if(type==='eclair'||type==='vf'){const q=moinsVues(questionsDe(id).filter(x=>!x.m&&!FIL.vus.has(x.uid)))[0]||hasard(questionsDe(id).filter(x=>!x.m));FIL.vus.add(q.uid);C.q=q;
+  // réserve épuisée (tout déjà montré) : on prend un autre genre de carte qui a encore du neuf
+  const neufs={savoir:()=>filParas().some(x=>!filVu('s:'+x.id+'§'+x.i)),retenir:()=>LECONS.some(x=>!filVu('r:'+x.id)),
+    eclair:()=>filQuestions().some(x=>!filVu('q:'+x.uid)&&!nbVues(x)),verset:()=>versetsLecons().some(x=>!filVu('v:'+x)),
+    inv:()=>listeInv().some(x=>!filVu('i:'+x.id)),rappel:()=>RAPPELS.some(x=>!filVu('p:'+x.id))};
+  neufs.vf=neufs.eclair;neufs.perle=neufs.rappel;
+  if(!neufs[type]()){const autre=['eclair','vf','verset','savoir','retenir','inv','rappel'].find(x=>x!==type&&neufs[x]());if(autre)type=autre}
+  if(n%5===1){const d=dhPourFil();if(d){const m=LECONS[0];return {type:'dhikr',id:m.id,cat:m.cat,d}}}   // adhkar du moment : seule carte qui revient
+  // un thème au hasard (tous à égalité) : le fil parle de toute la religion ; thème épuisé → toute l'appli
+  const cat=hasard(Object.keys(CATS));let id=hasard(parTheme(cat)).id;
+  const C={type};
+  if(type==='savoir'){const p=frais(filParas(cat),x=>'s:'+x.id+'§'+x.i,null,()=>filParas());id=p.id;const L=lecon(id);C.texte=L.texte[p.i];C.titre=L.titre}
+  else if(type==='retenir'){const l=frais(filLecons(cat),x=>'r:'+x.id,null,()=>LECONS);id=l.id;const L=lecon(id);C.texte=L.retenir;C.titre=L.titre}
+  else if(type==='eclair'||type==='vf'){const q=frais(filQuestions(cat),x=>'q:'+x.uid,x=>nbVues(x)*10,()=>filQuestions());C.q=q;id=q.uid.split('#')[0];
     if(type==='vf')C.prop=Math.random()<.5?q.b:hasard([0,1,2,3].filter(k=>k!==q.b))}
-  else if(type==='revoir'){C.q=hasard(rev);FIL.vus.add(C.q.uid);consommerErreur(C.q.uid);C.id=C.q.uid.split('#')[0];C.cat=C.q.cat}
-  else if(type==='perle'){C.r=hasard(RAPPELS)}
-  else if(type==='verset'){C.v=neuf(x=>x,()=>hasard(versetsLecons()))}
-  else if(type==='inv'){C.d=neuf(x=>x.id,()=>hasard(listeInv()))}
-  else if(type==='rappel'){C.r=RAPPELS[(n/MOTIF_FIL.length|0)%RAPPELS.length]}
+  else if(type==='perle'||type==='rappel'){C.r=frais(RAPPELS,x=>'p:'+x.id)}
+  else if(type==='verset'){C.v=frais(versetsLecons(),x=>'v:'+x)}
+  else if(type==='inv'){C.d=frais(listeInv(),x=>'i:'+x.id)}
+  C.id=id;C.cat=LECONS.find(l=>l.id===id).cat;sauver();
   return C;
-}
-const ICONE_K={dhikr:'doua',perle:'etoile8',savoir:'ampoule',retenir:'cle',eclair:'chrono',vf:'cible',revoir:'pousse',verset:'livre',inv:'doua',rappel:'chemin'};
-function carteHTML(C,k){
-  const tete=`<div class="fc-tete"><span class="fc-tag">${ic(ICONE_K[C.type],'sm')} ${C.type==='dhikr'?t('dh_titre'):t('k_'+C.type)}</span>${C.cat&&!['dhikr','verset','inv','rappel','perle'].includes(C.type)?`<span class="fc-cat">${ic(CATS[C.cat],'sm')} ${nomCat(C.cat)}</span>`:''}${C.q?boutonSignaler([C.q.uid]):''}@@P@@</div>`;
-  let corps='',pied='',txt='';
-  if(C.type==='savoir'||C.type==='retenir'){
-    corps=`<p class="fc-titre">${esc(C.titre)}</p><p class="fc-texte ${C.type==='retenir'?'gros':''}">${esc(C.texte)}</p>`;txt=C.texte;
-    pied=`<button class="fc-lien" onclick="ouvrirLecon('${C.id}',null,'retourFil()')">${t('voirLecon')} ${ic('droite','sm')}</button>`;
-  }else if(C.type==='eclair'||C.type==='revoir'){
-    const ordre=melanger([0,1,2,3]);
-    corps=`<p class="fc-q">${esc(C.q.q)}</p><div class="fc-choix">${ordre.map(o=>`<button class="choix" data-o="${o}" onclick="repondreFil(${k},${o},this)"><span></span></button>`).join('')}</div><div class="fc-explic" id="fx-${k}"></div>`;
-  }else if(C.type==='vf'){
-    corps=`<p class="fc-q">${esc(C.q.q)}</p><div class="vf-prop"><span>${t('propose')}</span><b></b></div>
-      <div class="vf-boutons" dir="ltr"><button class="choix vf-b" data-v="f" onclick="repondreVF(${k},false,this)">${ic('croix')} ${t('faux')}</button><button class="choix vf-b" data-v="v" onclick="repondreVF(${k},true,this)">${ic('check')} ${t('vrai')}</button></div><div class="fc-explic" id="fx-${k}"></div>`;
-  }else if(C.type==='verset'){const v=QURAN[C.v.slice(2)];
-    corps=`<p class="ar fc-ar" lang="ar" dir="rtl">${esc(v.ar)}</p>${phHTML(phVerset(C.v))}${S.langue!=='ar'?`<p class="fc-texte">${esc(v.tr[S.langue]||v.tr.en)}</p>`:''}<p class="rap-ref ca-ligne">${esc(refCourte(C.v))}${caBouton([C.v.slice(2)])}</p><p class="ca-recit">${esc(t('ca_titre'))}</p>`;
-    txt=v.ar+(S.langue!=='ar'?'\n('+phVerset(C.v)+')':'')+'\n\n'+(S.langue!=='ar'?(v.tr[S.langue]||v.tr.en)+'\n':'')+refCourte(C.v);
-  }else if(C.type==='inv'){const d=C.d,ar=d.v?QURAN[d.v.slice(2)].ar:d.ar,ph=d.v?phVerset(d.v):d.ph;
-    corps=`<p class="fc-titre ca-ligne"><span>${esc(d.titre)}</span><span class="fc-boutons">${d.v?caBouton([d.v.slice(2)]):''}${typeof dvMicroInv==='function'?dvMicroInv(d.id):''}</span></p><div class="inv-fil" data-inv="${d.id}"><p class="ar fc-ar" lang="ar" dir="rtl">${esc(ar).replace(/\n/g,'<br>')}</p></div>${phHTML(ph)}${S.langue!=='ar'?`<p class="fc-texte">${esc(sensDe(d))}</p>`:''}`;
-    txt=d.titre+'\n\n'+ar+(S.langue!=='ar'&&ph?'\n('+ph+')':'')+(S.langue!=='ar'?'\n\n'+sensDe(d):'');
-    pied=`<button class="fc-lien" onclick="INV_RETOUR='retourFil()';ouvrirInvocation('${d.id}')">${t('ouvrirInv')} ${ic('droite','sm')}</button>`;
-  }else if(C.type==='perle'){
-    corps=`<div class="perle-eclat">${ic('etoile8','lg')}</div><div class="fc-rappel">${rappelHTML(C.r)}</div><p class="perle-gain">+${GAIN_PERLE} ${t('points')}</p>`;
-    txt=(C.r.v?QURAN[C.r.v.slice(2)].ar:C.r.ar)+'\n\n'+(C.r.v?(QURAN[C.r.v.slice(2)].tr[S.langue]||''):sensRappel(C.r))+'\n'+refCourte(C.r.v||C.r.src);
-  }else if(C.type==='rappel'){
-    corps=`<div class="fc-rappel">${rappelHTML(C.r)}</div><p class="fc-pas">${t('rappelPas')}</p><p class="fc-total">${ic('ampoule','sm')} <b>${apprisTotal()}</b> ${t('appris',{n:apprisTotal()})}</p>`;
-    txt=(C.r.v?QURAN[C.r.v.slice(2)].ar:C.r.ar)+'\n\n'+(C.r.v?(QURAN[C.r.v.slice(2)].tr[S.langue]||''):sensRappel(C.r))+'\n'+refCourte(C.r.v||C.r.src);
-  }
-  if(C.type==='dhikr'){corps=dhCarteFil(C.d);pied=`<button class="fc-lien" onclick="ouvrirDhikr('retourFil()')">${t('dh_tout')} ${ic('droite','sm')}</button>`}
-  if(txt)FIL.cartes[k].partage=partieCarte(C,txt);
-  const share=txt?`<button class="fc-partage" onclick="partager(FIL.cartes[${k}].partage)" aria-label="${t('partager')}">${ic('partage')}</button>`:'';
-  return `<article class="fcarte k-${C.type}" data-k="${k}"><div class="fc-in">${tete.replace('@@P@@',()=>share)}${corps}<div class="fc-pied">${pied}</div></div>
-    ${k===0?`<div class="fc-glisser">${ic('droite','sm')} ${t('glisser')}</div>`:''}</article>`;
 }
 function ajouterCartes(nb){
   const z=$('fil');if(!z)return;
