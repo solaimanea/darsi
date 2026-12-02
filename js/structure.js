@@ -14,7 +14,7 @@ const LANGUES=[
 ];
 
 // Thèmes : clé → icône
-const CATS={foi:'foi',piliers:'mosquee',coran:'livre',prophetes:'etoile8',histoire:'parchemin',comportement:'coeur',argent:'piece',ramadan:'lune'};   // 2026-11-24 : foi et comportement ajoutés ; le Ramadan n'est plus en tête
+const CATS={foi:'foi',piliers:'mosquee',coran:'livre',prophetes:'etoile8',histoire:'parchemin',comportement:'coeur',argent:'piece',ramadan:'lune',noms:'etoile',sourates:'plume'};   // 2026-11-24 : foi et comportement ajoutés ; le Ramadan n'est plus en tête
 
 // Leçons : identifiant + thème, dans l'ordre du parcours de chaque thème
 const LECONS=[
@@ -27,13 +27,16 @@ const LECONS=[
   ['h-khadija','histoire'],['h-hegire','histoire'],['h-badr','histoire'],['h-fath','histoire'],['h-califes','histoire'],
   ['f-iman','foi'],['f-tawhid','foi'],['f-anges','foi'],['f-dernier','foi'],
   ['m-parents','comportement'],['m-parole','comportement'],['m-autres','comportement'],['m-colere','comportement'],
-  ['a-gagner','argent'],['a-riba','argent'],['a-depenser','argent'],['a-commerce','argent']
+  ['a-gagner','argent'],['a-riba','argent'],['a-depenser','argent'],['a-commerce','argent'],
+  // Darsi Plus (2026-12-02) : premiers sujets ajoutés après les 41 leçons de départ
+  ['n-intro','noms'],['n-rahma','noms'],['n-pardon','noms'],['n-unique','noms'],
+  ['q-asr','sourates'],['q-fil','sourates'],['q-kawthar','sourates'],['q-falaq','sourates']
 ].map(([id,cat])=>({id,cat}));
 
 // Ordre de la « leçon du jour » toute l'année (thèmes alternés, ordre interne respecté)
 const ORDRE=['f-iman','p-piliers','m-parents','c-coran','pr-adam','f-tawhid','h-khadija','p-shahada','m-parole','a-gagner','r-bienvenue',
   'pr-ibrahim','f-anges','h-hegire','p-priere','m-autres','c-sourates','r-jeuner','pr-yunus','f-dernier','h-badr','p-ablutions','m-colere','a-riba',
-  'r-rompt','pr-musa','c-ikhlas','h-fath','r-suhur','p-zakat','r-merites','a-depenser','pr-isa','h-califes','p-hajj','r-nuits','pr-muhammad','a-commerce','r-qadr','pr-livres','r-aid'];   // 2026-11-24 : la foi d'abord, le Ramadan n'ouvre plus le parcours
+  'r-rompt','pr-musa','c-ikhlas','h-fath','r-suhur','p-zakat','r-merites','a-depenser','pr-isa','h-califes','p-hajj','r-nuits','pr-muhammad','a-commerce','r-qadr','pr-livres','r-aid','n-intro','q-asr','n-rahma','q-fil','n-pardon','q-kawthar','n-unique','q-falaq'];   // 2026-11-24 : la foi d'abord, le Ramadan n'ouvre plus le parcours
 
 // Programme des 29 premiers jours du Ramadan (jour 30 = Grand Quiz)
 const PROG_RAMADAN=['r-bienvenue','r-jeuner','r-rompt','r-suhur','r-merites','p-piliers','p-shahada','p-priere','p-ablutions',
@@ -58,7 +61,7 @@ const HADITHS_REFS={
   // Invocations
   inv_manger:[['bukhari',5376]], inv_oubli_manger:[['abudawud',3767]], inv_apres_repas:[['abudawud',4023]], inv_sommeil:[['bukhari',6324]],
   inv_toilettes:[['bukhari',142],['muslim',375]], inv_sortir:[['abudawud',5095]], inv_mosquee:[['muslim',713]], inv_wudu:[['muslim',234]],
-  inv_eternuement:[['bukhari',6224]], inv_pluie:[['bukhari',1032]], inv_rupture:[['abudawud',2357]], inv_istighfar:[['bukhari',6306]],
+  inv_eternuement:[['bukhari',6224]], inv_toilettes_sortie:[['abudawud',30],['tirmidhi',7]], inv_maison:[['muslim',2018]], inv_pluie:[['bukhari',1032]], inv_rupture:[['abudawud',2357]], inv_istighfar:[['bukhari',6306]],
   inv_detresse:[['bukhari',6346]], inv_tasbih:[['bukhari',6405]],
   dh_priere:[['muslim',597]], dh_quatre:[['muslim',2695]], dh_tahlil:[['bukhari',3293],['muslim',2691]], dh_matinsoir:[['muslim',2692]], dh_istighfar:[['bukhari',6307]], dh_istighfar100:[['muslim',2702]],
   dh_hawla:[['bukhari',6384]], dh_deux:[['bukhari',6406]], dh_salat:[['bukhari',3370]], dh_salat10:[['muslim',408]], dh_coucher:[['bukhari',3113]], dh_nuit:[['abudawud',5088]],
@@ -78,7 +81,9 @@ const HADITHS_REFS={
   // Argent & halal (2026-11-30)
   travail_mains:[['bukhari',2072]], corde:[['bukhari',1471]], tayyib:[['muslim',1015]], biens_question:[['tirmidhi',2417]],
   riba_maudits:[['muslim',1598]], sept_peches:[['bukhari',2766],['muslim',89]], aumone_diminue:[['muslim',2588]], deux_anges:[['bukhari',1442],['muslim',1010]],
-  bouchee:[['bukhari',56]], tromper:[['muslim',102]], vente_verite:[['bukhari',2079],['muslim',1532]], facile_vente:[['bukhari',2076]], dette_martyr:[['muslim',1886]]
+  bouchee:[['bukhari',56]], tromper:[['muslim',102]], vente_verite:[['bukhari',2079],['muslim',1532]], facile_vente:[['bukhari',2076]], dette_martyr:[['muslim',1886]],
+  // Noms d'Allah & courtes sourates (2026-12-02)
+  rahma100:[['bukhari',6000],['muslim',2752]], repentants:[['tirmidhi',2499]], kawthar:[['muslim',400]], nasr:[['bukhari',4970]], muawwidhatan:[['muslim',814]]
 };
 const RECUEILS={bukhari:'Sahih al-Bukhari',muslim:'Sahih Muslim',abudawud:'Sunan Abî Dâwûd',tirmidhi:'Sunan at-Tirmidhî',ibnmajah:'Sunan Ibn Mâjah'};
 

@@ -1143,7 +1143,7 @@ function fermerLangues(){document.querySelectorAll('.liste-langues.ouvert').forE
 document.addEventListener('click',fermerLangues);
 
 /* ---------- Invocations : grille ou liste, recherche, favoris, page de détail avec compteur ---------- */
-const ICONE_INV={reveil:'i_reveil',sommeil:'i_sommeil',manger:'i_manger',oubli_manger:'i_oubli',apres_repas:'i_repas',toilettes:'i_toilettes',sortir:'i_sortir',
+const ICONE_INV={reveil:'i_reveil',sommeil:'i_sommeil',manger:'i_manger',oubli_manger:'i_oubli',apres_repas:'i_repas',toilettes:'i_toilettes',sortir:'i_sortir',maison:'maison',
   wudu:'i_wudu',mosquee_entree:'i_mosquee_in',mosquee_sortie:'i_mosquee_out',eternuement:'i_eternue',pluie:'i_pluie',rupture:'i_rupture',qadr:'i_qadr',
   istighfar:'doua',yunus:'i_poisson',detresse:'i_detresse',tasbih:'i_tasbih',c2_201:'i_monde',c2_127:'kaaba',c3_8:'i_coeur',c7_23:'i_arbre',
   c14_41:'famille',c17_24:'i_parents',c20_114:'i_science',c25_74:'i_foyer'};

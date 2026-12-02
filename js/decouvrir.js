@@ -106,14 +106,15 @@ function frais(pool,cle,poids,large){poids=poids||(()=>0);if(!pool.length&&large
   const sc=x=>filVu(cle(x))+poids(x);let m=Infinity;pool.forEach(x=>{m=Math.min(m,sc(x))});
   if(m>0&&large){const L=large();if(L.length){let m2=Infinity;L.forEach(x=>{m2=Math.min(m2,sc(x))});if(m2<m){pool=L;m=m2}}}
   const x=hasard(pool.filter(y=>sc(y)===m));filMarquer(cle(x));return x}
-const filLecons=cat=>cat?parTheme(cat):LECONS;
+// sans Darsi Plus, le fil ne montre pas le contenu des leçons payantes
+const filLecons=cat=>(cat?parTheme(cat):LECONS).filter(l=>typeof PLUS==='undefined'||PLUS.peut(l.id));
 const filQuestions=cat=>filLecons(cat).flatMap(l=>questionsDe(l.id)).filter(x=>!x.m);
 const filParas=cat=>filLecons(cat).flatMap(l=>lecon(l.id).texte.map((_,i)=>({id:l.id,i})));
 function fabriquerCarte(){
   const n=FIL.n++;let type=MOTIF_FIL[n%MOTIF_FIL.length];
   if((type==='savoir'||type==='rappel')&&n>2&&Math.random()<PERLE_CHANCE)type='perle';
   // réserve épuisée (tout déjà montré) : on prend un autre genre de carte qui a encore du neuf
-  const neufs={savoir:()=>filParas().some(x=>!filVu('s:'+x.id+'§'+x.i)),retenir:()=>LECONS.some(x=>!filVu('r:'+x.id)),
+  const neufs={savoir:()=>filParas().some(x=>!filVu('s:'+x.id+'§'+x.i)),retenir:()=>filLecons().some(x=>!filVu('r:'+x.id)),
     eclair:()=>filQuestions().some(x=>!filVu('q:'+x.uid)&&!nbVues(x)),verset:()=>versetsLecons().some(x=>!filVu('v:'+x)),
     inv:()=>listeInv().some(x=>!filVu('i:'+x.id)),rappel:()=>RAPPELS.some(x=>!filVu('p:'+x.id))};
   neufs.vf=neufs.eclair;neufs.perle=neufs.rappel;
@@ -123,7 +124,7 @@ function fabriquerCarte(){
   const cat=hasard(Object.keys(CATS));let id=hasard(parTheme(cat)).id;
   const C={type};
   if(type==='savoir'){const p=frais(filParas(cat),x=>'s:'+x.id+'§'+x.i,null,()=>filParas());id=p.id;const L=lecon(id);C.texte=L.texte[p.i];C.titre=L.titre}
-  else if(type==='retenir'){const l=frais(filLecons(cat),x=>'r:'+x.id,null,()=>LECONS);id=l.id;const L=lecon(id);C.texte=L.retenir;C.titre=L.titre}
+  else if(type==='retenir'){const l=frais(filLecons(cat),x=>'r:'+x.id,null,()=>filLecons());id=l.id;const L=lecon(id);C.texte=L.retenir;C.titre=L.titre}
   else if(type==='eclair'||type==='vf'){const q=frais(filQuestions(cat),x=>'q:'+x.uid,x=>nbVues(x)*10,()=>filQuestions());C.q=q;id=q.uid.split('#')[0];
     if(type==='vf')C.prop=Math.random()<.5?q.b:hasard([0,1,2,3].filter(k=>k!==q.b))}
   else if(type==='perle'||type==='rappel'){C.r=frais(RAPPELS,x=>'p:'+x.id)}
@@ -131,6 +132,39 @@ function fabriquerCarte(){
   else if(type==='inv'){C.d=frais(listeInv(),x=>'i:'+x.id)}
   C.id=id;C.cat=LECONS.find(l=>l.id===id).cat;sauver();
   return C;
+}
+const ICONE_K={dhikr:'doua',perle:'etoile8',savoir:'ampoule',retenir:'cle',eclair:'chrono',vf:'cible',revoir:'pousse',verset:'livre',inv:'doua',rappel:'chemin'};
+function carteHTML(C,k){
+  const tete=`<div class="fc-tete"><span class="fc-tag">${ic(ICONE_K[C.type],'sm')} ${C.type==='dhikr'?t('dh_titre'):t('k_'+C.type)}</span>${C.cat&&!['dhikr','verset','inv','rappel','perle'].includes(C.type)?`<span class="fc-cat">${ic(CATS[C.cat],'sm')} ${nomCat(C.cat)}</span>`:''}${C.q?boutonSignaler([C.q.uid]):''}@@P@@</div>`;
+  let corps='',pied='',txt='';
+  if(C.type==='savoir'||C.type==='retenir'){
+    corps=`<p class="fc-titre">${esc(C.titre)}</p><p class="fc-texte ${C.type==='retenir'?'gros':''}">${esc(C.texte)}</p>`;txt=C.texte;
+    pied=`<button class="fc-lien" onclick="ouvrirLecon('${C.id}',null,'retourFil()')">${t('voirLecon')} ${ic('droite','sm')}</button>`;
+  }else if(C.type==='eclair'||C.type==='revoir'){
+    const ordre=melanger([0,1,2,3]);
+    corps=`<p class="fc-q">${esc(C.q.q)}</p><div class="fc-choix">${ordre.map(o=>`<button class="choix" data-o="${o}" onclick="repondreFil(${k},${o},this)"><span></span></button>`).join('')}</div><div class="fc-explic" id="fx-${k}"></div>`;
+  }else if(C.type==='vf'){
+    corps=`<p class="fc-q">${esc(C.q.q)}</p><div class="vf-prop"><span>${t('propose')}</span><b></b></div>
+      <div class="vf-boutons" dir="ltr"><button class="choix vf-b" data-v="f" onclick="repondreVF(${k},false,this)">${ic('croix')} ${t('faux')}</button><button class="choix vf-b" data-v="v" onclick="repondreVF(${k},true,this)">${ic('check')} ${t('vrai')}</button></div><div class="fc-explic" id="fx-${k}"></div>`;
+  }else if(C.type==='verset'){const v=QURAN[C.v.slice(2)];
+    corps=`<p class="ar fc-ar" lang="ar" dir="rtl">${esc(v.ar)}</p>${phHTML(phVerset(C.v))}${S.langue!=='ar'?`<p class="fc-texte">${esc(v.tr[S.langue]||v.tr.en)}</p>`:''}<p class="rap-ref ca-ligne">${esc(refCourte(C.v))}${caBouton([C.v.slice(2)])}</p><p class="ca-recit">${esc(t('ca_titre'))}</p>`;
+    txt=v.ar+(S.langue!=='ar'?'\n('+phVerset(C.v)+')':'')+'\n\n'+(S.langue!=='ar'?(v.tr[S.langue]||v.tr.en)+'\n':'')+refCourte(C.v);
+  }else if(C.type==='inv'){const d=C.d,ar=d.v?QURAN[d.v.slice(2)].ar:d.ar,ph=d.v?phVerset(d.v):d.ph;
+    corps=`<p class="fc-titre ca-ligne"><span>${esc(d.titre)}</span><span class="fc-boutons">${d.v?caBouton([d.v.slice(2)]):''}${typeof dvMicroInv==='function'?dvMicroInv(d.id):''}</span></p><div class="inv-fil" data-inv="${d.id}"><p class="ar fc-ar" lang="ar" dir="rtl">${esc(ar).replace(/\n/g,'<br>')}</p></div>${phHTML(ph)}${S.langue!=='ar'?`<p class="fc-texte">${esc(sensDe(d))}</p>`:''}`;
+    txt=d.titre+'\n\n'+ar+(S.langue!=='ar'&&ph?'\n('+ph+')':'')+(S.langue!=='ar'?'\n\n'+sensDe(d):'');
+    pied=`<button class="fc-lien" onclick="INV_RETOUR='retourFil()';ouvrirInvocation('${d.id}')">${t('ouvrirInv')} ${ic('droite','sm')}</button>`;
+  }else if(C.type==='perle'){
+    corps=`<div class="perle-eclat">${ic('etoile8','lg')}</div><div class="fc-rappel">${rappelHTML(C.r)}</div><p class="perle-gain">+${GAIN_PERLE} ${t('points')}</p>`;
+    txt=(C.r.v?QURAN[C.r.v.slice(2)].ar:C.r.ar)+'\n\n'+(C.r.v?(QURAN[C.r.v.slice(2)].tr[S.langue]||''):sensRappel(C.r))+'\n'+refCourte(C.r.v||C.r.src);
+  }else if(C.type==='rappel'){
+    corps=`<div class="fc-rappel">${rappelHTML(C.r)}</div><p class="fc-pas">${t('rappelPas')}</p><p class="fc-total">${ic('ampoule','sm')} <b>${apprisTotal()}</b> ${t('appris',{n:apprisTotal()})}</p>`;
+    txt=(C.r.v?QURAN[C.r.v.slice(2)].ar:C.r.ar)+'\n\n'+(C.r.v?(QURAN[C.r.v.slice(2)].tr[S.langue]||''):sensRappel(C.r))+'\n'+refCourte(C.r.v||C.r.src);
+  }
+  if(C.type==='dhikr'){corps=dhCarteFil(C.d);pied=`<button class="fc-lien" onclick="ouvrirDhikr('retourFil()')">${t('dh_tout')} ${ic('droite','sm')}</button>`}
+  if(txt)FIL.cartes[k].partage=partieCarte(C,txt);
+  const share=txt?`<button class="fc-partage" onclick="partager(FIL.cartes[${k}].partage)" aria-label="${t('partager')}">${ic('partage')}</button>`:'';
+  return `<article class="fcarte k-${C.type}" data-k="${k}"><div class="fc-in">${tete.replace('@@P@@',()=>share)}${corps}<div class="fc-pied">${pied}</div></div>
+    ${k===0?`<div class="fc-glisser">${ic('droite','sm')} ${t('glisser')}</div>`:''}</article>`;
 }
 function ajouterCartes(nb){
   const z=$('fil');if(!z)return;
@@ -166,7 +200,13 @@ function ouvrirDecouvrir(){
 function majTeteFil(){const z=$('fil-tete');if(!z)return;const n=apprisDuJour(),N=niveauDe(S.points);
   z.innerHTML=`<span class="ft-niv">${t('niveauCourt',{n:N.n})}</span><span class="ft-barre"><i style="width:${N.p}%"></i></span>
     <span class="ft-jour ${n>=OBJECTIF_JOUR?'ok':''}">${ic('ampoule','sm')} ${n}/${OBJECTIF_JOUR}</span>
+    <button class="ft-son ft-maj" onclick="filActualiser()" aria-label="${t('actualiser')}"><svg viewBox="0 0 24 24" class="ic sm" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
     <button class="ft-son" onclick="S.son=S.son===false;sauver();majTeteFil()" aria-label="${t('son')}">${ic(S.son===false?'muet':'son','sm')}</button>`}
+// 2026-12-02 : réactualiser le fil (nouvelles cartes, contenus mis à jour), demandé par l'utilisateur
+function filActualiser(){const b=document.querySelector('.ft-maj');if(b){b.classList.add('tourne');setTimeout(()=>b.classList.remove('tourne'),600)}
+  if(typeof caArreter==='function'&&CA.liste)caArreter();ouvrirDecouvrir();const f=$('fil');if(f)f.scrollTop=0}
+const I18N_MAJ={fr:"Réactualiser",en:"Refresh",ar:"تحديث",id:"Muat ulang",tr:"Yenile",de:"Aktualisieren",nl:"Vernieuwen",es:"Actualizar",it:"Aggiorna"};
+Object.keys(I18N_MAJ).forEach(l=>{if(I18N[l])I18N[l].actualiser=I18N_MAJ[l]});
 function finirCarteQuestion(k,juste,bonne){
   const C=FIL.cartes[k],q=C.q;if(C.compte)return;C.compte=true;
   noter('moi',q.cat,juste);if(juste||C.type!=='revoir')noterErreur(q,juste);vue(q);   // une question déjà « à revoir » n'est pas remise dans la file

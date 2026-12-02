@@ -1412,3 +1412,5 @@ html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjus
 .nv-corr-t{margin:22px 4px 10px}
 .nv-corr{text-align:left;margin-bottom:10px}.nv-corr p{margin:6px 0 0}
 .nv-corr-q{display:flex;gap:8px;align-items:flex-start}.nv-corr.ok .nv-ic{color:var(--vert)}.nv-corr.ko .nv-ic{color:#c0442b}
+/* Réactualiser le fil Découvrir (2026-12-02) */
+.ft-maj svg{transition:transform .6s ease}.ft-maj.tourne svg{transform:rotate(360deg)}
