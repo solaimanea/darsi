@@ -252,7 +252,8 @@ function ouvrirChemin(){
       return `<button class="tuile-ic t-${['or','vert','azur','rose','violet'][n%5]}" onclick="ouvrirTheme('${k}')"><span class="rond-ic">${ic(CATS[k],'lg')}</span>
         <span class="lib">${nomCat(k)}</span><span class="petit">${t('nLecons',{f,t:arr.length})}</span><span class="barre"><i style="width:${p}%"></i></span></button>`}).join('')}</div>`;
   aller('parcours');
-  const cur=document.querySelector('.ch-etape.courante');if(cur)setTimeout(()=>cur.scrollIntoView({block:'center',behavior:'smooth'}),350);
+  // 2026-12-02 : au retour (bouton ou geste), on reste là où l'on était ; sinon on montre la leçon en cours
+  const cur=document.querySelector('.ch-etape.courante');if(cur)setTimeout(()=>{if(Date.now()-(window.RETOUR_T||0)>1500)cur.scrollIntoView({block:'center',behavior:'smooth'})},350);
 }
 
 /* ---------- Fin de quiz : le chemin avance, les erreurs reviendront ---------- */

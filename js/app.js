@@ -241,7 +241,7 @@ function ouvrirTheme(k){
   $('e-theme').innerHTML=boutonRetour("ouvrirParcours()")+`<div class="surtitre">${ic(CATS[k],'sm')} ${t('parcours')}</div><h2>${nomCat(k)}</h2>
     <p class="doux">${t('themeInfo',{f,t:arr.length})}</p>`+
     arr.map((l,i)=>{const fa=fait(l.id),cn=connu(l.id),o=ouverte(l.id);
-      return `<button class="ligne-lecon ${cn?'fait':''} ${o?'':'verrou'}" ${o?`onclick="ouvrirLecon('${l.id}')"`:''}>
+      return `<button class="ligne-lecon ${cn?'fait':''} ${o?'':'verrou'}" ${o?`onclick="ouvrirLecon('${l.id}',null,'ouvrirTheme(\\'${k}\\')')"`:''}>
         <span class="num">${cn?ic('check','sm'):o?i+1:ic('cadenas','sm')}</span><span style="flex:1">${esc(lecon(l.id).titre)}${fa?`<div class="petit">${t('score',{s:S.lecons[l.id],t:questionsDe(l.id).length})}</div>`:cn?`<div class="petit">${t('nv_connue')}</div>`:''}</span>${o?ic('droite','sm'):''}</button>`}).join('');
   aller('theme');
 }

@@ -20,7 +20,7 @@
   aller=function(nom){
     const e=actif();
     if(retour){const h=PILE[PILE.length-1],r=_aller.apply(this,arguments);
-      if(h&&h.nom===nom){PILE.pop();const n=$('e-'+nom),y=h.y;n.style.animation='none';
+      if(h&&h.nom===nom){PILE.pop();window.RETOUR_T=Date.now();const n=$('e-'+nom),y=h.y;n.style.animation='none';
         scrollTo(0,y);requestAnimationFrame(()=>{scrollTo(0,y);n.style.animation=''})}
       return r}
     if(e&&e.id!=='e-bienvenue'){const nm=e.id.slice(2);
