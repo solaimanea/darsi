@@ -1405,3 +1405,5 @@ html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{display:non
 html:has(#intro),body:has(#intro),html.intro-on,html.intro-on body{overflow:hidden!important;overscroll-behavior:none;height:100%}
 /* 2026-12-01 : accueil bloqué quand il tient dans l'écran (classe posée par accFixe, js/app.js) */
 html.acc-fixe,html.acc-fixe body{overflow:hidden!important;overscroll-behavior:none;height:100%}
+/* 2026-12-02 : c'est une appli, pas un site : pas de zoom (double appui) */
+html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}

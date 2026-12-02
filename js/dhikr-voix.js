@@ -53,7 +53,7 @@ function dvSurligner(){
   if(v.classList.contains('saut')){void v.offsetWidth;v.classList.remove('saut')}
   if(r.top<80||r.bottom>innerHeight-110)ici.scrollIntoView({block:'center',behavior:DV.c?'smooth':'auto'});
 }
-function dvRecaler(k){if(!DV)return;DV.c=k;dvSurligner()}
+function dvRecaler(k){if(!DV)return;clearTimeout(DV.tFin);DV.c=k;dvSurligner()}
 addEventListener('resize',()=>{if(DV)dvSurligner()});
 
 /* ---------- Avancer dans le texte ---------- */
@@ -64,10 +64,13 @@ function dvEntendu(h){
   if(j<0&&DV.c===E.length-1){const x=dvRac(h),y=dvRac(E[DV.c]),y2=y.replace(/^و/,'');if(x.length>=3&&(y.startsWith(x)||y2.startsWith(x))&&x.length>=Math.min(y.length,y2.length)-2)j=DV.c}
   if(j<0&&h.length>=6)for(let k=DV.c;k<Math.min(E.length-1,DV.c+3);k++)if(dvProche(h,E[k]+E[k+1])){j=k+1;break}   // récitation rapide : deux mots entendus collés (« سبحانالله »)
   if(j<0&&DV.c>0&&DV.c>=E.length-1&&dvProche(h,E[0])){dvFinTexte();if(!DV)return;j=0}   // dernier mot pas entendu : on est déjà à la récitation suivante
-  if(j<0)return;DV.c=j+1;
-  if(DV.c>=E.length)dvFinTexte();else dvSurligner();
+  if(j<0)return;DV.c=j+1;clearTimeout(DV.tFin);
+  if(DV.c>=E.length)dvFinTexte();else{dvSurligner();
+    // 2026-12-02 : l'iPhone ne livre le DERNIER mot qu'en entendant la suite → une récitation de retard quand on enchaîne.
+    // Formule courte d'un dhikr : l'avant-dernier mot entendu, on compte 0,9 s plus tard sans attendre le dernier.
+    if(DV.dh&&E.length<=4&&DV.c===E.length-1){const D=DV;DV.tFin=setTimeout(()=>{if(DV===D&&DV.c===E.length-1&&!DV.attente){DV.c=E.length;dvFinTexte()}},900)}}
 }
-function dvFinTexte(){DV.c=0;son('coche');DV.fin();if(DV){dvPreparer()}}
+function dvFinTexte(){clearTimeout(DV.tFin);DV.c=0;son('coche');DV.fin();if(DV){dvPreparer()}}
 // Résultats partiels : le dernier mot peut encore changer, on ne le prend qu'à la fin de la phrase
 function dvHyp(cle,txt,fin){if(!DV)return;DV.der=txt;const m=dvMots(txt);let i=DV.vus[cle]||0;
   for(;i<m.length-1&&DV;i++)dvEntendu(m[i]);
@@ -101,7 +104,7 @@ async function dvDemarrer(o,apercu){
   DV.veille=setInterval(()=>{if(DV&&(!DV.ok()||document.hidden))dvArreter()},700);   // écran quitté
   try{if(dvNatif())await dvNatifDemarrer();else dvWebDemarrer()}catch(e){dvArreter();dvEtat('dv_refus')}
 }
-function dvArreter(){const D=DV;if(!D)return;DV=null;clearInterval(D.veille);
+function dvArreter(){const D=DV;if(!D)return;DV=null;clearInterval(D.veille);clearTimeout(D.tFin);
   if(D.R){D.R.onend=null;try{D.R.abort()}catch(e){}}
   const P=dvNatif();if(P){P.stop().catch(()=>{});(D.ec||[]).forEach(l=>l.remove())}
   const z=D.zone();if(z){z.querySelectorAll('.dv-m').forEach(e=>e.classList.remove('lu','ici'));const v=z.querySelector('.dv-verre');if(v)v.remove();z.classList.remove('dv-zone-lue')}

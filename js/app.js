@@ -1225,3 +1225,6 @@ if((navigator.deviceMemory&&navigator.deviceMemory<=4)||(navigator.hardwareConcu
 dessinerCiel();appliquerLangue();dessinerOnglets();
 if(S.demarre||S.prenom)aller('accueil');else dessinerBienvenue();
 
+// 2026-12-02 : pas de zoom à deux doigts (iPhone ignore parfois user-scalable=no) ni au double appui
+['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
