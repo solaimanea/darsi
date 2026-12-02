@@ -17,6 +17,10 @@ const NV_TXT={
 Object.keys(NV_TXT).forEach(l=>Object.assign(I18N[l],NV_TXT[l]));
 
 // Leçons ajoutées après le test de niveau : jamais « déjà connues », sinon le bloc des acquis glisse sur elles (bug du 2026-11-30)
+
+// 2026-12-02 : correction à la fin du test (score + erreurs), demandée par l"utilisateur
+const NV_CORR={fr:{nv_score:"{ok} bonne(s) réponse(s) sur {n}",nv_corr:"Correction",nv_toi:"Ta réponse",nv_bonne:"Bonne réponse",nv_passe:"Tu as passé cette question"},en:{nv_score:"{ok} correct answer(s) out of {n}",nv_corr:"Answers",nv_toi:"Your answer",nv_bonne:"Correct answer",nv_passe:"You skipped this question"},ar:{nv_score:"{ok} إجابة صحيحة من {n}",nv_corr:"التصحيح",nv_toi:"إجابتك",nv_bonne:"الإجابة الصحيحة",nv_passe:"لم تُجب عن هذا السؤال"},id:{nv_score:"{ok} jawaban benar dari {n}",nv_corr:"Pembahasan",nv_toi:"Jawabanmu",nv_bonne:"Jawaban benar",nv_passe:"Kamu melewati pertanyaan ini"},tr:{nv_score:"{n} sorudan {ok} doğru cevap",nv_corr:"Düzeltme",nv_toi:"Senin cevabın",nv_bonne:"Doğru cevap",nv_passe:"Bu soruyu geçtin"},de:{nv_score:"{ok} von {n} richtig",nv_corr:"Auflösung",nv_toi:"Deine Antwort",nv_bonne:"Richtige Antwort",nv_passe:"Du hast diese Frage übersprungen"},nl:{nv_score:"{ok} van de {n} goed",nv_corr:"Correctie",nv_toi:"Jouw antwoord",nv_bonne:"Juiste antwoord",nv_passe:"Je hebt deze vraag overgeslagen"},es:{nv_score:"{ok} respuesta(s) correcta(s) de {n}",nv_corr:"Corrección",nv_toi:"Tu respuesta",nv_bonne:"Respuesta correcta",nv_passe:"Saltaste esta pregunta"},it:{nv_score:"{ok} risposte giuste su {n}",nv_corr:"Correzione",nv_toi:"La tua risposta",nv_bonne:"Risposta giusta",nv_passe:"Hai saltato questa domanda"}};
+Object.keys(NV_CORR).forEach(l=>Object.assign(I18N[l],NV_CORR[l]));
 const NV_HORS=new Set(['a-gagner','a-riba','a-depenser','a-commerce']);
 const nvThemes=()=>Object.keys(CATS).filter(k=>parTheme(k).length&&!parTheme(k).some(l=>NV_HORS.has(l.id)));
 const nvReperes=k=>{const n=parTheme(k).length;return [...new Set([0,n>>1,n-1])]};
@@ -30,11 +34,11 @@ function nvIntro(){
     <button class="btn sec" style="margin-top:10px" onclick="nvPasser()">${t('nv_passer')}</button>`;
   aller('niveau');
 }
-function nvLancer(){NV={th:nvThemes(),ti:0,st:0,n:0,ok:0,max:{}};nvQuestion()}
+function nvLancer(){NV={th:nvThemes(),ti:0,st:0,n:0,ok:0,max:{},rep:[]};nvQuestion()}
 function nvQuestion(){
   const k=NV.th[NV.ti],r=nvReperes(k)[NV.st],q=nvQ(parTheme(k)[r].id);
   if(!q)return nvRepondre(-1);
-  NV.q={k,r,bon:q.b};NV.n++;
+  NV.q={k,r,bon:q.b,q};NV.n++;
   $('e-niveau').innerHTML=`<div class="surtitre">${ic(CATS[k],'sm')} ${esc(nomCat(k))}</div><div class="compteur">${t('nv_q',{n:NV.n})}</div>
     <div class="question" dir="auto">${esc(q.q)}</div>
     <div id="nv-choix">${melanger(q.c.map((_,i)=>i)).map((o,i)=>`<button class="choix" onclick="nvRepondre(${o},this)"><span class="lettre">${'ABCDEF'[i]}</span><span dir="auto">${esc(q.c[o])}</span></button>`).join('')}</div>
@@ -45,6 +49,7 @@ function nvRepondre(o,el){
   document.querySelectorAll('#e-niveau button').forEach(b=>b.disabled=true);
   if(el)el.classList.add('sel');   // pas de bonne réponse affichée : c'est un test, pas une leçon
   const k=NV.q?NV.q.k:NV.th[NV.ti];
+  if(NV.q)NV.rep.push({q:NV.q.q,o});
   if(NV.q&&o===NV.q.bon){NV.ok++;NV.max[k]=NV.q.r;NV.st++}else NV.st=99;
   if(NV.st>=nvReperes(k).length){NV.ti++;NV.st=0}
   NV.q=null;setTimeout(NV.ti<NV.th.length?nvQuestion:nvFin,el?350:0);
@@ -52,10 +57,15 @@ function nvRepondre(o,el){
 function nvFin(){
   const tot=NV.th.reduce((s,k)=>s+nvReperes(k).length,0),p=NV.ok/tot,niv=p<.25?'d':p<.65?'m':'a',A={};
   Object.entries(NV.max).forEach(([k,r])=>parTheme(k).slice(0,r+1).forEach(l=>A[l.id]=true));
+  const R=NV.rep||[],bons=R.filter(x=>x.o===x.q.b).length;
   S.acquis=nvBloc(A);S.niveau=niv;delete S.nvAFaire;sauver();NV=null;const n=Object.keys(A).length;
   $('e-niveau').innerHTML=`<div class="carte" style="text-align:center"><div class="pastille" style="margin:0 auto 10px">${ic('cible')}</div>
-    <h2>${t('nv_res',{n:t('nv_'+niv)})}</h2><p class="doux">${n?t('nv_resT',{n}):t('nv_res0')}</p></div>
-    <button class="btn" onclick="aller('accueil')">${t('nv_fin')}</button>`;
+    <h2>${t('nv_res',{n:t('nv_'+niv)})}</h2><p class="nv-score">${t('nv_score',{ok:bons,n:R.length})}</p><p class="doux">${n?t('nv_resT',{n}):t('nv_res0')}</p></div>
+    <button class="btn" onclick="aller('accueil')">${t('nv_fin')}</button>
+    ${R.length?`<h3 class="nv-corr-t">${t('nv_corr')}</h3>${R.map(({q,o},i)=>{const ok=o===q.b;return `<div class="carte nv-corr ${ok?'ok':'ko'}">
+      <div class="nv-corr-q"><span class="nv-ic">${ic(ok?'ok':'ko','sm')}</span><b dir="auto">${esc(q.q)}</b></div>
+      ${ok?`<p class="vert" dir="auto">${esc(q.c[q.b])}</p>`:`<p class="rouge" dir="auto">${o<0?esc(t('nv_passe')):esc(t('nv_toi'))+' : '+esc(q.c[o])}</p><p class="vert" dir="auto">${esc(t('nv_bonne'))} : ${esc(q.c[q.b])}</p>`}
+      ${q.e?`<p class="petit doux" dir="auto">${esc(q.e)}</p>`:''}</div>`}).join('')}<button class="btn" style="margin-top:6px" onclick="aller('accueil')">${t('nv_fin')}</button>`:''}`;
   aller('niveau');
 }
 // Le chemin mélange les thèmes : les leçons validées deviennent un seul bloc depuis le début du chemin
