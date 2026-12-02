@@ -55,7 +55,7 @@ lecons:{
   {q:"Que se passe-t-il si un jeûneur mange volontairement en pleine journée de Ramadan ?",c:["Son jeûne est rompu","Rien ne change","C'est permis s'il est à la mosquée","C'est permis après la prière du Dhohr"],b:0,e:"Manger volontairement pendant la journée rompt le jeûne.",s:['q:2:187']},
   {q:"Selon le Coran, jusqu'à quand peut-on manger et boire pendant les nuits du Ramadan ?",c:["Jusqu'à ce que le fil blanc de l'aube se distingue du fil noir de la nuit","Jusqu'à minuit","Jusqu'au lever du soleil","Jusqu'à la prière de ʿIshâ'"],b:0,e:"C'est l'image du verset 187 de la sourate Al-Baqara.",s:['q:2:187']},
   {q:"Dans le verset sur le jeûne, que représente « le fil blanc » ?",c:["La lumière de l'aube","Un vrai fil de laine","Le croissant de lune","La première étoile du soir"],b:0,e:"Le fil blanc est la clarté de l'aube, le fil noir l'obscurité de la nuit.",s:['q:2:187']},
-  {q:"Pendant le Ramadan, est-il permis de manger et boire la nuit, après le coucher du soleil ?",c:["Oui, jusqu'à l'aube","Non, jamais pendant tout le mois","Seulement de l'eau","Seulement après la prière des tarâwîh"],b:0,e:"Le jeûne ne concerne que la journée, de l'aube au coucher du soleil.",s:['q:2:187']},
+  {q:"Pendant le Ramadan, est-il permis de manger et boire la nuit, après le coucher du soleil ?",c:["Oui, jusqu'à l'aube","Non, jamais pendant tout le mois","Seulement de l'eau","Seulement après la prière du tarâwîh"],b:0,e:"Le jeûne ne concerne que la journée, de l'aube au coucher du soleil.",s:['q:2:187']},
   {q:"Selon le hadith, qui a « nourri et abreuvé » celui qui mange ou boit par oubli pendant le jeûne ?",c:["Allah","Sa famille","Un ange","Personne"],b:0,e:"Son jeûne reste valable : c'est Allah qui l'a nourri et abreuvé.",s:['h:oubli']},
   {q:"Pendant les journées du Ramadan, les rapports intimes entre époux sont-ils permis ?",c:["Non, ils rompent le jeûne","Oui, à tout moment","Oui, l'après-midi","Seulement le jour de ʿÂshûrâ'"],b:0,e:"Le verset 187 les permet pendant les nuits du Ramadan ; pendant la journée, ils rompent le jeûne.",s:['q:2:187']},
   {q:"Quelle prière marque la fin de la journée de jeûne ?",c:["La prière du Maghrib","La prière du Fajr","La prière du Dhohr","La prière de ʿIshâ'"],b:0,e:"Le Maghrib est la prière du coucher du soleil, l'heure de la rupture du jeûne.",s:['h:coucher']}
@@ -93,17 +93,17 @@ lecons:{
   {q:"Quelle quantité de nourriture le hadith fixe-t-il pour la zakat al-fitr ?",c:["Un sâʿ","Un mithqâl d'or","Un mudd de blé","Un dirham d'argent"],b:0,e:"Un sâʿ est une mesure d'environ quatre fois le creux des deux mains.",s:['h:fitr']},
   {q:"Quels aliments sont cités dans le hadith de la zakat al-fitr rapporté par Ibn ʿUmar ?",c:["Des dattes ou de l'orge","Du riz ou du couscous","De la viande ou du poisson","Du lait ou du miel"],b:0,e:"Un sâʿ de dattes ou un sâʿ d'orge.",s:['h:fitr']},
   {q:"Selon le hadith, à quelles conditions le jeûne du Ramadan efface-t-il les péchés passés ?",c:["Avec la foi et l'espoir de la récompense d'Allah","En jeûnant en silence","En jeûnant 40 jours","Sans aucune condition"],b:0,e:"Il faut jeûner avec foi et en espérant la récompense d'Allah.",s:['h:pardon']},
-  {q:"Quel est le but de la zakat al-fitr, selon le hadith d'Ibn ʿAbbâs ?",c:["Purifier le jeûneur et nourrir les pauvres","Financer la construction des mosquées","Remplacer le jeûne des malades","Récompenser l'imam des tarâwîh"],b:0,e:"Elle purifie le jeûneur de ses paroles futiles et nourrit les pauvres.",s:['h:fitr_but']},
+  {q:"Quel est le but de la zakat al-fitr, selon le hadith d'Ibn ʿAbbâs ?",c:["Purifier le jeûneur et nourrir les pauvres","Financer la construction des mosquées","Remplacer le jeûne des malades","Récompenser l'imam du tarâwîh"],b:0,e:"Elle purifie le jeûneur de ses paroles futiles et nourrit les pauvres.",s:['h:fitr_but']},
   {q:"Par quel appel commence le verset qui prescrit le jeûne du Ramadan ?",c:["« Ô les croyants ! »","« Ô les gens ! »","« Ô Prophète ! »","« Ô fils d'Adam ! »"],b:0,e:"Le verset 183 de la sourate Al-Baqara commence par « Ô les croyants ! ».",s:['q:2:183']}
  ]},
 'r-nuits':{titre:"Les nuits du Ramadan",
- texte:["Les nuits du Ramadan sont l'occasion de prier davantage. Leur prière de nuit s'appelle les tarâwîh. Le Prophète ﷺ a promis le pardon à celui qui prie les nuits du Ramadan avec foi et espoir de la récompense.",
+ texte:["Les nuits du Ramadan sont l'occasion de prier davantage. Leur prière de nuit s'appelle le tarâwîh. Le Prophète ﷺ a promis le pardon à celui qui prie les nuits du Ramadan avec foi et espoir de la récompense.",
   "Pendant les dix dernières nuits, il redoublait d'efforts : il veillait la nuit en prière et réveillait sa famille.",
   "Il faisait aussi l'iʿtikâf : une retraite spirituelle à la mosquée pendant les dix derniers jours, et cela jusqu'à la fin de sa vie."],
  retenir:"Tarâwîh, dix dernières nuits, iʿtikâf : les nuits du Ramadan se vivent en prière.",
  sources:['h:qiyam','h:dixnuits','h:itikaf'],
  quiz:[
-  {q:"Comment appelle-t-on la prière de nuit pratiquée pendant le Ramadan ?",c:["Les tarâwîh","La prière de Duhâ","La prière d'istikhâra","La prière funéraire"],b:0,e:"Les tarâwîh sont la prière des nuits du Ramadan.",s:['h:qiyam']},
+  {q:"Comment appelle-t-on la prière de nuit pratiquée pendant le Ramadan ?",c:["Le tarâwîh","La prière de Duhâ","La prière d'istikhâra","La prière funéraire"],b:0,e:"Le tarâwîh est la prière des nuits du Ramadan.",s:['h:qiyam']},
   {q:"Selon le hadith, que gagne celui qui prie les nuits du Ramadan avec foi et espoir de la récompense ?",c:["Ses péchés passés sont pardonnés","Une place au premier rang de la mosquée","Il n'a plus à jeûner","Rien de particulier"],b:0,e:"Ses péchés passés lui sont pardonnés.",s:['h:qiyam']},
   {q:"Qu'est-ce que l'iʿtikâf ?",c:["Une retraite spirituelle à la mosquée","Un voyage à La Mecque","Le jeûne de ʿÂshûrâ'","Une aumône"],b:0,e:"On reste à la mosquée pour se consacrer à l'adoration.",s:['h:itikaf']},
   {q:"Pendant quelle période du Ramadan le Prophète ﷺ faisait-il l'iʿtikâf ?",c:["Les dix derniers jours","Les dix premiers jours","Le premier jour seulement","Après l'Aïd"],b:0,e:"Il le faisait pendant les dix derniers jours du Ramadan.",s:['h:itikaf']},
@@ -111,8 +111,8 @@ lecons:{
   {q:"Le Prophète ﷺ a-t-il fait l'iʿtikâf jusqu'à la fin de sa vie ?",c:["Oui, jusqu'à sa mort","Non, une seule fois","Non, jamais","Seulement à La Mecque"],b:0,e:"ʿÂ'icha rapporte qu'il l'a pratiqué jusqu'à ce qu'Allah le rappelle à Lui.",s:['h:itikaf']},
   {q:"Où se fait l'iʿtikâf ?",c:["À la mosquée","À la maison","Dans la grotte de Hira","Au cimetière"],b:0,e:"Le Coran mentionne ceux qui sont en retraite dans les mosquées.",s:['q:2:187']},
   {q:"Quelle nuit très importante se trouve parmi les dix dernières nuits du Ramadan ?",c:["Laylat al-Qadr, la Nuit du Destin","La nuit de l'Hégire","La nuit de l'Aïd al-Adhâ","La nuit du Mawlid"],b:0,e:"Il faut la chercher dans les nuits impaires des dix dernières nuits.",s:['h:qadr']},
-  {q:"La prière des tarâwîh est-elle obligatoire ?",c:["Non, c'est une prière surérogatoire très recommandée","Oui, comme les cinq prières","Oui, mais seulement à la mosquée","Elle est interdite"],b:0,e:"Le Prophète ﷺ l'a priée en groupe quelques nuits, puis a cessé de peur qu'elle ne devienne obligatoire.",s:['h:tarawih']},
-  {q:"Pourquoi le Prophète ﷺ a-t-il cessé de diriger les tarâwîh en groupe après quelques nuits ?",c:["De peur qu'elles ne deviennent obligatoires","Parce qu'il était malade","Parce que la mosquée était trop petite","Parce que le Ramadan était fini"],b:0,e:"Il craignait qu'elles ne soient rendues obligatoires pour sa communauté.",s:['h:tarawih']}
+  {q:"La prière du tarâwîh est-elle obligatoire ?",c:["Non, c'est une prière surérogatoire très recommandée","Oui, comme les cinq prières","Oui, mais seulement à la mosquée","Elle est interdite"],b:0,e:"Le Prophète ﷺ l'a priée en groupe quelques nuits, puis a cessé de peur qu'elle ne devienne obligatoire.",s:['h:tarawih']},
+  {q:"Pourquoi le Prophète ﷺ a-t-il cessé de diriger le tarâwîh en groupe après quelques nuits ?",c:["De peur qu'il ne devienne obligatoire","Parce qu'il était malade","Parce que la mosquée était trop petite","Parce que le Ramadan était fini"],b:0,e:"Il craignait qu'il ne soit rendu obligatoire pour sa communauté.",s:['h:tarawih']}
  ]},
 'r-qadr':{titre:"Laylat al-Qadr, la Nuit du Destin",
  texte:["Laylat al-Qadr, la Nuit du Destin, est la nuit où la révélation du Coran a commencé.",
@@ -146,7 +146,7 @@ lecons:{
   {q:"Combien de fêtes (Aïd) l'islam compte-t-il dans l'année ?",c:["2","1","3","5"],b:0,e:"L'Aïd al-Fitr et l'Aïd al-Adhâ.",s:['f:aid']},
   {q:"Selon le hadith, combien de jours de Shawwâl est-il recommandé de jeûner après le Ramadan ?",c:["6","3","10","30"],b:0,e:"Six jours de Shawwâl, consécutifs ou non.",s:['h:shawwal']},
   {q:"Selon le hadith, jeûner le Ramadan puis six jours de Shawwâl équivaut à quoi ?",c:["Jeûner toute l'année","Faire le hajj","Jeûner un mois de plus","Rien de particulier"],b:0,e:"C'est comme s'il avait jeûné toute l'année.",s:['h:shawwal']},
-  {q:"Avant quelle prière faut-il avoir versé la zakat al-fitr ?",c:["La prière de l'Aïd","La prière du vendredi","La prière du Maghrib","Les tarâwîh"],b:0,e:"Elle doit être versée avant que les gens ne sortent pour la prière de l'Aïd.",s:['h:fitr']},
+  {q:"Avant quelle prière faut-il avoir versé la zakat al-fitr ?",c:["La prière de l'Aïd","La prière du vendredi","La prière du Maghrib","Le tarâwîh"],b:0,e:"Elle doit être versée avant que les gens ne sortent pour la prière de l'Aïd.",s:['h:fitr']},
   {q:"Selon le verset 185 de la sourate Al-Baqara, que font les croyants une fois le nombre de jours du Ramadan accompli ?",c:["Ils proclament la grandeur d'Allah","Ils recommencent à jeûner","Ils font l'iʿtikâf","Ils partent visiter Médine"],b:0,e:"Le verset invite à proclamer la grandeur d'Allah pour la guidée reçue : c'est le takbîr de l'Aïd.",s:['q:2:185']},
   {q:"Quelle est l'autre grande fête de l'islam, célébrée pendant le pèlerinage ?",c:["L'Aïd al-Adhâ","L'Aïd al-Fitr","Le Mawlid","Le 1ᵉʳ Muharram"],b:0,e:"L'Aïd al-Adhâ, la fête du sacrifice, a lieu le 10 Dhû l-Hijja.",s:['f:aid']}
  ]},
@@ -203,7 +203,7 @@ lecons:{
   {q:"Combien d'unités (rakʿât) compte la prière obligatoire du Dhohr ?",c:["4","2","3","5"],b:0,e:"Le Dhohr compte 4 rakʿât.",s:['f:rakat']},
   {q:"Combien d'unités (rakʿât) obligatoires compte-t-on au total dans les cinq prières d'une journée ?",c:["17","15","20","12"],b:0,e:"2 + 4 + 4 + 3 + 4 = 17 rakʿât.",s:['f:rakat']},
   {q:"Selon le Coran, comment la prière a-t-elle été prescrite aux croyants ?",c:["À des heures déterminées","Une fois par semaine","Quand on le souhaite","Seulement pendant le Ramadan"],b:0,e:"« La Salât demeure, pour les croyants, une prescription, à des temps déterminés. »",s:['q:4:103']},
-  {q:"Quelle prière collective a lieu chaque vendredi à la place du Dhohr ?",c:["La prière du vendredi (Jumuʿa)","La prière de l'Aïd","Les tarâwîh","La prière de la pluie"],b:0,e:"Le Coran appelle à se rendre au rappel d'Allah le vendredi.",s:['q:62:9']},
+  {q:"Quelle prière collective a lieu chaque vendredi à la place du Dhohr ?",c:["La prière du vendredi (Jumuʿa)","La prière de l'Aïd","Le tarâwîh","La prière de la pluie"],b:0,e:"Le Coran appelle à se rendre au rappel d'Allah le vendredi.",s:['q:62:9']},
   {q:"Selon le hadith, lors de quel événement les cinq prières ont-elles été prescrites ?",c:["Le Voyage nocturne (al-Isrâ' wa l-Miʿrâj)","La bataille de Badr","L'Hégire","La conquête de La Mecque"],b:0,e:"Cinquante prières furent prescrites, puis ramenées à cinq.",s:['h:cinq']}
  ]},
 'p-ablutions':{titre:"Les ablutions et la Fâtiha",
