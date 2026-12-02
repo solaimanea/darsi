@@ -147,7 +147,16 @@ function ouvrirCompteur(id){
 }
 function dhSuiteHTML(d){if(!dhFini(d))return '';const s=dhSuivantDe(d);
   return s?'':`<p class="dh-bravo">${ic('check','sm')} ${t(dhAFaire().every(dhFini)?'dh_fini':'dh_groupeFini')}</p><button class="btn" onclick="${DH_CRET||'ouvrirDhikr()'}">${t('dh_liste')}</button>`}
-function dhPoser(d,i,n){const c=dhC();if(n>0)c[dhCle(d,i)]=n;else delete c[dhCle(d,i)];sauver()}
+function dhPoser(d,i,n){const c=dhC();if(n>0)c[dhCle(d,i)]=n;else delete c[dhCle(d,i)];sauver();dhVersMontre()}
+/* Lien avec l'Apple Watch (appli iPhone seulement, 2026-12-02) : adhkar faits d'un côté = cochés de l'autre (plus grand compte gardé). */
+function dhLienMontre(){try{return window.webkit&&webkit.messageHandlers&&webkit.messageHandlers.darsiMontre}catch(e){return null}}
+function dhVersMontre(){const h=dhLienMontre();if(h){dhC();try{h.postMessage({j:S.dhikr.j,c:S.dhikr.c})}catch(e){}}}
+window.dhDepuisMontre=function(o){if(!o||!o.c)return;const c=dhC();if(o.j!==S.dhikr.j)return;let ch=0;
+  for(const k in o.c)if(o.c[k]>(c[k]||0)){c[k]=o.c[k];ch=1}
+  if(!ch)return;sauver();
+  if($('e-dhikr')&&$('e-dhikr').classList.contains('actif')){if(DH_ID)ouvrirCompteur(DH_ID);else ouvrirDhikr()}};
+if(dhLienMontre()){setTimeout(()=>{const h=dhLienMontre();try{h.postMessage({demande:1})}catch(e){}dhVersMontre()},800);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){try{dhLienMontre().postMessage({demande:1})}catch(e){}}})}
 function dhCompter(id,el){
   const d=dhTrouve(id);if(dhFini(d))return;
   const i=dhEtape(d),q=d.p[i][1],n=dhN(d,i)+1;dhPoser(d,i,n);
