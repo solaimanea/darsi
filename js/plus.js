@@ -52,12 +52,12 @@ const PLUS={
     try{localStorage.setItem(PLUS_CLE,'1')}catch(e){}return true;
   },
   // Après le déblocage : confettis dorés + du'a (2026-11-30)
-  feliciter(){
+  feliciter(apres){
     vibrer([30,40,30]);const z=document.createElement('div');z.id='plus-merci';z.setAttribute('role','dialog');z.setAttribute('aria-modal','true');
     z.innerHTML=`<canvas aria-hidden="true"></canvas><div class="pm-in"><img src="pwa/logo-darsi-plus.png" alt="" class="po-logo">
       <h2>${esc(t('pl_merciT'))}</h2><p>${esc(t('pl_merciTxt'))}</p><button class="po-btn" id="pm-ok">${esc(t('pl_merciBtn'))}</button></div>`;
     document.body.appendChild(z);
-    const fin=()=>{z.classList.add('sort');setTimeout(()=>z.remove(),300);const e=document.querySelector('.ecran.actif');if(e&&e.id==='e-accueil')dessinerAccueil();else if(e&&e.id==='e-parametres')ouvrirParametres()};
+    const fin=()=>{z.classList.add('sort');setTimeout(()=>{z.remove();if(apres)apres()},300);const e=document.querySelector('.ecran.actif');if(e&&e.id==='e-accueil')dessinerAccueil();else if(e&&e.id==='e-parametres')ouvrirParametres()};
     z.querySelector('#pm-ok').onclick=fin;
     if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     const c=z.querySelector('canvas'),x=c.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1);
@@ -70,6 +70,31 @@ const PLUS={
         x.globalAlpha=Math.max(0,1-k/3.2);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,Math.abs(Math.cos(p.r*2))*p.h+1);x.restore()});
       if(k<3.3)requestAnimationFrame(pas);else x.clearRect(0,0,W,H)})(t0);
   },
+  // Les 3 formules du store (prix lus chez Apple/Google). Prix fondateur affiché jusqu'au Ramadan 1448 (≈ 8/2/2027).
+  formules(){
+    const F=[['vie','cp_vie',''],['an','cp_an','cp_parAn'],['mois','cp_mois','cp_parMois']].filter(([m])=>ACHATS.paquet(m));
+    const fond=Date.now()<new Date(2027,1,8).getTime();
+    return `<div class="po-formules">${F.map(([m,n,par],k)=>{const p=ACHATS.paquet(m).product;
+      return `<button class="po-formule ${k===0?'po-btn':''}" data-formule="${m}"><b>${esc(t(n))}</b><span dir="ltr">${esc(p.priceString)}${par?' '+esc(t(par)):''}</span>${m==='vie'&&fond?`<small>${esc(t('cp_fondateur'))}</small>`:''}</button>`}).join('')}</div>
+      <button class="po-lien" id="po-restaurer">${esc(t('cp_restaurer'))}</button>
+      <p class="po-legal petit">${esc(t('cp_legal'))} <a href="#" onclick="ouvrirDoc('cgu');return false">${esc(t('cp_cgu'))}</a> · <a href="#" onclick="ouvrirDoc('confidentialite');return false">${esc(t('cp_conf'))}</a></p>`;
+  },
+  // Après l'achat : compte FACULTATIF pour garder l'achat et la progression sur un autre téléphone
+  proposerCompte(){
+    if(!CPT.fournisseurs().length)return;
+    const z=document.createElement('div');z.id='plus-offre';z.setAttribute('role','dialog');z.setAttribute('aria-modal','true');
+    z.innerHTML=`<div class="po-in"><img src="pwa/logo-darsi-plus.png" alt="" class="po-logo"><h2>${esc(t('cp_propT'))}</h2><p class="po-sous">${esc(t('cp_propTxt'))}</p>
+      ${PLUS.boutonsCompte()}<p class="po-info" id="cp-info" hidden></p><button class="po-lien" id="cp-tard">${esc(t('cp_plustard'))}</button></div>`;
+    document.body.appendChild(z);const fermer=()=>{z.classList.add('sort');setTimeout(()=>z.remove(),250)};
+    z.querySelector('#cp-tard').onclick=fermer;PLUS.brancherCompte(z,fermer);
+  },
+  boutonsCompte(){return `<div class="cp-boutons">${CPT.fournisseurs().map(f=>`<button class="cp-btn cp-${f}" data-fourn="${f}">${ic(f==='apple'?'apple':'google','sm')}<span>${esc(t('cp_'+f))}</span></button>`).join('')}</div>${CPT.fournisseurs().includes('apple')?`<p class="cp-note petit">${esc(t('cp_appleNote'))}</p>`:''}`},
+  brancherCompte(z,fini){
+    z.querySelectorAll('[data-fourn]').forEach(b=>b.onclick=async()=>{
+      const info=z.querySelector('#cp-info');
+      try{CPT._suite=()=>fini&&fini();const r=await CPT.connecter(b.dataset.fourn);if(r==='ok'&&fini)fini()}
+      catch(e){if(info&&!/annul|cancel/i.test(e.message)){info.textContent=t(e.message==='config'||!COMPTE_CFG.googleWeb&&b.dataset.fourn==='google'?'cp_bientot':'cp_erreurCo');info.hidden=false}}});
+  },
   // Fenêtre « Darsi Plus » : raison = lecon | ram | famille | couleurs | fin | null
   offre(raison){
     vibrer(12);const ancien=$('plus-offre');if(ancien)ancien.remove();
@@ -80,7 +105,7 @@ const PLUS={
       ${raison?`<p class="po-raison">${ic('cadenas','sm')} ${esc(t('pl_'+raison))}</p>`:''}
       <p class="po-sous">${esc(t('pl_sous'))}</p>
       <ul class="po-liste">${L.map(([i,x],k)=>`<li style="--k:${k}"><span>${ic(i,'sm')}</span>${esc(x)}</li>`).join('')}</ul>
-      <button class="po-btn" id="po-acheter">${esc(t('pl_acheter',{p:PLUS_PRIX[S.langue]||PLUS_PRIX.fr}))}</button>
+      ${ACHATS.pret?PLUS.formules():`<button class="po-btn" id="po-acheter">${esc(t('pl_acheter',{p:PLUS_PRIX[S.langue]||PLUS_PRIX.fr}))}</button>`}
       <p class="po-info" id="po-info" hidden>${esc(t('pl_bientot'))}</p>
       <div class="po-code" id="po-code" hidden><label for="po-saisie">${esc(t('pl_codeLab'))}</label>
         <div class="po-rangee"><input id="po-saisie" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="PLUS-XXXX-XXXX"><button id="po-valider">${esc(t('pl_valider'))}</button></div>
@@ -93,7 +118,18 @@ const PLUS={
     z.onclick=e=>{if(e.target===z)fermer()};
     const montrerCode=()=>{$('po-code').hidden=false;$('po-jai').hidden=true;$('po-saisie').focus()};
     // Achat intégré (stores) : branché plus tard ; pour l'instant on explique et on propose le code
-    z.querySelector('#po-acheter').onclick=()=>{$('po-info').hidden=false;montrerCode()};
+    if(!ACHATS.pret)z.querySelector('#po-acheter').onclick=()=>{$('po-info').hidden=false;montrerCode()};
+    else{
+      // Achat par le store (2026-12-03) : à vie / an / mois ; le code reste possible (cadeaux), restauration à côté
+      $('po-jai').hidden=true;
+      z.querySelectorAll('[data-formule]').forEach(b=>b.onclick=async()=>{
+        if(z.classList.contains('occupe'))return;z.classList.add('occupe');b.classList.add('attente');
+        const r=await ACHATS.acheter(b.dataset.formule);z.classList.remove('occupe');b.classList.remove('attente');
+        if(r==='ok'){fermer();setTimeout(()=>PLUS.feliciter(()=>CPT.connecte()||PLUS.proposerCompte()),260)}
+        else if(r==='erreur'){$('po-info').textContent=t('cp_erreur');$('po-info').hidden=false}});
+      z.querySelector('#po-restaurer').onclick=async()=>{const ok=await ACHATS.restaurer();
+        $('po-info').textContent=t(ok?'cp_restaureOk':'cp_restaureNon');$('po-info').hidden=false;if(ok)setTimeout(fermer,1200)};
+    }
     z.querySelector('#po-jai').onclick=montrerCode;
     const valider=async()=>{const ok=await PLUS.essayer($('po-saisie').value);
       if(!ok){$('po-faux').hidden=false;vibrer([20,60,20]);return}
@@ -159,9 +195,39 @@ ouvrirParametres=function(section){_plParam(section);
   // Achetée : la carte descend sous « Informations » (plus besoin de la voir en haut). Sinon, juste sous le profil.
   const cartes=[...document.querySelectorAll('#e-parametres .carte')],info=cartes.find(c=>c.querySelector('[onclick^="ouvrirDoc"]'));
   const ou=a&&info?info:cartes[0];if(ou)ou.insertAdjacentHTML('afterend',carte);
+  // Mon compte (2026-12-03) : facultatif, appli des stores seulement
+  if(CPT.fournisseurs().length){const se=CPT.session(),F={apple:'Apple',google:'Google'};
+    const cc=`<div class="carte cp-carte" id="p-compte"><h3 class="titre-carte">${ic('profil','sm')} ${esc(t('cp_compte'))}</h3>${se
+      ?`<p><b>${esc(t('cp_avec',{f:F[se.f]||se.f}))}</b>${se.mail?`<br><span class="petit" dir="ltr">${esc(se.mail)}</span>`:''}<br><span class="petit">${esc(t('cp_sauve'))}</span></p>${se.f==='apple'?`<p class="cp-note petit">${esc(t('cp_appleNote'))}</p>`:''}
+        <button class="btn sec" id="cp-deco">${esc(t('cp_deco'))}</button> <button class="po-lien cp-suppr" id="cp-suppr">${esc(t('cp_suppr'))}</button>`
+      :`<p class="petit">${esc(t('cp_sans'))}</p>${PLUS.boutonsCompte()}<p class="po-info" id="cp-info" hidden></p>`}
+      ${!a&&ACHATS.dispo()?`<button class="po-lien" id="cp-restaurer">${esc(t('cp_restaurer'))}</button>`:''}</div>`;
+    const pp=$('p-plus');if(pp)pp.insertAdjacentHTML('afterend',cc);
+    const c=$('p-compte');if(c){
+      if(!se)PLUS.brancherCompte(c,()=>ouvrirParametres());
+      const d=$('cp-deco');if(d)d.onclick=async()=>{await CPT.deconnecter();ouvrirParametres()};
+      const x=$('cp-suppr');if(x)x.onclick=async()=>{if(!confirm(t('cp_supprQ')))return;try{await CPT.supprimer()}catch(e){alert(t('cp_erreurCo'))}ouvrirParametres()};
+      const r=$('cp-restaurer');if(r)r.onclick=async()=>{const ok=await ACHATS.restaurer();alert(t(ok?'cp_restaureOk':'cp_restaureNon'));ouvrirParametres()};}
+  }
   if(!a)document.querySelectorAll('#choix-theme button').forEach(b=>{if(!PLUS.couleurLibre(b.dataset.th)&&!b.querySelector('.pl-cad')){b.classList.add('pl-verrou');b.querySelector('.th-rond').insertAdjacentHTML('beforeend',PL_CADENAS())}});
   if(!a)document.querySelectorAll('#choix-icone button').forEach(b=>{if(!PLUS.miniLibre(b.dataset.ic)&&!b.querySelector('.pl-cad')){b.classList.add('pl-verrou');b.style.position='relative';b.insertAdjacentHTML('beforeend',PL_CADENAS())}});
 };
 
 // L'accueil a déjà été dessiné par app.js : on le redessine avec les règles Darsi Plus
 if($('e-accueil').classList.contains('actif'))dessinerAccueil();
+
+// 2026-12-03 : abonnements en plus de l'achat à vie → textes qui ne promettent plus « à vie » pour tout le monde
+const PLUS_TXT2={
+fr:['À vie en un seul achat, ou par abonnement sans engagement','Darsi Plus est à vous. En soutenant Darsi, vous aidez à transmettre une science utile à d\'autres familles. Qu\'Allah vous en récompense, place cela dans la balance de vos bonnes actions et bénisse votre apprentissage.'],
+en:['For life in one purchase, or by subscription you can cancel anytime','Darsi Plus is yours. By supporting Darsi, you help pass beneficial knowledge on to other families. May Allah reward you, place this on your scale of good deeds and bless your learning.'],
+ar:['مدى الحياة بشراء واحد، أو باشتراك دون التزام','درسي بلس لك. بدعمك لدرسي تساهم في نشر علم نافع لعائلات أخرى. جزاك الله خيرًا، وجعل ذلك في ميزان حسناتك، وبارك في تعلّمك.'],
+id:['Seumur hidup dengan sekali beli, atau berlangganan tanpa ikatan','Darsi Plus milikmu. Dengan mendukung Darsi, kamu membantu menyebarkan ilmu yang bermanfaat kepada keluarga lain. Semoga Allah membalasmu, menjadikannya dalam timbangan amal baikmu, dan memberkahi belajarmu.'],
+tr:['Tek seferlik alımla ömür boyu ya da taahhütsüz abonelikle','Darsi Plus artık senin. Darsi\'yi destekleyerek faydalı ilmin başka ailelere ulaşmasına yardım ediyorsun. Allah seni mükâfatlandırsın, bunu iyiliklerinin terazisine koysun ve öğrenmeni bereketli kılsın.'],
+de:['Lebenslang mit einem Kauf oder im jederzeit kündbaren Abo','Darsi Plus gehört dir. Indem du Darsi unterstützt, hilfst du, nützliches Wissen an andere Familien weiterzugeben. Möge Allah dich belohnen, es auf die Waage deiner guten Taten legen und dein Lernen segnen.'],
+nl:['Levenslang met één aankoop, of met een abonnement dat je altijd kunt stoppen','Darsi Plus is van jou. Door Darsi te steunen help je nuttige kennis door te geven aan andere gezinnen. Moge Allah je belonen, het op de weegschaal van je goede daden leggen en je leren zegenen.'],
+es:['De por vida con una sola compra, o con una suscripción sin permanencia','Darsi Plus es tuyo. Al apoyar Darsi, ayudas a transmitir un saber útil a otras familias. Que Allah te recompense, lo ponga en la balanza de tus buenas obras y bendiga tu aprendizaje.'],
+it:['A vita con un solo acquisto, o con un abbonamento senza vincoli','Darsi Plus è tuo. Sostenendo Darsi aiuti a trasmettere un sapere utile ad altre famiglie. Che Allah ti ricompensi, lo ponga sulla bilancia delle tue buone azioni e benedica il tuo apprendimento.']};
+for(const l in PLUS_TXT2)if(I18N[l]){I18N[l].pl_l5=PLUS_TXT2[l][0];I18N[l].pl_merciTxt=PLUS_TXT2[l][1]}
+
+// Achats du store : préparés au démarrage (sans bloquer l'affichage)
+ACHATS.demarrer();

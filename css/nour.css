@@ -1414,3 +1414,23 @@ html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjus
 .nv-corr-q{display:flex;gap:8px;align-items:flex-start}.nv-corr.ok .nv-ic{color:var(--vert)}.nv-corr.ko .nv-ic{color:#c0442b}
 /* Réactualiser le fil Découvrir (2026-12-02) */
 .ft-maj svg{transition:transform .6s ease}.ft-maj.tourne svg{transform:rotate(360deg)}
+
+/* Achats du store + compte facultatif (2026-12-03) */
+.po-formules{display:grid;gap:10px}
+.po-formule{width:100%;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;text-align:start;border:1px solid rgba(232,190,110,.45);border-radius:16px;padding:13px 16px;background:rgba(243,238,226,.06);color:#f3eee2;font:600 15.5px var(--corps);cursor:pointer}
+.po-formule span{font-weight:700}
+.po-formule small{grid-column:1/-1;font-size:12.5px;font-weight:600;opacity:.85}
+.po-formule.po-btn{color:#2a1606;border:0;background:linear-gradient(135deg,#f7dca0,#e8be6e 55%,#c99a45)}
+.po-formule.attente{opacity:.6}
+#plus-offre.occupe .po-formule{pointer-events:none}
+.po-legal{color:#e9dfcf;opacity:.8;font-size:11.5px;line-height:1.45;margin:10px 0 0}
+.po-legal a{color:#f7dca0}
+.cp-boutons{display:grid;gap:10px;margin:6px 0 4px}
+.cp-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border-radius:14px;padding:13px;font:600 15.5px var(--corps);cursor:pointer;background:#fff;color:#1f1f1f;border:1px solid #dadce0}
+.cp-btn.cp-apple{background:#000;color:#fff;border-color:#000}
+.cp-btn svg{width:20px;height:20px}
+.cp-note{margin:6px 2px 2px;line-height:1.4;overflow-wrap:anywhere}
+.cp-carte .cp-suppr{display:inline;width:auto;color:var(--erreur,#b3261e);font-size:13.5px;padding:8px 0 0}
+.cp-carte #cp-restaurer{color:inherit;opacity:.8;font-size:13.5px}
+.dh-rond[role=checkbox]{cursor:pointer;touch-action:manipulation}
+.dh-astuce{margin:-4px 0 10px;opacity:.8}
