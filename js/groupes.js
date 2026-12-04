@@ -21,9 +21,19 @@ Object.assign(I18N.fr,{
  fq_titre:"Nos questions",fq_sous:"Écris tes propres questions pour la famille.",fq_nouv:["{n} question à découvrir","{n} questions à découvrir"],fq_intro:"Écrites par vous, pour vous. Elles ne comptent pas dans le classement.",fq_ecrire:"Écrire une question",fq_vide:"Aucune question pour l'instant. Lance-toi !",
  fq_non:"Questions écrites par la famille, non vérifiées par Darsi.",fq_de:"De {n}",fq_bonne:"Bonne réponse",fq_rate:"Ce n'était pas ça",fq_tienne:"Ta question",fq_retirer:"Retirer",fq_retirerOk:"Retirer cette question pour tout le groupe ?",fq_q:"Ta question",fq_rep:"Bonne réponse",fq_leurre:"Mauvaise réponse {n}",fq_src:"Source (facultatif)",fq_envoyer:"Envoyer à la famille",fq_ok:"Question envoyée à la famille",fq_source:"Source indiquée : {s}",
  fq_grp:"Crée ou rejoins un groupe pour écrire tes questions.",gl_e_donnees:"Remplis la question et quatre réponses différentes.",gl_e_question:"Cette question n'existe plus.",gl_e_bientot:"Bientôt disponible.",
- gl_e_hors_ligne:"Pas de connexion à Internet.",gl_e_code:"Code inconnu. Vérifie-le avec la personne qui t'a invité.",gl_e_plein:"Ce groupe est complet.",gl_e_pseudo:"Ce pseudo est déjà pris dans le groupe.",gl_e_champs:"Écris au moins 2 lettres.",gl_e_jeton:"Tu ne fais plus partie de ce groupe.",gl_e_trop:"Trop de demandes. Réessaie plus tard.",gl_e_maj:"Mets Darsi à jour pour jouer ce quiz.",gl_e_autre:"Ça n'a pas marché. Réessaie.",
+ gl_e_hors_ligne:"Pas de connexion à Internet.",gl_e_code:"Code inconnu. Vérifie-le avec la personne qui t'a invité.",gl_e_plein:"Ce groupe est complet.",gl_e_plus:"Darsi Plus n'a pas pu être vérifié. Ouvre Darsi Plus et touche « Restaurer mes achats », puis réessaie.",gl_e_pseudo:"Ce pseudo est déjà pris dans le groupe.",gl_e_champs:"Écris au moins 2 lettres.",gl_e_jeton:"Tu ne fais plus partie de ce groupe.",gl_e_trop:"Trop de demandes. Réessaie plus tard.",gl_e_maj:"Mets Darsi à jour pour jouer ce quiz.",gl_e_autre:"Ça n'a pas marché. Réessaie.",
 });
 const glErreur=e=>{if(e.code==='code'&&S.invite)invMontrerCode();const k='gl_e_'+e.code;toast(t(I18N.fr[k]?k:'gl_e_autre'))};
+// Création : le serveur vérifie Darsi Plus (achat RevenueCat ou code web). Ancien serveur sans dz_g_creer2 : ancienne création.
+async function glCreer(nom,p,couleur){
+  let code='';try{code=localStorage.getItem('darsi-plus-code')||''}catch(e){}
+  const rc=typeof ACHATS!=='undefined'?await ACHATS.idAchat():'';
+  let r;
+  try{r=await rpc('dz_g_creer2',{p_nom:nom,p_pseudo:p,p_couleur:couleur,p_rc:rc,p_code:code})}
+  catch(e){if(/dz_g_creer2|PGRST202|Could not find/.test(e.message||''))return rpc('dz_g_creer',{p_nom:nom,p_pseudo:p,p_couleur:couleur});throw e}
+  if(r&&r.erreur){const e=new Error(r.erreur);e.code=r.erreur;throw e}
+  return r;
+}
 const GL_FAITES=new Set();   // évite un double appui pendant un envoi
 async function glFaire(nom,f){if(GL_FAITES.has(nom))return;GL_FAITES.add(nom);try{return await f()}catch(e){if(e.code==='jeton'){S.gl=null;GL=null;FQ=null;sauver();if(famActive())glFormulaire('choix')}if(nom==='voir'&&e.code==='hors_ligne'){if(famActive())glHorsLigne()}else glErreur(e)}finally{GL_FAITES.delete(nom)}}
 /* 2026-11-25 : l'onglet Famille EST le quiz à distance (plus de groupe sur un seul téléphone ; les anciennes données S.groupe restent gardées). */
@@ -57,7 +67,7 @@ function glFormulaire(mode){
 function glValider(mode){return glFaire('entrer',async()=>{
   const p=$('gl-pseudo').value.trim(),couleur=COULEURS[Math.random()*COULEURS.length|0],nom=mode==='creer'?($('gl-nom').value.trim()||t('maFamilleDefaut')):'';
   if(p.length<2||(mode==='creer'&&nom.length<2)){toast(t('gl_e_champs'));return}
-  const r=mode==='creer'?await rpc('dz_g_creer',{p_nom:nom,p_pseudo:p,p_couleur:couleur}):await rpc('dz_g_rejoindre',{p_code:$('gl-code').value,p_pseudo:p,p_couleur:couleur});
+  const r=mode==='creer'?await glCreer(nom,p,couleur):await rpc('dz_g_rejoindre',{p_code:$('gl-code').value,p_pseudo:p,p_couleur:couleur});
   S.gl={jeton:r.jeton,code:r.code,joue:null,attente:null};delete S.invite;sauver();await glVoir();
 })}
 // Accès secret = le jeton de ce téléphone. Jamais dans une adresse web ni dans l'invitation.

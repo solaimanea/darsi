@@ -49,7 +49,7 @@ const PLUS={
     const c=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length<8||!crypto.subtle)return false;
     const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(c)))].map(b=>b.toString(16).padStart(2,'0')).join('');
     if(!PLUS_EMPREINTES.includes(h))return false;
-    try{localStorage.setItem(PLUS_CLE,'1')}catch(e){}return true;
+    try{localStorage.setItem(PLUS_CLE,'1');localStorage.setItem('darsi-plus-code',c)}catch(e){}return true;
   },
   // Après le déblocage : confettis dorés + du'a (2026-11-30)
   feliciter(apres){

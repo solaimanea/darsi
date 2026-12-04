@@ -119,6 +119,8 @@ const ACHATS={
     const P=CP_P('Purchases');if(!P)return false;
     try{const r=await P.restorePurchases();this.appliquer(r.customerInfo);return PLUS.actif()}catch(e){return false}
   },
+  // Identifiant d'achat RevenueCat, envoyé au serveur qui vérifie Darsi Plus auprès de RevenueCat (création de groupe).
+  async idAchat(){const P=CP_P('Purchases');if(!P||!this.cle())return '';try{await this.demarrer();const r=await P.getAppUserID();return r&&r.appUserID||''}catch(e){return ''}},
   async lier(id){const P=CP_P('Purchases');if(!P||!this.cle())return;try{const r=await P.logIn({appUserID:id});this.appliquer(r.customerInfo)}catch(e){}},
   async delier(){const P=CP_P('Purchases');if(!P||!this.cle())return;try{await P.logOut()}catch(e){}},
 };
