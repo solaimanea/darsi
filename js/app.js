@@ -1,6 +1,6 @@
 /* Nour — logique de l'application. Chargé après icones.js, i18n.js, structure.js, sources.js et contenu/*.js */
 'use strict';
-const DEMO=location.search.includes('demo');            // ?demo = tout débloqué
+const DEMO=location.search.includes('demo')&&/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);   // ?demo = tout débloqué, seulement en local (jamais en ligne)
 const DEMO_RAMADAN=location.search.includes('ramadan'); // ?ramadan = simule le jour 5 du Ramadan
 const MAX_MEMBRES=12,POINTS_BONNE=10,BONUS_SERIE=5,NB_FINAL=40,SECONDES_FINAL=20,NB_REVISION=5,NB_BILAN_THEME=3,NB_DEFI=5,NB_SEMAINE=14,NB_HEBDO=10,NB_RAPPEL=4;
 const COULEURS=['#e8be6e','#4cc7a0','#7d9bff','#e48aa8','#b896ff','#f2a066','#6fd0e0','#d9d4c7'];

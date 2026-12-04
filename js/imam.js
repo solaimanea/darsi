@@ -220,7 +220,7 @@ async function ouvrirImam(){
   const mes=I.mesQ.slice().reverse().map(q=>`<div class="carte question-imam"><div class="etat etat-${q.statut}">${t(q.statut==='repondue'?'imamRepondue':q.statut==='refusee'?'imamRefusee':'imamAttente')}</div>
     <p class="q-texte">${esc(q.texte)}</p>${q.reponse?`<div class="reponse-imam">${paras(q.reponse)}</div>`:''}<div class="petit">${t('recue',{d:esc(dateCourte(q.le))})}</div></div>`).join('');
   z.innerHTML=boutonRetour('ouvrirFamille()')+`<div class="surtitre">${ic('mosquee','sm')} ${esc(M.ville)}</div><h2>${esc(M.nom)}</h2>
-    <p class="doux">${t('imamJour',{j:t('j_'+M.jour_reponse)||M.jour_reponse})}</p>
+    <p class="doux">${t('imamJour',{j:t('j_'+M.jour_reponse)||esc(M.jour_reponse)})}</p>
     <button class="btn" onclick="ouvrirPoserImam()">${ic('plume')} ${t('imamPoser')}</button>
     ${mes?`<h3 class="titre-section">${t('imamMes')}</h3>${mes}`:''}
     <h3 class="titre-section">${t('imamReponses')}</h3><div id="imam-pub"><div class="carte"><p class="doux">…</p></div></div>
