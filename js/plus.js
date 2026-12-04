@@ -72,10 +72,13 @@ const PLUS={
   },
   // Les 3 formules du store (prix lus chez Apple/Google). Prix fondateur affiché jusqu'au Ramadan 1448 (≈ 8/2/2027).
   formules(){
-    const F=[['vie','cp_vie',''],['an','cp_an','cp_parAn'],['mois','cp_mois','cp_parMois']].filter(([m])=>ACHATS.paquet(m));
+    // Prix du store s'ils sont chargés, sinon les tarifs officiels (2026-12-04 : l'écran ne doit plus montrer l'ancien 9,99 € seul)
     const fond=Date.now()<new Date(2027,1,8).getTime();
-    return `<div class="po-formules">${F.map(([m,n,par],k)=>{const p=ACHATS.paquet(m).product;
-      return `<button class="po-formule ${k===0?'po-btn':''}" data-formule="${m}"><b>${esc(t(n))}</b><span dir="ltr">${esc(p.priceString)}${par?' '+esc(t(par)):''}</span>${m==='vie'&&fond?`<small>${esc(t('cp_fondateur'))}</small>`:''}</button>`}).join('')}</div>
+    const TARIF={vie:fond?9.99:39.99,an:19.99,mois:2.99};
+    const fmt=v=>{try{return new Intl.NumberFormat(S.langue||'fr',{style:'currency',currency:'EUR'}).format(v)}catch(e){return v.toFixed(2).replace('.',',')+' €'}};
+    const F=[['vie','cp_vie',''],['an','cp_an','cp_parAn'],['mois','cp_mois','cp_parMois']];
+    return `<div class="po-formules">${F.map(([m,n,par],k)=>{const pq=ACHATS.paquet(m),prix=pq&&pq.product?pq.product.priceString:fmt(TARIF[m]);
+      return `<button class="po-formule ${k===0?'po-btn':''}" data-formule="${m}"><b>${esc(t(n))}</b><span dir="ltr">${esc(prix)}${par?' '+esc(t(par)):''}</span>${m==='vie'&&fond?`<small>${esc(t('cp_fondateur'))}</small>`:''}</button>`}).join('')}</div>
       <button class="po-lien" id="po-restaurer">${esc(t('cp_restaurer'))}</button>
       <p class="po-legal petit">${esc(t('cp_legal'))} <a href="#" onclick="ouvrirDoc('cgu');return false">${esc(t('cp_cgu'))}</a> · <a href="#" onclick="ouvrirDoc('confidentialite');return false">${esc(t('cp_conf'))}</a></p>`;
   },
@@ -105,7 +108,7 @@ const PLUS={
       ${raison?`<p class="po-raison">${ic('cadenas','sm')} ${esc(t('pl_'+raison))}</p>`:''}
       <p class="po-sous">${esc(t('pl_sous'))}</p>
       <ul class="po-liste">${L.map(([i,x],k)=>`<li style="--k:${k}"><span>${ic(i,'sm')}</span>${esc(x)}</li>`).join('')}</ul>
-      ${ACHATS.pret?PLUS.formules():`<button class="po-btn" id="po-acheter">${esc(t('pl_acheter',{p:PLUS_PRIX[S.langue]||PLUS_PRIX.fr}))}</button>`}
+      ${PLUS.formules()}
       <p class="po-info" id="po-info" hidden>${esc(t('pl_bientot'))}</p>
       <div class="po-code" id="po-code" hidden><label for="po-saisie">${esc(t('pl_codeLab'))}</label>
         <div class="po-rangee"><input id="po-saisie" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="PLUS-XXXX-XXXX"><button id="po-valider">${esc(t('pl_valider'))}</button></div>
@@ -117,19 +120,23 @@ const PLUS={
     z.querySelector('#po-fermer').onclick=fermer;
     z.onclick=e=>{if(e.target===z)fermer()};
     const montrerCode=()=>{$('po-code').hidden=false;$('po-jai').hidden=true;$('po-saisie').focus()};
-    // Achat intégré (stores) : branché plus tard ; pour l'instant on explique et on propose le code
-    if(!ACHATS.pret)z.querySelector('#po-acheter').onclick=()=>{$('po-info').hidden=false;montrerCode()};
-    else{
-      // Achat par le store (2026-12-03) : à vie / an / mois ; le code reste possible (cadeaux), restauration à côté
-      $('po-jai').hidden=true;
-      z.querySelectorAll('[data-formule]').forEach(b=>b.onclick=async()=>{
-        if(z.classList.contains('occupe'))return;z.classList.add('occupe');b.classList.add('attente');
-        const r=await ACHATS.acheter(b.dataset.formule);z.classList.remove('occupe');b.classList.remove('attente');
-        if(r==='ok'){fermer();setTimeout(()=>PLUS.feliciter(()=>CPT.connecte()||PLUS.proposerCompte()),260)}
-        else if(r==='erreur'){$('po-info').textContent=t('cp_erreur');$('po-info').hidden=false}});
-      z.querySelector('#po-restaurer').onclick=async()=>{const ok=await ACHATS.restaurer();
-        $('po-info').textContent=t(ok?'cp_restaureOk':'cp_restaureNon');$('po-info').hidden=false;if(ok)setTimeout(fermer,1200)};
-    }
+    // Achat par le store : à vie / an / mois. Si les prix n'ont pas encore été chargés, on réessaie au clic ;
+    // sans store (web), on explique et on propose le code.
+    if(ACHATS.pret)$('po-jai').hidden=true;
+    if(ACHATS.dispo()&&!ACHATS.pret)ACHATS.demarrer().then(()=>{if(ACHATS.pret&&z.isConnected&&$('po-code').hidden)$('po-jai').hidden=true});
+    z.querySelectorAll('[data-formule]').forEach(b=>b.onclick=async()=>{
+      if(z.classList.contains('occupe'))return;
+      if(!ACHATS.dispo()){$('po-info').textContent=t('pl_bientot');$('po-info').hidden=false;montrerCode();return}
+      z.classList.add('occupe');b.classList.add('attente');
+      if(!ACHATS.pret)await ACHATS.demarrer();
+      const r=ACHATS.pret?await ACHATS.acheter(b.dataset.formule):'erreur';
+      z.classList.remove('occupe');b.classList.remove('attente');
+      if(r==='ok'){fermer();setTimeout(()=>PLUS.feliciter(()=>CPT.connecte()||PLUS.proposerCompte()),260)}
+      else if(r==='erreur'){$('po-info').textContent=t('cp_erreur');$('po-info').hidden=false}});
+    z.querySelector('#po-restaurer').onclick=async()=>{
+      if(!ACHATS.dispo()){$('po-info').textContent=t('pl_bientot');$('po-info').hidden=false;return}
+      const ok=await ACHATS.restaurer();
+      $('po-info').textContent=t(ok?'cp_restaureOk':'cp_restaureNon');$('po-info').hidden=false;if(ok)setTimeout(fermer,1200)};
     z.querySelector('#po-jai').onclick=montrerCode;
     const valider=async()=>{const ok=await PLUS.essayer($('po-saisie').value);
       if(!ok){$('po-faux').hidden=false;vibrer([20,60,20]);return}

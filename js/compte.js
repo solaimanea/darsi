@@ -90,11 +90,13 @@ const ACHATS={
   pret:false,paquets:[],
   cle(){return CP_OS==='ios'?COMPTE_CFG.rcIos:CP_OS==='android'?COMPTE_CFG.rcAndroid:''},
   dispo(){return !!(CP_P('Purchases')&&this.cle())},
-  async demarrer(){
+  // Un seul démarrage à la fois ; configure une seule fois, les offres se rechargent si elles avaient échoué
+  demarrer(){if(!this._cours)this._cours=this._demarrer().finally(()=>{this._cours=null});return this._cours},
+  async _demarrer(){
     const P=CP_P('Purchases');if(!P||!this.cle())return;
     try{
-      const s=cpSession();await P.configure({apiKey:this.cle(),appUserID:s&&s.id||undefined});
-      P.addCustomerInfoUpdateListener(i=>this.appliquer(i));
+      if(!this._config){const s=cpSession();await P.configure({apiKey:this.cle(),appUserID:s&&s.id||undefined});this._config=true;
+      P.addCustomerInfoUpdateListener(i=>this.appliquer(i));}
       const r=await P.getCustomerInfo();this.appliquer(r.customerInfo);
       const o=await P.getOfferings();const cur=o&&o.current;
       this.paquets=cur?cur.availablePackages||[]:[];this.pret=this.paquets.length>0;
