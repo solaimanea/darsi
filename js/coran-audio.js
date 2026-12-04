@@ -24,30 +24,34 @@ const caAdresse=c=>{const[s,v]=c.split(':');return `https://verses.quran.com/Ala
 // Clés « s:v » à lire ; la basmala (1:1) passe devant le 1er verset d'une sourate quand le texte l'affiche
 function caCles(cles,basmala){return cles.flatMap((c,i)=>{const[s,v]=c.split(':').map(Number);
   return (v===1&&s!==1&&s!==9)||(i===0&&basmala)?['1:1',c]:[c]})}
-async function caFichier(c){const u=caAdresse(c);
-  if(typeof caches==='undefined')return u;
-  const k=await caches.open('coran-audio');let r=await k.match(u);
-  if(!r){r=await fetch(u);if(!r.ok)throw new Error(r.status);await k.put(u,r.clone())}
-  return URL.createObjectURL(await r.blob())}
+async function caFichier(c){if(typeof caches==='undefined')throw 0;return caFichierCache(c)}
 function caBouton(cles,basmala){if(!cles||!cles.length)return '';const L=caCles(cles,basmala).join(','),on=CA.liste===L&&!CA.a.paused;
   return `<button class="ca-btn${on?' joue':''}" data-ca="${L}" onclick="event.stopPropagation();caBasculer(this)" aria-label="${t(on?'ca_pause':'ca_ecouter')}" title="${esc(t('ca_titre'))}">${caIcone(on)}</button>`}
 const caIcone=on=>`<svg viewBox="0 0 24 24" aria-hidden="true" class="ic sm">${on?'<rect x="6.5" y="5" width="3.6" height="14" rx="1"/><rect x="13.9" y="5" width="3.6" height="14" rx="1"/>':'<path d="M7.5 5.2v13.6a.8.8 0 0 0 1.2.7l10.6-6.8a.8.8 0 0 0 0-1.4L8.7 4.5a.8.8 0 0 0-1.2.7z"/>'}</svg>`;
 function caEtat(){const on=!CA.a.paused&&!!CA.liste;
   document.querySelectorAll('.ca-btn:not(.dv-mini)').forEach(b=>{const j=on&&b.dataset.ca===CA.liste;b.classList.toggle('joue',j);b.innerHTML=caIcone(j);b.setAttribute('aria-label',t(j?'ca_pause':'ca_ecouter'))})}
 function caArreter(){CA.jeton++;caSuiviFin();CA.a.pause();CA.liste=null;if(CA.url&&CA.url.startsWith('blob:'))URL.revokeObjectURL(CA.url);CA.url=null;caEtat()}
-async function caJouer(i){const j=++CA.jeton,L=CA.liste.split(',');CA.i=i;
-  try{const u=await caFichier(L[i]);if(j!==CA.jeton)return;
-    if(CA.url&&CA.url.startsWith('blob:'))URL.revokeObjectURL(CA.url);CA.url=u;CA.a.src=u;await CA.a.play();
-    if(L[i+1])caFichier(L[i+1]).then(x=>{if(x.startsWith('blob:'))URL.revokeObjectURL(x)}).catch(()=>{});   // prépare le suivant
-  }catch(e){if(j!==CA.jeton)return;caArreter();toast(t('ca_hors'))}
+// 2026-12-04 : lecture lancée TOUT DE SUITE dans l'appui (adresse directe). Avant, play() venait après fetch/cache :
+// l'iPhone le refusait (hors du geste) → « connexion nécessaire ». Le cache se remplit en arrière-plan (écoute hors ligne).
+function caGarder(c){if(typeof caches==='undefined')return;const u=caAdresse(c);
+  caches.open('coran-audio').then(k=>k.match(u).then(r=>r||fetch(u).then(x=>{if(x.ok)return k.put(u,x)}))).catch(()=>{})}
+function caJouer(i){const j=++CA.jeton,L=CA.liste.split(','),c=L[i];CA.i=i;
+  if(CA.url&&CA.url.startsWith('blob:'))URL.revokeObjectURL(CA.url);CA.url=caAdresse(c);CA.a.src=CA.url;
+  const p=CA.a.play();if(p)p.then(()=>{if(j!==CA.jeton)return;caGarder(c);if(L[i+1])caGarder(L[i+1])}).catch(e=>{if(j!==CA.jeton)return;
+    if(e&&e.name==='AbortError')return;if(e&&e.name==='NotAllowedError'){caArreter();return}caHorsLigne(i,j)});
   caEtat()}
+// Pas de réseau : on reprend le verset gardé dans le téléphone
+async function caHorsLigne(i,j){try{const L=CA.liste.split(','),u=await caFichier(L[i]);if(j!==CA.jeton)return;
+  if(!u.startsWith('blob:'))throw 0;CA.url=u;CA.a.src=u;await CA.a.play()}catch(e){if(j===CA.jeton){caArreter();toast(t('ca_hors'))}}}
+CA.a.addEventListener('error',()=>{if(CA.liste&&CA.url&&!CA.url.startsWith('blob:'))caHorsLigne(CA.i,CA.jeton)});
+async function caFichierCache(c){const u=caAdresse(c),k=await caches.open('coran-audio'),r=await k.match(u);if(!r)throw 0;return URL.createObjectURL(await r.blob())}
 function caBasculer(b){const L=b.dataset.ca;
   if(CA.liste===L){if(CA.a.paused)CA.a.play().catch(()=>{});else CA.a.pause();return caEtat()}
-  caArreter();CA.zone=b.closest('.fc-in,.dh-carte,#dh-corps,.invocation,.source,.carte');const g=caGain();if(g){if(CA.ctx.state==='suspended')CA.ctx.resume();g.gain.setValueAtTime(1,CA.ctx.currentTime)}CA.liste=L;caSession();caSuiviPrep();caJouer(0)}
+  caArreter();CA.zone=b.closest('.fc-in,.dh-carte,#dh-corps,.invocation,.source,.carte');const g=caGain();if(g){if(CA.ctx.state!=='running')CA.ctx.resume().catch(()=>{});g.gain.setValueAtTime(1,CA.ctx.currentTime)}CA.liste=L;caSession();caSuiviPrep();caJouer(0)}
 // Fondu (2026-11-30) : sur iPhone, audio.volume est ignoré → passage par Web Audio (gain), créé au premier appui
 // 2026-12-02 : passé par Web Audio, le son est coupé par le mode silencieux de l'iPhone (catégorie « ambient ») → « playback » comme une vraie lecture
 function caSession(){try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch(e){}}
-function caGain(){if(CA.g!==undefined)return CA.g;CA.g=null;if(/iP(hone|ad|od)/.test(navigator.userAgent)&&!navigator.audioSession)return null;   // vieil iOS : pas de Web Audio (sinon muet en silencieux), coupure sans fondu
+function caGain(){if(CA.g!==undefined)return CA.g;CA.g=null;if(/iP(hone|ad|od)|Macintosh/.test(navigator.userAgent)&&'ontouchend' in document)return null;   // 2026-12-04 : iPhone/iPad sans Web Audio (après une mise en veille le contexte restait « interrupted » → muet)   // vieil iOS : pas de Web Audio (sinon muet en silencieux), coupure sans fondu
   try{caSession();const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;
   CA.ctx=new C();const s=CA.ctx.createMediaElementSource(CA.a);CA.g=CA.ctx.createGain();s.connect(CA.g).connect(CA.ctx.destination)}catch(e){CA.g=null}return CA.g}
 function caFondu(ms=1100){if(!CA.liste||CA.a.paused){if(CA.liste)caArreter();return}const j=CA.jeton,g=CA.g;
