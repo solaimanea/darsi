@@ -81,16 +81,27 @@ function dvHyp(cle,txt,fin){if(!DV)return;DV.der=txt;const m=dvMots(txt);let i=D
 const dvNatif=()=>window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()&&Capacitor.Plugins&&Capacitor.Plugins.SpeechRecognition;
 const dvWeb=()=>window.SpeechRecognition||window.webkitSpeechRecognition;
 const dvDispo=()=>!!(dvNatif()||dvWeb());
+// 2026-12-05 Android (Samsung S24) : le service s'arrête à chaque petite pause et envoie « stopped » AVANT le résultat final.
+// Avant : on relançait tout de suite → service occupé, résultat final rejoué sous une nouvelle clé, 0,6 s de perdu à chaque pause.
+// Maintenant : on attend le résultat final (0,7 s au plus) puis on relance aussitôt.
+const dvAndroid=/Android/i.test(navigator.userAgent);
 async function dvNatifDemarrer(){const P=dvNatif();
   if(!(await P.available()).available)throw 0;
   let p=await P.checkPermissions();if(p.speechRecognition!=='granted')p=await P.requestPermissions();if(p.speechRecognition!=='granted')throw 0;
-  DV.ec=[await P.addListener('partialResults',d=>{if(DV&&d.matches&&d.matches[0]){DV.vide=0;dvHyp('n'+DV.ses,d.matches[0],false)}}),
-    await P.addListener('listeningState',s=>{if(DV&&s.status==='stopped'){if(++DV.vide>=(DV.attente?12:4))return dvArreter();dvHyp('n'+DV.ses,DV.der||'',true);DV.ses++;DV.der='';setTimeout(dvNatifTour,60)}})];
+  DV.ec=[await P.addListener('partialResults',d=>{if(!DV||!d.matches||!d.matches[0])return;DV.vide=0;
+      if(DV.nFin)dvNatifSuite(d.matches[0]);else dvHyp('n'+DV.ses,d.matches[0],false)}),
+    await P.addListener('listeningState',s=>{if(DV&&s.status==='stopped'&&!DV.nFin){const D=DV;DV.nFin=setTimeout(()=>{if(DV===D)dvNatifSuite(DV.der||'')},700)}})];
   dvNatifTour()}
-function dvNatifTour(){if(DV)dvNatif().start({language:'ar-SA',maxResults:1,partialResults:true,popup:false}).catch(()=>{if(DV)setTimeout(dvNatifTour,600)})}
-function dvWebDemarrer(){const R=new (dvWeb())();R.lang='ar-SA';R.continuous=true;R.interimResults=true;DV.R=R;
-  R.onresult=e=>{DV.vide=0;for(let i=e.resultIndex;i<e.results.length;i++)dvHyp('w'+DV.ses+'.'+i,e.results[i][0].transcript,e.results[i].isFinal)};
-  R.onend=()=>{if(DV&&DV.R===R){if(++DV.vide>=(DV.attente?12:4))return dvArreter();DV.ses++;setTimeout(()=>{if(DV&&DV.R===R)try{R.start()}catch(x){}},60)}};
+function dvNatifSuite(txt){if(!DV)return;clearTimeout(DV.nFin);DV.nFin=0;dvHyp('n'+DV.ses,txt,true);if(!DV)return;DV.ses++;DV.der='';dvNatifTour()}
+function dvNatifTour(){if(!DV)return;const s=DV.ses;
+  dvNatif().start({language:'ar-SA',maxResults:1,partialResults:true,popup:false}).catch(()=>{if(!DV||DV.ses!==s)return;
+    if(DV.nFin)return dvNatifSuite(DV.der||'');   // pause après des mots : pas de résultat final, on garde le dernier partiel
+    if(++DV.vide>=(DV.attente?12:4))return dvArreter();setTimeout(()=>{if(DV&&DV.ses===s)dvNatifTour()},150)})}
+// Chrome Android : le mode continu y est mal géré (textes répétés, retards) → une phrase à la fois, relancée aussitôt (2026-12-05)
+function dvWebDemarrer(){const R=new (dvWeb())();R.lang='ar-SA';R.continuous=!dvAndroid;R.interimResults=true;R.maxAlternatives=1;DV.R=R;
+  R.onresult=e=>{DV.vide=0;if(dvAndroid){let t='',f=false;for(let i=0;i<e.results.length;i++){t+=' '+e.results[i][0].transcript;f=e.results[i].isFinal}dvHyp('w'+DV.ses,t,f);return}
+    for(let i=e.resultIndex;i<e.results.length;i++)dvHyp('w'+DV.ses+'.'+i,e.results[i][0].transcript,e.results[i].isFinal)};
+  R.onend=()=>{if(DV&&DV.R===R){if(dvAndroid&&DV.der){dvHyp('w'+DV.ses,DV.der,true);if(!DV)return}else if(++DV.vide>=(DV.attente?12:4))return dvArreter();DV.der='';DV.ses++;setTimeout(()=>{if(DV&&DV.R===R)try{R.start()}catch(x){}},dvAndroid?0:60)}};
   R.onerror=e=>{if(/not-allowed|service-not-allowed/.test(e.error)){dvArreter();dvEtat('dv_refus')}};
   R.start()}
 
@@ -104,7 +115,7 @@ async function dvDemarrer(o,apercu){
   DV.veille=setInterval(()=>{if(DV&&(!DV.ok()||document.hidden))dvArreter()},700);   // écran quitté
   try{if(dvNatif())await dvNatifDemarrer();else dvWebDemarrer()}catch(e){dvArreter();dvEtat('dv_refus')}
 }
-function dvArreter(){const D=DV;if(!D)return;DV=null;clearInterval(D.veille);clearTimeout(D.tFin);
+function dvArreter(){const D=DV;if(!D)return;DV=null;clearInterval(D.veille);clearTimeout(D.tFin);clearTimeout(D.nFin);
   if(D.R){D.R.onend=null;try{D.R.abort()}catch(e){}}
   const P=dvNatif();if(P){P.stop().catch(()=>{});(D.ec||[]).forEach(l=>l.remove())}
   const z=D.zone();if(z){z.querySelectorAll('.dv-m').forEach(e=>e.classList.remove('lu','ici'));const v=z.querySelector('.dv-verre');if(v)v.remove();z.classList.remove('dv-zone-lue')}
