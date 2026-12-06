@@ -68,7 +68,9 @@ function dvEntendu(h){
   if(DV.c>=E.length)dvFinTexte();else{dvSurligner();
     // 2026-12-02 : l'iPhone ne livre le DERNIER mot qu'en entendant la suite → une récitation de retard quand on enchaîne.
     // Formule courte d'un dhikr : l'avant-dernier mot entendu, on compte 0,9 s plus tard sans attendre le dernier.
-    if(DV.dh&&E.length<=4&&DV.c===E.length-1){const D=DV;DV.tFin=setTimeout(()=>{if(DV===D&&DV.c===E.length-1&&!DV.attente){DV.c=E.length;dvFinTexte()}},900)}}
+    // 2026-12-06 : dernier mot dit à l'arrêt (sans sa voyelle finale) ou avalé par le service → la loupe restait bloquée dessus.
+    // Tout dhikr : au dernier mot, plus rien de neuf entendu pendant 0,9 s (formule courte) ou 1,4 s → compté.
+    if(DV.dh&&DV.c===E.length-1){const D=DV;DV.tFin=setTimeout(()=>{if(DV===D&&DV.c===E.length-1&&!DV.attente){DV.c=E.length;dvFinTexte()}},E.length<=4?900:1400)}}
 }
 function dvFinTexte(){clearTimeout(DV.tFin);DV.c=0;son('coche');DV.fin();if(DV){dvPreparer()}}
 // Résultats partiels : le dernier mot peut encore changer, on ne le prend qu'à la fin de la phrase

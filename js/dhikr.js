@@ -89,11 +89,13 @@ const dhCle=(d,i)=>d.id+'.'+i,dhN=(d,i)=>dhC()[dhCle(d,i)]||0;
 const dhLibre=d=>d.p[0][1]===0,dhFini=d=>!dhLibre(d)&&d.p.every(([,n],i)=>dhN(d,i)>=n);
 const dhTous=()=>DHIKR.flatMap(g=>g.l),dhTrouve=id=>dhTous().find(d=>d.id===id);
 const dhAFaire=()=>dhTous().filter(d=>!dhLibre(d)),dhEtape=d=>{const i=d.p.findIndex(([,n],k)=>n===0||dhN(d,k)<n);return i<0?d.p.length-1:i};
+// 2026-12-06 (demande) : la dernière voyelle du dhikr n'est pas prononcée à l'arrêt (waqf) → on ne l'écrit pas (shadda et soukoun gardés)
+const dhWaqf=s=>s.replace(/([ء-ي])([ً-ْ]*)([^ء-ْ]*)$/,(m,l,h,t)=>l+h.replace(/[ً-ِ]/g,'')+t);
 function dhFormule(k){const f=DHIKR_F[k];
   if(f.v){const V=f.v.map(c=>QURAN[c]),n=x=>x.toString().replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
     return {coran:true,ar:V.map((v,i)=>((v.v===1&&v.s!==1&&v.s!==9)||(i===0&&f.b)?(i?'\n':'')+BASMALA+'\n':(i&&V[i-1].s!==v.s?'\n':i?' ':''))+v.ar+' ﴿'+n(v.v)+'﴾').join(''),ph:(f.b?(S.langue==='tr'?QURAN['1:1'].tl.tr:QURAN['1:1'].tl.en)+' — ':'')+V.map(v=>S.langue==='tr'?v.tl.tr:v.tl.en).join(' '),sens:S.langue==='ar'?'':V.map(v=>v.tr[S.langue]||v.tr.en).join(' ')}}
-  if(!f.inv)return {ar:f.ar,ph:f.ph,sens:S.langue==='ar'?'':(DH_SENS[S.langue]||{})[k]||DH_SENS.en[k]};
-  const x=listeInv().find(y=>y.id===f.inv);return {ar:x.ar,ph:x.ph,sens:S.langue==='ar'?'':x.sens,titre:x.titre}}
+  if(!f.inv)return {ar:dhWaqf(f.ar),ph:f.ph,sens:S.langue==='ar'?'':(DH_SENS[S.langue]||{})[k]||DH_SENS.en[k]};
+  const x=listeInv().find(y=>y.id===f.inv);return {ar:dhWaqf(x.ar),ph:x.ph,sens:S.langue==='ar'?'':x.sens,titre:x.titre}}
 const dhTitre=d=>d.titre?t('dh_'+d.titre):(x=>x.titre||(S.langue==='ar'?x.ar.split('،')[0]:x.ph.split(',')[0].replace(/\.$/,'')))(dhFormule(d.p[0][0]));
 // Moment de la journée : sert seulement à proposer la suite, jamais à interdire
 function dhOrdre(){const h=new Date().getHours(),o=h<4?['coucher','soir','priere','jour','reveil','matin']:h<12?['reveil','matin','priere','jour','soir','coucher']:h<16?['priere','jour','matin','reveil','soir','coucher']:h<21?['soir','priere','jour','coucher','matin','reveil']:['coucher','soir','priere','jour','matin','reveil'];
