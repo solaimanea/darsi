@@ -1,0 +1,176 @@
+/* Darsi — Faith & belief, Behaviour (English), traduit du français le 2026-12-06. À faire relire. */
+'use strict';
+Object.assign(CONTENU.en.lecons,{
+/* ===================== FAITH & BELIEF ===================== */
+'f-iman':{titre:"The six pillars of faith",
+ texte:["Faith (al-iman) rests on six pillars: believing in Allah, in His angels, in His books, in His messengers, in the Last Day, and in destiny (al-qadar), both its good and its bad.",
+  "These six pillars were mentioned by the Prophet ﷺ when the angel Jibril, who had come in the form of a man, questioned him in front of the Companions about Islam, faith and excellence (al-ihsan).",
+  "Islam refers mainly to visible acts (the five pillars), faith to what is in the heart, and ihsan means worshipping Allah as if you could see Him, because even if you do not see Him, He sees you."],
+ retenir:"The six pillars of faith: Allah, the angels, the books, the messengers, the Last Day and destiny.",
+ sources:['h:jibril','q:2:285','q:4:136'],
+ quiz:[
+  {q:"How many pillars does faith (al-iman) have?",c:["Six","Five","Seven","Four"],b:0,e:"Allah, His angels, His books, His messengers, the Last Day and destiny.",s:['h:jibril']},
+  {q:"Who questioned the Prophet ﷺ about Islam, faith and excellence in front of the Companions?",c:["The angel Jibril, in the form of a man","Abu Bakr as-Siddiq","A monk from Syria named Bahira","The angel Mikail, visible to everyone"],b:0,e:"Jibril came in the form of a man in very white clothes; the Prophet ﷺ then said: “That was Jibril, who came to teach you your religion.”",s:['h:jibril']},
+  {q:"Which of these is a pillar of FAITH (and not of Islam)?",c:["Believing in destiny (al-qadar)","Fasting in the month of Ramadan","Giving zakat","Performing the pilgrimage"],b:0,e:"Fasting, zakat and the pilgrimage are among the five pillars of Islam; destiny is a pillar of faith.",s:['h:jibril']},
+  {q:"How did the Prophet ﷺ define excellence (al-ihsan)?",c:["Worshipping Allah as if you could see Him","Always praying at the mosque","Knowing the Qur'an by heart","Fasting every other day"],b:0,e:"“That you worship Allah as if you see Him; and if you do not see Him, He sees you.”",s:['h:jibril']},
+  {q:"What does it mean to believe in destiny (al-qadar)?",c:["Believing that Allah knows and decrees everything","Believing that people create their own actions alone","Believing that effort and supplication are useless","Believing that only misfortunes are decreed"],b:0,e:"The believer acts and makes an effort, while knowing that nothing happens without Allah's knowledge and will.",s:['h:jibril','q:54:49']},
+  {q:"Which verse, at the end of Surah Al-Baqarah, lists faith in Allah, His angels, His books and His messengers?",c:["Verse 285","Verse 255 (the Throne)","Verse 183","Verse 2"],b:0,e:"“The Messenger believes in what was sent down to him from his Lord, and so do the believers…”",s:['q:2:285']},
+  {q:"Believing in the revealed books means believing in the Qur'an and…",c:["The books revealed before it, such as the Torah and the Gospel","Only the Qur'an; nothing else was revealed","Only the collections of hadiths","History books about Islam"],b:0,e:"A Muslim believes that the Torah, the Psalms, the Gospel and the scrolls of Ibrahim were revealed; the Qur'an is the last book.",s:['q:4:136','q:2:285']},
+  {q:"According to verse 136 of Surah An-Nisa', what happens to someone who rejects Allah, His angels, His books, His messengers and the Last Day?",c:["He has gone far astray","He must make up for it with three days of fasting","He must repeat the shahada in Mecca","He loses the reward of one year"],b:0,e:"The verse concludes: “…has certainly gone far astray.”",s:['q:4:136']},
+  {q:"In the hadith of Jibril, what is the first pillar of Islam mentioned?",c:["The testimony of faith (ash-shahada)","Prayer","Fasting","Zakat"],b:0,e:"Bearing witness that there is no god but Allah and that Muhammad is His messenger.",s:['h:jibril']},
+  {q:"Where is faith found, according to the distinction made by scholars from the hadith of Jibril?",c:["In the heart, and it shows itself in actions","Only in visible actions","Only in speech","Only in learned knowledge"],b:0,e:"Islam refers mainly to visible acts, faith to what is in the heart; the two go together.",s:['h:jibril']}]},
+
+'f-tawhid':{titre:"The oneness of Allah and His beautiful names",
+ texte:["Tawhid means affirming that Allah is One: He alone creates and runs the universe, He alone deserves to be worshipped, and nothing is like Him. It is the heart of the message of all the prophets.",
+  "Allah has the most beautiful names. The Prophet ﷺ said that Allah has ninety-nine names, and that whoever counts them (learns them and lives by their meaning) will enter Paradise.",
+  "Among them: ar-Rahman (the Most Merciful), ar-Rahim (the Especially Merciful), al-Ghafur (the Forgiving), al-Hayy (the Ever-Living), al-Qayyum (the Self-Subsisting), as-Salam (the Source of Peace), al-Malik (the Sovereign)."],
+ retenir:"Allah is One, nothing is like Him; He has 99 names, the most beautiful.",
+ sources:['q:112:1','q:42:11','q:7:180','h:noms99'],
+ quiz:[
+  {q:"What does the word tawhid mean?",c:["Affirming the oneness of Allah","The pilgrimage to Mecca","The night prayer","The Ramadan charity"],b:0,e:"Tawhid comes from the root wahid, “one”.",s:['q:112:1']},
+  {q:"How many names of Allah are mentioned in the hadith reported by al-Bukhari and Muslim?",c:["99","100","33","1000"],b:0,e:"“Allah has ninety-nine names, one hundred less one; whoever counts them will enter Paradise.”",s:['h:noms99']},
+  {q:"Which surah sums up the oneness of Allah and, according to the hadith, equals a third of the Qur'an?",c:["Al-Ikhlas","Al-Fatiha","Al-Kawthar","Al-Falaq"],b:0,e:"“Say: He is Allah, the One…”",s:['q:112:1','h:ikhlas']},
+  {q:"What does verse 11 of Surah Ash-Shura say about Allah?",c:["Nothing is like Him","He is the First and the Last","He is the Light of the heavens","He is closer than the jugular vein"],b:0,e:"“There is nothing like Him; and He is the All-Hearing, the All-Seeing.”",s:['q:42:11']},
+  {q:"What does the name ar-Rahman mean?",c:["The Most Merciful","The Almighty","The Creator","The Judge"],b:0,e:"Ar-Rahman and ar-Rahim both come from rahma, mercy.",s:['q:1:1']},
+  {q:"What does the name al-Ghafur mean?",c:["The Forgiving","The Generous","The Wise","The First"],b:0,e:"Allah forgives all sins for the one who sincerely repents.",s:['q:39:53']},
+  {q:"Which famous verse begins with “Allah! There is no god but Him, the Ever-Living, the Self-Subsisting”?",c:["The Throne Verse (Ayat al-Kursi)","The Verse of Light","The last verse revealed","The verse of the debt"],b:0,e:"It is verse 255 of Surah Al-Baqarah.",s:['q:2:255']},
+  {q:"According to the Throne Verse, what never overtakes Allah?",c:["Neither drowsiness nor sleep","Neither tiredness nor hunger","Neither forgetfulness nor error","Neither sadness nor fear"],b:0,e:"“Neither drowsiness nor sleep overtakes Him.”",s:['q:2:255']},
+  {q:"According to verse 180 of Surah Al-A'raf, how should we call upon Allah?",c:["By His most beautiful names","By the name of His prophets","Through the intercession of angels","By the names of holy places"],b:0,e:"“To Allah belong the most beautiful names. So call upon Him by them.”",s:['q:7:180']},
+  {q:"What does Allah say to those who have transgressed against themselves (Surah Az-Zumar, verse 53)?",c:["Do not despair of Allah's mercy","Your sins will never be forgiven","Wait for Ramadan to repent","Only scholars will be forgiven"],b:0,e:"“…for Allah forgives all sins.”",s:['q:39:53']}]},
+
+'f-anges':{titre:"The angels",
+ texte:["Angels are creatures of Allah made of light. They need neither to eat nor to sleep, and they never disobey Allah's orders.",
+  "Some are named: Jibril (Gabriel), in charge of bringing the revelation to the prophets; Mikail (Michael), mentioned with him in the Qur'an; Malik, the keeper of Hell. The Qur'an also speaks of the angel of death.",
+  "Two noble angels accompany each person and write down their deeds, good and bad. Angels have wings, two, three or four, and they descend in great numbers on the Night of Decree."],
+ retenir:"Angels are made of light and always obey Allah; Jibril brings the revelation.",
+ sources:['h:anges_lumiere','q:66:6','q:82:10','q:35:1'],
+ quiz:[
+  {q:"What were the angels created from, according to the hadith reported by Muslim?",c:["Light","Clay","A smokeless flame of fire","Water"],b:0,e:"“The angels were created from light, the jinn from a smokeless flame of fire, and Adam from what has been described to you (clay).”",s:['h:anges_lumiere']},
+  {q:"Which angel is in charge of bringing the revelation to the prophets?",c:["Jibril","Mikail","Malik","Harut"],b:0,e:"Jibril brought the Qur'an to the Prophet ﷺ, starting in the cave of Hira'.",s:['q:2:97','h:hira']},
+  {q:"Which two angels are named in verses 97 and 98 of Surah Al-Baqarah?",c:["Jibril and Mikal","Harut and Marut","Munkar and Nakir","Malik and Ridwan"],b:0,e:"“Whoever is an enemy of Allah, His angels, His messengers, Jibril and Mikal…”",s:['q:2:98']},
+  {q:"What is the name of the keeper of Hell, mentioned in Surah Az-Zukhruf?",c:["Malik","Jibril","Israfil","Mikail"],b:0,e:"The people of Hell will cry out: “O Malik…” (43:77).",s:['q:43:77']},
+  {q:"According to the Qur'an (Surah At-Tahrim, verse 6), how do the angels act toward Allah's orders?",c:["They never disobey Him","They choose whether to obey or not, like humans","Some disobey, like the jinn","They obey through the prophets"],b:0,e:"“…who never disobey Allah in what He commands them, and do precisely what they are commanded.”",s:['q:66:6']},
+  {q:"What does the Qur'an call the angels who write down everyone's deeds (Surah Al-Infitar)?",c:["Noble recorders","The guardians of Paradise","The bearers of the Throne","The messengers of the rain"],b:0,e:"“While there are over you guardians, noble recorders, who know what you do.”",s:['q:82:10','q:82:11']},
+  {q:"According to the first verse of Surah Fatir, how many wings can angels have?",c:["Two, three or four","Only one","Always seven","They have none"],b:0,e:"“…who made the angels messengers with wings, two, three or four.”",s:['q:35:1']},
+  {q:"Which angel is in charge of taking souls at the moment of death, according to Surah As-Sajdah?",c:["The angel of death","Jibril","Malik","The angel of rain"],b:0,e:"“The angel of death, who has been put in charge of you, will take your souls.” (32:11)",s:['q:32:11']},
+  {q:"On which night do the angels and the Spirit descend in great numbers?",c:["The Night of Decree (Laylat al-Qadr)","The night of the 15th of Shawwal","The night of Eid al-Adha","The first night of Muharram"],b:0,e:"“In it descend the angels and the Spirit (Jibril)…” (97:4)",s:['q:97:4']},
+  {q:"How many angels, according to Surah Qaf, record each person's words, one on the right and the other on the left?",c:["Two","One","Three","Seven"],b:0,e:"“When the two receivers, seated on the right and on the left, receive…” (50:17)",s:['q:50:17','q:50:18']}]},
+
+'f-dernier':{titre:"The Last Day",
+ texte:["Believing in the Last Day means believing that this life has an end, that every soul will taste death, and that the dead will then be raised to be judged on their deeds.",
+  "On that day, deeds will be weighed on just scales: even the weight of an atom of good or evil will be seen. No one will suffer the slightest injustice.",
+  "The Qur'an gives this day many names: the Day of Resurrection (Yawm al-Qiyama), the Day of Recompense (Yawm ad-Din), the Striking Calamity (al-Qari'a). The believer prepares for it through faith and good deeds."],
+ retenir:"Every soul will taste death, then comes the resurrection and the weighing of deeds, even down to the weight of an atom.",
+ sources:['q:3:185','q:99:7','q:99:8','q:21:47'],
+ quiz:[
+  {q:"According to the Qur'an, what will every soul taste?",c:["Death","The trial of the grave","Punishment","Poverty"],b:0,e:"“Every soul will taste death.” (3:185)",s:['q:3:185']},
+  {q:"According to Surah Az-Zalzalah, how much good will be seen on the Last Day?",c:["Even the weight of an atom","Only great deeds","Only what was done in Ramadan","Only what people saw"],b:0,e:"“Whoever does an atom's weight of good will see it.” (99:7)",s:['q:99:7']},
+  {q:"What does Surah Al-Anbiya' (verse 47) say about the scales on the Day of Resurrection?",c:["They will be just: no one will be wronged","They will weigh only the five prayers","They will be held by the prophets","They will weigh only bad deeds"],b:0,e:"“We will set up the just scales on the Day of Resurrection. No soul will be wronged in the least.”",s:['q:21:47']},
+  {q:"What does Yawm ad-Din mean, in Surah Al-Fatiha?",c:["The Day of Recompense","The day of Friday","The day of Eid","The day of the Prophet's ﷺ birth"],b:0,e:"“Master of the Day of Recompense.” (1:4)",s:['q:1:4']},
+  {q:"Which surah is named after one of the names of the Last Day, “the Striking Calamity”?",c:["Al-Qari'a","Al-Kahf","Maryam","Yusuf"],b:0,e:"Surah 101 opens with: “The Striking Calamity! What is the Striking Calamity?”",s:['q:101:1']},
+  {q:"What does the Qur'an answer to the one who asks who will bring bones back to life once they are reduced to dust?",c:["The One who created them the first time","No one can","Only the angels, without Allah","Scholars, through their knowledge"],b:0,e:"“Say: The One who created them the first time will give them life again.” (36:79)",s:['q:36:78','q:36:79']},
+  {q:"What does the Qur'an call the day when the dead will rise from their graves?",c:["The Day of Resurrection (Yawm al-Qiyama)","The day of Arafah","The day of Badr","The day of the Hijrah"],b:0,e:"Al-Qiyama means rising up, the resurrection; it is also the name of Surah 75.",s:['q:21:47']},
+  {q:"Who knows the exact hour of the Last Day?",c:["Allah alone","The angels and the scholars","Astronomers","The prophets, who announced it"],b:0,e:"When Jibril asked him about the Hour, the Prophet ﷺ answered: “The one being asked knows no more about it than the one asking.”",s:['h:jibril']},
+  {q:"According to Surah Az-Zalzalah, what happens to someone who does an atom's weight of evil?",c:["He will see it","It will be erased automatically","It will count double","It will be carried by someone else"],b:0,e:"“And whoever does an atom's weight of evil will see it.” (99:8)",s:['q:99:8']},
+  {q:"According to verse 185 of Surah Al Imran, when will everyone receive their full recompense?",c:["On the Day of Resurrection","Entirely in this life","At the end of every Ramadan","On their wedding day"],b:0,e:"“…but you will only receive your full recompense on the Day of Resurrection.”",s:['q:3:185']}]},
+
+/* ===================== BEHAVIOUR ===================== */
+'m-parents':{titre:"Kindness to parents",
+ texte:["In the Qur'an, Allah often pairs the command to worship Him alone with the command to be kind to one's parents. He even forbids saying “uff” to them, the smallest word of annoyance.",
+  "The mother has a special place: she carried her child “weakness upon weakness”. When a man asked the Prophet ﷺ who most deserved his company, he answered “your mother” three times, then “your father”.",
+  "Being kind to your parents means speaking to them gently, helping them, praying for them (“My Lord, have mercy on them as they raised me when I was small”), and continuing to do good for them after their death."],
+ retenir:"After worshipping Allah comes kindness to parents; “your mother” three times, then “your father”.",
+ sources:['q:17:23','q:17:24','q:31:14','h:mere'],
+ quiz:[
+  {q:"Which word does the Qur'an forbid saying to elderly parents, because it is so light?",c:["“Uff” (the smallest word of annoyance)","“La” (no)","“Mah” (stop)","“Wayl” (woe)"],b:0,e:"“Do not say to them even ‘Uff!’ and do not scold them, but speak to them with respectful words.” (17:23)",s:['q:17:23']},
+  {q:"How many times did the Prophet ﷺ answer “your mother” before saying “your father”?",c:["Three times","Once","Twice","Seven times"],b:0,e:"“Your mother.” “Then who?” “Your mother.” “Then who?” “Your mother.” “Then who?” “Your father.”",s:['h:mere']},
+  {q:"Which supplication for parents does the Qur'an teach?",c:["“My Lord, have mercy on them as they raised me when I was small”","“Our Lord, grant us good in this world and good in the Hereafter”","“My Lord, increase me in knowledge”","“My Lord, expand my chest for me”"],b:0,e:"“Rabbi irhamhuma kama rabbayani saghira” (17:24).",s:['q:17:24']},
+  {q:"How does the Qur'an describe a mother's pregnancy (Surah Luqman)?",c:["“Weakness upon weakness”","“Light upon light”","“Darkness upon darkness”","“Patience upon patience”"],b:0,e:"“His mother carried him, in hardship upon hardship (weakness upon weakness).” (31:14)",s:['q:31:14']},
+  {q:"In verse 23 of Surah Al-Isra', which command comes right after the command to worship Allah alone?",c:["Being kind to parents","Performing prayer","Paying zakat","Keeping commitments"],b:0,e:"“Your Lord has decreed: ‘Worship none but Him, and be kind to your parents.’”",s:['q:17:23']},
+  {q:"According to Surah Al-Isra', how should we behave with our parents?",c:["Lower the wing of humility to them, out of mercy","Speak to them like strangers","Correct them harshly if they are wrong","See them only on festivals"],b:0,e:"“And out of mercy, lower to them the wing of humility.” (17:24)",s:['q:17:24']},
+  {q:"According to Surah Luqman, how long does weaning take?",c:["Two years","One year","Thirty months","Forty days"],b:0,e:"“…and his weaning is in two years.” (31:14)",s:['q:31:14']},
+  {q:"Whom does Surah Luqman (verse 14) ask us to be grateful to?",c:["Allah and our parents","Allah and our teachers","Allah and our neighbours","Allah and our siblings"],b:0,e:"“Be grateful to Me and to your parents.” (31:14)",s:['q:31:14']},
+  {q:"Can we still do good for our parents after their death?",c:["Yes, notably by making supplication to Allah for them","No, nothing more is possible","Only by selling their belongings","Only if we are scholars"],b:0,e:"The hadith lists among what continues to benefit the deceased “a righteous child who makes supplication for him”.",s:['h:sav_trois']},
+  {q:"According to Surah Luqman, what should we do if parents ask us to disobey Allah?",c:["Not obey them in that, but stay kind to them","Cut all ties with them","Obey them in everything","Denounce them publicly"],b:0,e:"“…then do not obey them; but keep their company in this world with kindness.” (31:15)",s:['q:31:15']}]},
+
+'m-parole':{titre:"Speech: say something good or stay silent",
+ texte:["The Prophet ﷺ said: “Whoever believes in Allah and the Last Day, let him say something good or keep silent.” The tongue can raise a person up or ruin them.",
+  "Backbiting (al-ghiba) is saying about an absent person something they would hate to hear, even if it is true. The Qur'an compares it to eating the flesh of one's dead brother.",
+  "Truthfulness leads to goodness, and goodness leads to Paradise, while lying leads to wrongdoing. Before repeating a piece of news, the believer checks that it is true."],
+ retenir:"Say something good or stay silent; no backbiting, no lying; check before repeating.",
+ sources:['h:parler_bien','q:49:12','h:verite','q:49:6'],
+ quiz:[
+  {q:"Complete the hadith: “Whoever believes in Allah and the Last Day…”",c:["“…let him say something good or keep silent”","“…let him speak as much as possible”","“…let him speak only in Arabic”","“…let him speak only at the mosque”"],b:0,e:"Hadith reported by al-Bukhari and Muslim.",s:['h:parler_bien']},
+  {q:"What is backbiting (al-ghiba)?",c:["Saying about an absent person what they would hate to hear","Lying about someone to their face","Giving a compliment","Reminding someone of the prayer time"],b:0,e:"If what is said is false, it is even more serious: it is slander (buhtan).",s:['q:49:12']},
+  {q:"What does the Qur'an compare backbiting to?",c:["Eating the flesh of one's dead brother","A spider's house","A mirage in a plain","Ashes blown away by the wind"],b:0,e:"“Would any of you like to eat the flesh of his dead brother? You would hate it.” (49:12)",s:['q:49:12']},
+  {q:"According to the hadith, where does truthfulness (as-sidq) lead?",c:["To goodness, then to Paradise","Only to wealth","To fame","It leads nowhere"],b:0,e:"“Truthfulness leads to goodness, and goodness leads to Paradise… lying leads to wrongdoing, and wrongdoing leads to the Fire.”",s:['h:verite']},
+  {q:"What does the Qur'an ask when an unreliable man brings a piece of news?",c:["To check carefully before acting","To swear before repeating it","To pass it on to scholars only","To accept it if two people repeat it"],b:0,e:"“O you who believe! If a wrongdoer brings you news, verify it carefully…” (49:6)",s:['q:49:6']},
+  {q:"What do we call it when someone says that a person has a fault they do not have?",c:["Slander (al-buhtan)","True backbiting (al-ghiba)","Truthfulness (as-sidq)","Remembrance (adh-dhikr)"],b:0,e:"The Prophet ﷺ explained: if what you say is true, it is backbiting; if it is false, it is slander.",s:['h:ghiba','q:49:12']},
+  {q:"In the hadith “let him say something good or keep silent”, whom else must we honour?",c:["His neighbour and his guest","His parents and his children","The orphan and the widow","The imam and the scholar"],b:0,e:"“…let him honour his neighbour… let him honour his guest.”",s:['h:parler_bien']},
+  {q:"According to Surah Al-Baqarah, how should we speak to people?",c:["Say good words to them","Speak harshly to them","Never speak to them","Speak to them only in Arabic"],b:0,e:"“…and speak good words to people.” (2:83)",s:['q:2:83']},
+  {q:"What does Allah ask of the believers in Surah Al-Ahzab, verse 70?",c:["To be mindful of Allah and to speak words of truth","To speak as little as possible about religion","To never laugh","To speak only to believers"],b:0,e:"“O you who believe! Be mindful of Allah and speak words of truth.”",s:['q:33:70']},
+  {q:"In Surah Al-Hujurat (verse 12), what should we avoid in addition to backbiting?",c:["Excessive suspicion and spying","Debts and trade","Oaths and vows","Journeys and gatherings"],b:0,e:"“Avoid much suspicion… and do not spy.” (49:12)",s:['q:49:12']}]},
+
+'m-autres':{titre:"Neighbours, brothers and gentleness",
+ texte:["The Prophet ﷺ said that Jibril kept recommending the neighbour to him so much that he thought the neighbour would be made an heir. The Qur'an commands kindness to the near neighbour and the distant neighbour.",
+  "“None of you truly believes until he loves for his brother what he loves for himself.” Believers are brothers: they help one another, forgive one another and make peace.",
+  "Gentleness is a charity within everyone's reach: “Your smile to your brother is charity.” And the Prophet ﷺ said: “The merciful are shown mercy by the Most Merciful.”"],
+ retenir:"Honour your neighbour, love for your brother what you love for yourself, smile: it is charity.",
+ sources:['h:voisin','h:frere_aime','h:sourire','q:4:36'],
+ quiz:[
+  {q:"Who kept recommending the neighbour to the Prophet ﷺ, until he thought the neighbour would inherit?",c:["The angel Jibril","Abu Bakr","Umar ibn al-Khattab","His uncle Abu Talib"],b:0,e:"Hadith reported by al-Bukhari and Muslim.",s:['h:voisin']},
+  {q:"Complete: “None of you truly believes until he loves for his brother…”",c:["“…what he loves for himself”","“…more than for his parents”","“…what his brother deserves”","“…half of what he has”"],b:0,e:"Hadith reported by al-Bukhari and Muslim.",s:['h:frere_aime']},
+  {q:"According to the hadith reported by at-Tirmidhi, what is your smile to your brother?",c:["Charity","An obligation like prayer","A waste of time","A sign of weakness"],b:0,e:"“Your smile to your brother is charity.”",s:['h:sourire']},
+  {q:"Complete: “The merciful…”",c:["“…are shown mercy by the Most Merciful”","“…will be rich in this world”","“…do not need to pray”","“…will be kings in Paradise”"],b:0,e:"Hadith reported by Abu Dawud and at-Tirmidhi.",s:['h:misericorde']},
+  {q:"Which neighbours does verse 36 of Surah An-Nisa' mention?",c:["The near neighbour and the distant neighbour","Only the Muslim neighbour","Only the next-door neighbour","No neighbour at all"],b:0,e:"“…the near neighbour, the distant neighbour, the companion at your side…”",s:['q:4:36']},
+  {q:"What does the Qur'an call believers among themselves (Surah Al-Hujurat, verse 10)?",c:["Brothers","Strangers","Rivals","Neighbours only"],b:0,e:"“The believers are but brothers. So make peace between your brothers.”",s:['q:49:10']},
+  {q:"According to verse 107 of Surah Al-Anbiya', why was the Prophet ﷺ sent?",c:["As a mercy to the worlds","For the Arabs only","To punish people","To build a kingdom"],b:0,e:"“And We have not sent you except as a mercy to the worlds.”",s:['q:21:107']},
+  {q:"What does verse 10 of Surah Al-Hujurat ask when two brothers have fallen out?",c:["Reconcile them","Support the older one","Support the more pious one","Keep them apart for three days"],b:0,e:"“Make peace between your brothers, and be mindful of Allah.”",s:['q:49:10']},
+  {q:"How does the Qur'an describe the character of the Prophet ﷺ (Surah Al-Qalam)?",c:["Of great moral excellence","Severe and harsh","Distant and silent","Merely correct"],b:0,e:"“And indeed, you are of a great moral character.” (68:4)",s:['q:68:4']},
+  {q:"According to the hadith, which believers have the most complete faith?",c:["Those with the best character","Those who talk the most about religion","Those with the most money","Those who live near Mecca"],b:0,e:"“The believers with the most complete faith are those with the best character.”",s:['h:caractere']}]},
+
+'m-colere':{titre:"Controlling anger, being patient",
+ texte:["A man asked the Prophet ﷺ for advice; he answered: “Do not get angry,” and repeated it several times. He also said that the strong person is not the one who overpowers others, but the one who controls himself when angry.",
+  "The Qur'an praises those who restrain their anger and forgive people, and asks us to repel evil with what is better: the enemy may then become a warm friend.",
+  "Patience (as-sabr) is a strength: “Allah is with the patient.” And every deed counts according to its intention: “Deeds are judged only by intentions.”"],
+ retenir:"The truly strong controls himself in anger; Allah is with the patient; deeds are judged by intentions.",
+ sources:['h:colere','h:fort','q:3:134','q:2:153','h:intention'],
+ quiz:[
+  {q:"What advice did the Prophet ﷺ repeat to the man who asked him for a recommendation?",c:["“Do not get angry”","“Pray on time”","“Tell the truth”","“Be kind to your parents”"],b:0,e:"He repeated it several times. Hadith reported by al-Bukhari.",s:['h:colere']},
+  {q:"According to the hadith, who is truly strong?",c:["The one who controls himself when angry","The one who wins at wrestling","The one with the most soldiers","The one who speaks the loudest"],b:0,e:"“The strong one is not the one who overpowers people, but the one who controls himself at the moment of anger.”",s:['h:fort']},
+  {q:"Whom does verse 134 of Surah Al Imran praise?",c:["Those who restrain their anger and forgive","Those who take revenge quickly","Those who never speak","Those who fast all year"],b:0,e:"“…who restrain their anger and pardon others; and Allah loves those who do good.”",s:['q:3:134']},
+  {q:"According to verse 153 of Surah Al-Baqarah, who is Allah with?",c:["Those who are patient","The richest","Those who are right","The oldest"],b:0,e:"“O you who believe! Seek help through patience and prayer. Indeed, Allah is with the patient.”",s:['q:2:153']},
+  {q:"How does the Qur'an ask us to repel evil (Surah Fussilat, verse 34)?",c:["With what is better","With equal evil","With exile","With silence"],b:0,e:"“Repel evil with what is better; and the one you had enmity with becomes like a warm friend.”",s:['q:41:34']},
+  {q:"Complete the first hadith of al-Bukhari's collection: “Deeds are only…”",c:["“…by intentions”","“…by their number”","“…if they are seen”","“…during Ramadan”"],b:0,e:"“…and everyone will have only what they intended.”",s:['h:intention']},
+  {q:"According to Surah Az-Zumar (verse 10), how do the patient receive their reward?",c:["Without measure","Halved","Only after a thousand years","Only in this world"],b:0,e:"“The patient will be given their full reward without measure.”",s:['q:39:10']},
+  {q:"What is patience called in Arabic?",c:["As-sabr","Ash-shukr","Al-hilm","Al-karam"],b:0,e:"Ash-shukr is gratitude, al-hilm is forbearance, al-karam is generosity.",s:['q:2:153']},
+  {q:"According to verse 153 of Surah Al-Baqarah, what should we seek help through?",c:["Patience and prayer","Fasting and charity","Pilgrimage and sacrifice","Reading and study"],b:0,e:"“Seek help through patience and prayer.”",s:['q:2:153']},
+  {q:"What does the enemy become when we repel evil with good, according to the Qur'an?",c:["He may become a warm friend","He becomes a neighbour","He becomes a debtor","He becomes a witness"],b:0,e:"“…becomes like a warm friend.” (41:34)",s:['q:41:34']}]}
+});
+
+Object.assign(CONTENU.en.experts,{
+'f-iman':[
+ {q:"Which of these are pillars of FAITH (al-iman)?",c:["Believing in the angels","Believing in the revealed books","Believing in destiny","Fasting in Ramadan","Performing the pilgrimage"],b:[0,1,2],e:"Fasting and the pilgrimage are pillars of Islam, not of faith.",s:['h:jibril']},
+ {q:"Which revealed books does a Muslim acknowledge?",c:["The Qur'an","The Torah (at-Tawrat)","The Gospel (al-Injil)","Sahih al-Bukhari","The Muwatta' of Malik"],b:[0,1,2],e:"The Psalms (az-Zabur) and the scrolls of Ibrahim are also mentioned by the Qur'an.",s:['q:4:136','q:2:285']}],
+'f-tawhid':[
+ {q:"Which of these are names of Allah?",c:["Ar-Rahman","Al-Ghafur","Al-Hayy","Al-Mu'allim","Ar-Rasul"],b:[0,1,2],e:"Al-Mu'allim (the teacher) and ar-Rasul (the messenger) are not among the names of Allah.",s:['q:59:23','q:2:255','q:39:53']},
+ {q:"What does Surah Al-Ikhlas say about Allah?",c:["He is One","He has not begotten","He was not begotten","He has a partner in heaven","He needs help"],b:[0,1,2],e:"“And there is none comparable to Him.”",s:['q:112:1','q:112:3']}],
+'f-anges':[
+ {q:"Which statements about the angels are correct?",c:["They are created from light","They do not disobey Allah","They have wings","They are created from fire","They eat and sleep like us"],b:[0,1,2],e:"It is the jinn who were created from fire.",s:['h:anges_lumiere','q:66:6','q:35:1']},
+ {q:"Which angels are named in the Qur'an?",c:["Jibril","Mikal","Malik","Munkar","Ridwan"],b:[0,1,2],e:"Munkar and Nakir are mentioned in hadiths, and the name Ridwan does not appear in the Qur'an.",s:['q:2:98','q:43:77']}],
+'f-dernier':[
+ {q:"Which of these are names of the Last Day in the Qur'an?",c:["Yawm al-Qiyama (the Resurrection)","Yawm ad-Din (the Recompense)","Al-Qari'a (the Striking Calamity)","Yawm al-Jumu'a (Friday)","Yawm Arafah"],b:[0,1,2],e:"Friday and the day of Arafah are blessed days of this world.",s:['q:1:4','q:101:1','q:21:47']},
+ {q:"Which statements are correct according to the Qur'an?",c:["Every soul will taste death","Even the weight of an atom of good will be seen","No one will be wronged in the weighing","One can carry another's sins in his place","The date of the Last Day is known to scholars"],b:[0,1,2],e:"No one bears the burden of another, and Allah alone knows the Hour.",s:['q:3:185','q:99:7','q:21:47']}],
+'m-parents':[
+ {q:"What do verses 23 and 24 of Surah Al-Isra' require toward elderly parents?",c:["Not saying “uff” to them","Speaking to them with respectful words","Making supplication to Allah for them","Letting them decide everything for us","Obeying them even in sin"],b:[0,1,2],e:"No one is obeyed in disobedience to Allah, but we stay kind to our parents.",s:['q:17:23','q:17:24','q:31:15']},
+ {q:"What does Surah Luqman (verse 14) teach about the mother?",c:["She carried her child weakness upon weakness","Weaning takes place at two years","We must be grateful to Allah and to our parents","The mother comes after friends","Weaning takes place at six months"],b:[0,1,2],e:"The verse joins gratitude to Allah with gratitude to parents.",s:['q:31:14']}],
+'m-parole':[
+ {q:"Which of these kinds of speech are forbidden or blameworthy?",c:["Backbiting (al-ghiba)","Slander (al-buhtan)","Lying","Remembrance of Allah (adh-dhikr)","Good words"],b:[0,1,2],e:"Dhikr and good words are, on the contrary, encouraged.",s:['q:49:12','h:verite','q:2:83']},
+ {q:"What does the hadith “Whoever believes in Allah and the Last Day…” contain?",c:["Saying something good or keeping silent","Honouring one's neighbour","Honouring one's guest","Fasting every Monday","Never laughing"],b:[0,1,2],e:"Three pieces of advice gathered in a single hadith.",s:['h:parler_bien']}],
+'m-autres':[
+ {q:"According to hadiths of the Prophet ﷺ, which of these gestures are acts of faith or charity?",c:["Smiling at your brother","Loving for your brother what you love for yourself","Being kind to your neighbour","Mocking your neighbour","Holding a grudge forever"],b:[0,1,2],e:"Mockery and grudges are, on the contrary, blamed.",s:['h:sourire','h:frere_aime','h:voisin']},
+ {q:"Toward whom does verse 36 of Surah An-Nisa' command kindness?",c:["Parents","The near neighbour","The distant neighbour","Only those who do us favours","Only people from our town"],b:[0,1,2],e:"The verse also mentions relatives, orphans, the poor and the traveller.",s:['q:4:36']}],
+'m-colere':[
+ {q:"Which of these attitudes do the Qur'an and the Sunnah encourage when facing anger?",c:["Controlling oneself","Forgiving","Repelling evil with good","Taking revenge right away","Shouting louder than the other person"],b:[0,1,2],e:"“The strong one is the one who controls himself at the moment of anger.”",s:['h:fort','q:3:134','q:41:34']},
+ {q:"Which statements about patience (as-sabr) are correct?",c:["Allah is with the patient","The patient receive their reward without measure","We seek help through patience and prayer","Patience is a weakness","Patience is rewarded only in Ramadan"],b:[0,1,2],e:"Patience is a strength and an act of worship.",s:['q:2:153','q:39:10']}]
+});

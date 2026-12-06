@@ -592,10 +592,10 @@ const MOIS_H={
   es:['Muharram','Safar','Rabí al-Awal','Rabí al-Thani','Yumada al-Ula','Yumada al-Thani','Rayab','Shabán','Ramadán','Shawwal','Dhu al-Qada','Dhu al-Hiyya'],
   it:['Muharram','Safar','Rabi al-Awwal','Rabi al-Thani','Jumada al-Ula','Jumada al-Thani','Rajab','Shaban','Ramadan','Shawwal','Dhu al-Qada','Dhu al-Hijja'],
   tr:['Muharrem','Safer','Rebiülevvel','Rebiülahir','Cemaziyelevvel','Cemaziyelahir','Recep','Şaban','Ramazan','Şevval','Zilkade','Zilhicce'],
-  id:['Muharram','Safar','Rabiul Awal','Rabiul Akhir','Jumadil Awal','Jumadil Akhir','Rajab','Syaban','Ramadan','Syawal','Zulkaidah','Zulhijah'],
+  id:['Muharram','Safar','Rabiul Awal','Rabiul Akhir','Jumadil Awal','Jumadil Akhir','Rajab','Syaban','Ramadan','Syawal','Zulkaidah','Zulhijah'],ms:["Muharam","Safar","Rabiulawal","Rabiulakhir","Jamadilawal","Jamadilakhir","Rejab","Syaaban","Ramadan","Syawal","Zulkaedah","Zulhijah"],
   nl:['Muharram','Safar','Rabi al-Awwal','Rabi al-Thani','Djoemada al-Oela','Djoemada al-Thani','Radjab','Sjaban','Ramadan','Sjawwal','Dhoe al-Qada','Dhoe al-Hiddja'],
 };
-const ERE_H={fr:'H',en:'AH',ar:'هـ',de:'n. H.',es:'H',it:'AH',tr:'H.',id:'H',nl:'AH'};
+const ERE_H={fr:'H',en:'AH',ar:'هـ',de:'n. H.',es:'H',it:'AH',tr:'H.',id:'H',ms:"H",nl:'AH'};
 const moisH=(m,lg=S.langue)=>(MOIS_H[lg]||MOIS_H.en)[m-1]||'';
 const chiffresAr=n=>String(n).replace(/[0-9]/g,c=>'٠١٢٣٤٥٦٧٨٩'[c]);
 /** « 10 Joumada ath-Thania 1448 H » (sans jour : « Joumada ath-Thania 1448 H » ; sans année : « Joumada ath-Thania »). */

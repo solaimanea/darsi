@@ -24,7 +24,7 @@
     es:{ios:"Instala Darsi en tu iPhone: toca {p} Compartir y luego «Añadir a pantalla de inicio».",and:"Instala Darsi en tu teléfono: funciona incluso sin conexión.",ok:"Instalar",non:"Más tarde"},
     it:{ios:"Installa Darsi sul tuo iPhone: tocca {p} Condividi, poi «Aggiungi alla schermata Home».",and:"Installa Darsi sul telefono: funziona anche senza rete.",ok:"Installa",non:"Più tardi"},
     tr:{ios:"Darsi'yi iPhone'una yükle: {p} Paylaş'a, sonra « Ana Ekrana Ekle »ye dokun.",and:"Darsi'yi telefonuna yükle: internetsiz de çalışır.",ok:"Yükle",non:"Sonra"},
-    id:{ios:"Pasang Darsi di iPhone-mu: ketuk {p} Bagikan, lalu « Tambah ke Layar Utama ».",and:"Pasang Darsi di ponselmu: tetap berfungsi tanpa internet.",ok:"Pasang",non:"Nanti"}};
+    id:{ios:"Pasang Darsi di iPhone-mu: ketuk {p} Bagikan, lalu « Tambah ke Layar Utama ».",and:"Pasang Darsi di ponselmu: tetap berfungsi tanpa internet.",ok:"Pasang",non:"Nanti"},ms:{"ios":"Pasang Darsi pada iPhone anda: ketik {p} Kongsi, kemudian « Tambah ke Skrin Utama ».","and":"Pasang Darsi pada telefon anda: ia tetap berfungsi tanpa internet.","ok":"Pasang","non":"Kemudian"}};
   const tx=()=>TXT[(window.S&&S.langue)||'fr']||TXT.fr;
   const PARTAGE='<svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M8 7.5l4-4 4 4"/><path d="M7 11H5.5v9.5h13V11H17"/></svg>';
   const installee=()=>window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;

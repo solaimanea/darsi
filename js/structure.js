@@ -9,7 +9,7 @@ const RAMADANS=[{an:1448,debut:'2027-02-08'},{an:1449,debut:'2028-01-28'},{an:14
 
 const LANGUES=[
   {code:'fr',nom:'Français'},{code:'ar',nom:'العربية',rtl:true},{code:'en',nom:'English'},
-  {code:'id',nom:'Bahasa Indonesia'},{code:'tr',nom:'Türkçe'},{code:'de',nom:'Deutsch'},
+  {code:'id',nom:'Bahasa Indonesia'},{code:'ms',nom:'Bahasa Melayu'},{code:'tr',nom:'Türkçe'},{code:'de',nom:'Deutsch'},
   {code:'nl',nom:'Nederlands'},{code:'es',nom:'Español'},{code:'it',nom:'Italiano'}
 ];
 

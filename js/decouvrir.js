@@ -205,7 +205,7 @@ function majTeteFil(){const z=$('fil-tete');if(!z)return;const n=apprisDuJour(),
 // 2026-12-02 : réactualiser le fil (nouvelles cartes, contenus mis à jour), demandé par l'utilisateur
 function filActualiser(){const b=document.querySelector('.ft-maj');if(b){b.classList.add('tourne');setTimeout(()=>b.classList.remove('tourne'),600)}
   if(typeof caArreter==='function'&&CA.liste)caArreter();ouvrirDecouvrir();const f=$('fil');if(f)f.scrollTop=0}
-const I18N_MAJ={fr:"Réactualiser",en:"Refresh",ar:"تحديث",id:"Muat ulang",tr:"Yenile",de:"Aktualisieren",nl:"Vernieuwen",es:"Actualizar",it:"Aggiorna"};
+const I18N_MAJ={fr:"Réactualiser",en:"Refresh",ar:"تحديث",id:"Muat ulang",ms:"Muat semula",tr:"Yenile",de:"Aktualisieren",nl:"Vernieuwen",es:"Actualizar",it:"Aggiorna"};
 Object.keys(I18N_MAJ).forEach(l=>{if(I18N[l])I18N[l].actualiser=I18N_MAJ[l]});
 function finirCarteQuestion(k,juste,bonne){
   const C=FIL.cartes[k],q=C.q;if(C.compte)return;C.compte=true;

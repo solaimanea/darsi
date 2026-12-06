@@ -8,7 +8,7 @@ const CA_TXT={
  fr:{ca_ecouter:"Écouter",ca_pause:"Pause",ca_hors:"Connexion nécessaire pour la première écoute de ce verset.",ca_titre:"Récitation : Mishary Alafasy"},
  en:{ca_ecouter:"Listen",ca_pause:"Pause",ca_hors:"An internet connection is needed the first time you play this verse.",ca_titre:"Recitation: Mishary Alafasy"},
  ar:{ca_ecouter:"استمع",ca_pause:"إيقاف مؤقت",ca_hors:"يلزم الاتصال بالإنترنت عند أول استماع لهذه الآية.",ca_titre:"تلاوة: مشاري العفاسي"},
- id:{ca_ecouter:"Dengarkan",ca_pause:"Jeda",ca_hors:"Perlu koneksi internet saat pertama kali memutar ayat ini.",ca_titre:"Bacaan: Mishary Alafasy"},
+ id:{ca_ecouter:"Dengarkan",ca_pause:"Jeda",ca_hors:"Perlu koneksi internet saat pertama kali memutar ayat ini.",ca_titre:"Bacaan: Mishary Alafasy"},ms:{"ca_ecouter":"Dengar","ca_pause":"Jeda","ca_hors":"Sambungan internet diperlukan semasa kali pertama ayat ini dimainkan.","ca_titre":"Bacaan: Mishary Alafasy"},
  tr:{ca_ecouter:"Dinle",ca_pause:"Duraklat",ca_hors:"Bu ayeti ilk kez dinlemek için internet bağlantısı gerekir.",ca_titre:"Tilavet: Mişari Alafasi"},
  de:{ca_ecouter:"Anhören",ca_pause:"Pause",ca_hors:"Beim ersten Abspielen dieses Verses ist eine Internetverbindung nötig.",ca_titre:"Rezitation: Mishary Alafasy"},
  nl:{ca_ecouter:"Luisteren",ca_pause:"Pauze",ca_hors:"De eerste keer dat je dit vers afspeelt is internet nodig.",ca_titre:"Recitatie: Mishary Alafasy"},

@@ -1,0 +1,176 @@
+/* Darsi — inhoud NEDERLANDS: thema’s “Geloof & overtuiging” en “Gedrag” (8 lessen), traduit du français le 2026-12-06. À faire relire. */
+'use strict';
+Object.assign(CONTENU.nl.lecons,{
+/* ===================== GELOOF & OVERTUIGING ===================== */
+'f-iman':{titre:"De zes pijlers van het geloof",
+ texte:["Het geloof (al-îmân) rust op zes pijlers: geloven in Allah, in Zijn engelen, in Zijn boeken, in Zijn boodschappers, in de Laatste Dag en in de beschikking (al-qadar), in het goede en in het slechte ervan.",
+  "Deze zes pijlers werden door de Profeet ﷺ genoemd toen de engel Djibriel, in de gedaante van een man, hem in het bijzijn van de metgezellen vroeg naar de islam, het geloof en de uitmuntendheid (al-iḥsân).",
+  "De islam verwijst vooral naar de zichtbare daden (de vijf pijlers), het geloof naar wat in het hart is, en iḥsân betekent Allah aanbidden alsof je Hem ziet, want ook al zie je Hem niet, Hij ziet jou."],
+ retenir:"Zes pijlers van het geloof: Allah, de engelen, de boeken, de boodschappers, de Laatste Dag en de beschikking.",
+ sources:['h:jibril','q:2:285','q:4:136'],
+ quiz:[
+  {q:"Hoeveel pijlers heeft het geloof (al-îmân)?",c:["Zes","Vijf","Zeven","Vier"],b:0,e:"Allah, Zijn engelen, Zijn boeken, Zijn boodschappers, de Laatste Dag en de beschikking.",s:['h:jibril']},
+  {q:"Wie ondervroeg de Profeet ﷺ over de islam, het geloof en de uitmuntendheid, in het bijzijn van de metgezellen?",c:["De engel Djibriel, in de gedaante van een man","Abû Bakr as-Ṣiddîq","Een monnik uit Syrië genaamd Baḥîrâ","De engel Mikaʾiel, zichtbaar voor iedereen"],b:0,e:"Djibriel kwam in de gedaante van een man met zeer witte kleren; de Profeet ﷺ zei daarna: “Dat was Djibriel, die gekomen was om jullie je godsdienst te leren.”",s:['h:jibril']},
+  {q:"Welke van deze zaken is een pijler van het GELOOF (en niet van de islam)?",c:["Geloven in de beschikking (al-qadar)","Vasten in de maand Ramadan","De zakat geven","De bedevaart maken"],b:0,e:"Het vasten, de zakat en de bedevaart horen bij de vijf pijlers van de islam; de beschikking is een pijler van het geloof.",s:['h:jibril']},
+  {q:"Hoe omschreef de Profeet ﷺ de uitmuntendheid (al-iḥsân)?",c:["Allah aanbidden alsof je Hem ziet","Altijd in de moskee bidden","De Koran uit het hoofd kennen","Om de andere dag vasten"],b:0,e:"“Dat je Allah aanbidt alsof je Hem ziet; en als je Hem niet ziet, Hij ziet jou.”",s:['h:jibril']},
+  {q:"Wat betekent geloven in de beschikking (al-qadar)?",c:["Geloven dat Allah alles weet en bepaalt","Geloven dat de mens zijn daden helemaal alleen schept","Geloven dat inspanning en smeekbede nutteloos zijn","Geloven dat alleen rampen worden bepaald"],b:0,e:"De gelovige handelt en doet zijn best, in het besef dat niets gebeurt zonder de kennis en de wil van Allah.",s:['h:jibril','q:54:49']},
+  {q:"Welk vers noemt het geloof in Allah, Zijn engelen, Zijn boeken en Zijn boodschappers aan het einde van soera Al-Baqara?",c:["Vers 285","Vers 255 (de Troon)","Vers 183","Vers 2"],b:0,e:"“De Boodschapper gelooft in wat van zijn Heer tot hem is neergezonden, en de gelovigen ook…”",s:['q:2:285']},
+  {q:"Geloven in de geopenbaarde boeken betekent geloven in de Koran en…",c:["In de boeken die vóór de Koran zijn geopenbaard, zoals de Tora en het Evangelie","Alleen in de Koran, er is niets anders geopenbaard","Alleen in de hadithverzamelingen","In de geschiedenisboeken van de islam"],b:0,e:"De moslim gelooft dat de Tora, de Psalmen, het Evangelie en de bladen van Ibrahim zijn geopenbaard; de Koran is het laatste boek.",s:['q:4:136','q:2:285']},
+  {q:"Wat riskeert volgens vers 136 van soera An-Nisâʾ wie Allah, Zijn engelen, Zijn boeken, Zijn boodschappers en de Laatste Dag verwerpt?",c:["Hij dwaalt ver af","Hij moet het goedmaken met drie dagen vasten","Hij moet de shahada opnieuw afleggen in Mekka","Hij verliest de beloning van een jaar"],b:0,e:"Het vers besluit: “…dwaalt, ver in dwaling.”",s:['q:4:136']},
+  {q:"Welke pijler van de islam wordt in de hadith van Djibriel als eerste genoemd?",c:["De getuigenis (ash-shahâda)","Het gebed","Het vasten","De zakat"],b:0,e:"Getuigen dat er geen god is dan Allah en dat Mohammed Zijn boodschapper is.",s:['h:jibril']},
+  {q:"Waar bevindt het geloof zich, volgens het onderscheid dat de geleerden maken op grond van de hadith van Djibriel?",c:["In het hart, en het blijkt uit daden","Alleen in de zichtbare daden","Alleen in woorden","Alleen in aangeleerde kennis"],b:0,e:"De islam verwijst vooral naar de zichtbare daden, het geloof naar wat in het hart is; beide horen bij elkaar.",s:['h:jibril']}]},
+
+'f-tawhid':{titre:"De eenheid van Allah en Zijn mooiste namen",
+ texte:["Tawḥîd is bevestigen dat Allah Eén is: Hij alleen schept en bestuurt het universum, Hij alleen verdient het om aanbeden te worden, en niets lijkt op Hem. Het is de kern van de boodschap van alle profeten.",
+  "Allah bezit de mooiste namen. De Profeet ﷺ zei dat Allah negenennegentig namen heeft, en dat wie ze telt (ze leert en de betekenis ervan naleeft) het Paradijs zal binnengaan.",
+  "Daartoe behoren: ar-Raḥmân (de Barmhartige), ar-Raḥîm (de Meest Genadevolle), al-Ghafûr (de Vergevensgezinde), al-Ḥayy (de Levende), al-Qayyûm (Hij die door Zichzelf bestaat), as-Salâm (de Vrede), al-Malik (de Soeverein)."],
+ retenir:"Allah is Eén, niets lijkt op Hem; Hij heeft 99 namen, de mooiste.",
+ sources:['q:112:1','q:42:11','q:7:180','h:noms99'],
+ quiz:[
+  {q:"Wat betekent het woord tawḥîd?",c:["De eenheid van Allah bevestigen","De bedevaart naar Mekka","Het nachtgebed","De aalmoes van Ramadan"],b:0,e:"Tawḥîd komt van de wortel wâḥid, “één”.",s:['q:112:1']},
+  {q:"Hoeveel namen van Allah worden genoemd in de hadith overgeleverd door al-Bukhârî en Muslim?",c:["99","100","33","1000"],b:0,e:"“Allah heeft negenennegentig namen, honderd min één; wie ze telt, zal het Paradijs binnengaan.”",s:['h:noms99']},
+  {q:"Welke soera vat de eenheid van Allah samen en staat volgens de hadith gelijk aan een derde van de Koran?",c:["Al-Ikhlâṣ","Al-Fâtiḥa","Al-Kawthar","Al-Falaq"],b:0,e:"“Zeg: Hij is Allah, Eén…”",s:['q:112:1','h:ikhlas']},
+  {q:"Wat zegt vers 11 van soera Ash-Shûrâ over Allah?",c:["Niets lijkt op Hem","Hij is de Eerste en de Laatste","Hij is het Licht van de hemelen","Hij is dichterbij dan de halsslagader"],b:0,e:"“Niets is aan Hem gelijk; en Hij is de Alhorende, de Alziende.”",s:['q:42:11']},
+  {q:"Wat betekent de naam ar-Raḥmân?",c:["De Barmhartige","De Almachtige","De Schepper","De Rechter"],b:0,e:"Ar-Raḥmân en ar-Raḥîm komen beide van raḥma, barmhartigheid.",s:['q:1:1']},
+  {q:"Wat betekent de naam al-Ghafûr?",c:["De Vergevensgezinde","De Gulle","De Wijze","De Eerste"],b:0,e:"Allah vergeeft alle zonden aan wie oprecht berouw toont.",s:['q:39:53']},
+  {q:"Welk beroemd vers begint met “Allah! Er is geen god dan Hij, de Levende, Hij die door Zichzelf bestaat”?",c:["Het Tronvers (Âyat al-Kursî)","Het lichtvers","Het laatst geopenbaarde vers","Het schuldvers"],b:0,e:"Dit is vers 255 van soera Al-Baqara.",s:['q:2:255']},
+  {q:"Wat overmant Allah volgens het Tronvers nooit?",c:["Noch sluimering noch slaap","Noch vermoeidheid noch honger","Noch vergetelheid noch vergissing","Noch verdriet noch angst"],b:0,e:"“Noch sluimering noch slaap overmant Hem.”",s:['q:2:255']},
+  {q:"Hoe moet men Allah aanroepen, volgens vers 180 van soera Al-Aʿrâf?",c:["Bij Zijn mooiste namen","Bij de naam van Zijn profeten","Door de voorspraak van de engelen","Bij de namen van heilige plaatsen"],b:0,e:"“Aan Allah behoren de mooiste namen toe. Roept Hem dus aan bij deze namen.”",s:['q:7:180']},
+  {q:"Wat zegt Allah tot wie zich tegen zichzelf heeft vergrepen (soera Az-Zumar, vers 53)?",c:["Wanhoop niet aan de barmhartigheid van Allah","Jullie zonden zullen nooit worden vergeven","Wacht op Ramadan om berouw te tonen","Alleen de geleerden zullen worden vergeven"],b:0,e:"“…want Allah vergeeft alle zonden.”",s:['q:39:53']}]},
+
+'f-anges':{titre:"De engelen",
+ texte:["De engelen zijn schepselen van Allah, geschapen uit licht. Ze hoeven niet te eten of te slapen, en ze ongehoorzamen nooit aan de bevelen van Allah.",
+  "Sommige worden bij naam genoemd: Djibriel (Gabriël), belast met het overbrengen van de openbaring aan de profeten; Mikaʾiel (Michaël), samen met hem in de Koran genoemd; Mâlik, de bewaker van de Hel. De Koran spreekt ook over de engel des doods.",
+  "Twee edele engelen vergezellen ieder mens en schrijven zijn daden op, goede en slechte. De engelen hebben vleugels, twee, drie of vier, en ze dalen in groten getale neer tijdens de Nacht van de Beschikking."],
+ retenir:"Engelen zijn uit licht geschapen en gehoorzamen Allah altijd; Djibriel brengt de openbaring.",
+ sources:['h:anges_lumiere','q:66:6','q:82:10','q:35:1'],
+ quiz:[
+  {q:"Waaruit zijn de engelen geschapen, volgens de hadith overgeleverd door Muslim?",c:["Uit licht","Uit klei","Uit een vlam van vuur","Uit water"],b:0,e:"“De engelen zijn uit licht geschapen, de djinn uit een vlam van vuur, en Adam uit wat jullie is beschreven (klei).”",s:['h:anges_lumiere']},
+  {q:"Welke engel is belast met het overbrengen van de openbaring aan de profeten?",c:["Djibriel","Mikaʾiel","Mâlik","Hârût"],b:0,e:"Djibriel bracht de Koran naar de Profeet ﷺ, te beginnen in de grot van Ḥirâʾ.",s:['q:2:97','h:hira']},
+  {q:"Welke twee engelen worden bij naam genoemd in de verzen 97 en 98 van soera Al-Baqara?",c:["Djibriel en Mikâl","Hârût en Mârût","Munkar en Nakîr","Mâlik en Riḍwân"],b:0,e:"“Wie een vijand is van Allah, van Zijn engelen, van Zijn boodschappers, van Djibriel en van Mikâl…”",s:['q:2:98']},
+  {q:"Hoe heet de bewaker van de Hel, genoemd in soera Az-Zukhruf?",c:["Mâlik","Djibriel","Israfiel","Mikaʾiel"],b:0,e:"De bewoners van de Hel zullen roepen: “O Mâlik…” (43:77).",s:['q:43:77']},
+  {q:"Hoe gedragen de engelen zich volgens de Koran (soera At-Taḥrîm, vers 6) ten opzichte van de bevelen van Allah?",c:["Ze ongehoorzamen Hem nooit","Ze kiezen of ze gehoorzamen of niet, zoals de mensen","Sommigen ongehoorzamen, zoals de djinn","Ze gehoorzamen via de profeten"],b:0,e:"“…die Allah nooit ongehoorzaam zijn in wat Hij hun beveelt, en die precies doen wat hun wordt opgedragen.”",s:['q:66:6']},
+  {q:"Hoe noemt de Koran de engelen die de daden van ieder mens opschrijven (soera Al-Infiṭâr)?",c:["Edele schrijvers","De bewakers van het Paradijs","De dragers van de Troon","De boodschappers van de regen"],b:0,e:"“Terwijl er beschermers over jullie waken, edele schrijvers, die weten wat jullie doen.”",s:['q:82:10','q:82:11']},
+  {q:"Hoeveel vleugels kunnen engelen hebben, volgens het eerste vers van soera Fâṭir?",c:["Twee, drie of vier","Slechts één","Altijd zeven","Ze hebben er geen"],b:0,e:"“…die van de engelen boodschappers heeft gemaakt met twee, drie of vier vleugels.”",s:['q:35:1']},
+  {q:"Welke engel is belast met het nemen van de zielen op het moment van de dood, volgens soera As-Sajda?",c:["De engel des doods","Djibriel","Mâlik","De engel van de regen"],b:0,e:"“De engel des doods, die over jullie is aangesteld, zal jullie doen sterven.” (32:11)",s:['q:32:11']},
+  {q:"In welke nacht dalen de engelen en de Geest in groten getale neer?",c:["De Nacht van de Beschikking (Laylat al-Qadr)","De nacht van 15 Shawwâl","De nacht van het Offerfeest","De eerste nacht van Muḥarram"],b:0,e:"“Daarin dalen de engelen en de Geest (Djibriel) neer…” (97:4)",s:['q:97:4']},
+  {q:"Hoeveel engelen leggen volgens soera Qâf de woorden van ieder mens vast, de een rechts en de ander links?",c:["Twee","Eén","Drie","Zeven"],b:0,e:"“Wanneer de twee opschrijvers, rechts en links gezeten, vastleggen…” (50:17)",s:['q:50:17','q:50:18']}]},
+
+'f-dernier':{titre:"De Laatste Dag",
+ texte:["Geloven in de Laatste Dag is geloven dat dit leven een einde heeft, dat elke ziel de dood zal proeven, en dat de doden daarna zullen worden opgewekt om geoordeeld te worden over hun daden.",
+  "Op die dag worden de daden gewogen op rechtvaardige weegschalen: zelfs het gewicht van een atoom aan goed of kwaad zal worden gezien. Niemand zal het minste onrecht worden aangedaan.",
+  "De Koran geeft die dag veel namen: de Dag van de Opstanding (Yawm al-Qiyâma), de Dag van de Vergelding (Yawm ad-Dîn), de Dreun (al-Qâriʿa). De gelovige bereidt zich erop voor met geloof en goede daden."],
+ retenir:"Elke ziel zal de dood proeven, daarna volgen de opstanding en het wegen van de daden, zelfs tot het gewicht van een atoom.",
+ sources:['q:3:185','q:99:7','q:99:8','q:21:47'],
+ quiz:[
+  {q:"Wat zal elke ziel volgens de Koran proeven?",c:["De dood","De beproeving van het graf","De straf","De armoede"],b:0,e:"“Elke ziel zal de dood proeven.” (3:185)",s:['q:3:185']},
+  {q:"Hoeveel goeds zal volgens soera Az-Zalzala op de Laatste Dag worden gezien?",c:["Zelfs het gewicht van een atoom","Alleen de grote daden","Alleen wat tijdens Ramadan is gedaan","Alleen wat de mensen hebben gezien"],b:0,e:"“Wie het gewicht van een atoom aan goed doet, zal het zien.” (99:7)",s:['q:99:7']},
+  {q:"Wat zegt soera Al-Anbiyâʾ (vers 47) over de weegschalen op de Dag van de Opstanding?",c:["Ze zullen rechtvaardig zijn: niemand zal onrecht worden aangedaan","Ze zullen alleen de vijf gebeden wegen","Ze zullen door de profeten worden vastgehouden","Ze zullen alleen de slechte daden wegen"],b:0,e:"“Wij zullen op de Dag van de Opstanding nauwkeurige weegschalen plaatsen. Geen enkele ziel wordt in iets onrecht aangedaan.”",s:['q:21:47']},
+  {q:"Wat betekent Yawm ad-Dîn in soera Al-Fâtiḥa?",c:["De Dag van de Vergelding","De vrijdag","De dag van het feest","De geboortedag van de Profeet ﷺ"],b:0,e:"“Meester van de Dag van de Vergelding.” (1:4)",s:['q:1:4']},
+  {q:"Welke soera draagt een van de namen van de Laatste Dag, “de Dreun”?",c:["Al-Qâriʿa","Al-Kahf","Maryam","Yûsuf"],b:0,e:"Soera 101 begint met: “De Dreun! Wat is de Dreun?”",s:['q:101:1']},
+  {q:"Wat antwoordt de Koran aan wie vraagt wie tot stof vergane beenderen weer tot leven zal wekken?",c:["Hij die ze de eerste keer heeft geschapen","Niemand kan dat","Alleen de engelen, zonder Allah","De geleerden met hun kennis"],b:0,e:"“Zeg: Hij die ze de eerste keer heeft geschapen, zal ze weer tot leven wekken.” (36:79)",s:['q:36:78','q:36:79']},
+  {q:"Hoe noemt de Koran de dag waarop de doden uit hun graven zullen opstaan?",c:["De Dag van de Opstanding (Yawm al-Qiyâma)","De dag van ʿArafa","De dag van Badr","De dag van de Hidjra"],b:0,e:"Al-Qiyâma betekent het opstaan, de opstanding; het is ook de naam van soera 75.",s:['q:21:47']},
+  {q:"Wie kent het exacte uur van de Laatste Dag?",c:["Alleen Allah","De engelen en de geleerden","De sterrenkundigen","De profeten, die het hebben aangekondigd"],b:0,e:"Toen Djibriel hem naar het Uur vroeg, antwoordde de Profeet ﷺ: “De ondervraagde weet er niet meer van dan de vrager.”",s:['h:jibril']},
+  {q:"Wat gebeurt er volgens soera Az-Zalzala met wie het gewicht van een atoom aan kwaad doet?",c:["Hij zal het zien","Het wordt automatisch uitgewist","Het telt dubbel","Het wordt door een ander gedragen"],b:0,e:"“En wie het gewicht van een atoom aan kwaad doet, zal het zien.” (99:8)",s:['q:99:8']},
+  {q:"Wanneer ontvangt ieder volgens vers 185 van soera Âl ʿImrân zijn volledige vergelding?",c:["Op de Dag van de Opstanding","Al in dit leven, volledig","Aan het einde van elke Ramadan","Op de dag van zijn huwelijk"],b:0,e:"“…maar pas op de Dag van de Opstanding zullen jullie jullie volledige vergelding ontvangen.”",s:['q:3:185']}]},
+
+/* ===================== GEDRAG ===================== */
+'m-parents':{titre:"Vriendelijkheid voor je ouders",
+ texte:["In de Koran verbindt Allah het bevel om Hem alleen te aanbidden vaak met het bevel om goed te zijn voor je ouders. Hij verbiedt zelfs om “uf” tegen hen te zeggen, het kleinste woord van ergernis.",
+  "De moeder heeft een bijzondere plaats: zij droeg haar kind “zwakte op zwakte”. Toen een man de Profeet ﷺ vroeg wie het meest recht had op zijn gezelschap, antwoordde hij drie keer “je moeder”, en daarna “je vader”.",
+  "Goed zijn voor je ouders is zacht tegen hen spreken, hen helpen, voor hen bidden (“Heer, wees hen barmhartig zoals zij mij als klein kind hebben opgevoed”), en hun goed blijven doen na hun dood."],
+ retenir:"Na de aanbidding van Allah komt de goedheid voor de ouders; “je moeder” drie keer, daarna “je vader”.",
+ sources:['q:17:23','q:17:24','q:31:14','h:mere'],
+ quiz:[
+  {q:"Welk woord verbiedt de Koran je tegen je bejaarde ouders te zeggen, zo licht is het?",c:["“Uf” (het kleinste woord van ergernis)","“Nee”","“Stop”","“Wee”"],b:0,e:"“Zeg niet “Uf!” tegen hen en snauw hen niet af, maar spreek hen met respect toe.” (17:23)",s:['q:17:23']},
+  {q:"Hoe vaak antwoordde de Profeet ﷺ “je moeder” voordat hij “je vader” zei?",c:["Drie keer","Eén keer","Twee keer","Zeven keer"],b:0,e:"“Je moeder. – En daarna wie? – Je moeder. – En daarna wie? – Je moeder. – En daarna wie? – Je vader.”",s:['h:mere']},
+  {q:"Welke smeekbede voor de ouders leert de Koran?",c:["“Heer, wees hen barmhartig zoals zij mij als klein kind hebben opgevoed”","“Heer, geef ons het goede in deze wereld en in het hiernamaals”","“Heer, vermeerder mijn kennis”","“Heer, open mijn borst”"],b:0,e:"“Rabbi rḥamhumâ kamâ rabbayânî ṣaghîrâ” (17:24).",s:['q:17:24']},
+  {q:"Hoe beschrijft de Koran de zwangerschap van de moeder (soera Luqmân)?",c:["“Zwakte op zwakte”","“Licht op licht”","“Duisternis op duisternis”","“Geduld op geduld”"],b:0,e:"“Zijn moeder heeft hem gedragen onder zwakte op zwakte.” (31:14)",s:['q:31:14']},
+  {q:"Welk gebod volgt in vers 23 van soera Al-Isrâʾ direct na het gebod om alleen Allah te aanbidden?",c:["Goed zijn voor de ouders","Het gebed verrichten","De zakat betalen","Verplichtingen nakomen"],b:0,e:"“Je Heer heeft bepaald: “Aanbidt niemand dan Hem en wees goed voor de ouders.””",s:['q:17:23']},
+  {q:"Hoe moet je je volgens soera Al-Isrâʾ gedragen tegenover je ouders?",c:["Voor hen de vleugel van nederigheid neerlaten, uit barmhartigheid","Tegen hen spreken als tegen vreemden","Hen hard terechtwijzen als ze zich vergissen","Hen alleen op feestdagen zien"],b:0,e:"“En laat uit barmhartigheid voor hen de vleugel van nederigheid neer.” (17:24)",s:['q:17:24']},
+  {q:"Hoe lang duurt volgens soera Luqmân de periode van het spenen?",c:["Twee jaar","Eén jaar","Dertig maanden","Veertig dagen"],b:0,e:"“…het spenen gebeurt na twee jaar.” (31:14)",s:['q:31:14']},
+  {q:"Aan wie vraagt soera Luqmân (vers 14) dankbaar te zijn?",c:["Aan Allah en aan zijn ouders","Aan Allah en aan zijn leraren","Aan Allah en aan zijn buren","Aan Allah en aan zijn broers"],b:0,e:"“Wees Mij dankbaar, en ook je ouders.” (31:14)",s:['q:31:14']},
+  {q:"Kun je je ouders na hun dood nog goed doen?",c:["Ja, onder meer door voor hen tot Allah te smeken","Nee, er is niets meer mogelijk","Alleen door hun bezittingen te verkopen","Alleen als je een geleerde bent"],b:0,e:"De hadith noemt onder wat de overledene blijft toekomen “een vroom kind dat voor hem smeekt”.",s:['h:sav_trois']},
+  {q:"Wat moet je doen als je ouders je vragen Allah te ongehoorzamen, volgens soera Luqmân?",c:["Hen daarin niet gehoorzamen, maar wel goed voor hen blijven","Alle banden met hen verbreken","Hen in alles gehoorzamen","Hen in het openbaar aangeven"],b:0,e:"“…gehoorzaam hen dan niet; maar blijf in deze wereld op gepaste wijze met hen omgaan.” (31:15)",s:['q:31:15']}]},
+
+'m-parole':{titre:"Spreken: het goede zeggen of zwijgen",
+ texte:["De Profeet ﷺ zei: “Wie in Allah en de Laatste Dag gelooft, laat hem het goede spreken of zwijgen.” De tong kan een mens verheffen of ten val brengen.",
+  "Roddel (al-ghîba) is over een afwezige zeggen wat hij niet graag zou horen, ook als het waar is. De Koran vergelijkt het met het eten van het vlees van je dode broer.",
+  "Oprechtheid leidt naar goedheid en goedheid naar het Paradijs, terwijl liegen naar het kwade leidt. Voordat de gelovige een bericht doorvertelt, controleert hij of het waar is."],
+ retenir:"Het goede zeggen of zwijgen; geen roddel, geen leugen; controleren voordat je doorvertelt.",
+ sources:['h:parler_bien','q:49:12','h:verite','q:49:6'],
+ quiz:[
+  {q:"Maak de hadith af: “Wie in Allah en de Laatste Dag gelooft…”",c:["“…laat hem het goede spreken of zwijgen”","“…laat hem zo veel mogelijk spreken”","“…laat hem alleen in het Arabisch spreken”","“…laat hem alleen in de moskee spreken”"],b:0,e:"Hadith overgeleverd door al-Bukhârî en Muslim.",s:['h:parler_bien']},
+  {q:"Wat is roddel (al-ghîba)?",c:["Over een afwezige zeggen wat hij niet graag zou horen","Over iemand liegen waar hij bij is","Een compliment geven","Eraan herinneren dat het gebedstijd is"],b:0,e:"Als wat men zegt onwaar is, is het nog erger: dan is het laster (buhtân).",s:['q:49:12']},
+  {q:"Waarmee vergelijkt de Koran roddel?",c:["Met het eten van het vlees van je dode broer","Met een spinnenhuis","Met een luchtspiegeling in een vlakte","Met as die door de wind wordt weggeblazen"],b:0,e:"“Zou iemand van jullie graag het vlees van zijn dode broer eten? Daar zouden jullie van walgen.” (49:12)",s:['q:49:12']},
+  {q:"Waar leidt oprechtheid (aṣ-ṣidq) naartoe, volgens de hadith?",c:["Naar goedheid, en daarna naar het Paradijs","Alleen naar rijkdom","Naar roem","Nergens naartoe"],b:0,e:"“Oprechtheid leidt naar goedheid, en goedheid leidt naar het Paradijs… liegen leidt naar slechtheid, en slechtheid leidt naar het Vuur.”",s:['h:verite']},
+  {q:"Wat vraagt de Koran wanneer iemand die weinig betrouwbaar is een bericht brengt?",c:["Goed controleren voordat je handelt","Zweren voordat je het doorvertelt","Het alleen aan de geleerden doorgeven","Het accepteren als twee mensen het herhalen"],b:0,e:"“O jullie die geloven! Als een zondaar jullie een bericht brengt, onderzoek het dan goed…” (49:6)",s:['q:49:6']},
+  {q:"Hoe heet het als je van iemand een gebrek vertelt dat hij niet heeft?",c:["Laster (al-buhtân)","Ware roddel (al-ghîba)","Oprechtheid (aṣ-ṣidq)","Gedenken (adh-dhikr)"],b:0,e:"De Profeet ﷺ legde uit: als wat je zegt waar is, is het roddel; als het onwaar is, is het laster.",s:['h:ghiba','q:49:12']},
+  {q:"Wie moet je volgens de hadith “laat hem het goede spreken of zwijgen” ook eren?",c:["Zijn buur en zijn gast","Zijn ouders en zijn kinderen","De wees en de weduwe","De imam en de geleerde"],b:0,e:"“…laat hem zijn buur eren… laat hem zijn gast eren.”",s:['h:parler_bien']},
+  {q:"Hoe moet je volgens soera Al-Baqara met mensen spreken?",c:["Goede woorden tegen hen zeggen","Hard tegen hen spreken","Nooit tegen hen spreken","Alleen in het Arabisch tegen hen spreken"],b:0,e:"“…en zeg tegen de mensen goede woorden.” (2:83)",s:['q:2:83']},
+  {q:"Wat vraagt Allah van de gelovigen in soera Al-Aḥzâb, vers 70?",c:["Allah te vrezen en rechtvaardige woorden te spreken","Zo weinig mogelijk over religie te praten","Nooit te lachen","Alleen met gelovigen te praten"],b:0,e:"“O jullie die geloven! Vreest Allah en spreekt rechtvaardige woorden.”",s:['q:33:70']},
+  {q:"Wat moet je in soera Al-Ḥujurât (vers 12) naast roddel nog vermijden?",c:["Overdreven achterdocht en bespieden","Schulden en handel","Eden en geloften","Reizen en bijeenkomsten"],b:0,e:"“Vermijd veel vermoedens… en bespioneer elkaar niet.” (49:12)",s:['q:49:12']}]},
+
+'m-autres':{titre:"Buren, broeders en zachtheid",
+ texte:["De Profeet ﷺ zei dat Djibriel hem zo vaak de buur aanbeval dat hij dacht dat die zijn erfgenaam zou worden. De Koran gebiedt goedheid voor de buur dichtbij en de buur veraf.",
+  "“Niemand van jullie is werkelijk gelovig zolang hij voor zijn broeder niet liefheeft wat hij voor zichzelf liefheeft.” De gelovigen zijn broeders: ze helpen elkaar, vergeven elkaar en verzoenen zich.",
+  "Zachtheid is een aalmoes die voor iedereen haalbaar is: “Je glimlach naar je broeder is een aalmoes.” En de Profeet ﷺ zei: “De barmhartigen, de Barmhartige is hun barmhartig.”"],
+ retenir:"De buur eren, voor je broeder liefhebben wat je voor jezelf liefhebt, glimlachen: dat is een aalmoes.",
+ sources:['h:voisin','h:frere_aime','h:sourire','q:4:36'],
+ quiz:[
+  {q:"Wie bleef de Profeet ﷺ de buur aanbevelen, zozeer dat hij dacht dat de buur zou erven?",c:["De engel Djibriel","Abû Bakr","ʿUmar ibn al-Khaṭṭâb","Zijn oom Abû Ṭâlib"],b:0,e:"Hadith overgeleverd door al-Bukhârî en Muslim.",s:['h:voisin']},
+  {q:"Maak af: “Niemand van jullie is werkelijk gelovig zolang hij voor zijn broeder niet liefheeft…”",c:["“…wat hij voor zichzelf liefheeft”","“…meer dan voor zijn ouders”","“…wat zijn broeder verdient”","“…de helft van wat hij heeft”"],b:0,e:"Hadith overgeleverd door al-Bukhârî en Muslim.",s:['h:frere_aime']},
+  {q:"Wat is je glimlach naar je broeder, volgens de hadith overgeleverd door at-Tirmidhî?",c:["Een aalmoes","Een verplichting zoals het gebed","Tijdverspilling","Een teken van zwakte"],b:0,e:"“Je glimlach naar je broeder is een aalmoes.”",s:['h:sourire']},
+  {q:"Maak af: “De barmhartigen…”",c:["“…de Barmhartige is hun barmhartig”","“…zullen rijk zijn in deze wereld”","“…hoeven niet te bidden”","“…zullen koningen zijn in het Paradijs”"],b:0,e:"Hadith overgeleverd door Abû Dâwûd en at-Tirmidhî.",s:['h:misericorde']},
+  {q:"Welke buren noemt vers 36 van soera An-Nisâʾ?",c:["De buur dichtbij en de buur veraf","Alleen de moslimbuur","Alleen de buur op dezelfde verdieping","Geen enkele buur"],b:0,e:"“…de naaste buur, de verre buur, de collega…”",s:['q:4:36']},
+  {q:"Hoe noemt de Koran de gelovigen onderling (soera Al-Ḥujurât, vers 10)?",c:["Broeders","Vreemden","Rivalen","Alleen buren"],b:0,e:"“De gelovigen zijn slechts broeders. Sticht dus eendracht tussen jullie broeders.”",s:['q:49:10']},
+  {q:"Waarom is de Profeet ﷺ volgens vers 107 van soera Al-Anbiyâʾ gezonden?",c:["Als barmhartigheid voor de wereld","Alleen voor de Arabieren","Om de mensen te straffen","Om een koninkrijk te bouwen"],b:0,e:"“En Wij hebben jou slechts gezonden als barmhartigheid voor de werelden.”",s:['q:21:107']},
+  {q:"Wat vraagt vers 10 van soera Al-Ḥujurât wanneer twee broeders ruzie hebben?",c:["Hen verzoenen","De oudste steunen","De vroomste steunen","Hen drie dagen uit elkaar houden"],b:0,e:"“Sticht eendracht tussen jullie broeders, en vreest Allah.”",s:['q:49:10']},
+  {q:"Hoe beschrijft de Koran het karakter van de Profeet ﷺ (soera Al-Qalam)?",c:["Van een geweldig goede inborst","Streng en hard","Afstandelijk en zwijgzaam","Gewoon correct"],b:0,e:"“En jij bent zeker van een voortreffelijke inborst.” (68:4)",s:['q:68:4']},
+  {q:"Welke gelovigen hebben volgens de hadith het volmaaktste geloof?",c:["Zij die het beste karakter hebben","Zij die het meest over religie praten","Zij die het meeste geld hebben","Zij die dicht bij Mekka wonen"],b:0,e:"“De gelovigen met het volmaaktste geloof zijn zij met het beste karakter.”",s:['h:caractere']}]},
+
+'m-colere':{titre:"Je woede beheersen, geduld hebben",
+ texte:["Een man vroeg de Profeet ﷺ om raad; hij antwoordde: “Word niet boos”, en herhaalde dat meerdere keren. Hij zei ook: de sterke is niet degene die anderen neerwerpt, maar degene die zichzelf beheerst wanneer hij boos is.",
+  "De Koran prijst wie zijn woede bedwingt en de mensen vergeeft, en vraagt het kwade af te weren met wat beter is: de vijand kan dan een warme vriend worden.",
+  "Geduld (aṣ-ṣabr) is een kracht: “Allah is met de geduldigen.” En elke daad telt naar de intentie: “Daden gelden slechts naar hun bedoelingen.”"],
+ retenir:"De echt sterke beheerst zich in woede; Allah is met de geduldigen; daden gelden naar hun bedoelingen.",
+ sources:['h:colere','h:fort','q:3:134','q:2:153','h:intention'],
+ quiz:[
+  {q:"Welke raad herhaalde de Profeet ﷺ aan de man die hem om een aanbeveling vroeg?",c:["“Word niet boos”","“Bid op tijd”","“Spreek de waarheid”","“Wees goed voor je ouders”"],b:0,e:"Hij herhaalde het meerdere keren. Hadith overgeleverd door al-Bukhârî.",s:['h:colere']},
+  {q:"Wie is volgens de hadith werkelijk sterk?",c:["Wie zichzelf beheerst wanneer hij boos is","Wie wint bij het worstelen","Wie de meeste soldaten heeft","Wie het hardst praat"],b:0,e:"“De sterke is niet degene die de mensen neerwerpt, maar degene die zichzelf beheerst op het moment van woede.”",s:['h:fort']},
+  {q:"Wie prijst vers 134 van soera Âl ʿImrân?",c:["Zij die hun woede bedwingen en vergeven","Zij die snel wraak nemen","Zij die nooit spreken","Zij die het hele jaar vasten"],b:0,e:"“…die hun woede bedwingen en de mensen vergeven; want Allah houdt van de weldoeners.”",s:['q:3:134']},
+  {q:"Met wie is Allah volgens vers 153 van soera Al-Baqara?",c:["Met zij die geduldig zijn","Met de rijksten","Met zij die gelijk hebben","Met de oudsten"],b:0,e:"“O jullie die geloven! Zoekt hulp in volharding en gebed. Want Allah is met de volhardenden.”",s:['q:2:153']},
+  {q:"Hoe vraagt de Koran het kwade af te weren (soera Fuṣṣilat, vers 34)?",c:["Met wat beter is","Met een gelijkwaardig kwaad","Met ballingschap","Met zwijgen"],b:0,e:"“Weer het kwade af met wat beter is; en zie, hij met wie je vijandschap had, wordt als een warme vriend.”",s:['q:41:34']},
+  {q:"Maak de eerste hadith van de verzameling van al-Bukhârî af: “Daden gelden slechts…”",c:["“…naar hun bedoelingen”","“…naar hun aantal”","“…als ze gezien worden”","“…tijdens Ramadan”"],b:0,e:"“…en ieder krijgt slechts wat hij van plan was te doen.”",s:['h:intention']},
+  {q:"Hoe ontvangen de geduldigen volgens soera Az-Zumar (vers 10) hun beloning?",c:["Zonder te tellen","Voor de helft","Pas na duizend jaar","Alleen in deze wereld"],b:0,e:"“De volhardenden zullen hun volledige beloning krijgen zonder te tellen.”",s:['q:39:10']},
+  {q:"Hoe heet geduld in het Arabisch?",c:["Aṣ-ṣabr","Ash-shukr","Al-ḥilm","Al-karam"],b:0,e:"Ash-shukr is dankbaarheid, al-ḥilm is lankmoedigheid, al-karam is vrijgevigheid.",s:['q:2:153']},
+  {q:"Waarin moet je volgens vers 153 van soera Al-Baqara hulp zoeken?",c:["In volharding en gebed","In vasten en aalmoes","In bedevaart en offer","In lezen en studeren"],b:0,e:"“Zoekt hulp in volharding en gebed.”",s:['q:2:153']},
+  {q:"Wat wordt de vijand volgens de Koran wanneer je het kwade met het goede afweert?",c:["Hij kan een warme vriend worden","Hij wordt een buur","Hij wordt een schuldenaar","Hij wordt een getuige"],b:0,e:"“…wordt als een warme vriend.” (41:34)",s:['q:41:34']}]}
+});
+
+Object.assign(CONTENU.nl.experts,{
+'f-iman':[
+ {q:"Welke van deze zaken zijn pijlers van het GELOOF (al-îmân)?",c:["Geloven in de engelen","Geloven in de geopenbaarde boeken","Geloven in de beschikking","Vasten tijdens Ramadan","De bedevaart maken"],b:[0,1,2],e:"Het vasten en de bedevaart zijn pijlers van de islam, niet van het geloof.",s:['h:jibril']},
+ {q:"Welke geopenbaarde boeken erkent de moslim?",c:["De Koran","De Tora (at-Tawrât)","Het Evangelie (al-Injîl)","De Ṣaḥîḥ van al-Bukhârî","De Muwaṭṭaʾ van Mâlik"],b:[0,1,2],e:"De Psalmen (az-Zabûr) en de bladen van Ibrahim worden ook in de Koran genoemd.",s:['q:4:136','q:2:285']}],
+'f-tawhid':[
+ {q:"Welke van deze namen zijn namen van Allah?",c:["Ar-Raḥmân","Al-Ghafûr","Al-Ḥayy","Al-Muʿallim","Ar-Rasûl"],b:[0,1,2],e:"Al-Muʿallim (de leraar) en ar-Rasûl (de boodschapper) behoren niet tot de namen van Allah.",s:['q:59:23','q:2:255','q:39:53']},
+ {q:"Wat zegt soera Al-Ikhlâṣ over Allah?",c:["Hij is Eén","Hij heeft niet verwekt","Hij is niet verwekt","Hij heeft een deelgenoot in de hemel","Hij heeft hulp nodig"],b:[0,1,2],e:"“Niemand is aan Hem gelijk.”",s:['q:112:1','q:112:3']}],
+'f-anges':[
+ {q:"Welke uitspraken over de engelen kloppen?",c:["Ze zijn uit licht geschapen","Ze ongehoorzamen Allah niet","Ze hebben vleugels","Ze zijn uit vuur geschapen","Ze eten en slapen zoals wij"],b:[0,1,2],e:"De djinn zijn het die uit vuur zijn geschapen.",s:['h:anges_lumiere','q:66:6','q:35:1']},
+ {q:"Welke engelen worden in de Koran bij naam genoemd?",c:["Djibriel","Mikâl","Mâlik","Munkar","Riḍwân"],b:[0,1,2],e:"Munkar en Nakîr worden in hadiths genoemd, en de naam Riḍwân komt niet in de Koran voor.",s:['q:2:98','q:43:77']}],
+'f-dernier':[
+ {q:"Welke zijn namen van de Laatste Dag in de Koran?",c:["Yawm al-Qiyâma (de Opstanding)","Yawm ad-Dîn (de Vergelding)","Al-Qâriʿa (de Dreun)","Yawm al-Jumuʿa (de vrijdag)","Yawm ʿArafa"],b:[0,1,2],e:"De vrijdag en de dag van ʿArafa zijn gezegende dagen van deze wereld.",s:['q:1:4','q:101:1','q:21:47']},
+ {q:"Welke uitspraken kloppen volgens de Koran?",c:["Elke ziel zal de dood proeven","Zelfs het gewicht van een atoom aan goed zal worden gezien","Niemand zal onrecht worden aangedaan bij het wegen","Je kunt de zonden van een ander in zijn plaats dragen","De datum van de Laatste Dag is bij de geleerden bekend"],b:[0,1,2],e:"Niemand draagt de last van een ander, en alleen Allah kent het Uur.",s:['q:3:185','q:99:7','q:21:47']}],
+'m-parents':[
+ {q:"Wat vragen de verzen 23 en 24 van soera Al-Isrâʾ ten opzichte van bejaarde ouders?",c:["Geen “uf” tegen hen zeggen","Hen met respect toespreken","Voor hen tot Allah smeken","Hen alles in onze plaats laten beslissen","Hen gehoorzamen, zelfs in een zonde"],b:[0,1,2],e:"Niemand wordt gehoorzaamd in ongehoorzaamheid aan Allah, maar men blijft goed voor zijn ouders.",s:['q:17:23','q:17:24','q:31:15']},
+ {q:"Wat leert soera Luqmân (vers 14) over de moeder?",c:["Ze droeg haar kind zwakte op zwakte","Het spenen gebeurt na twee jaar","Men moet dankbaar zijn aan Allah en aan zijn ouders","De moeder komt na de vrienden","Het spenen gebeurt na zes maanden"],b:[0,1,2],e:"Het vers verbindt de dankbaarheid aan Allah met die aan de ouders.",s:['q:31:14']}],
+'m-parole':[
+ {q:"Welke van deze woorden zijn verboden of afgekeurd?",c:["Roddel (al-ghîba)","Laster (al-buhtân)","Liegen","Het gedenken van Allah (adh-dhikr)","Het goede woord"],b:[0,1,2],e:"De dhikr en het goede woord worden juist aangemoedigd.",s:['q:49:12','h:verite','q:2:83']},
+ {q:"Wat bevat de hadith “Wie in Allah en de Laatste Dag gelooft…”?",c:["Het goede zeggen of zwijgen","Zijn buur eren","Zijn gast eren","Elke maandag vasten","Nooit lachen"],b:[0,1,2],e:"Drie adviezen verenigd in één hadith.",s:['h:parler_bien']}],
+'m-autres':[
+ {q:"Volgens hadiths van de Profeet ﷺ, welke van deze handelingen zijn daden van geloof of aalmoes?",c:["Naar je broeder glimlachen","Voor je broeder liefhebben wat je voor jezelf liefhebt","Goed zijn voor je buur","Je buur belachelijk maken","Voor altijd wrok koesteren"],b:[0,1,2],e:"Spot en wrok worden juist afgekeurd.",s:['h:sourire','h:frere_aime','h:voisin']},
+ {q:"Voor wie gebiedt vers 36 van soera An-Nisâʾ goedheid?",c:["De ouders","De buur dichtbij","De buur veraf","Alleen wie ons een dienst bewijst","Alleen de mensen uit onze stad"],b:[0,1,2],e:"Het vers noemt ook de verwanten, de wezen, de armen en de reiziger.",s:['q:4:36']}],
+'m-colere':[
+ {q:"Welke van deze houdingen moedigen de Koran en de Soenna aan bij woede?",c:["Jezelf beheersen","Vergeven","Het kwade met het goede afweren","Meteen wraak nemen","Harder schreeuwen dan de ander"],b:[0,1,2],e:"“De sterke is degene die zichzelf beheerst op het moment van woede.”",s:['h:fort','q:3:134','q:41:34']},
+ {q:"Welke uitspraken over geduld (aṣ-ṣabr) kloppen?",c:["Allah is met de geduldigen","De geduldigen ontvangen hun beloning zonder te tellen","Men zoekt hulp in geduld en gebed","Geduld is een zwakte","Geduld wordt alleen in Ramadan beloond"],b:[0,1,2],e:"Geduld is een kracht en een vorm van aanbidding.",s:['q:2:153','q:39:10']}]
+});

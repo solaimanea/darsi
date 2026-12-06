@@ -1,0 +1,176 @@
+/* Darsi — contenido añadido «Fe y creencia» y «Comportamiento» (es), traducido del francés el 2026-12-06. À faire relire. */
+'use strict';
+Object.assign(CONTENU.es.lecons,{
+/* ===================== FE Y CREENCIA ===================== */
+'f-iman':{titre:"Los seis pilares de la fe",
+ texte:["La fe (al-îmân) se basa en seis pilares: creer en Allah, en Sus ángeles, en Sus libros, en Sus mensajeros, en el Día del Juicio y en el destino (al-qadar), tanto en lo bueno como en lo malo.",
+  "Estos seis pilares los citó el Profeta ﷺ cuando el ángel Yibril, llegado bajo la apariencia de un hombre, le preguntó ante los Compañeros sobre el islam, la fe y la excelencia (al-iḥsân).",
+  "El islam designa sobre todo los actos visibles (los cinco pilares), la fe lo que hay en el corazón, y el iḥsân consiste en adorar a Allah como si Lo vieras, pues si tú no Lo ves, Él sí te ve."],
+ retenir:"Seis pilares de la fe: Allah, los ángeles, los libros, los mensajeros, el Día del Juicio y el destino.",
+ sources:['h:jibril','q:2:285','q:4:136'],
+ quiz:[
+  {q:"¿Cuántos pilares tiene la fe (al-îmân)?",c:["Seis","Cinco","Siete","Cuatro"],b:0,e:"Allah, Sus ángeles, Sus libros, Sus mensajeros, el Día del Juicio y el destino.",s:['h:jibril']},
+  {q:"¿Quién interrogó al Profeta ﷺ sobre el islam, la fe y la excelencia, ante los Compañeros?",c:["El ángel Yibril, bajo la apariencia de un hombre","Abu Bakr as-Siddiq","Un monje de Siria llamado Bahira","El ángel Mikail, visible para todos"],b:0,e:"Yibril llegó con la apariencia de un hombre de ropas muy blancas; después el Profeta ﷺ dijo: «Era Yibril, que vino a enseñaros vuestra religión.»",s:['h:jibril']},
+  {q:"¿Cuál de estos elementos es un pilar de la FE (y no del islam)?",c:["Creer en el destino (al-qadar)","Ayunar el mes de Ramadán","Dar la zakat","Hacer la peregrinación"],b:0,e:"El ayuno, la zakat y la peregrinación forman parte de los cinco pilares del islam; el destino es un pilar de la fe.",s:['h:jibril']},
+  {q:"¿Cómo definió el Profeta ﷺ la excelencia (al-iḥsân)?",c:["Adorar a Allah como si Lo vieras","Rezar siempre en la mezquita","Saberse el Corán de memoria","Ayunar un día sí y otro no"],b:0,e:"«Que adores a Allah como si Lo vieras; y si tú no Lo ves, Él te ve.»",s:['h:jibril']},
+  {q:"¿Qué significa creer en el destino (al-qadar)?",c:["Creer que Allah sabe y decreta todas las cosas","Creer que el hombre crea él solo sus actos","Creer que el esfuerzo y la súplica son inútiles","Creer que solo se decretan las desgracias"],b:0,e:"El creyente actúa y se esfuerza, sabiendo que nada ocurre sin el conocimiento y la voluntad de Allah.",s:['h:jibril','q:54:49']},
+  {q:"¿Qué aleya enumera la fe en Allah, en Sus ángeles, Sus libros y Sus mensajeros, al final de la sura Al-Baqara?",c:["La aleya 285","La aleya 255 (el Trono)","La aleya 183","La aleya 2"],b:0,e:"«El Mensajero cree en lo que le ha sido revelado de su Señor, y también los creyentes…»",s:['q:2:285']},
+  {q:"Creer en los libros revelados significa creer en el Corán y…",c:["En los libros revelados antes de él, como la Torá y el Evangelio","Solo en el Corán, no se reveló nada más","Solo en las recopilaciones de hadices","En los libros de historia del islam"],b:0,e:"El musulmán cree que la Torá, los Salmos, el Evangelio y las hojas de Ibrahim fueron revelados; el Corán es el último libro.",s:['q:4:136','q:2:285']},
+  {q:"Según la aleya 136 de la sura An-Nisa', ¿qué le sucede a quien rechaza a Allah, a Sus ángeles, Sus libros, Sus mensajeros y el Día del Juicio?",c:["Se extravía con un extravío lejano","Debe expiar con tres días de ayuno","Debe repetir la shahada en La Meca","Pierde la recompensa de un año"],b:0,e:"La aleya concluye: «…se ha extraviado muy lejos en el extravío.»",s:['q:4:136']},
+  {q:"En el hadiz de Yibril, ¿cuál es el primer pilar del islam que se menciona?",c:["El testimonio (ash-shahada)","La oración","El ayuno","La zakat"],b:0,e:"Atestiguar que no hay más divinidad que Allah y que Muhammad es Su mensajero.",s:['h:jibril']},
+  {q:"¿Dónde se encuentra la fe, según la distinción que hacen los sabios a partir del hadiz de Yibril?",c:["En el corazón, y se traduce en actos","Únicamente en los actos visibles","Únicamente en la palabra","Únicamente en el conocimiento aprendido"],b:0,e:"El islam designa sobre todo los actos visibles, la fe lo que hay en el corazón; ambos van juntos.",s:['h:jibril']}]},
+
+'f-tawhid':{titre:"La unicidad de Allah y Sus bellos nombres",
+ texte:["El tawḥîd consiste en afirmar que Allah es Único: solo Él crea y gobierna el universo, solo Él merece ser adorado y nada se Le parece. Es el corazón del mensaje de todos los profetas.",
+  "Allah posee los nombres más hermosos. El Profeta ﷺ dijo que Allah tiene noventa y nueve nombres, y que quien los enumera (los aprende y vive su sentido) entrará en el Paraíso.",
+  "Entre ellos: ar-Rahman (el Clementísimo), ar-Rahim (el Misericordiosísimo), al-Ghafur (el Perdonador), al-Hayy (el Viviente), al-Qayyum (el que subsiste por Sí mismo), as-Salam (la Paz), al-Malik (el Soberano)."],
+ retenir:"Allah es Único, nada se Le parece; tiene 99 nombres, los más hermosos.",
+ sources:['q:112:1','q:42:11','q:7:180','h:noms99'],
+ quiz:[
+  {q:"¿Qué significa la palabra tawḥîd?",c:["Afirmar la unicidad de Allah","La peregrinación a La Meca","La oración de la noche","La limosna de Ramadán"],b:0,e:"Tawḥîd viene de la raíz wâḥid, «uno».",s:['q:112:1']},
+  {q:"¿Cuántos nombres de Allah se mencionan en el hadiz transmitido por al-Bujari y Muslim?",c:["99","100","33","1000"],b:0,e:"«Allah tiene noventa y nueve nombres, cien menos uno; quien los enumere entrará en el Paraíso.»",s:['h:noms99']},
+  {q:"¿Qué sura resume la unicidad de Allah y equivale, según el hadiz, a un tercio del Corán?",c:["Al-Ijlas","Al-Fatiha","Al-Kawthar","Al-Falaq"],b:0,e:"«Di: Él es Allah, Uno…»",s:['q:112:1','h:ikhlas']},
+  {q:"¿Qué dice la aleya 11 de la sura Ash-Shura sobre Allah?",c:["Nada se Le parece","Él es el Primero y el Último","Él es la Luz de los cielos","Está más cerca que la vena yugular"],b:0,e:"«Nada hay que se Le parezca; y Él es el Oyente, el Vidente.»",s:['q:42:11']},
+  {q:"¿Qué significa el nombre ar-Rahman?",c:["El Clementísimo","El Todopoderoso","El Creador","El Juez"],b:0,e:"Ar-Rahman y ar-Rahim vienen ambos de rahma, la misericordia.",s:['q:1:1']},
+  {q:"¿Qué significa el nombre al-Ghafur?",c:["El Perdonador","El Generoso","El Sabio","El Primero"],b:0,e:"Allah perdona todos los pecados a quien se arrepiente sinceramente.",s:['q:39:53']},
+  {q:"¿Qué famosa aleya comienza con «¡Allah! No hay más divinidad que Él, el Viviente, el que subsiste por Sí mismo»?",c:["La aleya del Trono (Ayat al-Kursi)","La aleya de la luz","La última aleya revelada","La aleya de la deuda"],b:0,e:"Es la aleya 255 de la sura Al-Baqara.",s:['q:2:255']},
+  {q:"Según la aleya del Trono, ¿qué es lo que nunca alcanza a Allah?",c:["Ni somnolencia ni sueño","Ni cansancio ni hambre","Ni olvido ni error","Ni tristeza ni temor"],b:0,e:"«Ni la somnolencia ni el sueño Lo alcanzan.»",s:['q:2:255']},
+  {q:"Según la aleya 180 de la sura Al-Araf, ¿cómo se debe invocar a Allah?",c:["Por Sus nombres más hermosos","Por el nombre de Sus profetas","Por la intercesión de los ángeles","Por los nombres de los lugares santos"],b:0,e:"«De Allah son los nombres más hermosos. Invocadle por ellos.»",s:['q:7:180']},
+  {q:"¿Qué dice Allah a quienes han cometido excesos contra sí mismos (sura Az-Zumar, aleya 53)?",c:["No desesperéis de la misericordia de Allah","Vuestros pecados nunca serán perdonados","Esperad a Ramadán para arrepentiros","Solo los sabios serán perdonados"],b:0,e:"«…pues Allah perdona todos los pecados.»",s:['q:39:53']}]},
+
+'f-anges':{titre:"Los ángeles",
+ texte:["Los ángeles son criaturas de Allah creadas de luz. No necesitan comer ni dormir, y nunca desobedecen las órdenes de Allah.",
+  "Algunos tienen nombre: Yibril (Gabriel), encargado de transmitir la revelación a los profetas; Mikail (Miguel), citado con él en el Corán; Malik, guardián del Infierno. El Corán habla también del ángel de la muerte.",
+  "Dos ángeles nobles acompañan a cada persona y escriben sus actos, buenos y malos. Los ángeles tienen alas, dos, tres o cuatro, y descienden en gran número durante la Noche del Decreto."],
+ retenir:"Los ángeles están creados de luz y obedecen siempre a Allah; Yibril trae la revelación.",
+ sources:['h:anges_lumiere','q:66:6','q:82:10','q:35:1'],
+ quiz:[
+  {q:"¿De qué fueron creados los ángeles, según el hadiz transmitido por Muslim?",c:["De luz","De arcilla","De una llama de fuego","De agua"],b:0,e:"«Los ángeles fueron creados de luz, los yinn de una llama de fuego, y Adán de lo que se os ha descrito (la arcilla).»",s:['h:anges_lumiere']},
+  {q:"¿Qué ángel se encarga de transmitir la revelación a los profetas?",c:["Yibril","Mikail","Malik","Harut"],b:0,e:"Yibril trajo el Corán al Profeta ﷺ, empezando por la cueva de Hira'.",s:['q:2:97','h:hira']},
+  {q:"¿Qué dos ángeles se citan por su nombre en las aleyas 97 y 98 de la sura Al-Baqara?",c:["Yibril y Mikal","Harut y Marut","Munkar y Nakir","Malik y Ridwan"],b:0,e:"«Quien sea enemigo de Allah, de Sus ángeles, de Sus mensajeros, de Yibril y de Mikal…»",s:['q:2:98']},
+  {q:"¿Cómo se llama el ángel guardián del Infierno, citado en la sura Az-Zujruf?",c:["Malik","Yibril","Israfil","Mikail"],b:0,e:"Los moradores del Infierno gritarán: «¡Oh Malik…!» (43:77).",s:['q:43:77']},
+  {q:"Según el Corán (sura At-Tahrim, aleya 6), ¿cómo actúan los ángeles ante las órdenes de Allah?",c:["Nunca Le desobedecen","Eligen obedecer o no, como los hombres","Algunos desobedecen, como los yinn","Obedecen por medio de los profetas"],b:0,e:"«…que nunca desobedecen a Allah en lo que les ordena y hacen estrictamente lo que se les manda.»",s:['q:66:6']},
+  {q:"¿Cómo llama el Corán a los ángeles que escriben los actos de cada uno (sura Al-Infitar)?",c:["Nobles escribas","Los guardianes del Paraíso","Los portadores del Trono","Los mensajeros de la lluvia"],b:0,e:"«Y sobre vosotros hay guardianes, nobles escribas, que saben lo que hacéis.»",s:['q:82:10','q:82:11']},
+  {q:"Según la primera aleya de la sura Fatir, ¿cuántas alas pueden tener los ángeles?",c:["Dos, tres o cuatro","Una sola","Siempre siete","No tienen ninguna"],b:0,e:"«…que ha hecho de los ángeles mensajeros dotados de dos, tres o cuatro alas.»",s:['q:35:1']},
+  {q:"¿Qué ángel se encarga de tomar las almas en el momento de la muerte, según la sura As-Sachda?",c:["El ángel de la muerte","Yibril","Malik","El ángel de la lluvia"],b:0,e:"«El ángel de la muerte, que está encargado de vosotros, os hará morir.» (32:11)",s:['q:32:11']},
+  {q:"¿En qué noche descienden los ángeles y el Espíritu en gran número?",c:["La Noche del Decreto (Laylat al-Qadr)","La noche del 15 de Shawwal","La noche del Eid al-Adha","La primera noche de Muharram"],b:0,e:"«En ella descienden los ángeles y el Espíritu (Yibril)…» (97:4)",s:['q:97:4']},
+  {q:"Según la sura Qaf, ¿cuántos ángeles recogen las palabras de cada uno, uno a la derecha y otro a la izquierda?",c:["Dos","Uno","Tres","Siete"],b:0,e:"«Cuando los dos que recogen, sentados a la derecha y a la izquierda, registran…» (50:17)",s:['q:50:17','q:50:18']}]},
+
+'f-dernier':{titre:"El Día del Juicio",
+ texte:["Creer en el Día del Juicio es creer que esta vida tiene un final, que todo ser probará la muerte y que luego los muertos serán resucitados para ser juzgados por sus actos.",
+  "Ese día los actos se pesarán en balanzas justas: se verá incluso el peso de un átomo de bien o de mal. Nadie sufrirá la menor injusticia.",
+  "El Corán da muchos nombres a ese día: el Día de la Resurrección (Yawm al-Qiyama), el Día de la Retribución (Yawm ad-Din), el Estruendo (al-Qaria). El creyente se prepara con la fe y las buenas obras."],
+ retenir:"Todo ser probará la muerte, luego vendrán la resurrección y la pesada de los actos, incluso del peso de un átomo.",
+ sources:['q:3:185','q:99:7','q:99:8','q:21:47'],
+ quiz:[
+  {q:"Según el Corán, ¿qué probará todo ser?",c:["La muerte","La prueba de la tumba","El castigo","La pobreza"],b:0,e:"«Todo ser probará la muerte.» (3:185)",s:['q:3:185']},
+  {q:"Según la sura Az-Zalzala, ¿qué cantidad de bien se verá el Día del Juicio?",c:["Incluso el peso de un átomo","Solo las grandes obras","Solo lo hecho en Ramadán","Solo lo que la gente vio"],b:0,e:"«Quien haga un bien del peso de un átomo, lo verá.» (99:7)",s:['q:99:7']},
+  {q:"¿Qué dice la sura Al-Anbiya' (aleya 47) sobre las balanzas del Día de la Resurrección?",c:["Serán justas: nadie será perjudicado","Solo pesarán las cinco oraciones","Las sostendrán los profetas","Solo pesarán las malas acciones"],b:0,e:"«Colocaremos las balanzas exactas el Día de la Resurrección. Ningún alma será perjudicada en nada.»",s:['q:21:47']},
+  {q:"¿Qué significa Yawm ad-Din, en la sura Al-Fatiha?",c:["El Día de la Retribución","El día del viernes","El día del Eid","El día del nacimiento del Profeta ﷺ"],b:0,e:"«Dueño del Día de la Retribución.» (1:4)",s:['q:1:4']},
+  {q:"¿Qué sura lleva el nombre de uno de los nombres del Día del Juicio, «el Estruendo»?",c:["Al-Qaria","Al-Kahf","Maryam","Yusuf"],b:0,e:"La sura 101 se abre con: «¡El Estruendo! ¿Qué es el Estruendo?»",s:['q:101:1']},
+  {q:"¿Qué responde el Corán a quien pregunta quién devolverá la vida a unos huesos reducidos a polvo?",c:["El que los creó la primera vez","Nadie puede hacerlo","Solo los ángeles, sin Allah","Los sabios con su ciencia"],b:0,e:"«Di: Les devolverá la vida quien los creó la primera vez.» (36:79)",s:['q:36:78','q:36:79']},
+  {q:"¿Cómo llama el Corán al día en que los muertos se levantarán de sus tumbas?",c:["El Día de la Resurrección (Yawm al-Qiyama)","El día de Arafa","El día de Badr","El día de la Hégira"],b:0,e:"Al-Qiyama significa el hecho de levantarse, la resurrección; es también el nombre de la sura 75.",s:['q:21:47']},
+  {q:"¿Quién conoce la hora exacta del Día del Juicio?",c:["Solo Allah","Los ángeles y los sabios","Los astrónomos","Los profetas, que la anunciaron"],b:0,e:"Cuando Yibril le preguntó por la Hora, el Profeta ﷺ respondió: «El interrogado no sabe más que el que pregunta.»",s:['h:jibril']},
+  {q:"¿Qué le sucede, según la sura Az-Zalzala, a quien hace un mal del peso de un átomo?",c:["Lo verá","Se borrará automáticamente","Contará el doble","Lo cargará otro"],b:0,e:"«Y quien haga un mal del peso de un átomo, lo verá.» (99:8)",s:['q:99:8']},
+  {q:"Según la aleya 185 de la sura Al Imran, ¿cuándo recibirá cada uno su plena retribución?",c:["El Día de la Resurrección","Ya en esta vida, por completo","Al final de cada Ramadán","El día de su boda"],b:0,e:"«…pero solo el Día de la Resurrección recibiréis vuestra plena retribución.»",s:['q:3:185']}]},
+
+/* ===================== COMPORTAMIENTO ===================== */
+'m-parents':{titre:"La bondad con los padres",
+ texte:["En el Corán, Allah une a menudo la orden de adorarLo solo a Él con la de ser bueno con los padres. Prohíbe incluso decirles «uf», la más pequeña palabra de fastidio.",
+  "La madre tiene un lugar especial: llevó a su hijo «debilidad sobre debilidad». Cuando un hombre preguntó al Profeta ﷺ quién merecía más su compañía, respondió tres veces «tu madre», y luego «tu padre».",
+  "Ser bueno con los padres es hablarles con dulzura, ayudarles, rezar por ellos («Señor, ten misericordia de ellos como me criaron cuando era pequeño») y seguir haciéndoles el bien después de su muerte."],
+ retenir:"Después de la adoración a Allah, la bondad con los padres; «tu madre» tres veces, luego «tu padre».",
+ sources:['q:17:23','q:17:24','q:31:14','h:mere'],
+ quiz:[
+  {q:"¿Qué palabra prohíbe el Corán decir a los padres ancianos, por muy leve que sea?",c:["«Uf» (la más pequeña palabra de fastidio)","«La» (no)","«Mah» (basta)","«Wayl» (ay de ti)"],b:0,e:"«No les digas: “¡Uf!”, ni los trates con brusquedad, sino diles palabras respetuosas.» (17:23)",s:['q:17:23']},
+  {q:"¿Cuántas veces respondió el Profeta ﷺ «tu madre» antes de decir «tu padre»?",c:["Tres veces","Una vez","Dos veces","Siete veces"],b:0,e:"«Tu madre. – ¿Y luego quién? – Tu madre. – ¿Y luego quién? – Tu madre. – ¿Y luego quién? – Tu padre.»",s:['h:mere']},
+  {q:"¿Qué súplica por los padres enseña el Corán?",c:["«Señor, ten misericordia de ellos como me criaron cuando era pequeño»","«Señor, danos una buena parte en esta vida y en la otra»","«Señor, aumenta mi conocimiento»","«Señor, ensancha mi pecho»"],b:0,e:"«Rabbi rḥamhumâ kamâ rabbayânî ṣaghîrâ» (17:24).",s:['q:17:24']},
+  {q:"¿Cómo describe el Corán el embarazo de la madre (sura Luqman)?",c:["«Debilidad sobre debilidad»","«Luz sobre luz»","«Tinieblas sobre tinieblas»","«Paciencia sobre paciencia»"],b:0,e:"«Su madre lo llevó soportando por él debilidad sobre debilidad.» (31:14)",s:['q:31:14']},
+  {q:"En la aleya 23 de la sura Al-Isra', ¿qué orden viene justo después de la de adorar solo a Allah?",c:["Ser bueno con los padres","Hacer la oración","Cumplir con la zakat","Respetar los compromisos"],b:0,e:"«Tu Señor ha decretado: “No adoréis sino a Él y sed buenos con los padres.”»",s:['q:17:23']},
+  {q:"Según la sura Al-Isra', ¿cómo comportarse con los padres?",c:["Bajar para ellos el ala de la humildad, por misericordia","Hablarles como a extraños","Corregirlos con dureza si se equivocan","Verlos solo en las fiestas"],b:0,e:"«Y por misericordia, baja para ellos el ala de la humildad.» (17:24)",s:['q:17:24']},
+  {q:"Según la sura Luqman, ¿cuánto dura el destete?",c:["Dos años","Un año","Treinta meses","Cuarenta días"],b:0,e:"«…su destete se hace a los dos años.» (31:14)",s:['q:31:14']},
+  {q:"¿A quién pide la sura Luqman (aleya 14) que se esté agradecido?",c:["A Allah y a los padres","A Allah y a los maestros","A Allah y a los vecinos","A Allah y a los hermanos"],b:0,e:"«Sé agradecido conmigo y con tus padres.» (31:14)",s:['q:31:14']},
+  {q:"¿Se puede seguir haciendo el bien a los padres después de su muerte?",c:["Sí, en particular suplicando a Allah por ellos","No, ya no es posible nada","Solo vendiendo sus bienes","Solo si se es sabio"],b:0,e:"El hadiz cita entre lo que sigue beneficiando al difunto «un hijo piadoso que suplica por él».",s:['h:sav_trois']},
+  {q:"¿Qué hacer si los padres piden desobedecer a Allah, según la sura Luqman?",c:["No obedecerles en eso, pero seguir siendo bueno con ellos","Romper todo vínculo con ellos","Obedecerles en todo","Denunciarlos públicamente"],b:0,e:"«…entonces no les obedezcas; pero acompáñalos en este mundo con buen trato.» (31:15)",s:['q:31:15']}]},
+
+'m-parole':{titre:"La palabra: decir el bien o callar",
+ texte:["El Profeta ﷺ dijo: «Quien cree en Allah y en el Último Día, que hable bien o que calle.» La lengua puede elevar a una persona o perderla.",
+  "La maledicencia (al-ghiba) es decir de un ausente lo que le disgustaría oír, aunque sea verdad. El Corán la compara con comer la carne de su hermano muerto.",
+  "La sinceridad conduce a la bondad y la bondad al Paraíso, mientras que la mentira conduce al mal. Antes de repetir una noticia, el creyente comprueba que es cierta."],
+ retenir:"Hablar bien o callar; ni maledicencia ni mentira; comprobar antes de repetir.",
+ sources:['h:parler_bien','q:49:12','h:verite','q:49:6'],
+ quiz:[
+  {q:"Completa el hadiz: «Quien cree en Allah y en el Último Día…»",c:["«…que hable bien o que calle»","«…que hable lo más posible»","«…que hable solo en árabe»","«…que hable solo en la mezquita»"],b:0,e:"Hadiz transmitido por al-Bujari y Muslim.",s:['h:parler_bien']},
+  {q:"¿Qué es la maledicencia (al-ghiba)?",c:["Decir de un ausente lo que le disgustaría oír","Mentir sobre alguien delante de él","Hacer un cumplido","Recordar la hora de la oración"],b:0,e:"Si lo que se dice es falso, es aún más grave: es calumnia (buhtan).",s:['q:49:12']},
+  {q:"¿Con qué compara el Corán la maledicencia?",c:["Con comer la carne de su hermano muerto","Con una casa de araña","Con un espejismo en una llanura","Con una ceniza arrastrada por el viento"],b:0,e:"«¿Le gustaría a alguno de vosotros comer la carne de su hermano muerto? Os repugnaría.» (49:12)",s:['q:49:12']},
+  {q:"Según el hadiz, ¿adónde conduce la sinceridad (as-sidq)?",c:["A la bondad, y luego al Paraíso","Solo a la riqueza","A la fama","No conduce a ninguna parte"],b:0,e:"«La sinceridad conduce a la bondad, y la bondad conduce al Paraíso… la mentira conduce a la perversidad, y la perversidad conduce al Fuego.»",s:['h:verite']},
+  {q:"¿Qué ordena el Corán cuando un hombre poco fiable trae una noticia?",c:["Comprobarla bien antes de actuar","Jurar antes de repetirla","Transmitirla solo a los sabios","Aceptarla si la repiten dos personas"],b:0,e:"«¡Oh vosotros que creéis! Si un perverso os trae una noticia, averiguadla bien…» (49:6)",s:['q:49:6']},
+  {q:"¿Cómo se llama atribuir a una persona un defecto que no tiene?",c:["La calumnia (al-buhtan)","La maledicencia verdadera (al-ghiba)","La sinceridad (as-sidq)","El recuerdo (adh-dhikr)"],b:0,e:"El Profeta ﷺ explicó: si lo que dices es verdad, es maledicencia; si es falso, es calumnia.",s:['h:ghiba','q:49:12']},
+  {q:"En el hadiz «que hable bien o que calle», ¿a quién hay que honrar también?",c:["A su vecino y a su invitado","A sus padres y a sus hijos","Al huérfano y a la viuda","Al imán y al sabio"],b:0,e:"«…que honre a su vecino… que honre a su invitado.»",s:['h:parler_bien']},
+  {q:"Según la sura Al-Baqara, ¿cómo hay que hablar a la gente?",c:["Decirles buenas palabras","Hablarles con dureza","No hablarles nunca","Hablarles solo en árabe"],b:0,e:"«…y decid a la gente buenas palabras.» (2:83)",s:['q:2:83']},
+  {q:"¿Qué pide Allah a los creyentes en la sura Al-Ahzab, aleya 70?",c:["Temer a Allah y decir palabras justas","Hablar lo menos posible de religión","No reír nunca","Hablar solo con los creyentes"],b:0,e:"«¡Oh vosotros que creéis! Temed a Allah y hablad con rectitud.»",s:['q:33:70']},
+  {q:"En la sura Al-Huyurat (aleya 12), ¿qué hay que evitar además de la maledicencia?",c:["Las sospechas excesivas y el espionaje","Las deudas y el comercio","Los juramentos y las promesas","Los viajes y las reuniones"],b:0,e:"«Evitad en gran medida las suposiciones… y no espiéis.» (49:12)",s:['q:49:12']}]},
+
+'m-autres':{titre:"Vecinos, hermanos y dulzura",
+ texte:["El Profeta ﷺ dijo que Yibril no dejó de recomendarle al vecino, hasta el punto de que llegó a pensar que lo haría heredero. El Corán ordena la bondad con el vecino cercano y con el vecino lejano.",
+  "«Ninguno de vosotros es verdaderamente creyente hasta que ame para su hermano lo que ama para sí mismo.» Los creyentes son hermanos: se ayudan, se perdonan y se reconcilian.",
+  "La dulzura es una limosna al alcance de todos: «Tu sonrisa a tu hermano es una limosna.» Y el Profeta ﷺ dijo: «A los misericordiosos, el Clementísimo les concede misericordia.»"],
+ retenir:"Honrar al vecino, amar para tu hermano lo que amas para ti, sonreír: es una limosna.",
+ sources:['h:voisin','h:frere_aime','h:sourire','q:4:36'],
+ quiz:[
+  {q:"¿Quién no dejó de recomendar el vecino al Profeta ﷺ, hasta el punto de que creyó que el vecino iba a heredar?",c:["El ángel Yibril","Abu Bakr","Umar ibn al-Jattab","Su tío Abu Talib"],b:0,e:"Hadiz transmitido por al-Bujari y Muslim.",s:['h:voisin']},
+  {q:"Completa: «Ninguno de vosotros es verdaderamente creyente hasta que ame para su hermano…»",c:["«…lo que ama para sí mismo»","«…más que para sus padres»","«…lo que su hermano merece»","«…la mitad de lo que tiene»"],b:0,e:"Hadiz transmitido por al-Bujari y Muslim.",s:['h:frere_aime']},
+  {q:"Según el hadiz transmitido por at-Tirmidhi, ¿qué es tu sonrisa a tu hermano?",c:["Una limosna","Una obligación como la oración","Una pérdida de tiempo","Una señal de debilidad"],b:0,e:"«Tu sonrisa a tu hermano es una limosna.»",s:['h:sourire']},
+  {q:"Completa: «A los misericordiosos…»",c:["«…el Clementísimo les concede misericordia»","«…serán ricos en este mundo»","«…no necesitan rezar»","«…serán reyes en el Paraíso»"],b:0,e:"Hadiz transmitido por Abu Dawud y at-Tirmidhi.",s:['h:misericorde']},
+  {q:"¿Qué vecinos menciona la aleya 36 de la sura An-Nisa'?",c:["El vecino cercano y el vecino lejano","Solo el vecino musulmán","Solo el vecino de rellano","Ningún vecino"],b:0,e:"«…al vecino cercano, al vecino lejano, al compañero…»",s:['q:4:36']},
+  {q:"¿Cómo llama el Corán a los creyentes entre sí (sura Al-Huyurat, aleya 10)?",c:["Hermanos","Extraños","Rivales","Solo vecinos"],b:0,e:"«Los creyentes no son sino hermanos. Estableced, pues, la concordia entre vuestros hermanos.»",s:['q:49:10']},
+  {q:"Según la aleya 107 de la sura Al-Anbiya', ¿por qué fue enviado el Profeta ﷺ?",c:["Como misericordia para el universo","Solo para los árabes","Para castigar a la gente","Para construir un reino"],b:0,e:"«Y no te hemos enviado sino como misericordia para el universo.»",s:['q:21:107']},
+  {q:"¿Qué pide la aleya 10 de la sura Al-Huyurat cuando dos hermanos se enfadan?",c:["Reconciliarlos","Apoyar al mayor","Apoyar al más piadoso","Alejarlos tres días"],b:0,e:"«Estableced la concordia entre vuestros hermanos, y temed a Allah.»",s:['q:49:10']},
+  {q:"¿Cómo describe el Corán el carácter del Profeta ﷺ (sura Al-Qalam)?",c:["De una moralidad inmensa","Severo y duro","Distante y silencioso","Simplemente correcto"],b:0,e:"«Y ciertamente tú eres de una moralidad eminente.» (68:4)",s:['q:68:4']},
+  {q:"Según el hadiz, ¿qué creyentes tienen la fe más perfecta?",c:["Los que tienen el mejor carácter","Los que más hablan de religión","Los que tienen más dinero","Los que viven cerca de La Meca"],b:0,e:"«Los creyentes de fe más perfecta son los de mejor carácter.»",s:['h:caractere']}]},
+
+'m-colere':{titre:"Dominar la ira, tener paciencia",
+ texte:["Un hombre pidió un consejo al Profeta ﷺ; él le respondió: «No te enfades», y lo repitió varias veces. También dijo que el fuerte no es quien derriba a los demás, sino quien se controla cuando está enfadado.",
+  "El Corán elogia a quienes dominan su ira y perdonan a la gente, y ordena repeler el mal con lo que es mejor: entonces el enemigo puede convertirse en un amigo cálido.",
+  "La paciencia (as-sabr) es una fuerza: «Allah está con los pacientes.» Y todo acto cuenta según la intención: «Las acciones valen según las intenciones.»"],
+ retenir:"El verdadero fuerte se controla en la ira; Allah está con los pacientes; los actos valen por las intenciones.",
+ sources:['h:colere','h:fort','q:3:134','q:2:153','h:intention'],
+ quiz:[
+  {q:"¿Qué consejo repitió el Profeta ﷺ al hombre que le pedía una recomendación?",c:["«No te enfades»","«Reza a su hora»","«Di la verdad»","«Sé bueno con tus padres»"],b:0,e:"Lo repitió varias veces. Hadiz transmitido por al-Bujari.",s:['h:colere']},
+  {q:"Según el hadiz, ¿quién es verdaderamente fuerte?",c:["Quien se controla cuando está enfadado","Quien gana en la lucha","Quien tiene más soldados","Quien habla más fuerte"],b:0,e:"«El fuerte no es quien derriba a la gente, sino quien se controla en el momento de la ira.»",s:['h:fort']},
+  {q:"¿A quién elogia la aleya 134 de la sura Al Imran?",c:["A quienes dominan su ira y perdonan","A quienes se vengan rápido","A quienes nunca hablan","A quienes ayunan todo el año"],b:0,e:"«…que dominan su ira y perdonan a los demás; pues Allah ama a los que hacen el bien.»",s:['q:3:134']},
+  {q:"Según la aleya 153 de la sura Al-Baqara, ¿con quién está Allah?",c:["Con los que son pacientes","Con los más ricos","Con los que tienen razón","Con los más ancianos"],b:0,e:"«¡Oh vosotros que creéis! Buscad ayuda en la paciencia y la oración. Pues Allah está con los pacientes.»",s:['q:2:153']},
+  {q:"¿Cómo ordena el Corán repeler el mal (sura Fussilat, aleya 34)?",c:["Con lo que es mejor","Con un mal equivalente","Con el exilio","Con el silencio"],b:0,e:"«Repele el mal con lo que es mejor; y verás que aquel con quien tenías enemistad se vuelve como un amigo cálido.»",s:['q:41:34']},
+  {q:"Completa el primer hadiz de la recopilación de al-Bujari: «Las acciones valen solo…»",c:["«…según las intenciones»","«…por su número»","«…si son vistas»","«…durante Ramadán»"],b:0,e:"«…y cada uno obtendrá solo lo que tuvo intención de hacer.»",s:['h:intention']},
+  {q:"Según la sura Az-Zumar (aleya 10), ¿cómo reciben su recompensa los pacientes?",c:["Sin cuenta","A la mitad","Solo después de mil años","Solo en este mundo"],b:0,e:"«Los pacientes recibirán su plena recompensa sin cuenta.»",s:['q:39:10']},
+  {q:"¿Cómo se llama la paciencia en árabe?",c:["As-sabr","Ash-shukr","Al-hilm","Al-karam"],b:0,e:"Ash-shukr es el agradecimiento, al-hilm la clemencia, al-karam la generosidad.",s:['q:2:153']},
+  {q:"Según la aleya 153 de la sura Al-Baqara, ¿en qué buscar ayuda?",c:["En la paciencia y la oración","En el ayuno y la limosna","En la peregrinación y el sacrificio","En la lectura y el estudio"],b:0,e:"«Buscad ayuda en la paciencia y la oración.»",s:['q:2:153']},
+  {q:"¿En qué se convierte el enemigo cuando se repele el mal con el bien, según el Corán?",c:["Puede convertirse en un amigo cálido","Se convierte en un vecino","Se convierte en un deudor","Se convierte en un testigo"],b:0,e:"«…se vuelve como un amigo cálido.» (41:34)",s:['q:41:34']}]}
+});
+
+Object.assign(CONTENU.es.experts,{
+'f-iman':[
+ {q:"¿Cuáles de estos elementos son pilares de la FE (al-îmân)?",c:["Creer en los ángeles","Creer en los libros revelados","Creer en el destino","Ayunar en Ramadán","Hacer la peregrinación"],b:[0,1,2],e:"El ayuno y la peregrinación son pilares del islam, no de la fe.",s:['h:jibril']},
+ {q:"¿Qué libros revelados reconoce el musulmán?",c:["El Corán","La Torá (at-Tawrat)","El Evangelio (al-Inyil)","El Sahih de al-Bujari","El Muwatta' de Malik"],b:[0,1,2],e:"Los Salmos (az-Zabur) y las hojas de Ibrahim también los cita el Corán.",s:['q:4:136','q:2:285']}],
+'f-tawhid':[
+ {q:"¿Cuáles de estos nombres son nombres de Allah?",c:["Ar-Rahman","Al-Ghafur","Al-Hayy","Al-Muallim","Ar-Rasul"],b:[0,1,2],e:"Al-Muallim (el maestro) y ar-Rasul (el mensajero) no forman parte de los nombres de Allah.",s:['q:59:23','q:2:255','q:39:53']},
+ {q:"¿Qué dice la sura Al-Ijlas sobre Allah?",c:["Él es Único","No ha engendrado","No ha sido engendrado","Tiene un socio en el cielo","Necesita ayuda"],b:[0,1,2],e:"«Nadie es igual a Él.»",s:['q:112:1','q:112:3']}],
+'f-anges':[
+ {q:"¿Qué afirmaciones sobre los ángeles son correctas?",c:["Están creados de luz","No desobedecen a Allah","Tienen alas","Están creados de fuego","Comen y duermen como nosotros"],b:[0,1,2],e:"Los yinn son los que fueron creados de fuego.",s:['h:anges_lumiere','q:66:6','q:35:1']},
+ {q:"¿Qué ángeles se nombran en el Corán?",c:["Yibril","Mikal","Malik","Munkar","Ridwan"],b:[0,1,2],e:"Munkar y Nakir se citan en hadices, y el nombre Ridwan no aparece en el Corán.",s:['q:2:98','q:43:77']}],
+'f-dernier':[
+ {q:"¿Cuáles son nombres del Día del Juicio en el Corán?",c:["Yawm al-Qiyama (la Resurrección)","Yawm ad-Din (la Retribución)","Al-Qaria (el Estruendo)","Yawm al-Yumua (el viernes)","Yawm Arafa"],b:[0,1,2],e:"El viernes y el día de Arafa son días bendecidos de este mundo.",s:['q:1:4','q:101:1','q:21:47']},
+ {q:"¿Qué afirmaciones son correctas según el Corán?",c:["Todo ser probará la muerte","Se verá incluso el peso de un átomo de bien","Nadie será perjudicado en la pesada","Se pueden cargar los pecados de otro en su lugar","La fecha del Día del Juicio la conocen los sabios"],b:[0,1,2],e:"Nadie carga con la carga de otro, y solo Allah conoce la Hora.",s:['q:3:185','q:99:7','q:21:47']}],
+'m-parents':[
+ {q:"¿Qué piden las aleyas 23 y 24 de la sura Al-Isra' respecto a los padres ancianos?",c:["No decirles «uf»","Dirigirles palabras respetuosas","Suplicar a Allah por ellos","Dejar que decidan todo en nuestro lugar","Obedecerles incluso en un pecado"],b:[0,1,2],e:"No se obedece a nadie en la desobediencia a Allah, pero se sigue siendo bueno con los padres.",s:['q:17:23','q:17:24','q:31:15']},
+ {q:"¿Qué enseña la sura Luqman (aleya 14) sobre la madre?",c:["Llevó a su hijo debilidad sobre debilidad","El destete se hace a los dos años","Hay que estar agradecido a Allah y a los padres","La madre va después de los amigos","El destete se hace a los seis meses"],b:[0,1,2],e:"La aleya une el agradecimiento a Allah y a los padres.",s:['q:31:14']}],
+'m-parole':[
+ {q:"¿Cuáles de estas palabras están prohibidas o censuradas?",c:["La maledicencia (al-ghiba)","La calumnia (al-buhtan)","La mentira","El recuerdo de Allah (adh-dhikr)","La buena palabra"],b:[0,1,2],e:"El dhikr y la buena palabra, al contrario, se recomiendan.",s:['q:49:12','h:verite','q:2:83']},
+ {q:"¿Qué contiene el hadiz «Quien cree en Allah y en el Último Día…»?",c:["Hablar bien o callar","Honrar a su vecino","Honrar a su invitado","Ayunar cada lunes","No reír nunca"],b:[0,1,2],e:"Tres consejos reunidos en un mismo hadiz.",s:['h:parler_bien']}],
+'m-autres':[
+ {q:"Según hadices del Profeta ﷺ, ¿cuáles de estos gestos son actos de fe o de limosna?",c:["Sonreír a su hermano","Amar para su hermano lo que se ama para uno mismo","Ser bueno con su vecino","Burlarse de su vecino","Guardar rencor para siempre"],b:[0,1,2],e:"La burla y el rencor, al contrario, son censurados.",s:['h:sourire','h:frere_aime','h:voisin']},
+ {q:"¿Con quién ordena la bondad la aleya 36 de la sura An-Nisa'?",c:["Los padres","El vecino cercano","El vecino lejano","Solo quienes nos hacen favores","Solo la gente de nuestra ciudad"],b:[0,1,2],e:"La aleya cita también a los parientes, los huérfanos, los pobres y el viajero.",s:['q:4:36']}],
+'m-colere':[
+ {q:"¿Cuáles de estas actitudes fomentan el Corán y la Sunna ante la ira?",c:["Controlarse","Perdonar","Repeler el mal con el bien","Vengarse enseguida","Gritar más fuerte que el otro"],b:[0,1,2],e:"«El fuerte es quien se controla en el momento de la ira.»",s:['h:fort','q:3:134','q:41:34']},
+ {q:"¿Qué afirmaciones sobre la paciencia (as-sabr) son correctas?",c:["Allah está con los pacientes","Los pacientes reciben su recompensa sin cuenta","Se busca ayuda en la paciencia y la oración","La paciencia es una debilidad","La paciencia solo se recompensa en Ramadán"],b:[0,1,2],e:"La paciencia es una fuerza y una forma de adoración.",s:['q:2:153','q:39:10']}]
+});
