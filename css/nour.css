@@ -185,6 +185,13 @@ label{display:block;margin-top:16px;font-weight:600;font-size:14px}
 /* ---------- Langues & RTL ---------- */
 html[lang=ar] body{font-family:"Tajawal",var(--corps)}
 html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] .question{font-family:"Amiri",serif}
+/* 2026-12-07 : ourdou (nastaliq), persan, bengali : polices du système (iOS, Android, macOS), rien de téléchargé.
+   Le nastaliq a de grands jambages : interligne plus haut. */
+html[lang=ur]{--corps:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Urdu Typesetting",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--titre:var(--corps)}
+html[lang=ur] body{line-height:1.75}
+html[lang=ur] .onglet,html[lang=ur] .mini-stats{line-height:1.35}
+html[lang=fa]{--corps:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Naskh Arabic",Tahoma,sans-serif;--titre:var(--corps)}
+html[lang=bn]{--corps:"Kohinoor Bangla","Noto Sans Bengali","Bangla Sangam MN","Inter",-apple-system,BlinkMacSystemFont,sans-serif}
 [dir=rtl] .ic.sens{transform:scaleX(-1)}
 [dir=rtl] .choix{text-align:right}
 [dir=rtl] .source{border-left:1px solid rgba(120,60,35,.07);border-right:3px solid var(--or)}
@@ -1434,3 +1441,10 @@ html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjus
 .cp-carte #cp-restaurer{color:inherit;opacity:.8;font-size:13.5px}
 .dh-rond[role=checkbox]{cursor:pointer;touch-action:manipulation}
 .dh-astuce{margin:-4px 0 10px;opacity:.8}
+/* 2026-12-07 : R2 « Signaler une erreur » (lien discret sous une traduction ou une phonétique du Coran) + appels de note QuranEnc */
+.sig-verset{margin:6px 0 0;font-size:11.5px;line-height:1.3}
+.sig-verset a{color:var(--doux);text-decoration:underline;text-underline-offset:2px}
+sup.nt{font-size:.65em;line-height:0;vertical-align:super;opacity:.8;margin:0 1px}
+/* 2026-12-07 : contrastes (outils/lisibilite.mjs) : astuce de l'écran Adhkar sans transparence ; « niveau » un peu plus clair en grenade et terre (couleurs en hexa : l'outil ne lit pas color-mix) */
+.dh-astuce{opacity:1}
+html[data-theme="grenade"] .nv-rond span{color:#d6bcbc}html[data-theme="terre"] .nv-rond span{color:#fff4e8}

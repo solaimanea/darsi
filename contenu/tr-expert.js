@@ -30,7 +30,7 @@ CONTENU.tr.experts={
  {q:"Hangileri de İslam'ın beş şartındandır?",c:["Namaz","Ramazan orucu","İtikâf","Teravih","Sadaka"],b:[0,1],e:"İtikâf, teravih ve sadaka tavsiye edilir ama İslam'ın şartlarından değildir.",s:["h:piliers"]}],
 'p-shahada':[
  {q:"Kelime-i şehadet neyi içerir?",c:["Allah'tan başka ilah olmadığına şehadeti","Muhammed ﷺ'in Allah'ın Resulü olduğuna şehadeti","Hacca gitme yükümlülüğünü","Peygamberlerin listesini","Namazların sayısını"],b:[0,1],e:"Şehadet iki bölümden oluşur.",s:["f:shahada"]},
- {q:"İhlâs suresine göre Allah hakkında hangi ifadeler doğrudur?",c:["O birdir","Doğurmamıştır","Doğurulmamıştır","O'nun bir dengi vardır","Başkalarına muhtaçtır"],b:[0,1,2],e:"\"Hiçbir şey O'na denk değildir.\"",s:["q:112:1","q:112:3","q:112:4"]}],
+ {q:"İhlâs suresine göre Allah hakkında hangi ifadeler doğrudur?",c:["O birdir","Doğurmamıştır","Doğurulmamıştır","O'nun bir dengi vardır","Başkalarına muhtaçtır"],b:[0,1,2],e:"“Hiçbir şey O'na denk değildir.” (Diyanet İşleri)",s:["q:112:1","q:112:3","q:112:4"]}],
 'p-priere':[
  {q:"Hangi farz namazlar 4 rekâttır?",c:["Öğle","İkindi","Yatsı","Sabah","Akşam"],b:[0,1,2],e:"Sabah 2, akşam 3 rekâttır.",s:["f:rakat"]},
  {q:"Namaz hakkında hangi ifadeler doğrudur?",c:["Kâbe'ye yönelerek kılınır","Belirli vakitlerde farz kılınmıştır","Vaktini ezan duyurur","Haftada bir kez kılınır","Medine'ye yönelerek kılınır"],b:[0,1,2],e:"Günde beş kez, kıbleye yönelerek.",s:["q:2:144","q:4:103"]}],

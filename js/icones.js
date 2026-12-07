@@ -170,6 +170,13 @@ function drapeau(code,taille=20){
     es:'<rect width="24" height="24" fill="#c8303a"/><rect y="6" width="24" height="12" fill="#f5c330"/>',
     tr:'<rect width="24" height="24" fill="#d8323c"/><circle cx="10" cy="12" r="5.6" fill="#fff"/><circle cx="11.4" cy="12" r="4.5" fill="#d8323c"/><path d="M16.6 12l-2.6.85 1.6-2.2v2.7l-1.6-2.2z" fill="#fff"/>',
     en:'<rect width="24" height="24" fill="#2b3f8f"/><path d="M0 0l24 24M24 0L0 24" stroke="#fff" stroke-width="4.4"/><path d="M0 0l24 24M24 0L0 24" stroke="#d7323e" stroke-width="1.6"/><path d="M12 0v24M0 12h24" stroke="#fff" stroke-width="6.4"/><path d="M12 0v24M0 12h24" stroke="#d7323e" stroke-width="3.6"/>',
+    // 2026-12-07 : ourdou = Pakistan, bengali = Bangladesh, russe = Russie, haoussa = Nigeria, swahili = Tanzanie ; persan (plusieurs pays) : pastille avec la lettre fâ'
+    ur:'<rect width="24" height="24" fill="#01411c"/><rect width="6" height="24" fill="#fff"/><circle cx="15.5" cy="12" r="5.4" fill="#fff"/><circle cx="17" cy="10.8" r="4.6" fill="#01411c"/><circle cx="18.6" cy="8.6" r="1.3" fill="#fff"/>',
+    bn:'<rect width="24" height="24" fill="#006a4e"/><circle cx="10.8" cy="12" r="5.6" fill="#f42a41"/>',
+    ru:bandesH(['#fff','#1c4fa0','#d52b1e']),
+    ha:bandesV(['#008751','#fff','#008751']),
+    sw:'<rect width="24" height="24" fill="#1eb53a"/><path d="M24 0V24H0z" fill="#00a3dd"/><path d="M0 24L24 0" stroke="#fcd116" stroke-width="9"/><path d="M0 24L24 0" stroke="#000" stroke-width="6"/>',
+    fa:'<rect width="24" height="24" fill="#6b3a5c"/><text x="12" y="17.6" text-anchor="middle" font-family="Amiri,serif" font-size="15" fill="#fff">ف</text>',
     ar:'<rect width="24" height="24" fill="#16794f"/><text x="12" y="17.6" text-anchor="middle" font-family="Amiri,serif" font-size="15" fill="#fff">ع</text>'
   };
   return `<svg class="drapeau" viewBox="0 0 24 24" width="${taille}" height="${taille}" aria-hidden="true"><defs><clipPath id="${u}"><circle cx="12" cy="12" r="12"/></clipPath></defs>

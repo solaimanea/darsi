@@ -11,7 +11,7 @@ apropos:{titre:"Tentang {APP}",maj:"2026-11-18",sections:[
 ]},
 methode:{titre:"Sumber dan metode",maj:"2026-11-19",sections:[
  {h:"Al-Qur'an",p:["Teks Arabnya adalah teks mushaf Utsmani (data Tanzil). Terjemahannya adalah terjemahan yang diakui, satu untuk setiap bahasa: {CORAN}."]},
- {h:"Hadis",p:["Hadis dikutip beserta nama kitab dan nomornya: Sahih Al-Bukhari (penomoran Fath al-Bari), Sahih Muslim (penomoran Muhammad Fuad Abdul Baqi), Sunan Abu Dawud, dan Sunan At-Tirmidzi.",
+ {h:"Hadis",p:["Hadis dikutip beserta nama kitab dan nomornya: Sahih Al-Bukhari (penomoran Fath al-Bari), Sahih Muslim (penomoran Muhammad Fuad Abdul Baqi), Sunan Abu Dawud, dan Sunan At-Tirmidhi.",
      "Terjemahan: bahasa Inggris — Muhsin Khan (Al-Bukhari), Abdul Hamid Siddiqui (Muslim), Ahmad Hasan (Abu Dawud); bahasa Indonesia — Lidwa Pusaka. Untuk bahasa Prancis dan Turki, penerjemahnya tidak disebutkan oleh sumber: teks-teks tersebut ditandai “perlu diperiksa”. Dalam bahasa-bahasa lain, ditampilkan terjemahan rujukan bahasa Inggris.",
      "Untuk hadis-hadis yang panjang, disediakan ringkasan; teks lengkap dan teks Arabnya tetap dapat diakses."]},
  {h:"Doa-doa",p:["Teks Arab setiap doa disalin kata demi kata dari hadis atau ayat yang dikutip, lalu diperiksa secara otomatis. Untuk ayat, terjemahannya adalah terjemahan yang diakui seperti disebutkan di atas. Untuk hadis, terjemahan maknanya disusun oleh tim {APP} dan ditandai demikian, sambil menunggu peninjauan; teks hadis dan terjemahan rujukannya tetap dapat diakses melalui “Lihat sumber”."]},
@@ -56,7 +56,7 @@ reglement:{titre:"Peraturan Kuis Akbar",maj:"2026-11-18",sections:[
  {h:"5. Data",p:["Data yang diperlukan untuk penyerahan hadiah hanya dikumpulkan dengan persetujuan pemenang dan semata-mata untuk penyerahan tersebut."]}
 ]},
 credits:{titre:"Kredit",maj:"2026-11-19",sections:[
- {h:"Teks suci",p:["Teks Al-Qur'an dan terjemahannya: data Tanzil, disajikan oleh AlQuran.cloud. Terjemahan: {CORAN}.","Hadis: kitab Al-Bukhari, Muslim, Abu Dawud, dan At-Tirmidzi, melalui basis data terbuka hadith-api (fawazahmed0)."]},
+ {h:"Teks suci",p:["Teks Al-Qur'an dan terjemahannya: data Tanzil, disajikan oleh AlQuran.cloud. Terjemahan: {CORAN}.","Hadis: kitab Al-Bukhari, Muslim, Abu Dawud, dan At-Tirmidhi, melalui basis data terbuka hadith-api (fawazahmed0)."]},
   {h:"Tipografi",p:["Amiri, Fraunces, Inter, dan Tajawal — fon dengan lisensi bebas SIL Open Font License."]},
  {h:"Desain",p:["Ilustrasi, ikon, dan motif (bulan sabit, masyrabiyah, ornamen hias): karya orisinal JINA Studios."]}
 ]}

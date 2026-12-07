@@ -16,7 +16,7 @@ CONTENU.it.calendrier={
  tachriq:"11, 12 e 13 di Dhul-Hijja: il Profeta ﷺ disse che sono «giorni in cui si mangia e si beve». In quei giorni non si digiuna.",
  blancs:"Il 13, il 14 e il 15 di ogni mese lunare, quando la luna è piena. Digiunare questi tre giorni è una sunna del Profeta ﷺ.",
  lundiJeudi:"Il Profeta ﷺ amava digiunare il lunedì e il giovedì, perché sono i giorni in cui le azioni sono presentate ad Allah.",
- jumua:"Ogni venerdì, la grande preghiera di mezzogiorno (jumuʿa) in assemblea, con il suo sermone. Allah dice: «Quando viene fatto l'appello alla Salat del giorno del Venerdì, accorrete al ricordo di Allah.»"
+ jumua:"Ogni venerdì, la grande preghiera di mezzogiorno (jumuʿa) in assemblea, con il suo sermone. Allah dice: «quando viene fatto l'annuncio per l'orazione del Venerdì, accorrete al ricordo di Allah» (Hamza Roberto Piccardo)"
 };
 Object.assign(CONTENU.it.resumes,{
  arafa_achoura:"Interrogato sul digiuno, il Profeta ﷺ spiegò in particolare che digiunare il giorno di ʿArafa cancella i peccati dell'anno precedente e dell'anno successivo, e che digiunare il giorno di ʿÂshûrâ' cancella quelli dell'anno precedente. Interrogato sul digiuno del lunedì, disse: «È il giorno in cui sono nato, e il giorno in cui la rivelazione è scesa su di me.»",

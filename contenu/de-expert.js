@@ -31,7 +31,7 @@ CONTENU.de.experts={
  {q:"Welche gehören ebenfalls zu den fünf Säulen des Islam?",c:["Das Gebet (Salat)","Das Fasten im Ramadan","Der I'tikaf","Das Tarawih","Die Sadaqa"],b:[0,1],e:"I'tikaf, Tarawih und Sadaqa sind empfohlen, aber keine Säulen.",s:['h:piliers']}],
 'p-shahada':[
  {q:"Was enthält die Schahada?",c:["Das Bezeugen, dass es keinen Gott gibt außer Allah","Das Bezeugen, dass Muhammad ﷺ der Gesandte Allahs ist","Die Pflicht, den Hadsch zu machen","Die Liste der Propheten","Die Zahl der Gebete"],b:[0,1],e:"Die Schahada hat zwei Teile.",s:['f:shahada']},
- {q:"Welche Aussagen über Allah sind laut der Sure Al-Ikhlas richtig?",c:["Er ist einzig","Er hat nicht gezeugt","Er ist nicht gezeugt worden","Er hat einen Gleichen","Er braucht andere"],b:[0,1,2],e:"„Und niemand ist Ihm gleich.“",s:['q:112:1','q:112:3','q:112:4']}],
+ {q:"Welche Aussagen über Allah sind laut der Sure Al-Ikhlas richtig?",c:["Er ist einzig","Er hat nicht gezeugt","Er ist nicht gezeugt worden","Er hat einen Gleichen","Er braucht andere"],b:[0,1,2],e:"„…und niemand ist Ihm jemals gleich.“ (Bubenheim & Elyas)",s:['q:112:1','q:112:3','q:112:4']}],
 'p-priere':[
  {q:"Welche Pflichtgebete haben 4 Gebetseinheiten (Rak'at)?",c:["Dhuhr","Asr","Ischa","Fadschr","Maghrib"],b:[0,1,2],e:"Fadschr hat 2 und Maghrib 3.",s:['f:rakat']},
  {q:"Welche Aussagen über das Gebet sind richtig?",c:["Man betet in Richtung der Kaaba","Es ist zu festgesetzten Zeiten vorgeschrieben","Der Adhan kündigt seine Zeit an","Es wird einmal pro Woche verrichtet","Man betet in Richtung Medina"],b:[0,1,2],e:"Fünfmal am Tag, in Richtung der Qibla.",s:['q:2:144','q:4:103']}],

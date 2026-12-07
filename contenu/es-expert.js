@@ -31,7 +31,7 @@ CONTENU.es.experts={
  {q:"¿Cuáles forman también parte de los cinco pilares del islam?",c:["La oración (salat)","El ayuno de Ramadán","El itikaf","Las tarawih","La sadaqa"],b:[0,1],e:"El itikaf, las tarawih y la sadaqa son recomendados, pero no son pilares.",s:['h:piliers']}],
 'p-shahada':[
  {q:"¿Qué contiene la shahada?",c:["El testimonio de que no hay más divinidad que Allah","El testimonio de que Muhammad ﷺ es el Mensajero de Allah","La obligación de hacer el hajj","La lista de los profetas","El número de oraciones"],b:[0,1],e:"La shahada tiene dos partes.",s:['f:shahada']},
- {q:"Según la sura Al-Ijlas, ¿qué afirmaciones sobre Allah son correctas?",c:["Es Uno","No ha engendrado","No ha sido engendrado","Tiene un igual","Necesita de los demás"],b:[0,1,2],e:"«Y nadie es igual a Él.»",s:['q:112:1','q:112:3','q:112:4']}],
+ {q:"Según la sura Al-Ijlas, ¿qué afirmaciones sobre Allah son correctas?",c:["Es Uno","No ha engendrado","No ha sido engendrado","Tiene un igual","Necesita de los demás"],b:[0,1,2],e:"«No tiene par» (Julio Cortés)",s:['q:112:1','q:112:3','q:112:4']}],
 'p-priere':[
  {q:"¿Qué oraciones obligatorias tienen 4 unidades (rakat)?",c:["El Dhuhr","El Asr","El Isha","El Fajr","El Maghrib"],b:[0,1,2],e:"El Fajr tiene 2 y el Maghrib 3.",s:['f:rakat']},
  {q:"¿Qué afirmaciones sobre la oración son correctas?",c:["Se reza orientado hacia la Kaaba","Está prescrita en horas determinadas","El adhan anuncia su hora","Se hace una vez por semana","Se reza orientado hacia Medina"],b:[0,1,2],e:"Cinco veces al día, orientado hacia la qibla.",s:['q:2:144','q:4:103']}],

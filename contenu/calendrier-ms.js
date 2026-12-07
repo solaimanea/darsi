@@ -16,7 +16,7 @@ CONTENU.ms.calendrier={
  tachriq:"11, 12 dan 13 Zulhijjah: Nabi ﷺ bersabda bahawa ini ialah «hari-hari makan dan minum». Kita tidak berpuasa pada hari-hari itu.",
  blancs:"Hari ke-13, ke-14 dan ke-15 setiap bulan kamariah, ketika bulan purnama. Berpuasa pada tiga hari ini ialah sunnah Nabi ﷺ.",
  lundiJeudi:"Nabi ﷺ suka berpuasa pada hari Isnin dan Khamis, kerana itulah hari-hari amalan dipersembahkan kepada Allah.",
- jumua:"Setiap hari Jumaat, solat besar waktu tengah hari (Jumaat) secara berjemaah, bersama khutbahnya. Allah berfirman: «Apabila diseru untuk menunaikan solat pada hari Jumaat, maka bersegeralah kamu mengingati Allah.»"
+ jumua:"Setiap hari Jumaat, solat besar waktu tengah hari (Jumaat) secara berjemaah, bersama khutbahnya. Allah berfirman: «Wahai orang-orang yang beriman! Apabila diserukan azan (bang) untuk mengerjakan sembahyang pada hari Jumaat, maka segeralah kamu pergi (ke masjid) untuk mengingati Allah» (Abdullah Muhammad Basmeih)."
 };
 Object.assign(CONTENU.ms.resumes,{
  arafa_achoura:"Ketika ditanya tentang puasa, Nabi ﷺ antara lain menerangkan bahawa berpuasa pada hari Arafah menghapuskan dosa tahun yang lalu dan tahun yang berikutnya, dan berpuasa pada hari Asyura menghapuskan dosa tahun yang lalu. Ketika ditanya tentang puasa hari Isnin, baginda bersabda: «Itulah hari aku dilahirkan, dan hari wahyu diturunkan kepadaku.»",

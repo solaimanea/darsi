@@ -15,7 +15,7 @@ aidAdha:"10 Zilhicce: Kurban Bayramı, Hz. İbrahim'in teslimiyetinin hatırası
 tachriq:"11, 12 ve 13 Zilhicce (teşrik günleri): Peygamberimiz ﷺ bunların \"yeme ve içme günleri\" olduğunu söylemiştir. Bu günlerde oruç tutulmaz.",
 blancs:"Her kameri ayın 13, 14 ve 15'i, ay dolunayken (eyyâm-ı bîd). Bu üç gün oruç tutmak Peygamberimiz ﷺ'in sünnetidir.",
 lundiJeudi:"Peygamberimiz ﷺ pazartesi ve perşembe günleri oruç tutmayı severdi, çünkü bunlar amellerin Allah'a arz edildiği günlerdir.",
-jumua:"Her cuma, öğle vaktinde hutbesiyle birlikte cemaatle kılınan büyük namaz (cuma namazı). Allah şöyle buyurur: \"Cuma günü namaz için çağrı yapıldığında, hemen Allah'ı anmaya koşun.\""
+jumua:"Her cuma, öğle vaktinde hutbesiyle birlikte cemaatle kılınan büyük namaz (cuma namazı). Allah şöyle buyurur: “Ey inananlar! Cuma günü namaz için ezan okunduğu zaman Allah'ı anmaya koşun” (Diyanet İşleri)."
 };
 Object.assign(CONTENU.tr.resumes,{
 arafa_achoura:"Peygamberimiz ﷺ'e oruç sorulduğunda özellikle şunu açıkladı: Arefe günü oruç tutmak bir önceki ve bir sonraki yılın günahlarını, Âşûrâ günü oruç tutmak ise bir önceki yılın günahlarını siler. Pazartesi orucu sorulduğunda da şöyle buyurdu: \"O, doğduğum gün ve bana vahyin indiği gündür.\"",

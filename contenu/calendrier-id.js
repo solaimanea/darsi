@@ -16,7 +16,7 @@ CONTENU.id.calendrier={
  tachriq:"11, 12, dan 13 Zulhijah: Nabi ﷺ bersabda bahwa ini adalah “hari-hari makan dan minum”. Kita tidak berpuasa pada hari-hari tersebut.",
  blancs:"Tanggal 13, 14, dan 15 setiap bulan Hijriah, saat bulan purnama. Berpuasa pada tiga hari ini adalah sunah Nabi ﷺ.",
  lundiJeudi:"Nabi ﷺ suka berpuasa pada hari Senin dan Kamis, karena pada hari-hari itulah amal perbuatan diperlihatkan kepada Allah.",
- jumua:"Setiap hari Jumat, salat Jumat berjamaah pada siang hari, beserta khotbahnya. Allah berfirman: “Apabila telah diseru untuk melaksanakan salat pada hari Jumat, maka segeralah kamu mengingat Allah.”"
+ jumua:"Setiap hari Jumat, salat Jumat berjamaah pada siang hari, beserta khotbahnya. Allah berfirman: “Hai orang-orang beriman, apabila diseru untuk menunaikan shalat Jum'at, maka bersegeralah kamu kepada mengingat Allah” (Kementerian Agama RI)."
 };
 Object.assign(CONTENU.id.resumes,{
  arafa_achoura:"Ketika ditanya tentang puasa, Nabi ﷺ antara lain menjelaskan bahwa puasa pada hari Arafah menghapus dosa setahun yang lalu dan setahun yang akan datang, dan bahwa puasa pada hari Asyura menghapus dosa setahun yang lalu. Ketika ditanya tentang puasa hari Senin, beliau bersabda: “Itu adalah hari aku dilahirkan, dan hari wahyu diturunkan kepadaku.”",

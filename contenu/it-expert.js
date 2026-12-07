@@ -31,7 +31,7 @@ CONTENU.it.experts={
  {q:"Quali fanno anche parte dei cinque pilastri dell'islam?",c:["La preghiera (salat)","Il digiuno del Ramadan","L'iʿtikâf","Le tarâwîh","La sadaqa"],b:[0,1],e:"L'iʿtikâf, le tarâwîh e la sadaqa sono raccomandati, ma non sono pilastri.",s:['h:piliers']}],
 'p-shahada':[
  {q:"Che cosa contiene la shahada?",c:["L'attestazione che non c'è divinità all'infuori di Allah","L'attestazione che Muhammad ﷺ è il Messaggero di Allah","L'obbligo di fare il hajj","L'elenco dei profeti","Il numero delle preghiere"],b:[0,1],e:"La shahada ha due parti.",s:['f:shahada']},
- {q:"Secondo la sura Al-Ikhlâs, quali affermazioni su Allah sono esatte?",c:["È Unico","Non ha generato","Non è stato generato","Ha un uguale","Ha bisogno degli altri"],b:[0,1,2],e:"«E nessuno è uguale a Lui.»",s:['q:112:1','q:112:3','q:112:4']}],
+ {q:"Secondo la sura Al-Ikhlâs, quali affermazioni su Allah sono esatte?",c:["È Unico","Non ha generato","Non è stato generato","Ha un uguale","Ha bisogno degli altri"],b:[0,1,2],e:"«e nessuno è eguale a Lui» (Hamza Roberto Piccardo)",s:['q:112:1','q:112:3','q:112:4']}],
 'p-priere':[
  {q:"Quali preghiere obbligatorie contano 4 unità (rakʿât)?",c:["Il Dhohr","L'ʿAsr","L'ʿIshâ'","Il Fajr","Il Maghrib"],b:[0,1,2],e:"Il Fajr ne conta 2 e il Maghrib 3.",s:['f:rakat']},
  {q:"Quali affermazioni sulla preghiera sono esatte?",c:["Si prega rivolti verso la Kaaba","È prescritta in orari stabiliti","L'adhân ne annuncia l'ora","Si fa una volta alla settimana","Si prega rivolti verso Medina"],b:[0,1,2],e:"Cinque volte al giorno, rivolti verso la qibla.",s:['q:2:144','q:4:103']}],

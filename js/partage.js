@@ -5,12 +5,14 @@
 const FONDS=[["kaaba", 0.12, "Kaaba, La Mecque", "Kaaba, Makkah"], ["medine", 0.14, "Mosquée du Prophète, Médine", "Prophet's Mosque, Madinah"], ["nabawi", 0.05, "Mosquée du Prophète (intérieur), Médine", "Prophet's Mosque (interior), Madinah"], ["minaret", 0.02, "Minaret, Médine", "Minaret, Madinah"], ["qaboos", 0.02, "Mosquée Sultan Qabous, Mascate", "Sultan Qaboos Mosque, Muscat"], ["lustre", 0.05, "Lustre, mosquée Sultan Qabous", "Chandelier, Sultan Qaboos Mosque"], ["arcade", 0.02, "Arcades, mosquée Sultan Qabous", "Arcade, Sultan Qaboos Mosque"], ["nizwa", 0.16, "Mosquée de Nizwa, Oman", "Nizwa mosque, Oman"], ["jumeirah", 0.1, "Mosquée de Jumeirah, Dubaï", "Jumeirah Mosque, Dubai"], ["bahrein", 0.0, "Grande mosquée, Bahreïn", "Grand mosque, Bahrain"], ["isa", 0.02, "Mosquée d'Isa Town, Bahreïn", "Isa Town mosque, Bahrain"], ["doha", 0.14, "Mosquée Imam Abd al-Wahhab, Doha", "Imam Abd al-Wahhab Mosque, Doha"], ["koweit", 0.12, "Grande Mosquée, Koweït", "Grand Mosque, Kuwait"], ["ortakoy", 0.1, "Mosquée d’Ortaköy, Istanbul", "Ortaköy Mosque, Istanbul"], ["suleymaniye", 0.03, "Süleymaniye, Istanbul", "Süleymaniye, Istanbul"], ["camlica", 0.06, "Mosquée de Çamlıca, Istanbul", "Çamlıca Mosque, Istanbul"], ["putra", 0.12, "Mosquée Putra, Malaisie", "Putra Mosque, Malaysia"], ["coupole", 0.12, "Coupole, mosquée Putra", "Dome, Putra Mosque"], ["kinabalu", 0.2, "Mosquée de Kota Kinabalu, Malaisie", "Kota Kinabalu Mosque, Malaysia"], ["brunei", 0.03, "Mosquée Omar Ali Saifuddien, Brunei", "Omar Ali Saifuddien Mosque, Brunei"]];
 // Teintes fumées au choix (posées sur la photo), intensité réglable
 const TEINTES={noir:[8,8,10],nuit:[8,20,48],vert:[3,33,26],brun:[46,26,12],bordeaux:[52,8,22],ardoise:[38,48,58]};
+// 2026-12-07 : arabe, ourdou et persan s'écrivent de droite à gauche (LANGUES, js/structure.js)
+const languesRtl=()=>!!(LANGUES.find(l=>l.code===S.langue)||{}).rtl;
 function partieCarte(C,brut){
-  const v=k=>{const x=QURAN[k.slice(2)];return{ar:x.ar,ph:phVerset(k),tr:S.langue==='ar'?'':(x.tr[S.langue]||x.tr.en),ref:refCourte(k),credit:S.langue==='ar'?'':t('tradCoran',{t:TRADUCTEURS_CORAN[S.langue]||TRADUCTEURS_CORAN.en}),brut}};
+  const v=k=>{const x=QURAN[k.slice(2)];return{ar:x.ar,ph:phVerset(k),tr:S.langue==='ar'?'':(x.tr[S.langue]||x.tr.en),ref:refCourte(k),credit:S.langue==='ar'?'':creditVerset(x),brut}};
   if(C.type==='verset')return v(C.v);
   if(C.r){if(C.r.v)return v(C.r.v);const s=sensRappel(C.r);return{ar:C.r.ar,ph:C.r.ph,tr:s&&'« '+s+' »',ref:refCourte(C.r.src),credit:s?t('sensEquipe'):'',brut}}
   if(C.type==='inv'){const d=C.d;if(d.v)return{...v(d.v),titre:d.titre};
-    return{titre:d.titre,ar:d.ar,ph:d.ph,tr:S.langue==='ar'?'':sensDe(d),ref:(d.src||[]).map(refCourte).filter(Boolean)[0]||'',credit:S.langue==='ar'?'':d.coran?t('tradCoran',{t:TRADUCTEURS_CORAN.fr}):t('sensEquipe'),brut}}
+    return{titre:d.titre,ar:d.ar,ph:d.ph,tr:S.langue==='ar'?'':sensDe(d),ref:(d.src||[]).map(refCourte).filter(Boolean)[0]||'',credit:S.langue==='ar'?'':d.coran&&!d.v?creditInvCoran(d):d.coran?creditVerset(QURAN[d.v.slice(2)]):t('sensEquipe'),brut}}
   return{titre:C.titre,tr:C.texte,ref:lecon(C.id).titre===C.titre?'':lecon(C.id).titre,brut};
 }
 const chargerImg=u=>new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=u});
@@ -26,12 +28,12 @@ function lignes(x,texte,larg){const out=[];
     if(l)out.push(l)}
   return out}
 function mettreEnPage(x,P,larg,haut,f,M){
-  const rtl=S.langue==='ar',corps=rtl?'Tajawal':'Inter',ar=P.ar&&M.ar,tr=P.tr&&(!P.ar||M.tr),ph=P.ph&&!rtl&&M.ph;
+  const rtl=languesRtl(),corps=rtl?'Tajawal':'Inter',ar=P.ar&&M.ar,tr=P.tr&&(!P.ar||M.tr),ph=P.ph&&S.langue!=='ar'&&M.ph;
   const defs=[['titre',P.ar?'':P.titre,`700 ${40*f}px ${rtl?'Tajawal':'Fraunces'},serif`,1.32,'#f7dca0'],['ar',ar?P.ar:'',`700 ${62*f}px Amiri,"Geeza Pro",serif`,2.25,'#fff6dc'],
     ['ph',ph?P.ph:'',`italic 400 ${30*f}px ${corps},sans-serif`,1.4,'#f7dca0'],['tr',tr?P.tr:'',`500 ${39*f}px ${corps},sans-serif`,1.42,'#ffffff'],
     ['ref',P.ref,`600 ${25*f}px ${corps},sans-serif`,1.4,'#f0cf88'],['credit',tr&&P.ar?P.credit:'',`400 ${19*f}px ${corps},sans-serif`,1.4,'#e4e4e0']];   // la référence reste toujours : on ne partage pas un verset sans sa source
   let h=0;const L=[];
-  for(const [k,txt,font,lh,coul] of defs){if(!txt)continue;x.font=font;x.direction=k==='ar'||rtl?'rtl':'ltr';const px=parseFloat(font.match(/([\d.]+)px/)[1]),ll=lignes(x,txt,larg);
+  for(const [k,txt,font,lh,coul] of defs){if(!txt)continue;x.font=font;x.direction=k==='ar'||rtl&&k!=='ph'?'rtl':'ltr';const px=parseFloat(font.match(/([\d.]+)px/)[1]),ll=lignes(x,txt,larg);
     if(L.length)h+=22*f;L.push({k,font,coul,px,lh:px*lh,ll,y:h});h+=ll.length*px*lh}
   return{L,h,ok:h<=haut};
 }
@@ -50,7 +52,7 @@ async function dessinerCarte(cv,P,O){
     const d=Math.max(0,y0-(story?360:220));g=x.createLinearGradient(0,d,0,H);const k=Math.max(.05,Math.min(.9,(y0-d)/(H-d)));
     g.addColorStop(0,rgba(0));g.addColorStop(k,rgba(O.force*.8));g.addColorStop(1,rgba(Math.min(1,O.force*1.05)));x.fillStyle=g;x.fillRect(0,d,W,H-d)}
   x.textAlign='center';x.textBaseline='middle';x.shadowColor='rgba(0,0,0,.85)';x.shadowBlur=14;x.shadowOffsetY=2;
-  for(const q of M.L){x.font=q.font;x.fillStyle=q.coul;x.direction=q.k==='ar'||S.langue==='ar'?'rtl':'ltr';q.ll.forEach((l,i)=>x.fillText(l,W/2,y0+q.y+q.lh*(i+.5)))}
+  for(const q of M.L){x.font=q.font;x.fillStyle=q.coul;x.direction=q.k==='ar'||languesRtl()&&q.k!=='ph'?'rtl':'ltr';q.ll.forEach((l,i)=>x.fillText(l,W/2,y0+q.y+q.lh*(i+.5)))}
   // logo discret : le coin le plus uni et le plus sombre (les coins du bas sont sous le texte)
   const lw=story?138:118,lh=lw*logo.height/logo.width,yh=story?170:marge,yb=story?H-marge-lh-70:H-32-lh;
   let best=null;[[W-marge-lw,yb],[marge,yb],[W-marge-lw,yh],[marge,yh]].forEach(([cx,cy],i)=>{if(i>1&&cy+lh>y0-20)return;const d=x.getImageData(cx,cy,lw,lh).data;let s=0,s2=0,n=0;

@@ -73,8 +73,8 @@ const phHTML=ph=>ph&&S.langue!=='ar'?`<p class="ph fc-ph" dir="ltr">${esc(ph)}</
 function sensRappel(r){return (RAPPELS_SENS[S.langue]||{})[r.id]||(S.langue==='ar'?'':RAPPELS_SENS.en[r.id])}
 function rappelHTML(r,compact=false){
   if(r.v){const v=QURAN[r.v.slice(2)];if(!v)return '';
-    return `<p class="ar rap-ar" lang="ar" dir="rtl">${esc(v.ar)}</p>${phHTML(phVerset(r.v))}${S.langue!=='ar'?`<p class="rap-sens">${esc(v.tr[S.langue]||v.tr.en)}</p>`:''}
-      <p class="rap-ref ca-ligne">${esc(refCourte(r.v))}${caBouton([r.v.slice(2)])}</p><p class="ca-recit">${esc(t('ca_titre'))}</p>${compact?'':`<p class="credit">${esc(t('tradCoran',{t:TRADUCTEURS_CORAN[S.langue]||TRADUCTEURS_CORAN.en}))}</p>`}`}
+    return `<p class="ar rap-ar" lang="ar" dir="rtl">${esc(v.ar)}</p>${phHTML(phVerset(r.v))}${S.langue!=='ar'?`<p class="rap-sens">${trHTML(v.tr[S.langue]||v.tr.en)}</p>`:''}
+      <p class="rap-ref ca-ligne">${esc(refCourte(r.v))}${caBouton([r.v.slice(2)])}</p><p class="ca-recit">${esc(t('ca_titre'))}</p>${compact?'':`<p class="credit">${esc(creditVerset(v))}</p>`}${sigVerset([r.v.slice(2)])}`}
   const s=sensRappel(r);
   return `<p class="ar rap-ar" lang="ar" dir="rtl">${esc(r.ar)}</p>${phHTML(r.ph)}${s?`<p class="rap-sens">« ${esc(s)} »</p>`:''}
     <p class="rap-ref">${esc(refCourte(r.src))}</p>${compact||!s?'':`<p class="credit">${esc(t('sensEquipe'))}</p>`}`;
@@ -147,18 +147,18 @@ function carteHTML(C,k){
     corps=`<p class="fc-q">${esc(C.q.q)}</p><div class="vf-prop"><span>${t('propose')}</span><b></b></div>
       <div class="vf-boutons" dir="ltr"><button class="choix vf-b" data-v="f" onclick="repondreVF(${k},false,this)">${ic('croix')} ${t('faux')}</button><button class="choix vf-b" data-v="v" onclick="repondreVF(${k},true,this)">${ic('check')} ${t('vrai')}</button></div><div class="fc-explic" id="fx-${k}"></div>`;
   }else if(C.type==='verset'){const v=QURAN[C.v.slice(2)];
-    corps=`<p class="ar fc-ar" lang="ar" dir="rtl">${esc(v.ar)}</p>${phHTML(phVerset(C.v))}${S.langue!=='ar'?`<p class="fc-texte">${esc(v.tr[S.langue]||v.tr.en)}</p>`:''}<p class="rap-ref ca-ligne">${esc(refCourte(C.v))}${caBouton([C.v.slice(2)])}</p><p class="ca-recit">${esc(t('ca_titre'))}</p>`;
+    corps=`<p class="ar fc-ar" lang="ar" dir="rtl">${esc(v.ar)}</p>${phHTML(phVerset(C.v))}${S.langue!=='ar'?`<p class="fc-texte">${trHTML(v.tr[S.langue]||v.tr.en)}</p>`:''}<p class="rap-ref ca-ligne">${esc(refCourte(C.v))}${caBouton([C.v.slice(2)])}</p><p class="ca-recit">${esc(t('ca_titre'))}</p>${S.langue!=='ar'?`<p class="credit">${esc(creditVerset(v))}</p>`:''}${sigVerset([C.v.slice(2)])}`;
     txt=v.ar+(S.langue!=='ar'?'\n('+phVerset(C.v)+')':'')+'\n\n'+(S.langue!=='ar'?(v.tr[S.langue]||v.tr.en)+'\n':'')+refCourte(C.v);
   }else if(C.type==='inv'){const d=C.d,ar=d.v?QURAN[d.v.slice(2)].ar:d.ar,ph=d.v?phVerset(d.v):d.ph;
-    corps=`<p class="fc-titre ca-ligne"><span>${esc(d.titre)}</span><span class="fc-boutons">${d.v?caBouton([d.v.slice(2)]):''}${typeof dvMicroInv==='function'?dvMicroInv(d.id):''}</span></p><div class="inv-fil" data-inv="${d.id}"><p class="ar fc-ar" lang="ar" dir="rtl">${esc(ar).replace(/\n/g,'<br>')}</p></div>${phHTML(ph)}${S.langue!=='ar'?`<p class="fc-texte">${esc(sensDe(d))}</p>`:''}`;
+    corps=`<p class="fc-titre ca-ligne"><span>${esc(d.titre)}</span><span class="fc-boutons">${d.v?caBouton([d.v.slice(2)]):''}${typeof dvMicroInv==='function'?dvMicroInv(d.id):''}</span></p><div class="inv-fil" data-inv="${d.id}"><p class="ar fc-ar" lang="ar" dir="rtl">${esc(ar).replace(/\n/g,'<br>')}</p></div>${phHTML(ph)}${S.langue!=='ar'?`<p class="fc-texte">${d.coran||d.v?trHTML(sensDe(d)):esc(sensDe(d))}</p>`:''}${S.langue!=='ar'&&(d.coran||d.v)?`<p class="credit">${esc(d.v?creditVerset(QURAN[d.v.slice(2)]):creditInvCoran(d))}</p>${sigInv(d)}`:''}`;
     txt=d.titre+'\n\n'+ar+(S.langue!=='ar'&&ph?'\n('+ph+')':'')+(S.langue!=='ar'?'\n\n'+sensDe(d):'');
     pied=`<button class="fc-lien" onclick="INV_RETOUR='retourFil()';ouvrirInvocation('${d.id}')">${t('ouvrirInv')} ${ic('droite','sm')}</button>`;
   }else if(C.type==='perle'){
     corps=`<div class="perle-eclat">${ic('etoile8','lg')}</div><div class="fc-rappel">${rappelHTML(C.r)}</div><p class="perle-gain">+${GAIN_PERLE} ${t('points')}</p>`;
-    txt=(C.r.v?QURAN[C.r.v.slice(2)].ar:C.r.ar)+'\n\n'+(C.r.v?(QURAN[C.r.v.slice(2)].tr[S.langue]||''):sensRappel(C.r))+'\n'+refCourte(C.r.v||C.r.src);
+    txt=(C.r.v?QURAN[C.r.v.slice(2)].ar:C.r.ar)+'\n\n'+(C.r.v?(QURAN[C.r.v.slice(2)].tr[S.langue]||QURAN[C.r.v.slice(2)].tr.en):sensRappel(C.r))+'\n'+refCourte(C.r.v||C.r.src);
   }else if(C.type==='rappel'){
     corps=`<div class="fc-rappel">${rappelHTML(C.r)}</div><p class="fc-pas">${t('rappelPas')}</p><p class="fc-total">${ic('ampoule','sm')} <b>${apprisTotal()}</b> ${t('appris',{n:apprisTotal()})}</p>`;
-    txt=(C.r.v?QURAN[C.r.v.slice(2)].ar:C.r.ar)+'\n\n'+(C.r.v?(QURAN[C.r.v.slice(2)].tr[S.langue]||''):sensRappel(C.r))+'\n'+refCourte(C.r.v||C.r.src);
+    txt=(C.r.v?QURAN[C.r.v.slice(2)].ar:C.r.ar)+'\n\n'+(C.r.v?(QURAN[C.r.v.slice(2)].tr[S.langue]||QURAN[C.r.v.slice(2)].tr.en):sensRappel(C.r))+'\n'+refCourte(C.r.v||C.r.src);
   }
   if(C.type==='dhikr'){corps=dhCarteFil(C.d);pied=`<button class="fc-lien" onclick="ouvrirDhikr('retourFil()')">${t('dh_tout')} ${ic('droite','sm')}</button>`}
   if(txt)FIL.cartes[k].partage=partieCarte(C,txt);
@@ -205,7 +205,7 @@ function majTeteFil(){const z=$('fil-tete');if(!z)return;const n=apprisDuJour(),
 // 2026-12-02 : réactualiser le fil (nouvelles cartes, contenus mis à jour), demandé par l'utilisateur
 function filActualiser(){const b=document.querySelector('.ft-maj');if(b){b.classList.add('tourne');setTimeout(()=>b.classList.remove('tourne'),600)}
   if(typeof caArreter==='function'&&CA.liste)caArreter();ouvrirDecouvrir();const f=$('fil');if(f)f.scrollTop=0}
-const I18N_MAJ={fr:"Réactualiser",en:"Refresh",ar:"تحديث",id:"Muat ulang",ms:"Muat semula",tr:"Yenile",de:"Aktualisieren",nl:"Vernieuwen",es:"Actualizar",it:"Aggiorna"};
+const I18N_MAJ={fr:"Réactualiser",en:"Refresh",ar:"تحديث",id:"Muat ulang",ms:"Muat semula",ur:"تازہ کریں",bn:"রিফ্রেশ করুন",fa:"به‌روزرسانی",ru:"Обновить",ha:"Sabunta",sw:"Onyesha upya",tr:"Yenile",de:"Aktualisieren",nl:"Vernieuwen",es:"Actualizar",it:"Aggiorna"};
 Object.keys(I18N_MAJ).forEach(l=>{if(I18N[l])I18N[l].actualiser=I18N_MAJ[l]});
 function finirCarteQuestion(k,juste,bonne){
   const C=FIL.cartes[k],q=C.q;if(C.compte)return;C.compte=true;

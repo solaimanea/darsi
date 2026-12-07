@@ -13,12 +13,12 @@ apropos:{titre:"À propos de {APP}",maj:"2026-11-18",sections:[
 ]},
 methode:{titre:"Sources et méthode",maj:"2026-11-19",sections:[
  {h:"Le Coran",p:["Le texte arabe est celui de l'édition uthmanie (données Tanzil). Les traductions sont des traductions reconnues, une par langue : {CORAN}."]},
- {h:"Les hadiths",p:["Les hadiths sont cités avec leur recueil et leur numéro : Sahih al-Bukhari (numérotation de Fath al-Bârî), Sahih Muslim (numérotation de Muhammad Fuad ʿAbd al-Bâqî), Sunan Abî Dâwûd et Sunan at-Tirmidhî.",
+ {h:"Les hadiths",p:["Les hadiths sont cités avec leur recueil et leur numéro : Sahih al-Bukhari (numérotation de Fath al-Bârî), Sahih Muslim (numérotation de Muhammad Fuad ʿAbd al-Bâqî), Sunan Abî Dâwûd, Sunan at-Tirmidhî et Sunan Ibn Mâjah.",
      "Traductions : anglais — Muhsin Khan (al-Bukhari), Abdul Hamid Siddiqui (Muslim), Ahmad Hasan (Abû Dâwûd) ; indonésien — Lidwa Pusaka. Pour le français et le turc, le traducteur n'est pas indiqué par la source : ces textes sont signalés « à vérifier ». Dans les autres langues, la traduction anglaise de référence est affichée.",
      "Pour les hadiths longs, un résumé est proposé ; le texte complet et le texte arabe restent accessibles."]},
- {h:"Les invocations",p:["Le texte arabe de chaque invocation est recopié mot pour mot depuis le hadith ou le verset cité, puis vérifié automatiquement. Pour les versets, la traduction est la traduction reconnue indiquée ci-dessus. Pour les hadiths, la traduction du sens est rédigée par l'équipe de {APP} et signalée comme telle, en attendant sa relecture ; le texte du hadith et sa traduction de référence restent accessibles sous « Voir la source »."]},
+ {h:"Les invocations",p:["Le texte arabe de chaque invocation est recopié mot pour mot depuis le hadith ou le verset cité, puis vérifié automatiquement. Pour les versets, la traduction est la traduction reconnue indiquée ci-dessus. Pour les hadiths, la traduction du sens est rédigée par l'équipe de {APP} et signalée comme telle ; le texte du hadith et sa traduction de référence restent accessibles sous « Voir la source »."]},
  {h:"Les leçons et les questions",p:["Les leçons et les questions sont rédigées par l'équipe de {APP} à partir de ces sources, en s'en tenant aux points qui font consensus.",
-     "[À compléter : nom et qualité de la personne ou de l'institution qui a relu et validé le contenu religieux.]"]},
+     "Seuls sont retenus les hadiths de Sahih al-Bukhari et de Sahih Muslim, ou ceux jugés authentiques (sahih) ou bons (hasan) par les savants du hadith, sans divergence connue entre eux. Les questions sur lesquelles les savants divergent ne sont pas tranchées dans l'appli."]},
  {h:"Les dates",p:["La date hégirienne affichée est calculée selon le calendrier Umm al-Qura. Elle peut différer d'un jour de la date annoncée localement, qui dépend de l'observation du croissant. Les dates du Ramadan sont des estimations et ne remplacent pas l'annonce de votre mosquée ou de votre pays."]},
   {h:"Signaler une erreur",p:["Une erreur, une source à préciser, une traduction à améliorer ? Écrivez-nous : support@getdarsi.com. Chaque signalement est vérifié."]}
 ]},

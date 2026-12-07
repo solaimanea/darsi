@@ -63,7 +63,7 @@ Object.assign(CONTENU.fr.lecons,{
 'n-unique':{titre:"Al-Aḥad, aṣ-Ṣamad, al-Ḥayy, al-Qayyûm : l'Unique, le Vivant",
  texte:["La sourate al-Ikhlâṣ présente Allah par deux noms : al-Aḥad, l'Unique, qui n'a ni égal ni associé, et aṣ-Ṣamad, Celui vers qui tous se tournent dans le besoin, alors que Lui n'a besoin de personne. Il n'a pas engendré, Il n'a pas été engendré, et nul n'est égal à Lui.",
   "Le verset du Trône, le plus grand verset du Coran, commence par al-Ḥayy al-Qayyûm : le Vivant, d'une vie qui n'a ni début ni fin, et Celui qui subsiste par Lui-même et fait subsister toute chose. « Ni somnolence ni sommeil ne Le saisissent. »",
-  "Allah dit aussi : « Rien ne Lui ressemble, et c'est Lui l'Audient (as-Samîʿ), le Clairvoyant (al-Baṣîr). » Il est le Premier (al-Awwal) et le Dernier (al-Âkhir), l'Apparent (aẓ-Ẓâhir) et le Caché (al-Bâṭin). Celui qui sait qu'Allah entend et voit tout surveille ses paroles et ses actes, et se sent proche de Lui."],
+  "Allah dit aussi : « Rien ne Lui ressemble, et c'est Lui l'Audient (as-Samîʿ), le Clairvoyant (al-Baṣîr). » Il est le Premier (al-Awwal) et le Dernier (al-Âkhir), l'Apparent (aḍh-Ḍhâhir) et le Caché (al-Bâṭin). Celui qui sait qu'Allah entend et voit tout surveille ses paroles et ses actes, et se sent proche de Lui."],
  retenir:"Allah est l'Unique, Celui dont tous ont besoin, le Vivant qui fait subsister toute chose ; rien ne Lui ressemble, Il entend et voit tout.",
  sources:['q:112:1','q:112:2','q:112:3','q:112:4','q:2:255','q:42:11','q:57:3','h:kursi'],
  quiz:[

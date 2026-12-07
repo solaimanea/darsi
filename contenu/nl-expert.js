@@ -31,7 +31,7 @@ CONTENU.nl.experts={
  {q:"Welke horen ook bij de vijf zuilen van de islam?",c:["Het gebed (salat)","Het vasten van Ramadan","De iʿtikaf","De tarawih","De sadaqa"],b:[0,1],e:"De iʿtikaf, de tarawih en de sadaqa zijn aanbevolen, maar geen zuilen.",s:['h:piliers']}],
 'p-shahada':[
  {q:"Wat bevat de sjahada?",c:["De getuigenis dat er geen god is dan Allah","De getuigenis dat Mohammed ﷺ de Boodschapper van Allah is","De verplichting de hadj te verrichten","De lijst van de profeten","Het aantal gebeden"],b:[0,1],e:"De sjahada bestaat uit twee delen.",s:['f:shahada']},
- {q:"Welke beweringen over Allah zijn volgens soera Al-Ikhlas juist?",c:["Hij is de Ene","Hij verwekt niet","Hij is niet verwekt","Hij heeft een gelijke","Hij heeft anderen nodig"],b:[0,1,2],e:"“En niemand is aan Hem gelijk.”",s:['q:112:1','q:112:3','q:112:4']}],
+ {q:"Welke beweringen over Allah zijn volgens soera Al-Ikhlas juist?",c:["Hij is de Ene","Hij verwekt niet","Hij is niet verwekt","Hij heeft een gelijke","Hij heeft anderen nodig"],b:[0,1,2],e:"“En niet één is aan Hem gelijkwaardig.” (Sofian S. Siregar)",s:['q:112:1','q:112:3','q:112:4']}],
 'p-priere':[
  {q:"Welke verplichte gebeden tellen 4 eenheden (rakʿat)?",c:["Dhohr","ʿAsr","ʿIshaa'","Fadjr","Maghrib"],b:[0,1,2],e:"Fadjr telt er 2 en Maghrib 3.",s:['f:rakat']},
  {q:"Welke beweringen over het gebed zijn juist?",c:["Men bidt gericht naar de Kaaba","Het is op vastgestelde tijden voorgeschreven","De adhan kondigt het tijdstip aan","Het wordt één keer per week verricht","Men bidt gericht naar Medina"],b:[0,1,2],e:"Vijf keer per dag, gericht naar de qibla.",s:['q:2:144','q:4:103']}],

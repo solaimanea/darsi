@@ -31,7 +31,7 @@ CONTENU.en.experts={
  {q:"Which of these are also among the five pillars of Islam?",c:["Prayer (salah)","Fasting in Ramadan","I'tikaf","Tarawih","Sadaqah"],b:[0,1],e:"I'tikaf, tarawih and sadaqah are recommended, but they are not pillars.",s:['h:piliers']}],
 'p-shahada':[
  {q:"What does the shahada contain?",c:["The testimony that there is no god but Allah","The testimony that Muhammad ﷺ is the Messenger of Allah","The obligation to perform Hajj","The list of the prophets","The number of prayers"],b:[0,1],e:"The shahada has two parts.",s:['f:shahada']},
- {q:"According to Surah Al-Ikhlas, which statements about Allah are correct?",c:["He is One","He does not beget","He was not begotten","He has an equal","He needs others"],b:[0,1,2],e:"“Nor is there to Him any equivalent.”",s:['q:112:1','q:112:3','q:112:4']}],
+ {q:"According to Surah Al-Ikhlas, which statements about Allah are correct?",c:["He is One","He does not beget","He was not begotten","He has an equal","He needs others"],b:[0,1,2],e:"“Nor is there to Him any equivalent.” (Saheeh International)",s:['q:112:1','q:112:3','q:112:4']}],
 'p-priere':[
  {q:"Which obligatory prayers have 4 units (rak'ahs)?",c:["Dhuhr","Asr","Isha","Fajr","Maghrib"],b:[0,1,2],e:"Fajr has 2 and Maghrib has 3.",s:['f:rakat']},
  {q:"Which statements about prayer are correct?",c:["You pray facing the Kaaba","It is prescribed at set times","The adhan announces its time","It is done once a week","You pray facing Medina"],b:[0,1,2],e:"Five times a day, facing the qiblah.",s:['q:2:144','q:4:103']}],

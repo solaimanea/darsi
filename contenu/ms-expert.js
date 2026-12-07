@@ -31,7 +31,7 @@ CONTENU.ms.experts={
  {q:"Yang manakah juga termasuk lima rukun Islam?",c:["Solat","Puasa Ramadan","Iktikaf","Terawih","Sedekah"],b:[0,1],e:"Iktikaf, terawih dan sedekah disunatkan, tetapi bukan rukun.",s:['h:piliers']}],
 'p-shahada':[
  {q:"Apakah kandungan syahadah?",c:["Penyaksian bahawa tiada tuhan selain Allah","Penyaksian bahawa Muhammad ﷺ ialah Rasulullah","Kewajipan menunaikan haji","Senarai para nabi","Bilangan solat"],b:[0,1],e:"Syahadah mempunyai dua bahagian.",s:['f:shahada']},
- {q:"Menurut surah Al-Ikhlas, pernyataan manakah tentang Allah yang betul?",c:["Dia Maha Esa","Dia tidak beranak","Dia tidak diperanakkan","Dia mempunyai tandingan","Dia memerlukan orang lain"],b:[0,1,2],e:"«Dan tidak ada sesiapa pun yang setara dengan-Nya.»",s:['q:112:1','q:112:3','q:112:4']}],
+ {q:"Menurut surah Al-Ikhlas, pernyataan manakah tentang Allah yang betul?",c:["Dia Maha Esa","Dia tidak beranak","Dia tidak diperanakkan","Dia mempunyai tandingan","Dia memerlukan orang lain"],b:[0,1,2],e:"«Dan tidak ada sesiapapun yang serupa denganNya.» (Abdullah Muhammad Basmeih)",s:['q:112:1','q:112:3','q:112:4']}],
 'p-priere':[
  {q:"Solat fardu manakah yang mempunyai 4 rakaat?",c:["Zohor","Asar","Isyak","Subuh","Maghrib"],b:[0,1,2],e:"Subuh 2 rakaat dan Maghrib 3 rakaat.",s:['f:rakat']},
  {q:"Pernyataan manakah tentang solat yang betul?",c:["Kita bersolat menghadap Kaabah","Ia difardukan pada waktu-waktu yang tertentu","Azan menandakan masuknya waktu","Ia dikerjakan sekali seminggu","Kita bersolat menghadap Madinah"],b:[0,1,2],e:"Lima kali sehari, menghadap kiblat.",s:['q:2:144','q:4:103']}],
@@ -87,6 +87,6 @@ CONTENU.ms.experts={
  {q:"Pernyataan manakah tentang pembukaan kota Mekah yang betul?",c:["Ia berlaku pada bulan Ramadan tahun ke-8","Kira-kira 10,000 orang Islam menyertainya","Nabi ﷺ memaafkan penduduk Mekah","Ia mengorbankan beribu-ribu nyawa","Ia berlaku pada tahun ke-2"],b:[0,1,2],e:"Ia berlaku hampir tanpa pertempuran.",s:['f:fath']},
  {q:"Apakah yang diberitakan atau diminta oleh surah An-Nasr?",c:["Pertolongan Allah dan kemenangan","Orang ramai masuk Islam berbondong-bondong","Bertasbih memuji Allah dan memohon ampun kepada-Nya","Berpuasa enam hari","Membina Kaabah"],b:[0,1,2],e:"Itulah tiga ayatnya.",s:['q:110:1','q:110:2','q:110:3']}],
 'h-califes':[
- {q:"Gelaran khalifah manakah yang betul?",c:["Abu Bakar: As-Siddiq","Umar: Al-Faruq","Uthman: Zun-Nurain","Ali: Al-Faruq","Abu Bakar: Zun-Nurain"],b:[0,1,2],e:"Yang membenarkan, yang membezakan antara yang benar dengan yang batil, pemilik dua cahaya.",s:['f:califes']},
+ {q:"Gelaran khalifah manakah yang betul?",c:["Abu Bakar: As-Siddiq","Umar: Al-Faruq","Uthman: Dhun-Nurain","Ali: Al-Faruq","Abu Bakar: Dhun-Nurain"],b:[0,1,2],e:"Yang membenarkan, yang membezakan antara yang benar dengan yang batil, pemilik dua cahaya.",s:['f:califes']},
  {q:"Pernyataan manakah tentang Al-Quran pada zaman para khalifah yang betul?",c:["Abu Bakar memerintahkan Al-Quran dihimpunkan dalam satu mushaf","Zaid bin Thabit ditugaskan melakukan kerja itu","Uthman menghantar salinan ke wilayah-wilayah","Al-Quran dihimpunkan buat pertama kali pada zaman Abbasiyah","Ali melarang menyalin Al-Quran"],b:[0,1,2],e:"Al-Quran sudah ditulis semasa hayat Nabi ﷺ oleh para penulis wahyunya.",s:['h:compilation','h:copies']}]
 };

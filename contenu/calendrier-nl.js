@@ -16,7 +16,7 @@ CONTENU.nl.calendrier={
  tachriq:"11, 12 en 13 Dhul-Hiddja: de Profeet ﷺ zei dat dit “dagen van eten en drinken” zijn. Op deze dagen vast men niet.",
  blancs:"De 13e, 14e en 15e van elke maanmaand, wanneer de maan vol is. Deze drie dagen vasten is een soenna van de Profeet ﷺ.",
  lundiJeudi:"De Profeet ﷺ vastte graag op maandag en donderdag, omdat op die dagen de daden aan Allah worden voorgelegd.",
- jumua:"Elke vrijdag het grote middaggebed (djumuʿa) in gemeenschap, met de preek. Allah zegt: “Wanneer er wordt opgeroepen tot het gebed op de vrijdag, haast je dan naar het gedenken van Allah.”"
+ jumua:"Elke vrijdag het grote middaggebed (djumuʿa) in gemeenschap, met de preek. Allah zegt: “O jullie die geloven, wanneer jullie tot het vrijdaggebed worden geroepen, haast jullie dan naar het gedenken van Allah” (Sofian S. Siregar)"
 };
 Object.assign(CONTENU.nl.resumes,{
  arafa_achoura:"Toen hem naar het vasten werd gevraagd, legde de Profeet ﷺ onder meer uit dat het vasten op de dag van ʿArafa de zonden van het voorgaande en van het volgende jaar uitwist, en dat het vasten op de dag van ʿAsjoera die van het voorgaande jaar uitwist. Toen hem naar het vasten op maandag werd gevraagd, zei hij: “Dat is de dag waarop ik ben geboren, en de dag waarop de openbaring tot mij is neergedaald.”",

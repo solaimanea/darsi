@@ -45,3 +45,16 @@ async function viderSignalements(){
 }
 addEventListener('online',()=>{viderSignalements()});
 viderSignalements();
+
+/* R2 (2026-12-07) : « Signaler une erreur » discret sous chaque traduction ou phonétique d'un verset du Coran.
+   Ouvre un e-mail prérempli vers EMAIL_SIGNALEMENT ; seulement la référence, la langue et le traducteur (aucune donnée personnelle).
+   cles : ['s:v', …] d'une même sourate ; lg : langue du texte affiché (par défaut celle du verset réellement montré). */
+function lienSigVerset(cles,lg){
+  cles=(cles||[]).filter(Boolean);if(!cles.length)return '';
+  const [s]=cles[0].split(':'),vs=cles.map(c=>+c.split(':')[1]),v=vs.length>1?Math.min(...vs)+'-'+Math.max(...vs):String(vs[0]);
+  const L=lg||langueVerset(QURAN[cles[0]]),T=TRADUCTEURS_CORAN[L]||'';
+  const sujet=`${NOM_APP} - Correction - sourate ${s}, verset ${v} - langue ${L} - traducteur ${T}`;
+  const corps=`${NOM_APP} - sourate ${s}, verset ${v}\nlangue ${L} - traducteur ${T}\n\n${t('sig_verset')} :\n\n`;
+  const href='mailto:'+EMAIL_SIGNALEMENT+'?subject='+encodeURIComponent(sujet)+'&body='+encodeURIComponent(corps);
+  return `<p class="sig-verset"><a href="${esc(href)}" onclick="event.stopPropagation()">${esc(t('sig_verset'))}</a></p>`;
+}

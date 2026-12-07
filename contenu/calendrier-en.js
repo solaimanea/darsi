@@ -16,7 +16,7 @@ CONTENU.en.calendrier={
  tachriq:"11th, 12th and 13th of Dhul-Hijjah: the Prophet ﷺ said that these are “days of eating and drinking”. You do not fast on these days.",
  blancs:"The 13th, 14th and 15th of every lunar month, when the moon is full. Fasting these three days is a sunnah of the Prophet ﷺ.",
  lundiJeudi:"The Prophet ﷺ liked to fast on Mondays and Thursdays, because these are the days when deeds are presented to Allah.",
- jumua:"Every Friday, the great midday prayer (Jumu'ah) in congregation, with its sermon. Allah says: “When the call is made for prayer on the day of Friday, hasten to the remembrance of Allah.”"
+ jumua:"Every Friday, the great midday prayer (Jumu'ah) in congregation, with its sermon. Allah says: “O you who have believed, when [the adhan] is called for the prayer on the day of Jumu'ah [Friday], then proceed to the remembrance of Allah” (Saheeh International)."
 };
 Object.assign(CONTENU.en.resumes,{
  arafa_achoura:"When asked about fasting, the Prophet ﷺ explained, among other things, that fasting on the day of Arafah wipes out the sins of the previous year and the following year, and that fasting on the day of Ashura wipes out those of the previous year. When asked about fasting on Mondays, he said: “That is the day on which I was born, and the day on which revelation came down to me.”",

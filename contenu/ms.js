@@ -35,10 +35,10 @@ lecons:{
   {q:"Pada bulan Ramadan, apakah yang dilakukan oleh wanita yang sedang haid?",c:["Dia tidak berpuasa dan menggantikan hari-hari itu selepas itu","Dia tetap berpuasa","Dia tidak menggantikannya langsung","Dia berpuasa separuh hari"],b:0,e:"Dia tidak berpuasa, kemudian menggantikan hari-hari yang ditinggalkan selepas Ramadan.",s:['h:regles']},
   {q:"Adakah orang sakit yang tidak berpuasa pada bulan Ramadan perlu menggantikan hari-hari yang ditinggalkan?",c:["Ya, apabila dia mampu","Tidak, tidak sama sekali","Ya, tetapi dua kali ganda","Tidak, dia sentiasa membayar denda"],b:0,e:"Dia menggantikan bilangan hari yang sama apabila dia mampu.",s:['q:2:184']},
   {q:"Adakah wanita yang haid perlu menggantikan solat yang tidak dilakukannya dalam tempoh itu?",c:["Tidak, dia hanya menggantikan puasa","Ya, semua solat","Ya, separuh daripada solat","Hanya solat Jumaat"],b:0,e:"Dia menggantikan puasa, tetapi tidak solat.",s:['h:regles']},
-  {q:"Menurut ayat tentang puasa, apakah yang dikehendaki Allah bagi orang beriman?",c:["Kemudahan","Kesukaran","Keletihan","Kekayaan"],b:0,e:"“Allah menghendaki kemudahan bagi kamu, dan Dia tidak menghendaki kesukaran bagi kamu.”",s:['q:2:185']},
+  {q:"Menurut ayat tentang puasa, apakah yang dikehendaki Allah bagi orang beriman?",c:["Kemudahan","Kesukaran","Keletihan","Kekayaan"],b:0,e:"“Allah menghendaki kamu beroleh kemudahan, dan Ia tidak menghendaki kamu menanggung kesukaran.” (Abdullah Muhammad Basmeih)",s:['q:2:185']},
   {q:"Seseorang yang sangat tua dan tidak akan mampu berpuasa lagi: apakah yang dilakukannya?",c:["Dia memberi makan seorang miskin bagi setiap hari","Dia tetap berpuasa","Dia tidak perlu berbuat apa-apa","Dia menggantikannya selepas Ramadan berikutnya"],b:0,e:"Itulah fidyah: satu hidangan untuk seorang miskin bagi setiap hari yang tidak berpuasa.",s:['q:2:184']},
   {q:"Bagi siapakah puasa Ramadan itu wajib?",c:["Orang Islam yang baligh, berakal dan mampu berpuasa","Semua kanak-kanak","Hanya lelaki","Hanya mereka yang sudah menunaikan haji"],b:0,e:"Itulah syarat-syarat yang ditetapkan oleh para ulama.",s:['f:conditions']},
-  {q:"Menurut Al-Quran, adakah puasa telah diwajibkan sebelum umat Islam?",c:["Ya, ke atas mereka yang terdahulu daripada mereka","Tidak, tidak pernah","Hanya kepada penduduk Makkah","Hanya kepada kaum Nuh"],b:0,e:"“Diwajibkan ke atas kamu berpuasa sebagaimana diwajibkan ke atas orang-orang sebelum kamu.”",s:['q:2:183']}
+  {q:"Menurut Al-Quran, adakah puasa telah diwajibkan sebelum umat Islam?",c:["Ya, ke atas mereka yang terdahulu daripada mereka","Tidak, tidak pernah","Hanya kepada penduduk Makkah","Hanya kepada kaum Nuh"],b:0,e:"“Kamu diwajibkan berpuasa sebagaimana diwajibkan atas orang-orang yang dahulu daripada kamu” (Abdullah Muhammad Basmeih).",s:['q:2:183']}
  ]},
 'r-rompt':{titre:"Perkara yang membatalkan puasa",
  texte:["Puasa bermula pada waktu fajar, ketika solat Subuh, dan berakhir ketika matahari terbenam, ketika solat Maghrib.",
@@ -92,7 +92,7 @@ lecons:{
   {q:"Makanan apakah yang disebut dalam hadis zakat fitrah yang diriwayatkan oleh Ibnu Umar?",c:["Kurma atau barli","Beras atau kuskus","Daging atau ikan","Susu atau madu"],b:0,e:"Satu sa' kurma atau satu sa' barli.",s:['h:fitr']},
   {q:"Menurut hadis, dengan syarat apakah puasa Ramadan menghapuskan dosa-dosa yang lalu?",c:["Dengan iman dan mengharapkan pahala daripada Allah","Dengan berpuasa secara senyap","Dengan berpuasa 40 hari","Tanpa sebarang syarat"],b:0,e:"Seseorang mesti berpuasa dengan iman dan mengharapkan pahala daripada Allah.",s:['h:pardon']},
   {q:"Apakah tujuan zakat fitrah, menurut hadis Ibnu Abbas?",c:["Membersihkan orang yang berpuasa dan memberi makan orang miskin","Membiayai pembinaan masjid","Menggantikan puasa orang sakit","Memberi ganjaran kepada imam tarawih"],b:0,e:"Ia membersihkan orang yang berpuasa daripada kata-kata sia-sia dan memberi makan orang miskin.",s:['h:fitr_but']},
-  {q:"Dengan seruan apakah ayat yang mewajibkan puasa Ramadan bermula?",c:["“Wahai orang-orang yang beriman!”","“Wahai manusia!”","“Wahai Nabi!”","“Wahai anak Adam!”"],b:0,e:"Ayat 183 surah Al-Baqarah bermula dengan “Wahai orang-orang yang beriman!”.",s:['q:2:183']}
+  {q:"Dengan seruan apakah ayat yang mewajibkan puasa Ramadan bermula?",c:["“Wahai orang-orang yang beriman!”","“Wahai sekalian manusia!”","“Wahai Nabi!”","“Wahai anak-anak Adam!”"],b:0,e:"Ayat 183 surah Al-Baqarah bermula dengan “Wahai orang-orang yang beriman!” (Abdullah Muhammad Basmeih).",s:['q:2:183']}
  ]},
 'r-nuits':{titre:"Malam-malam Ramadan",
  texte:["Malam-malam Ramadan ialah peluang untuk lebih banyak bersolat. Solat malamnya dipanggil tarawih. Nabi ﷺ menjanjikan pengampunan kepada sesiapa yang bersolat pada malam-malam Ramadan dengan penuh iman dan mengharapkan pahala.",
@@ -114,7 +114,7 @@ lecons:{
  ]},
 'r-qadr':{titre:"Lailatulqadar, Malam Kemuliaan",
  texte:["Lailatulqadar, Malam Kemuliaan, ialah malam bermulanya penurunan wahyu Al-Quran.",
-  "Allah berfirman bahawa ia “lebih baik daripada seribu bulan”. Para malaikat turun pada malam itu, dan ia penuh kesejahteraan hingga terbit fajar. Satu surah penuh diperuntukkan untuknya: surah Al-Qadr (97).",
+  "Allah berfirman: “Malam Lailatul-Qadar lebih baik daripada seribu bulan” (Abdullah Muhammad Basmeih). Para malaikat turun pada malam itu, dan ia penuh kesejahteraan hingga terbit fajar. Satu surah penuh diperuntukkan untuknya: surah Al-Qadr (97).",
   "Ia dicari pada sepuluh malam terakhir Ramadan, terutamanya malam-malam ganjil, dengan memperbanyak solat dan doa."],
  retenir:"Lebih baik daripada seribu bulan. Dicari pada malam-malam ganjil daripada sepuluh malam terakhir.",
  sources:['q:97:1','q:97:3','h:qadr'],
@@ -124,7 +124,7 @@ lecons:{
   {q:"Pada malam-malam Ramadan yang manakah Malam Kemuliaan (Lailatulqadar) perlu dicari terutamanya?",c:["Malam-malam ganjil daripada sepuluh malam terakhir","Sepuluh malam pertama","Malam pertama","Malam Hari Raya"],b:0,e:"Malam-malam ganjil daripada sepuluh malam terakhir: 21, 23, 25, 27 dan 29.",s:['h:qadr']},
   {q:"Peristiwa apakah yang berlaku pada Malam Kemuliaan (Lailatulqadar)?",c:["Permulaan penurunan wahyu Al-Quran","Hijrah ke Madinah","Kelahiran Nabi ﷺ","Haji pertama"],b:0,e:"Penurunan wahyu Al-Quran bermula pada malam ini.",s:['q:97:1']},
   {q:"Menurut surah Al-Qadr, siapakah yang turun pada Malam Kemuliaan?",c:["Para malaikat dan Roh (Jibril)","Para nabi","Jin","Tiada sesiapa"],b:0,e:"Para malaikat dan Roh turun pada malam itu, dengan izin Tuhan mereka.",s:['q:97:4']},
-  {q:"Menurut surah Al-Qadr, sehingga bilakah Malam Kemuliaan itu penuh kesejahteraan?",c:["Sehingga terbit fajar","Sehingga tengah malam","Sehingga akhir Ramadan","Sehingga Hari Raya"],b:0,e:"“Sejahteralah malam itu hingga terbit fajar.”",s:['q:97:5']},
+  {q:"Menurut surah Al-Qadr, sehingga bilakah Malam Kemuliaan itu penuh kesejahteraan?",c:["Sehingga terbit fajar","Sehingga tengah malam","Sehingga akhir Ramadan","Sehingga Hari Raya"],b:0,e:"“Sejahteralah Malam (yang berkat) itu hingga terbit fajar!” (Abdullah Muhammad Basmeih)",s:['q:97:5']},
   {q:"Berapakah bilangan ayat dalam surah Al-Qadr?",c:["5","7","3","10"],b:0,e:"Surah Al-Qadr mengandungi 5 ayat.",s:['q:97:5']},
   {q:"Seribu bulan bersamaan kira-kira berapa tahun?",c:["Lebih daripada 83 tahun","10 tahun","40 tahun","1,000 tahun"],b:0,e:"1,000 bulan ÷ 12 ≈ 83 tahun 4 bulan: lebih daripada seumur hidup.",s:['q:97:3']},
   {q:"Apakah malam-malam ganjil daripada sepuluh malam terakhir Ramadan?",c:["21, 23, 25, 27 dan 29","20, 22, 24, 26 dan 28","1, 3, 5, 7 dan 9","11, 13, 15, 17 dan 19"],b:0,e:"Itulah malam-malam yang digalakkan untuk mencari Lailatulqadar.",s:['h:qadr']},
@@ -180,7 +180,7 @@ lecons:{
   {q:"Apakah nama kepercayaan kepada keesaan Allah?",c:["Tauhid","Haji","Sunnah","Fiqah"],b:0,e:"Tauhid ialah teras iman seorang Muslim.",s:['q:112:1']},
   {q:"Surah manakah yang merumuskan keesaan Allah dalam empat ayat?",c:["Al-Ikhlas","Al-Fatihah","Al-Kauthar","An-Nas"],b:0,e:"Surah 112, Al-Ikhlas.",s:['q:112:1']},
   {q:"Syahadah terdiri daripada berapa bahagian?",c:["Dua: keesaan Allah dan risalah Muhammad ﷺ","Satu sahaja","Lima","Tujuh"],b:0,e:"Kita bersaksi tentang keesaan Allah, kemudian bahawa Muhammad ﷺ ialah Rasul-Nya.",s:['h:piliers']},
-  {q:"Menurut surah Al-Ikhlas, adakah Allah beranak atau diperanakkan?",c:["Tidak kedua-duanya","Kedua-duanya","Dia beranak","Dia diperanakkan"],b:0,e:"“Dia tidak beranak, dan tidak pula diperanakkan.”",s:['q:112:3']},
+  {q:"Menurut surah Al-Ikhlas, adakah Allah beranak atau diperanakkan?",c:["Tidak kedua-duanya","Kedua-duanya","Dia beranak","Dia diperanakkan"],b:0,e:"“Ia tiada beranak, dan Ia pula tidak diperanakkan” (Abdullah Muhammad Basmeih).",s:['q:112:3']},
   {q:"Apakah maksud “Asyhadu” pada permulaan syahadah?",c:["Aku bersaksi","Aku bersolat","Aku berpuasa","Aku mengampuni"],b:0,e:"Asyhadu bermaksud “aku bersaksi, aku menyaksikan”.",s:['f:shahada']},
   {q:"Apakah yang dilakukan oleh seseorang untuk memasuki Islam?",c:["Dia mengucapkan syahadah dengan penuh keyakinan","Dia berpuasa sebulan","Dia menunaikan haji","Dia belajar bahasa Arab"],b:0,e:"Syahadah yang diucapkan dengan ikhlas memasukkan seseorang ke dalam Islam.",s:['f:shahada']},
   {q:"Apakah yang dinyatakan oleh Al-Quran tentang Muhammad ﷺ dalam surah Ali Imran, ayat 144?",c:["Dia hanyalah seorang rasul, telah berlalu rasul-rasul sebelumnya","Dia kekal abadi","Dia ialah malaikat","Dia ialah nabi pertama"],b:0,e:"Muhammad ﷺ ialah seorang manusia dan seorang rasul, seperti mereka yang terdahulu.",s:['q:3:144']}
@@ -199,7 +199,7 @@ lecons:{
   {q:"Apakah nama solat fardu yang dilakukan pada waktu fajar?",c:["Subuh","Zuhur","Asar","Isyak"],b:0,e:"Subuh dilakukan antara fajar dan matahari terbit.",s:['f:rakat']},
   {q:"Berapakah bilangan rakaat solat Zuhur yang fardu?",c:["4","2","3","5"],b:0,e:"Zuhur mempunyai 4 rakaat.",s:['f:rakat']},
   {q:"Berapakah jumlah rakaat fardu dalam kelima-lima solat sehari?",c:["17","15","20","12"],b:0,e:"2 + 4 + 4 + 3 + 4 = 17 rakaat.",s:['f:rakat']},
-  {q:"Menurut Al-Quran, bagaimanakah solat diwajibkan ke atas orang beriman?",c:["Pada waktu-waktu yang ditetapkan","Seminggu sekali","Apabila seseorang mahu","Hanya pada bulan Ramadan"],b:0,e:"“Sesungguhnya solat itu adalah kewajipan yang ditentukan waktunya atas orang-orang yang beriman.”",s:['q:4:103']},
+  {q:"Menurut Al-Quran, bagaimanakah solat diwajibkan ke atas orang beriman?",c:["Pada waktu-waktu yang ditetapkan","Seminggu sekali","Apabila seseorang mahu","Hanya pada bulan Ramadan"],b:0,e:"“Sesungguhnya sembahyang itu adalah satu ketetapan yang diwajibkan atas orang-orang yang beriman, yang tertentu waktunya.” (Abdullah Muhammad Basmeih)",s:['q:4:103']},
   {q:"Solat berjemaah manakah yang diadakan setiap hari Jumaat sebagai ganti Zuhur?",c:["Solat Jumaat","Solat sunat Hari Raya","Tarawih","Solat istisqa' (minta hujan)"],b:0,e:"Al-Quran menyeru supaya bergegas mengingati Allah pada hari Jumaat.",s:['q:62:9']},
   {q:"Menurut hadis, pada peristiwa manakah kelima-lima solat diwajibkan?",c:["Isra' dan Mi'raj","Perang Badar","Hijrah","Pembukaan Kota Makkah"],b:0,e:"Lima puluh solat diwajibkan, kemudian dikurangkan kepada lima.",s:['h:cinq']}
  ]},
@@ -212,12 +212,12 @@ lecons:{
  quiz:[
   {q:"Apakah nama bersuci dengan air sebelum solat?",c:["Wuduk","Puasa","Zakat","Iktikaf"],b:0,e:"Wuduk membersihkan diri sebelum solat.",s:['q:5:6']},
   {q:"Surah manakah yang dibaca dalam setiap rakaat solat?",c:["Al-Fatihah","Al-Ikhlas","Al-Baqarah","Yasin"],b:0,e:"Al-Fatihah, “Pembukaan”, dibaca dalam setiap rakaat.",s:['h:fatiha']},
-  {q:"Dengan ayat apakah surah Al-Fatihah bermula?",c:["Bismillahir-rahmanir-rahim","Qul huwallahu ahad","Allahu akbar","Subhanallah"],b:0,e:"“Dengan nama Allah, Yang Maha Pemurah, lagi Maha Penyayang.”",s:['q:1:1']},
+  {q:"Dengan ayat apakah surah Al-Fatihah bermula?",c:["Bismillahir-rahmanir-rahim","Qul huwallahu ahad","Allahu akbar","Subhanallah"],b:0,e:"“Dengan nama Allah, Yang Maha Pemurah, lagi Maha Mengasihani.” (Abdullah Muhammad Basmeih)",s:['q:1:1']},
   {q:"Menurut Al-Quran, sehingga manakah lengan dibasuh semasa berwuduk?",c:["Hingga ke siku","Hingga ke pergelangan tangan","Hingga ke bahu","Hanya jari"],b:0,e:"Ayat 6 surah Al-Ma'idah menyatakannya dengan jelas.",s:['q:5:6']},
   {q:"Menurut Al-Quran, apakah yang dilakukan pada kepala semasa berwuduk?",c:["Disapu dengan tangan yang basah","Dibasuh sepenuhnya tiga kali","Ditutup dengan serban","Air dicurahkan ke tengkuk"],b:0,e:"Itulah mengusap (mash): menyapu kepala dengan tangan yang basah.",s:['q:5:6']},
   {q:"Apakah yang dilakukan apabila tiada air untuk bersuci sebelum solat?",c:["Tayamum, dengan tanah yang bersih","Tidak bersolat","Menunggu hari esok","Bersolat tanpa bersuci"],b:0,e:"Ayat yang sama menyediakan tayamum apabila air tiada.",s:['q:5:6']},
   {q:"Menurut hadis, adakah Allah menerima solat orang yang wuduknya batal tanpa memperbaharuinya?",c:["Tidak, tidak sehingga dia berwuduk semula","Ya, sentiasa","Ya, pada hari Jumaat","Hanya solat Subuh"],b:0,e:"Solat tidak diterima melainkan setelah dia berwuduk semula.",s:['h:wudu']},
-  {q:"Berapakah bilangan ayat surah Al-Fatihah?",c:["7","5","10","3"],b:0,e:"Ia dinamakan “tujuh ayat yang diulang-ulang”.",s:['q:15:87']},
+  {q:"Berapakah bilangan ayat surah Al-Fatihah?",c:["7","5","10","3"],b:0,e:"Ia dinamakan “tujuh ayat yang diulang-ulang bacaannya” (Abdullah Muhammad Basmeih).",s:['q:15:87']},
   {q:"Apakah maksud “Alhamdulillahi rabbil 'alamin”?",c:["Segala puji bagi Allah, Tuhan sekalian alam","Allah Maha Besar","Tiada tuhan selain Allah","Aku berlindung dengan Allah"],b:0,e:"Itulah ayat ke-2 Al-Fatihah.",s:['q:1:2']},
   {q:"Menurut hadis, bagaimanakah solat orang yang tidak membaca Al-Fatihah?",c:["Ia tidak sah","Ia dikira dua kali ganda","Ia sah","Ia dikira separuh"],b:0,e:"“Tiada solat bagi orang yang tidak membaca Al-Fatihah.”",s:['h:fatiha']}
  ]},
@@ -235,7 +235,7 @@ lecons:{
   {q:"Menurut Al-Quran, berapa golongan orang yang boleh menerima zakat?",c:["8","5","3","12"],b:0,e:"Ayat 60 surah At-Taubah menyebut lapan golongan.",s:['q:9:60']},
   {q:"Antara berikut, siapakah yang termasuk penerima zakat yang disebut dalam Al-Quran?",c:["Fakir dan miskin","Orang yang paling kaya","Para peniaga","Imam masjid"],b:0,e:"Fakir dan miskin disebut dahulu.",s:['q:9:60']},
   {q:"Apakah perbezaan antara zakat dan sedekah?",c:["Zakat wajib, sedekah sukarela","Tiada perbezaan","Sedekah wajib","Zakat diharamkan"],b:0,e:"Sedekah boleh diberikan pada bila-bila masa dan dalam apa-apa kadar.",s:['f:zakat']},
-  {q:"Dalam Al-Quran, bersama amalan manakah zakat paling kerap disebut?",c:["Solat","Puasa","Haji","Wuduk"],b:0,e:"“Dan dirikanlah solat, serta tunaikanlah zakat”: ungkapan ini berulang banyak kali.",s:['q:2:43']},
+  {q:"Dalam Al-Quran, bersama amalan manakah zakat paling kerap disebut?",c:["Solat","Puasa","Haji","Wuduk"],b:0,e:"“Dan dirikanlah kamu akan sembahyang dan keluarkanlah zakat” (Abdullah Muhammad Basmeih): ungkapan ini berulang banyak kali.",s:['q:2:43']},
   {q:"Dalam susunan hadis rukun-rukun Islam, zakat berada pada tempat yang ke berapa?",c:["Ke-3","Ke-1","Ke-5","Ke-2"],b:0,e:"Syahadah, solat, zakat, haji, puasa Ramadan.",s:['h:piliers']},
   {q:"Apakah yang dimaksudkan oleh perkataan “zakat” dalam bahasa Arab?",c:["Penyucian dan pertumbuhan","Kesabaran","Kemenangan","Cahaya"],b:0,e:"Al-Quran menyatakan bahawa sedekah itu membersihkan (tuthahhiruhum) dan menyuburkan kebaikan (tuzakkihim).",s:['q:9:103']}
  ]},
@@ -271,8 +271,8 @@ lecons:{
   {q:"Apakah maksud “Iqra'”, perkataan pertama yang diturunkan daripada Al-Quran?",c:["Bacalah!","Solatlah!","Dengarlah!","Berpuasalah!"],b:0,e:"Itulah permulaan surah Al-'Alaq (96).",s:['q:96:1']},
   {q:"Kira-kira berapa tahunkah Al-Quran diturunkan?",c:["23 tahun","1 tahun","40 tahun","10 tahun"],b:0,e:"Kira-kira 13 tahun di Makkah dan 10 tahun di Madinah.",s:['h:vie']},
   {q:"Kepada berapa bahagian (juzuk) Al-Quran dibahagikan untuk bacaan?",c:["30","114","7","12"],b:0,e:"Tiga puluh bahagian: contohnya satu sehari pada bulan Ramadan.",s:['f:coran']},
-  {q:"Dalam bahasa apakah Al-Quran diturunkan?",c:["Bahasa Arab","Bahasa Ibrani","Bahasa Parsi","Bahasa Aramia"],b:0,e:"“Sesungguhnya Kami menurunkannya sebagai Al-Quran yang berbahasa Arab.”",s:['q:12:2']},
-  {q:"Menurut Al-Quran, siapakah yang menjamin pemeliharaan Al-Quran?",c:["Allah","Para ulama sahaja","Para khalifah","Tiada sesiapa"],b:0,e:"“Sesungguhnya Kamilah yang menurunkan Al-Quran, dan sesungguhnya Kami yang memeliharanya.”",s:['q:15:9']},
+  {q:"Dalam bahasa apakah Al-Quran diturunkan?",c:["Bahasa Arab","Bahasa Ibrani","Bahasa Parsi","Bahasa Aramia"],b:0,e:"“Sesungguhnya Kami menurunkan kitab itu sebagai Quran yang dibaca dengan bahasa Arab, supaya kamu (menggunakan akal untuk) memahaminya.” (Abdullah Muhammad Basmeih)",s:['q:12:2']},
+  {q:"Menurut Al-Quran, siapakah yang menjamin pemeliharaan Al-Quran?",c:["Allah","Para ulama sahaja","Para khalifah","Tiada sesiapa"],b:0,e:"“Sesungguhnya Kamilah yang menurunkan Al-Quran, dan Kamilah yang memelihara dan menjaganya.” (Abdullah Muhammad Basmeih)",s:['q:15:9']},
   {q:"Berapakah umur Nabi ﷺ ketika wahyu pertama diturunkan?",c:["40 tahun","25 tahun","63 tahun","13 tahun"],b:0,e:"Baginda mula menerima wahyu pada umur 40 tahun.",s:['h:vie']},
   {q:"Apakah nama satu ayat Al-Quran dalam bahasa Arab?",c:["Ayah","Surah","Juzuk","Hadis"],b:0,e:"Satu ayat disebut ayah; satu bab disebut surah.",s:['f:coran']}
  ]},
@@ -287,11 +287,11 @@ lecons:{
   {q:"Apakah surah yang terpanjang dalam Al-Quran?",c:["Al-Baqarah","Al-Fatihah","Al-Kauthar","Yasin"],b:0,e:"Al-Baqarah, surah ke-2, mengandungi 286 ayat.",s:['f:coran']},
   {q:"Apakah surah yang terpendek dalam Al-Quran?",c:["Al-Kauthar","Al-Ikhlas","An-Nas","Al-'Asr"],b:0,e:"Al-Kauthar, surah ke-108, mengandungi 3 ayat.",s:['q:108:1']},
   {q:"Apakah surah yang terakhir dalam Al-Quran?",c:["An-Nas","Al-Falaq","Al-Ikhlas","Al-Fatihah"],b:0,e:"An-Nas, “Manusia”, ialah surah ke-114.",s:['q:114:1']},
-  {q:"Surah manakah yang bermula dengan “Qul huwallahu ahad”?",c:["Al-Ikhlas","An-Nas","Al-Falaq","Al-Kafirun"],b:0,e:"“Katakanlah: Dialah Allah, Yang Maha Esa.”",s:['q:112:1']},
-  {q:"Surah manakah yang mengandungi ayat “Kitab (Al-Quran) ini tiada keraguan padanya”?",c:["Al-Baqarah","Al-Fatihah","Maryam","Yasin"],b:0,e:"Itulah ayat ke-2 surah Al-Baqarah.",s:['q:2:2']},
+  {q:"Surah manakah yang bermula dengan “Qul huwallahu ahad”?",c:["Al-Ikhlas","An-Nas","Al-Falaq","Al-Kafirun"],b:0,e:"“Katakanlah (wahai Muhammad): ‘(Tuhanku) ialah Allah Yang Maha Esa’” (Abdullah Muhammad Basmeih).",s:['q:112:1']},
+  {q:"Surah manakah yang mengandungi ayat “Kitab Al-Quran ini, tidak ada sebarang syak padanya”?",c:["Al-Baqarah","Al-Fatihah","Maryam","Yasin"],b:0,e:"Itulah ayat ke-2 surah Al-Baqarah.",s:['q:2:2']},
   {q:"Surah manakah yang menggunakan nama ibu Nabi Isa (Jesus)?",c:["Maryam","Ali Imran","An-Nisa'","Taha"],b:0,e:"Surah ke-19 menggunakan nama Maryam.",s:['q:19:16']},
   {q:"Apakah satu-satunya surah yang tidak bermula dengan “Bismillahir-rahmanir-rahim”?",c:["At-Taubah (surah 9)","Al-Fatihah","An-Nas","Al-Baqarah"],b:0,e:"At-Taubah ialah satu-satunya daripada 114 surah yang tiada basmalah pada permulaannya.",s:['f:tawba']},
-  {q:"Apakah nama lafaz “Bismillahir-rahmanir-rahim”?",c:["Basmalah","Syahadah","Takbir","Talbiah"],b:0,e:"Maksudnya: “Dengan nama Allah, Yang Maha Pemurah, lagi Maha Penyayang”.",s:['q:1:1']},
+  {q:"Apakah nama lafaz “Bismillahir-rahmanir-rahim”?",c:["Basmalah","Syahadah","Takbir","Talbiah"],b:0,e:"Maksudnya: “Dengan nama Allah, Yang Maha Pemurah, lagi Maha Mengasihani” (Abdullah Muhammad Basmeih).",s:['q:1:1']},
   {q:"Apakah nama surah-surah yang diturunkan di Makkah, sebelum Hijrah?",c:["Surah Makkiyyah","Surah Madaniyyah","Surah-surah panjang","Surah-surah Taif"],b:0,e:"Yang diturunkan selepas Hijrah dipanggil surah Madaniyyah.",s:['f:coran']}
  ]},
 'c-ikhlas':{titre:"Al-Ikhlas dan Ayat Kursi",
@@ -304,13 +304,13 @@ lecons:{
   {q:"Apakah maksud “Qul huwallahu ahad”?",c:["Katakanlah: Dialah Allah, Yang Maha Esa","Dengan nama Allah","Allah Maha Besar","Maha Suci Allah"],b:0,e:"Itulah ayat pertama surah Al-Ikhlas.",s:['q:112:1']},
   {q:"Menurut hadis, surah Al-Ikhlas sama dengan berapa bahagian daripada Al-Quran?",c:["Satu pertiga","Separuh","Satu persepuluh","Seluruh Al-Quran"],b:0,e:"Nabi ﷺ bersabda bahawa ia sama dengan satu pertiga Al-Quran.",s:['h:ikhlas']},
   {q:"Berapakah bilangan ayat surah Al-Ikhlas?",c:["4","7","3","5"],b:0,e:"Surah Al-Ikhlas mengandungi 4 ayat.",s:['q:112:4']},
-  {q:"Menurut surah Al-Ikhlas, adakah sesuatu itu setara dengan Allah?",c:["Tidak, tiada yang setara dengan-Nya","Ya, para malaikat","Ya, para nabi","Ya, jin"],b:0,e:"“Dan tidak ada sesuatu pun yang setara dengan-Nya.”",s:['q:112:4']},
+  {q:"Menurut surah Al-Ikhlas, adakah sesuatu itu setara dengan Allah?",c:["Tidak, tiada yang setara dengan-Nya","Ya, para malaikat","Ya, para nabi","Ya, jin"],b:0,e:"“Dan tidak ada sesiapapun yang serupa denganNya.” (Abdullah Muhammad Basmeih)",s:['q:112:4']},
   {q:"Menurut hadis, apakah ayat yang paling agung dalam Al-Quran?",c:["Ayat Kursi","Ayat pertama Al-Fatihah","Ayat terakhir Al-Quran","Ayat cahaya"],b:0,e:"Ubai bin Ka'ab mengatakannya kepada Nabi ﷺ, yang mengakuinya.",s:['h:kursi']},
   {q:"Dalam surah manakah terdapat Ayat Kursi?",c:["Al-Baqarah, ayat 255","Al-Fatihah, ayat 1","Yasin, ayat 1","Al-Ikhlas, ayat 2"],b:0,e:"Ayat Kursi ialah ayat ke-255 surah Al-Baqarah.",s:['q:2:255']},
   {q:"Menurut Ayat Kursi, adakah Allah dikuasai oleh rasa mengantuk atau tidur?",c:["Tidak, Dia tidak dikuasai oleh mengantuk dan tidur","Ya, pada waktu malam","Ya, kadang-kadang","Hanya tidur"],b:0,e:"Allah Maha Hidup, Maha Berdiri dengan sendiri-Nya.",s:['q:2:255']},
   {q:"Apakah maksud “Allahus-samad” dalam surah Al-Ikhlas?",c:["Allah ialah tempat bergantung semua makhluk, dan Dia tidak memerlukan sesiapa","Allah ialah Pencipta langit","Allah ialah Maha Pengampun","Allah ialah Hakim"],b:0,e:"As-Samad ialah salah satu nama Allah.",s:['q:112:2']},
   {q:"Apakah maksud nama surah “Al-Ikhlas”?",c:["Pengesaan yang murni, keikhlasan","Fajar","Kemenangan","Manusia"],b:0,e:"Ia membersihkan iman daripada sebarang pensyirikan.",s:['f:ikhlas']},
-  {q:"Menurut Ayat Kursi, apakah yang diberikan oleh Allah daripada ilmu-Nya kepada makhluk-Nya?",c:["Hanya apa yang dikehendaki-Nya","Seluruh ilmu-Nya","Tiada sama sekali","Separuh"],b:0,e:"“Dan mereka tidak mengetahui sesuatu pun daripada ilmu-Nya melainkan apa yang dikehendaki-Nya.”",s:['q:2:255']}
+  {q:"Menurut Ayat Kursi, apakah yang diberikan oleh Allah daripada ilmu-Nya kepada makhluk-Nya?",c:["Hanya apa yang dikehendaki-Nya","Seluruh ilmu-Nya","Tiada sama sekali","Separuh"],b:0,e:"“…sedang mereka tidak mengetahui sesuatu pun dari (kandungan) ilmu Allah melainkan apa yang Allah kehendaki (memberitahu kepadanya).” (Abdullah Muhammad Basmeih)",s:['q:2:255']}
  ]},
 
 /* ===================== PARA NABI ===================== */
@@ -322,12 +322,12 @@ lecons:{
  sources:['q:2:31','q:2:34','q:29:14'],
  quiz:[
   {q:"Siapakah nabi pertama umat manusia?",c:["Adam","Nuh (Noah)","Ibrahim (Abraham)","Musa (Moses)"],b:0,e:"Adam ialah manusia pertama dan nabi pertama.",s:['q:2:31']},
-  {q:"Apakah yang diajarkan Allah kepada Adam?",c:["Nama bagi segala sesuatu","Al-Quran secara hafalan","Bahasa para malaikat sahaja","Nama para nabi sahaja"],b:0,e:"“Dan Dia mengajar Adam nama-nama semuanya.”",s:['q:2:31']},
+  {q:"Apakah yang diajarkan Allah kepada Adam?",c:["Nama bagi segala sesuatu","Al-Quran secara hafalan","Bahasa para malaikat sahaja","Nama para nabi sahaja"],b:0,e:"“Dan Ia telah mengajarkan Nabi Adam, akan segala nama benda-benda dan gunanya.” (Abdullah Muhammad Basmeih)",s:['q:2:31']},
   {q:"Siapakah yang enggan sujud kepada Adam?",c:["Iblis","Jibril","Mikail","Semua malaikat"],b:0,e:"Para malaikat sujud, kecuali Iblis.",s:['q:2:34']},
   {q:"Mengapakah Iblis enggan sujud kepada Adam?",c:["Kerana bongkak","Kerana terlupa","Kerana takut","Kerana tidak mendengar perintah itu"],b:0,e:"Dia enggan, takbur, dan termasuk golongan orang kafir.",s:['q:2:34']},
-  {q:"Di manakah Adam dan isterinya tinggal sebelum turun ke bumi?",c:["Di syurga","Di Makkah","Di Mesir","Di Baitulmaqdis"],b:0,e:"“Diamlah engkau dan isterimu di dalam syurga.”",s:['q:2:35']},
+  {q:"Di manakah Adam dan isterinya tinggal sebelum turun ke bumi?",c:["Di syurga","Di Makkah","Di Mesir","Di Baitulmaqdis"],b:0,e:"“Wahai Adam! Tinggallah engkau dan isterimu dalam syurga” (Abdullah Muhammad Basmeih).",s:['q:2:35']},
   {q:"Nabi manakah yang membina bahtera atas perintah Allah?",c:["Nuh (Noah)","Yunus (Jonah)","Sulaiman (Solomon)","Isa (Jesus)"],b:0,e:"Nuh membina bahtera di bawah pengawasan Allah dan menurut wahyu-Nya.",s:['q:11:37']},
-  {q:"Menurut Al-Quran, berapa lamakah Nuh tinggal bersama kaumnya?",c:["950 tahun","40 tahun","100 tahun","313 tahun"],b:0,e:"“Seribu tahun kurang lima puluh tahun.”",s:['q:29:14']},
+  {q:"Menurut Al-Quran, berapa lamakah Nuh tinggal bersama kaumnya?",c:["950 tahun","40 tahun","100 tahun","313 tahun"],b:0,e:"“…maka tinggallah ia dalam kalangan mereka selama sembilan ratus lima puluh tahun” (Abdullah Muhammad Basmeih).",s:['q:29:14']},
   {q:"Siapakah yang diselamatkan dalam bahtera Nuh?",c:["Nuh, orang-orang beriman dan pasangan-pasangan haiwan","Seluruh kaumnya","Haiwan sahaja","Tiada sesiapa"],b:0,e:"Allah memerintahkan agar dinaikkan sepasang daripada setiap jenis, keluarganya dan orang-orang beriman.",s:['q:11:40']},
   {q:"Adakah anak Nuh naik ke dalam bahtera?",c:["Tidak, dia enggan dan ditenggelamkan","Ya, yang pertama","Ya, pada akhirnya","Dia tidak mempunyai anak"],b:0,e:"Dia menyangka akan berlindung di sebuah gunung, tetapi ombak membawanya pergi.",s:['q:11:43']},
   {q:"Siapakah nama isteri Adam, menurut tradisi Islam?",c:["Hawa (Eve)","Maryam","Asiah","Hajar"],b:0,e:"Al-Quran menyebutnya tanpa menamakannya; namanya datang daripada Sunnah.",s:['f:hawwa']}
@@ -340,10 +340,10 @@ lecons:{
  sources:['q:21:69','q:4:125','q:2:127'],
  quiz:[
   {q:"Nabi manakah yang meninggikan asas-asas Kaabah bersama anaknya Ismail?",c:["Ibrahim (Abraham)","Musa (Moses)","Daud (David)","Adam"],b:0,e:"Ibrahim dan anaknya Ismail meninggikan asas-asas Kaabah.",s:['q:2:127']},
-  {q:"Apakah yang berlaku kepada Ibrahim apabila kaumnya mencampakkannya ke dalam api?",c:["Allah menjadikan api itu sejuk dan tidak membahayakannya","Dia melarikan diri","Dia cedera","Dia diselamatkan oleh hujan"],b:0,e:"“Wahai api, jadilah sejuk dan selamat kepada Ibrahim.”",s:['q:21:69']},
-  {q:"Apakah gelaran yang diberikan oleh Al-Quran kepada Nabi Ibrahim?",c:["Kekasih Allah (Khalilullah)","Penutup para nabi","Orang yang Allah berbicara kepadanya","Roh Allah"],b:0,e:"“Dan Allah menjadikan Ibrahim sebagai kesayangan-Nya.”",s:['q:4:125']},
+  {q:"Apakah yang berlaku kepada Ibrahim apabila kaumnya mencampakkannya ke dalam api?",c:["Allah menjadikan api itu sejuk dan tidak membahayakannya","Dia melarikan diri","Dia cedera","Dia diselamatkan oleh hujan"],b:0,e:"“Hai api, jadilah engkau sejuk serta selamat sejahtera kepada Ibrahim!” (Abdullah Muhammad Basmeih)",s:['q:21:69']},
+  {q:"Apakah gelaran yang diberikan oleh Al-Quran kepada Nabi Ibrahim?",c:["Kekasih Allah (Khalilullah)","Penutup para nabi","Orang yang Allah berbicara kepadanya","Roh Allah"],b:0,e:"“Allah menjadikan Nabi Ibrahim kesayanganNya.” (Abdullah Muhammad Basmeih)",s:['q:4:125']},
   {q:"Siapakah dua anak lelaki Ibrahim yang menjadi nabi?",c:["Ismail dan Ishak","Musa dan Harun","Daud dan Sulaiman","Yahya dan Isa"],b:0,e:"Ibrahim bersyukur kepada Allah kerana mengurniakan Ismail dan Ishak kepadanya pada usia tuanya.",s:['q:14:39']},
-  {q:"Apakah yang disembah oleh kaum Ibrahim, yang ditolak olehnya?",c:["Patung-patung","Puasa","Bersedekah","Menunaikan haji"],b:0,e:"Dia bertanya kepada mereka: “Patung-patung apakah ini yang kamu tekun menyembahnya?”",s:['q:21:52']},
+  {q:"Apakah yang disembah oleh kaum Ibrahim, yang ditolak olehnya?",c:["Patung-patung","Puasa","Bersedekah","Menunaikan haji"],b:0,e:"Dia bertanya kepada mereka: “Apakah hakikatnya patung-patung ini yang kamu bersungguh-sungguh memujanya?” (Abdullah Muhammad Basmeih)",s:['q:21:52']},
   {q:"Dengan apakah Allah menebus anak Ibrahim pada saat korban itu?",c:["Dengan sembelihan yang besar (seekor haiwan korban)","Dengan sedekah emas","Dengan puasa ayahnya","Dengan solat malam"],b:0,e:"Tradisi menjelaskan bahawa ia seekor kibas.",s:['q:37:107']},
   {q:"Hari raya manakah yang mengingatkan ketaatan Ibrahim kepada Allah?",c:["Aidiladha","Aidilfitri","1 Muharam","Maulidur Rasul"],b:0,e:"Korban Aidiladha memperingati ujiannya.",s:['q:37:107']},
   {q:"Menurut Al-Quran, bagaimanakah Ibrahim digambarkan?",c:["Seorang yang beriman dan bertauhid (hanif), bukan Yahudi dan bukan Nasrani","Seorang raja Babylon","Seorang malaikat","Seorang penyair"],b:0,e:"Dia berserah diri sepenuhnya kepada Allah.",s:['q:3:67']},
@@ -352,7 +352,7 @@ lecons:{
  ]},
 'pr-yunus':{titre:"Yunus, Yusuf dan Sulaiman",
  texte:["Yunus (Jonah) ditelan oleh seekor ikan yang besar. Dalam kegelapan, dia berdoa kepada Allah, yang menyelamatkannya daripada kesusahan.",
-  "Kisah Yusuf (Joseph), yang dikhianati oleh saudara-saudaranya kemudian menjadi menteri di Mesir, memenuhi seluruh surah 12: “sebaik-baik kisah”.",
+  "Kisah Yusuf (Joseph), yang dikhianati oleh saudara-saudaranya kemudian menjadi menteri di Mesir, memenuhi seluruh surah 12: “seindah-indah kisah” (Abdullah Muhammad Basmeih).",
   "Sulaiman (Solomon), anak Daud, dikurniakan kerajaan yang besar dan memahami bahasa burung dan semut."],
  retenir:"Yunus dan ikan. Yusuf, surah 12. Sulaiman dan bahasa haiwan.",
  sources:['q:37:142','q:12:3','q:27:18'],
@@ -360,13 +360,13 @@ lecons:{
   {q:"Nabi manakah yang ditelan oleh seekor ikan besar?",c:["Yunus (Jonah)","Yusuf (Joseph)","Ayub (Job)","Lut (Lot)"],b:0,e:"Yunus ditelan oleh ikan, kemudian Allah menyelamatkannya.",s:['q:37:142']},
   {q:"Surah manakah dalam Al-Quran yang menceritakan seluruh kisah Nabi Yusuf (Joseph)?",c:["Surah 12, Yusuf","Surah 1, Al-Fatihah","Surah 36, Yasin","Surah 112, Al-Ikhlas"],b:0,e:"Surah 12 menggunakan namanya.",s:['q:12:3']},
   {q:"Nabi manakah yang memahami bahasa semut?",c:["Sulaiman (Solomon)","Saleh","Hud","Zakaria"],b:0,e:"Sulaiman mendengar seekor semut memberi amaran kepada yang lain, lalu dia tersenyum mendengar katanya.",s:['q:27:18']},
-  {q:"Doa apakah yang diucapkan oleh Yunus di dalam perut ikan?",c:["“La ilaha illa anta, subhanaka, inni kuntu minazh-zhalimin”","“Bismillah”","“Allahu akbar”","“Rabbana atina”"],b:0,e:"“Tiada tuhan selain Engkau! Maha Suci Engkau! Sesungguhnya aku termasuk orang-orang yang zalim.”",s:['q:21:87']},
-  {q:"Bagaimanakah Allah menjawab doa Yunus?",c:["Dia menyelamatkannya daripada kesusahan","Dia membiarkannya di dalam ikan","Dia membiarkannya tiga tahun di dalam ikan","Dia tidak menjawab"],b:0,e:"“Maka Kami memperkenankan doanya dan menyelamatkannya daripada kesusahan.”",s:['q:21:88']},
+  {q:"Doa apakah yang diucapkan oleh Yunus di dalam perut ikan?",c:["“La ilaha illa anta, subhanaka, inni kuntu minadh-dhalimin”","“Bismillah”","“Allahu akbar”","“Rabbana atina”"],b:0,e:"“Sesungguhnya tiada Tuhan (yang dapat menolong) melainkan Engkau (ya Allah)! Maha Suci Engkau (daripada melakukan aniaya, tolongkanlah daku)! Sesungguhnya aku adalah dari orang-orang yang menganiaya diri sendiri.” (Abdullah Muhammad Basmeih)",s:['q:21:87']},
+  {q:"Bagaimanakah Allah menjawab doa Yunus?",c:["Dia menyelamatkannya daripada kesusahan","Dia membiarkannya di dalam ikan","Dia membiarkannya tiga tahun di dalam ikan","Dia tidak menjawab"],b:0,e:"“Maka Kami kabulkan permohonan doanya, dan Kami selamatkan dia dari kesusahan yang menyelubunginya.” (Abdullah Muhammad Basmeih)",s:['q:21:88']},
   {q:"Dalam mimpi zaman kanak-kanaknya, berapa banyak bintang yang dilihat Yusuf sujud kepadanya?",c:["Sebelas, bersama matahari dan bulan","Tujuh","Dua belas","Hanya satu"],b:0,e:"Sebelas bintang, matahari dan bulan.",s:['q:12:4']},
   {q:"Siapakah yang mencampakkan Yusuf ke dalam perigi?",c:["Saudara-saudaranya","Firaun","Para pedagang","Ayahnya"],b:0,e:"Saudara-saudaranya yang cemburu bersepakat mencampakkannya ke dasar perigi.",s:['q:12:15']},
-  {q:"Apakah yang dinamakan oleh Al-Quran bagi kisah Yusuf?",c:["Sebaik-baik kisah","Kisah api","Kitab hikmah","Kisah bahtera"],b:0,e:"“Kami menceritakan kepadamu sebaik-baik kisah.”",s:['q:12:3']},
-  {q:"Nabi manakah yang dikurniakan pengetahuan tentang bahasa burung?",c:["Sulaiman","Yunus","Nuh","Hud"],b:0,e:"“Kami telah diajar bahasa burung,” kata Sulaiman.",s:['q:27:16']},
-  {q:"Siapakah ayah Sulaiman, yang juga seorang nabi dan raja?",c:["Daud (David)","Ibrahim","Yaakub","Musa"],b:0,e:"“Dan Sulaiman mewarisi Daud.”",s:['q:27:16']}
+  {q:"Apakah yang dinamakan oleh Al-Quran bagi kisah Yusuf?",c:["Sebaik-baik kisah","Kisah api","Kitab hikmah","Kisah bahtera"],b:0,e:"“Kami ceritakan kepadamu (wahai Muhammad) seindah-indah kisah” (Abdullah Muhammad Basmeih).",s:['q:12:3']},
+  {q:"Nabi manakah yang dikurniakan pengetahuan tentang bahasa burung?",c:["Sulaiman","Yunus","Nuh","Hud"],b:0,e:"“Wahai umat manusia, kami telah diajar mengerti bahasa pertuturan burung,” kata Sulaiman (Abdullah Muhammad Basmeih).",s:['q:27:16']},
+  {q:"Siapakah ayah Sulaiman, yang juga seorang nabi dan raja?",c:["Daud (David)","Ibrahim","Yaakub","Musa"],b:0,e:"“Dan Nabi Sulaiman mewarisi (pangkat kenabian dan kerajaan) Nabi Daud.” (Abdullah Muhammad Basmeih)",s:['q:27:16']}
  ]},
 'pr-musa':{titre:"Musa, orang yang Allah berbicara kepadanya",
  texte:["Musa (Moses) dilahirkan di Mesir, pada zaman Firaun menindas Bani Israel. Atas ilham daripada Allah, ibunya meletakkannya di atas sungai, dan keluarga Firaun memungutnya.",
@@ -378,12 +378,12 @@ lecons:{
   {q:"Di negara manakah Nabi Musa (Moses) dilahirkan?",c:["Di Mesir","Di Arab","Di Iraq","Di Yaman"],b:0,e:"Dia dilahirkan di Mesir, pada zaman pemerintahan Firaun.",s:['q:28:7']},
   {q:"Apakah yang dilakukan oleh ibu Musa untuk melindunginya daripada Firaun?",c:["Dia meletakkannya di atas sungai","Dia menyembunyikannya di dalam gua","Dia pergi ke padang pasir","Dia menyerahkannya kepada seorang gembala"],b:0,e:"Allah mengilhamkan kepadanya agar menghanyutkannya ke sungai, tanpa takut.",s:['q:28:7']},
   {q:"Siapakah yang memungut Musa yang masih bayi di sungai?",c:["Keluarga Firaun","Nelayan","Ibrahim","Seorang raja Yaman"],b:0,e:"Keluarga Firaun memungutnya.",s:['q:28:8']},
-  {q:"Nabi manakah yang digelar “Kalimullah”, orang yang Allah berbicara kepadanya secara langsung?",c:["Musa","Ibrahim","Isa","Nuh"],b:0,e:"“Dan Allah telah berbicara kepada Musa dengan langsung.”",s:['q:4:164']},
-  {q:"Menjadi apakah tongkat Musa apabila dia mencampakkannya ke tanah?",c:["Seekor ular","Sebatang pokok","Seekor merpati","Sebilah pedang"],b:0,e:"“Lalu dia mencampakkannya, maka tiba-tiba ia menjadi seekor ular yang merayap.”",s:['q:20:20']},
+  {q:"Nabi manakah yang digelar “Kalimullah”, orang yang Allah berbicara kepadanya secara langsung?",c:["Musa","Ibrahim","Isa","Nuh"],b:0,e:"“Dan Allah telah berkata-kata kepada Nabi Musa dengan kata-kata (secara langsung, tidak ada perantaraan).” (Abdullah Muhammad Basmeih)",s:['q:4:164']},
+  {q:"Menjadi apakah tongkat Musa apabila dia mencampakkannya ke tanah?",c:["Seekor ular","Sebatang pokok","Seekor merpati","Sebilah pedang"],b:0,e:"“Lalu ia mencampakkannya, maka tiba-tiba tongkatnya itu menjadi seekor ular yang bergerak menjalar.” (Abdullah Muhammad Basmeih)",s:['q:20:20']},
   {q:"Apakah yang berlaku apabila Musa memukul laut dengan tongkatnya?",c:["Ia terbelah dua","Ia bertukar menjadi pasir","Ia tiba-tiba kering","Tiada apa-apa"],b:0,e:"Setiap bahagian seperti gunung yang sangat besar.",s:['q:26:63']},
   {q:"Apakah yang berlaku kepada Firaun dan tenteranya yang mengejar Musa?",c:["Mereka ditenggelamkan oleh laut","Mereka memeluk Islam","Mereka pulang ke Mesir","Mereka turut menyeberang"],b:0,e:"Allah menyelamatkan Musa dan orang-orang yang bersamanya, dan menenggelamkan yang lain.",s:['q:26:66']},
   {q:"Siapakah nama saudara Musa, yang membantunya dalam tugasnya?",c:["Harun (Aaron)","Yusuf","Ishak","Yahya"],b:0,e:"Musa memohon kepada Allah agar menjadikan saudaranya Harun sebagai pembantunya.",s:['q:20:30']},
-  {q:"Kepada raja manakah Allah mengutus Musa?",c:["Firaun","Namrud","Raja Saba'","Jalut"],b:0,e:"“Pergilah kepada Firaun, sesungguhnya dia telah melampaui batas.”",s:['q:20:24']},
+  {q:"Kepada raja manakah Allah mengutus Musa?",c:["Firaun","Namrud","Raja Saba'","Jalut"],b:0,e:"“Pergilah kepada Firaun, sesungguhnya ia telah melampaui batas.” (Abdullah Muhammad Basmeih)",s:['q:20:24']},
   {q:"Nabi manakah yang namanya paling banyak disebut dalam Al-Quran?",c:["Musa","Muhammad ﷺ","Ibrahim","Nuh"],b:0,e:"Musa disebut namanya lebih daripada 130 kali dalam Al-Quran.",s:['f:musa']}
  ]},
 'pr-isa':{titre:"Isa dan Maryam",
@@ -395,14 +395,14 @@ lecons:{
  quiz:[
   {q:"Siapakah satu-satunya wanita yang disebut namanya dalam Al-Quran?",c:["Maryam","Khadijah","Asiah","Hawa"],b:0,e:"Maryam ialah satu-satunya wanita yang disebut dengan namanya; surah ke-19 menggunakan namanya.",s:['f:maryam']},
   {q:"Apakah yang dinyatakan oleh Al-Quran tentang Maryam?",c:["Allah memilihnya mengatasi wanita-wanita sekalian alam","Dia ratu Mesir","Dia nabiah di Madinah","Al-Quran tidak menyebutnya"],b:0,e:"Para malaikat memberitahunya bahawa Allah telah memilih dan mensucikannya.",s:['q:3:42']},
-  {q:"Bagaimanakah Nabi Isa (Jesus) dilahirkan?",c:["Tanpa bapa, dengan kehendak Allah","Seperti semua orang","Di istana Firaun","Di Makkah"],b:0,e:"Allah berfirman “Jadilah”, maka jadilah dia.",s:['q:3:59']},
+  {q:"Bagaimanakah Nabi Isa (Jesus) dilahirkan?",c:["Tanpa bapa, dengan kehendak Allah","Seperti semua orang","Di istana Firaun","Di Makkah"],b:0,e:"Allah berfirman “Jadilah engkau!” maka menjadilah ia.",s:['q:3:59']},
   {q:"Dengan penciptaan siapakah Al-Quran membandingkan penciptaan Isa?",c:["Dengan penciptaan Adam","Dengan penciptaan para malaikat","Dengan penciptaan Nuh","Dengan penciptaan Iblis"],b:0,e:"Adam dicipta tanpa bapa dan ibu; Isa tanpa bapa.",s:['q:3:59']},
   {q:"Mukjizat apakah yang dilakukan oleh Isa semasa bayi?",c:["Dia berbicara di dalam buaian","Dia berjalan di atas air","Dia memancarkan air Zamzam","Dia menyeberangi laut"],b:0,e:"Dia membela ibunya dengan berbicara dari buaian.",s:['q:19:30']},
-  {q:"Apakah kata-kata pertama Isa semasa bayi, menurut Al-Quran?",c:["“Sesungguhnya aku hamba Allah”","“Aku seorang raja”","“Aku seorang malaikat”","“Aku anak Zakaria”"],b:0,e:"“Sesungguhnya aku ini hamba Allah. Dia memberiku Kitab dan menjadikan aku seorang nabi.”",s:['q:19:30']},
-  {q:"Apakah gelaran yang diberikan oleh Al-Quran kepada Isa?",c:["Al-Masih","Khalil","Penutup para nabi","Kalimullah"],b:0,e:"Para malaikat memberitahu Maryam: “namanya al-Masih, Isa putera Maryam”.",s:['q:3:45']},
-  {q:"Kitab apakah yang Allah turunkan kepada Nabi Isa?",c:["Injil","Taurat","Zabur","Al-Quran"],b:0,e:"“Kami telah memberinya Injil, yang di dalamnya ada petunjuk dan cahaya.”",s:['q:5:46']},
+  {q:"Apakah kata-kata pertama Isa semasa bayi, menurut Al-Quran?",c:["“Sesungguhnya aku ini hamba Allah”","“Aku seorang raja”","“Aku seorang malaikat”","“Aku anak Zakaria”"],b:0,e:"“Sesungguhnya aku ini hamba Allah; Ia telah memberikan kepadaku Kitab (Injil), dan Ia telah menjadikan daku seorang Nabi.” (Abdullah Muhammad Basmeih)",s:['q:19:30']},
+  {q:"Apakah gelaran yang diberikan oleh Al-Quran kepada Isa?",c:["Al-Masih","Khalil","Penutup para nabi","Kalimullah"],b:0,e:"Para malaikat memberitahu Maryam tentang Kalimah daripada Allah, “nama anak itu: Al-Masih, Isa Ibni Maryam” (Abdullah Muhammad Basmeih).",s:['q:3:45']},
+  {q:"Kitab apakah yang Allah turunkan kepada Nabi Isa?",c:["Injil","Taurat","Zabur","Al-Quran"],b:0,e:"“Kami telah berikan kepadanya Kitab Injil, yang mengandungi petunjuk hidayah dan cahaya yang menerangi” (Abdullah Muhammad Basmeih).",s:['q:5:46']},
   {q:"Bagi umat Islam, siapakah Isa?",c:["Seorang nabi dan rasul Allah","Tuhan","Seorang malaikat","Seorang raja Baitulmaqdis"],b:0,e:"Dia sendiri memperkenalkan dirinya sebagai hamba Allah dan nabi.",s:['q:19:30']},
-  {q:"Siapakah yang diutus kepada Maryam untuk memberitahunya tentang kelahiran Isa?",c:["Roh Allah, malaikat Jibril","Zakaria","Yahya","Malaikat Mikail"],b:0,e:"Para ulama menjelaskan bahawa “Roh Kami” merujuk kepada malaikat Jibril.",s:['q:19:19']}
+  {q:"Siapakah yang diutus kepada Maryam untuk memberitahunya tentang kelahiran Isa?",c:["Roh Allah, malaikat Jibril","Zakaria","Yahya","Malaikat Mikail"],b:0,e:"Para ulama menjelaskan bahawa “Roh dari kami” (Abdullah Muhammad Basmeih) merujuk kepada malaikat Jibril.",s:['q:19:19']}
  ]},
 'pr-muhammad':{titre:"Muhammad ﷺ, nabi terakhir",
  texte:["Muhammad ﷺ dilahirkan di Makkah sekitar tahun 570, “Tahun Gajah”, dalam kabilah Quraisy. Dia yatim sebelum dilahirkan, kehilangan ibunya Aminah ketika berumur 6 tahun dan dibesarkan oleh datuknya, kemudian oleh bapa saudaranya Abu Talib.",
@@ -418,8 +418,8 @@ lecons:{
   {q:"Apakah gelaran yang diberikan oleh penduduk Makkah kepada Nabi ﷺ sebelum wahyu?",c:["Al-Amin, yang amanah","Al-Faruq","As-Siddiq","Saifullah"],b:0,e:"Baginda dikenali oleh semua orang kerana kejujurannya.",s:['f:sira']},
   {q:"Pada umur berapakah Nabi ﷺ wafat?",c:["63 tahun","40 tahun","70 tahun","53 tahun"],b:0,e:"Ibnu Abbas meriwayatkan bahawa baginda wafat pada umur 63 tahun.",s:['h:vie']},
   {q:"Di bandar manakah Nabi ﷺ wafat?",c:["Madinah","Makkah","Baitulmaqdis","Damsyik"],b:0,e:"Baginda wafat di Madinah pada tahun 632 dan dikebumikan di sana.",s:['f:sira']},
-  {q:"Menurut Al-Quran, mengapakah Allah mengutus Muhammad ﷺ?",c:["Sebagai rahmat bagi sekalian alam","Untuk menjadi raja","Untuk menghukum manusia","Untuk orang Arab sahaja"],b:0,e:"“Dan tiadalah Kami mengutus kamu melainkan sebagai rahmat bagi sekalian alam.”",s:['q:21:107']},
-  {q:"Apakah yang dinyatakan oleh Al-Quran tentang akhlak Nabi ﷺ?",c:["Baginda berakhlak yang agung","Baginda keras","Baginda acuh tak acuh","Al-Quran tidak menyebutnya"],b:0,e:"“Dan sesungguhnya kamu benar-benar berakhlak yang agung.”",s:['q:68:4']},
+  {q:"Menurut Al-Quran, mengapakah Allah mengutus Muhammad ﷺ?",c:["Sebagai rahmat bagi sekalian alam","Untuk menjadi raja","Untuk menghukum manusia","Untuk orang Arab sahaja"],b:0,e:"“Dan tiadalah Kami mengutuskan engkau (wahai Muhammad), melainkan untuk menjadi rahmat bagi sekalian alam.” (Abdullah Muhammad Basmeih)",s:['q:21:107']},
+  {q:"Apakah yang dinyatakan oleh Al-Quran tentang akhlak Nabi ﷺ?",c:["Baginda berakhlak yang agung","Baginda keras","Baginda acuh tak acuh","Al-Quran tidak menyebutnya"],b:0,e:"“Dan bahawa sesungguhnya engkau mempunyai akhlak yang amat mulia.” (Abdullah Muhammad Basmeih)",s:['q:68:4']},
   {q:"Kepada kabilah manakah Nabi ﷺ tergolong?",c:["Quraisy","Aus","Khazraj","Thaqif"],b:0,e:"Quraisy, kabilah besar di Makkah.",s:['f:sira']}
  ]},
 'pr-livres':{titre:"Kitab-kitab yang diturunkan dan iman",
@@ -431,14 +431,14 @@ lecons:{
  quiz:[
   {q:"Kitab apakah yang Allah turunkan kepada Nabi Musa (Moses)?",c:["Taurat","Zabur","Injil","Al-Quran"],b:0,e:"Taurat kepada Musa, Zabur kepada Daud, Injil kepada Isa, Al-Quran kepada Muhammad ﷺ.",s:['q:5:44']},
   {q:"Berapa orang nabi yang disebut namanya dalam Al-Quran?",c:["25","12","40","313"],b:0,e:"25 orang nabi disebut namanya; 18 daripada mereka disebut bersama dalam surah Al-An'am.",s:['f:prophetes25']},
-  {q:"Nabi manakah yang digelar oleh Al-Quran sebagai “penutup para nabi”, iaitu yang terakhir?",c:["Muhammad ﷺ","Isa (Jesus)","Musa (Moses)","Ibrahim (Abraham)"],b:0,e:"Muhammad ﷺ ialah nabi yang terakhir.",s:['q:33:40']},
-  {q:"Kitab apakah yang diturunkan kepada Nabi Daud (David)?",c:["Zabur","Taurat","Injil","Suhuf Ibrahim"],b:0,e:"“Dan Kami berikan Zabur kepada Daud.”",s:['q:4:163']},
+  {q:"Nabi manakah yang digelar oleh Al-Quran sebagai “kesudahan segala Nabi-nabi”, iaitu yang terakhir?",c:["Muhammad ﷺ","Isa (Jesus)","Musa (Moses)","Ibrahim (Abraham)"],b:0,e:"Muhammad ﷺ ialah nabi yang terakhir.",s:['q:33:40']},
+  {q:"Kitab apakah yang diturunkan kepada Nabi Daud (David)?",c:["Zabur","Taurat","Injil","Suhuf Ibrahim"],b:0,e:"“…dan juga Kami telah memberikan kepada Nabi Daud: Kitab Zabur.” (Abdullah Muhammad Basmeih)",s:['q:4:163']},
   {q:"Adakah beriman kepada kitab-kitab yang diturunkan termasuk dalam iman seorang Muslim?",c:["Ya, ia salah satu rukun iman","Tidak, hanya kepada Al-Quran","Tidak, ia pilihan","Hanya pada bulan Ramadan"],b:0,e:"Orang-orang beriman beriman kepada Allah, malaikat-Nya, kitab-kitab-Nya dan rasul-rasul-Nya.",s:['q:2:285']},
   {q:"Berapakah bilangan rukun iman?",c:["6","5","4","10"],b:0,e:"Allah, para malaikat, kitab-kitab, para rasul, Hari Akhirat dan qadar.",s:['h:jibril']},
   {q:"Antara berikut, yang manakah BUKAN rukun iman?",c:["Puasa Ramadan","Beriman kepada malaikat","Beriman kepada Hari Akhirat","Beriman kepada kitab-kitab"],b:0,e:"Puasa ialah rukun Islam (amalan), bukan rukun iman (kepercayaan).",s:['h:jibril']},
-  {q:"Kitab manakah yang Allah berjanji untuk memeliharanya?",c:["Al-Quran","Taurat","Zabur","Semua kitab raja-raja"],b:0,e:"“Dan sesungguhnya Kami yang memeliharanya.”",s:['q:15:9']},
-  {q:"Adakah Al-Quran menceritakan kisah semua rasul yang diutus oleh Allah?",c:["Tidak, hanya sebahagian","Ya, semuanya","Ia tidak menceritakan seorang pun","Hanya orang Arab"],b:0,e:"“Ada rasul-rasul yang telah Kami kisahkan kepadamu, dan ada rasul-rasul yang tidak Kami kisahkan kepadamu.”",s:['q:4:164']},
-  {q:"Menurut Al-Quran, adakah orang-orang beriman membeza-bezakan antara para rasul dalam iman mereka?",c:["Tidak, mereka beriman kepada semuanya","Ya, mereka hanya beriman kepada seorang","Ya, mereka menolak yang terdahulu","Mereka tidak beriman kepada seorang pun"],b:0,e:"“Kami tidak membeza-bezakan antara seorang pun daripada rasul-rasul-Nya.”",s:['q:2:285']}
+  {q:"Kitab manakah yang Allah berjanji untuk memeliharanya?",c:["Al-Quran","Taurat","Zabur","Semua kitab raja-raja"],b:0,e:"“…dan Kamilah yang memelihara dan menjaganya.” (Abdullah Muhammad Basmeih)",s:['q:15:9']},
+  {q:"Adakah Al-Quran menceritakan kisah semua rasul yang diutus oleh Allah?",c:["Tidak, hanya sebahagian","Ya, semuanya","Ia tidak menceritakan seorang pun","Hanya orang Arab"],b:0,e:"“Dan (Kami telah mengutuskan) beberapa orang Rasul yang telah Kami ceritakan kepadamu dahulu sebelum ini, dan Rasul-rasul yang tidak Kami ceritakan hal mereka kepadamu.” (Abdullah Muhammad Basmeih)",s:['q:4:164']},
+  {q:"Menurut Al-Quran, adakah orang-orang beriman membeza-bezakan antara para rasul dalam iman mereka?",c:["Tidak, mereka beriman kepada semuanya","Ya, mereka hanya beriman kepada seorang","Ya, mereka menolak yang terdahulu","Mereka tidak beriman kepada seorang pun"],b:0,e:"“Kami tidak membezakan antara seorang dengan yang lain Rasul-rasulnya.” (Abdullah Muhammad Basmeih)",s:['q:2:285']}
  ]},
 
 /* ===================== SEJARAH & PARA SAHABAT ===================== */
@@ -468,20 +468,20 @@ lecons:{
  sources:['q:9:40','f:hegire'],
  quiz:[
   {q:"Apakah itu Hijrah?",c:["Perpindahan Nabi ﷺ dari Makkah ke Madinah","Haji pertama","Satu peperangan","Kelahiran Nabi ﷺ"],b:0,e:"Ia menandakan tahun 1 kalendar Islam.",s:['f:hegire']},
-  {q:"Sahabat manakah yang menemani Nabi ﷺ di dalam gua semasa Hijrah?",c:["Abu Bakar as-Siddiq","Umar bin al-Khattab","Ali bin Abi Talib","Bilal"],b:0,e:"Abu Bakar ialah “yang kedua daripada dua orang” di dalam gua.",s:['q:9:40']},
+  {q:"Sahabat manakah yang menemani Nabi ﷺ di dalam gua semasa Hijrah?",c:["Abu Bakar as-Siddiq","Umar bin al-Khattab","Ali bin Abi Talib","Bilal"],b:0,e:"Abu Bakar ialah yang kedua daripada dua orang di dalam gua, bersama Nabi ﷺ.",s:['q:9:40']},
   {q:"Pada tahun berapakah Hijrah berlaku?",c:["622","570","632","610"],b:0,e:"Hijrah berlaku pada tahun 622 Masihi.",s:['f:hegire']},
   {q:"Di gua manakah Nabi ﷺ bersembunyi semasa Hijrah?",c:["Gua Thaur","Gua Hira","Gua Uhud","Gua Badar"],b:0,e:"Thaur terletak di selatan Makkah; Hira, tempat wahyu pertama, di utara.",s:['f:hegire']},
-  {q:"Apakah nama lama bagi Madinah?",c:["Yathrib","Bakkah","Taif","Quba'"],b:0,e:"Al-Quran menyebut nama ini: “Wahai penduduk Yathrib”.",s:['q:33:13']},
+  {q:"Apakah nama lama bagi Madinah?",c:["Yathrib","Bakkah","Taif","Quba'"],b:0,e:"Al-Quran menyebut nama ini: “Wahai penduduk Yathrib” (Abdullah Muhammad Basmeih).",s:['q:33:13']},
   {q:"Apakah gelaran penduduk Madinah yang menyambut umat Islam?",c:["Ansar","Muhajirin","Quraisy","Bani Israel"],b:0,e:"Ansar bermaksud “Para Penolong”.",s:['q:9:100']},
   {q:"Apakah gelaran umat Islam yang berhijrah dari Makkah ke Madinah?",c:["Muhajirin","Ansar","Khawarij","Badwi"],b:0,e:"Muhajirin bermaksud “Orang yang berhijrah”.",s:['q:9:100']},
-  {q:"Apakah yang dikatakan oleh Nabi ﷺ kepada Abu Bakar di dalam gua, menurut Al-Quran?",c:["“Jangan bersedih, sesungguhnya Allah bersama kita”","“Marilah kita lari dengan segera”","“Marilah kita pulang ke Makkah”","“Marilah kita memerangi mereka”"],b:0,e:"Itulah ayat 40 surah At-Taubah.",s:['q:9:40']},
+  {q:"Apakah yang dikatakan oleh Nabi ﷺ kepada Abu Bakar di dalam gua, menurut Al-Quran?",c:["“Janganlah engkau berdukacita, sesungguhnya Allah bersama kita”","“Marilah kita lari dengan segera”","“Marilah kita pulang ke Makkah”","“Marilah kita memerangi mereka”"],b:0,e:"Itulah ayat 40 surah At-Taubah.",s:['q:9:40']},
   {q:"Pada zaman khalifah manakah kalendar Hijrah diterima pakai?",c:["Umar","Abu Bakar","Uthman","Ali"],b:0,e:"Umar menjadikan Hijrah sebagai titik permulaan kalendar.",s:['f:hegire']},
   {q:"Apakah yang dibina oleh Nabi ﷺ apabila tiba di Madinah?",c:["Masjidnya","Sebuah istana","Sebuah kubu","Sebuah pasar"],b:0,e:"Masjid Nabawi (al-Masjid an-Nabawi).",s:['f:hegire']}
  ]},
 'h-badr':{titre:"Perang Badar",
  texte:["Pada 17 Ramadan tahun ke-2 Hijrah (624), umat Islam menentang tentera Quraisy berhampiran perigi-perigi Badar.",
   "Mereka kira-kira 313 orang, berdepan hampir 1,000 pejuang. Allah membantu mereka dengan para malaikat, dan mereka meraih kemenangan.",
-  "Al-Quran menamakan hari itu “hari Furqan” (yawm al-furqan), hari yang kebenaran dibezakan daripada kebatilan."],
+  "Al-Quran menamakan hari itu “Hari Al-Furqaan” (Abdullah Muhammad Basmeih) (yawm al-furqan), hari yang kebenaran dibezakan daripada kebatilan."],
  retenir:"17 Ramadan tahun 2: Badar, 313 lawan 1,000, hari Furqan.",
  sources:['q:3:123','q:8:9','q:8:41'],
  quiz:[
@@ -490,15 +490,15 @@ lecons:{
   {q:"Kira-kira berapa orang Muslim yang berperang di Badar?",c:["Kira-kira 313","Kira-kira 3,000","Kira-kira 10,000","Kira-kira 50"],b:0,e:"Mereka kira-kira 313 orang.",s:['f:badr']},
   {q:"Kira-kira berapakah bilangan pejuang tentera Quraisy di Badar?",c:["Hampir 1,000","Hampir 100","Hampir 10,000","Hampir 300"],b:0,e:"Penduduk Makkah tiga kali ganda lebih ramai.",s:['f:badr']},
   {q:"Menurut Al-Quran, bagaimanakah Allah membantu umat Islam di Badar?",c:["Dengan para malaikat","Dengan ribut pasir","Dengan bantuan tentera dari Parsi","Dengan hujan sahaja"],b:0,e:"Allah memperkenankan permohonan mereka dengan menghantar para malaikat.",s:['q:8:9']},
-  {q:"Menurut surah Al-Anfal, berapa ramaikah malaikat yang Allah janjikan untuk membantu di Badar?",c:["Seribu","Seratus","Sepuluh","Tiga ratus"],b:0,e:"“Sesungguhnya Aku akan membantu kamu dengan seribu malaikat yang datang berturut-turut.”",s:['q:8:9']},
+  {q:"Menurut surah Al-Anfal, berapa ramaikah malaikat yang Allah janjikan untuk membantu di Badar?",c:["Seribu","Seratus","Sepuluh","Tiga ratus"],b:0,e:"“Sesungguhnya Aku akan membantu kamu dengan seribu (bala tentera) dari malaikat yang datang berturut-turut.” (Abdullah Muhammad Basmeih)",s:['q:8:9']},
   {q:"Apakah nama yang diberikan oleh Al-Quran bagi hari Badar?",c:["Hari Furqan (yawm al-furqan)","Hari Kiamat","Hari Raya","Hari Hijrah"],b:0,e:"Hari yang kebenaran dibezakan daripada kebatilan.",s:['q:8:41']},
   {q:"Melawan kabilah manakah umat Islam berperang di Badar?",c:["Quraisy","Rom","Parsi","Ansar"],b:0,e:"Tentera Quraisy datang dari Makkah.",s:['f:badr']},
   {q:"Pada hari yang ke berapa Ramadan Perang Badar berlaku?",c:["Ke-17","Ke-27","Pertama","Ke-10"],b:0,e:"17 Ramadan tahun ke-2.",s:['f:badr']},
-  {q:"Menurut Al-Quran, dalam keadaan bagaimanakah umat Islam di Badar?",c:["Mereka lemah dan hina","Mereka sangat ramai","Mereka kaya","Mereka menunggang kuda"],b:0,e:"“Allah telah menolong kamu di Badar, padahal kamu ketika itu orang-orang yang lemah.”",s:['q:3:123']}
+  {q:"Menurut Al-Quran, dalam keadaan bagaimanakah umat Islam di Badar?",c:["Mereka lemah dan hina","Mereka sangat ramai","Mereka kaya","Mereka menunggang kuda"],b:0,e:"“Dan sesungguhnya Allah telah menolong kamu mencapai kemenangan dalam peperangan Badar, sedang kamu berkeadaan lemah.” (Abdullah Muhammad Basmeih)",s:['q:3:123']}
  ]},
 'h-fath':{titre:"Pembukaan Kota Makkah",
  texte:["Pada tahun ke-8 Hijrah (630), pada bulan Ramadan, Nabi ﷺ memasuki Makkah bersama kira-kira 10,000 orang Islam, hampir tanpa pertempuran.",
-  "Baginda mengampuni bekas musuh-musuhnya dan membersihkan Kaabah daripada 360 berhalanya, sambil membaca: “Kebenaran telah datang dan kebatilan telah lenyap.”",
+  "Baginda mengampuni bekas musuh-musuhnya dan membersihkan Kaabah daripada 360 berhalanya, sambil membaca: “Telah datang kebenaran (Islam), dan hilang lenyaplah perkara yang salah” (Abdullah Muhammad Basmeih).",
   "Surah An-Nasr mengumumkan pertolongan Allah ini dan manusia memasuki Islam berduyun-duyun."],
  retenir:"Ramadan tahun 8: Makkah dibuka, berhala dihancurkan, keampunan diberikan.",
  sources:['q:17:81','h:idoles','q:110:1'],
@@ -507,12 +507,12 @@ lecons:{
   {q:"Pada bulan manakah Pembukaan Kota Makkah berlaku?",c:["Ramadan","Syawal","Zulhijjah","Muharam"],b:0,e:"Pembukaan Kota Makkah berlaku pada bulan Ramadan.",s:['f:fath']},
   {q:"Kira-kira berapa orang Muslim yang menyertai Nabi ﷺ semasa Pembukaan Kota Makkah?",c:["Kira-kira 10,000","Kira-kira 313","Kira-kira 1,000","Kira-kira 100"],b:0,e:"Tentera kira-kira 10,000 orang.",s:['f:fath']},
   {q:"Berapa banyakkah berhala yang mengelilingi Kaabah pada hari Pembukaan Kota Makkah?",c:["360","12","99","1,000"],b:0,e:"Abdullah bin Mas'ud meriwayatkan bahawa ada 360.",s:['h:idoles']},
-  {q:"Ayat manakah yang dibaca oleh Nabi ﷺ ketika menumbangkan berhala-berhala Kaabah?",c:["“Kebenaran telah datang dan kebatilan telah lenyap”","“Dengan nama Allah”","“Katakanlah: Dialah Allah, Yang Maha Esa”","“Bacalah!”"],b:0,e:"Itulah ayat 81 surah Al-Isra'.",s:['q:17:81','h:idoles']},
+  {q:"Ayat manakah yang dibaca oleh Nabi ﷺ ketika menumbangkan berhala-berhala Kaabah?",c:["“Telah datang kebenaran (Islam), dan hilang lenyaplah perkara yang salah”","“Dengan nama Allah”","“Katakanlah (wahai Muhammad): ‘(Tuhanku) ialah Allah Yang Maha Esa’”","“Bacalah!”"],b:0,e:"Itulah ayat 81 surah Al-Isra'.",s:['q:17:81','h:idoles']},
   {q:"Bagaimanakah Nabi ﷺ melayan bekas musuh-musuhnya di Makkah selepas pembukaan itu?",c:["Baginda mengampuni mereka","Baginda mengusir mereka","Baginda memenjarakan mereka","Baginda membuang mereka ke Habsyah"],b:0,e:"Baginda memberikan pengampunan umum kepada penduduk Makkah.",s:['f:fath']},
-  {q:"Surah manakah yang mengumumkan “pertolongan Allah dan kemenangan”?",c:["An-Nasr (110)","Al-Fath (48)","Al-Fil (105)","Al-Kauthar (108)"],b:0,e:"“Apabila datang pertolongan Allah dan kemenangan.”",s:['q:110:1']},
-  {q:"Menurut surah An-Nasr, bagaimanakah manusia memasuki Islam?",c:["Berduyun-duyun","Seorang demi seorang, secara rahsia","Dengan paksaan","Tiada seorang pun memasukinya"],b:0,e:"“Dan kamu melihat manusia masuk agama Allah berbondong-bondong.”",s:['q:110:2']},
+  {q:"Surah manakah yang mengumumkan “pertolongan Allah dan kemenangan”?",c:["An-Nasr (110)","Al-Fath (48)","Al-Fil (105)","Al-Kauthar (108)"],b:0,e:"“Apabila datang pertolongan Allah dan kemenangan” (Abdullah Muhammad Basmeih).",s:['q:110:1']},
+  {q:"Menurut surah An-Nasr, bagaimanakah manusia memasuki Islam?",c:["Berduyun-duyun","Seorang demi seorang, secara rahsia","Dengan paksaan","Tiada seorang pun memasukinya"],b:0,e:"“Dan engkau melihat manusia masuk dalam ugama Allah beramai-ramai” (Abdullah Muhammad Basmeih).",s:['q:110:2']},
   {q:"Adakah pembukaan Makkah berlaku melalui satu peperangan besar?",c:["Tidak, hampir tanpa pertempuran","Ya, yang terbesar dalam sejarah","Ya, selama setahun","Ya, di kaki Gunung Uhud"],b:0,e:"Kota itu dibuka secara aman, hampir tanpa pertempuran.",s:['f:fath']},
-  {q:"Apakah yang dituntut oleh surah An-Nasr selepas kemenangan?",c:["Bertasbih memuji Allah dan memohon ampun kepada-Nya","Segera menunaikan haji","Berpuasa tiga hari","Membina semula Kaabah"],b:0,e:"“Maka bertasbihlah dengan memuji Tuhanmu dan mohonlah ampun kepada-Nya.”",s:['q:110:3']}
+  {q:"Apakah yang dituntut oleh surah An-Nasr selepas kemenangan?",c:["Bertasbih memuji Allah dan memohon ampun kepada-Nya","Segera menunaikan haji","Berpuasa tiga hari","Membina semula Kaabah"],b:0,e:"“Maka ucapkanlah tasbih dengan memuji Tuhanmu dan mintalah ampun kepadaNya.” (Abdullah Muhammad Basmeih)",s:['q:110:3']}
  ]},
 'h-califes':{titre:"Empat khalifah yang pertama",
  texte:["Selepas wafatnya Nabi ﷺ pada tahun 632, empat khalifah silih berganti: Abu Bakar, Umar, Uthman dan Ali. Mereka dipanggil “Khulafa' ar-Rasyidin” (khalifah yang mendapat petunjuk).",
@@ -530,7 +530,7 @@ lecons:{
   {q:"Apakah hubungan kekeluargaan antara Ali dengan Nabi ﷺ?",c:["Sepupu dan menantunya","Saudaranya","Bapa saudaranya","Datuknya"],b:0,e:"Ali ialah suami kepada Fatimah, puteri Nabi ﷺ.",s:['f:califes']},
   {q:"Khalifah manakah yang digelar “al-Faruq”, yang membezakan antara yang benar dengan yang salah?",c:["Umar","Abu Bakar","Uthman","Ali"],b:0,e:"Umar bin al-Khattab.",s:['f:califes']},
   {q:"Khalifah manakah yang digelar “as-Siddiq”, yang sangat benar?",c:["Abu Bakar","Umar","Uthman","Ali"],b:0,e:"Abu Bakar segera mempercayai segala yang disampaikan oleh Nabi ﷺ.",s:['f:califes']},
-  {q:"Khalifah manakah yang berkahwin berturut-turut dengan dua orang puteri Nabi ﷺ?",c:["Uthman","Umar","Abu Bakar","Ali"],b:0,e:"Maka itulah gelarannya “Zun-Nurain”, pemilik dua cahaya.",s:['f:califes']}
+  {q:"Khalifah manakah yang berkahwin berturut-turut dengan dua orang puteri Nabi ﷺ?",c:["Uthman","Umar","Abu Bakar","Ali"],b:0,e:"Maka itulah gelarannya “Dhun-Nurain”, pemilik dua cahaya.",s:['f:califes']}
  ]}
 },
 
@@ -556,7 +556,7 @@ faits:{
  hegire:{titre:"Penanda sejarah",texte:"Hijrah berlaku pada tahun 622. Nabi ﷺ dan Abu Bakar bersembunyi di Gua Thaur. Madinah dahulunya bernama Yathrib. Nabi ﷺ membina masjidnya di sana. Kalendar Hijrah diterima pakai pada zaman pemerintahan Khalifah Umar."},
  badr:{titre:"Penanda sejarah",texte:"Perang Badar berlaku pada 17 Ramadan tahun ke-2 (624). Kira-kira 313 orang Islam berdepan hampir 1,000 pejuang Quraisy."},
  fath:{titre:"Penanda sejarah",texte:"Makkah dibuka pada bulan Ramadan tahun ke-8 (630), hampir tanpa pertempuran, oleh kira-kira 10,000 orang Islam. Nabi ﷺ memberikan pengampunan umum kepada penduduk Makkah."},
- califes:{titre:"Penanda sejarah",texte:"Empat khalifah yang mendapat petunjuk: Abu Bakar as-Siddiq (632-634), Umar al-Faruq (634-644), Uthman Zun-Nurain (644-656), yang berkahwin dengan dua puteri Nabi ﷺ, Ruqayyah kemudian Ummu Kulsum, dan Ali (656-661), sepupu Nabi ﷺ dan suami puterinya Fatimah."}
+ califes:{titre:"Penanda sejarah",texte:"Empat khalifah yang mendapat petunjuk: Abu Bakar as-Siddiq (632-634), Umar al-Faruq (634-644), Uthman Dhun-Nurain (644-656), yang berkahwin dengan dua puteri Nabi ﷺ, Ruqayyah kemudian Ummu Kulsum, dan Ali (656-661), sepupu Nabi ﷺ dan suami puterinya Fatimah."}
 },
 
 /* Ringkasan yang dipaparkan bagi hadis-hadis panjang (teks penuh masih boleh diakses) */
@@ -573,7 +573,7 @@ resumes:{
  arafa:"Beberapa orang bertanya kepada Nabi ﷺ di Arafah tentang haji. Baginda menjawab: “Haji itu ialah Arafah.”",
  jibril:"Malaikat Jibril, dalam rupa manusia, bertanya kepada Nabi ﷺ tentang Islam, iman dan ihsan. Iman: beriman kepada Allah, malaikat-Nya, kitab-kitab-Nya, rasul-rasul-Nya, Hari Akhirat dan qadar, yang baik mahupun yang buruk.",
  vie:"Ibnu Abbas meriwayatkan bahawa Nabi ﷺ menerima wahyu pada umur 40 tahun, tinggal 13 tahun di Makkah, berhijrah ke Madinah tempat baginda tinggal 10 tahun, dan wafat pada umur 63 tahun.",
- idoles:"Pada hari pembukaan Makkah, terdapat 360 berhala di sekeliling Kaabah. Nabi ﷺ memukulnya dengan sebatang kayu sambil membaca: “Kebenaran telah datang dan kebatilan telah lenyap.”",
+ idoles:"Pada hari pembukaan Makkah, terdapat 360 berhala di sekeliling Kaabah. Nabi ﷺ memukulnya dengan sebatang kayu sambil membaca: “Telah datang kebenaran (Islam), dan hilang lenyaplah perkara yang salah” (Abdullah Muhammad Basmeih).",
  compilation:"Selepas Perang Yamamah, yang mana ramai penghafaz gugur, Abu Bakar menugaskan Zaid bin Thabit mengumpulkan Al-Quran dalam satu mushaf.",
  copies:"Uthman, yang bimbang tentang perbezaan bacaan antara wilayah-wilayah, menyuruh mushaf Al-Quran disalin dalam beberapa naskhah yang dihantar ke setiap wilayah.",
  fitr_but:"Ibnu Abbas meriwayatkan bahawa Nabi ﷺ mewajibkan zakat fitrah untuk membersihkan orang yang berpuasa daripada perkataan sia-sia dan keji, dan untuk memberi makan orang miskin.",

@@ -16,9 +16,22 @@ if(!S.langue){const n=(navigator.language||'fr').slice(0,2);S.langue=LANGUES.som
 function t(cle,v={}){
   v={app:NOM_APP,...v};
   let s=(I18N[S.langue]||{})[cle];if(s===undefined)s=I18N.fr[cle];
-  if(Array.isArray(s))s=s[v.n===1?0:1];
+  if(Array.isArray(s))s=s[plurielUn(v.n,s)?0:1];
   return String(s).replace(/\{(\w+)\}/g,(m,k)=>v[k]!==undefined?v[k]:m);
 }
+/* Pluriels (2026-12-07) : les tableaux ont 2 formes [une, autres]. Intl.PluralRules dit si n prend la forme « one » dans la langue
+   (russe : 1, 21, 31… ; bengali/persan : 0 et 1). Si la 1re forme est une phrase pour « un seul » (sans {n}) alors que l'autre a {n}, on la garde pour n = 1. */
+const PLUR={};
+function plurielUn(n,s){if(typeof n!=='number')return false;if(n===1)return true;
+  try{const r=PLUR[S.langue]||(PLUR[S.langue]=new Intl.PluralRules(S.langue));
+    return r.select(n)==='one'&&!(!String(s[0]).includes('{n}')&&String(s[1]).includes('{n}'))}catch(e){return false}}
+/* Crédit du traducteur du Coran (2026-12-07) : toujours celui du texte réellement affiché.
+   Seule source de vérité : TRADUCTEURS_CORAN (js/sources.js, généré par outils/sources.py, 16 langues). */
+function langueVerset(v){return v&&v.tr&&v.tr[S.langue]?S.langue:'en'}
+function creditVerset(v){const l=langueVerset(v);return t('tradCoran',{t:TRADUCTEURS_CORAN[l]||TRADUCTEURS_CORAN.en})}
+// Invocation coran:true sans verset de sources.js : sens de la langue (traducteur de la langue), sinon repli sur l'anglais (Saheeh)
+function invEn(id){return ((CONTENU.en&&CONTENU.en.invocations)||[]).flatMap(g=>g.liste||[g]).find(x=>x.id===id)}
+function creditInvCoran(d){const l=d&&d.sens?S.langue:'en';return t('tradCoran',{t:TRADUCTEURS_CORAN[l]||TRADUCTEURS_CORAN.fr})}
 function nomCat(k){return (I18N[S.langue].cats||I18N.fr.cats)[k]}
 function niveau(p){const n=t('niv');const L=(I18N[S.langue].niv||I18N.fr.niv);return p===null?L[0]:p<40?L[1]:p<70?L[2]:p<90?L[3]:L[4]}
 function appliquerLangue(){
@@ -44,9 +57,9 @@ function esc(x){return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;',
 function melanger(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
 function aujourdhui(){const d=new Date();d.setHours(0,0,0,0);return d}
 function dateCle(d=aujourdhui()){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function dateLoc(iso){return new Intl.DateTimeFormat(S.langue+'-u-ca-gregory-nu-latn',{day:'numeric',month:'long',year:'numeric'}).format(new Date(iso+'T00:00:00'))}
+function dateLoc(iso){return fmt(new Date(iso+'T00:00:00'),{day:'numeric',month:'long',year:'numeric'})}
 // Date du jour dans les deux calendriers (grégorien et hégirien Umm al-Qura, calculé)
-function dateGreg(){const s=new Intl.DateTimeFormat(S.langue+'-u-ca-gregory-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());return s.charAt(0).toUpperCase()+s.slice(1)}
+function dateGreg(){const s=fmt(new Date(),{weekday:'long',day:'numeric',month:'long',year:'numeric'});return s.charAt(0).toUpperCase()+s.slice(1)}
 function dateHijri(){try{return hijriTexte(new Date())}catch(e){return ''}}   // 2026-11-20 : noms des mois à nous (Android)
 function fait(id){return S.lecons[id]!==undefined}
 function connu(id){return fait(id)||!!(S.acquis||{})[id]}   // faite au quiz, ou déjà sue d'après le test de niveau
@@ -72,9 +85,9 @@ function rendreSource(cle){
     const nom=S.langue==='ar'?v.nom.ar:v.nom.lat;
     const tr=v.tr[S.langue]||v.tr.en, tl=S.langue==='tr'?v.tl.tr:v.tl.en;
     const corps=`<p class="ar" lang="ar" dir="rtl">${esc(v.ar)}</p>`+
-      (S.langue!=='ar'?`<p class="ph" dir="ltr">${esc(tl)}</p>`:'')+`<p class="tr">${esc(tr)}</p>`;
+      (S.langue!=='ar'?`<p class="ph" dir="ltr">${esc(tl)}</p>`:'')+`<p class="tr">${trHTML(tr)}</p>`;
     return `<div class="source"><div class="src-tete">${ic('livre','sm')} ${t('coran')} · ${esc(t('refVerset',{nom,s:v.s,v:v.v}))}${caBouton([a+':'+b])}</div>
-      ${pliable(corps,(v.ar.length+tr.length)>420)}<div class="credit">${esc(t('tradCoran',{t:TRADUCTEURS_CORAN[S.langue]||TRADUCTEURS_CORAN.en}))}</div></div>`;
+      ${pliable(corps,(v.ar.length+tr.length)>420)}<div class="credit">${esc(creditVerset(v))}</div>${sigVerset([a+':'+b])}</div>`;
   }
   if(type==='h'){
     const h=HADITHS[a];if(!h)return'';
@@ -579,7 +592,17 @@ function hijriDe(d){
   if(!(p.day>=1&&p.day<=30&&p.month>=1&&p.month<=12&&p.year>1300&&p.year<1700)||Math.abs(nbJ(p)-nbJ(tab))>2)return tab;
   return p;
 }
-function fmt(d,o,cal='gregory'){try{return new Intl.DateTimeFormat(S.langue+'-u-ca-'+cal+'-nu-latn',o).format(d)}catch(e){return ''}}
+/* 2026-12-07 : le haoussa manque à l'Intl de certains moteurs (Chrome de bureau) → dates grégoriennes écrites à la main ;
+   l'ourdou n'a dans Intl que des lettres latines pour les jours « étroits » du calendrier → noms des jours. */
+const HA_MOIS=['Janairu','Fabrairu','Maris','Afirilu','Mayu','Yuni','Yuli','Agusta','Satumba','Oktoba','Nuwamba','Disamba'],HA_JOURS=['Lahadi','Litinin','Talata','Laraba','Alhamis',"Jumma'a",'Asabar'];
+const UR_JOURS=['اتوار','پیر','منگل','بدھ','جمعرات','جمعہ','ہفتہ'],INTL_OK={};
+function intlOk(l){if(INTL_OK[l]===undefined)try{INTL_OK[l]=Intl.DateTimeFormat.supportedLocalesOf(l).length>0}catch(e){INTL_OK[l]=false}return INTL_OK[l]}
+function fmtMain(d,o){
+  if(S.langue==='ur'&&o.weekday==='narrow'&&!o.day&&!o.month)return UR_JOURS[d.getDay()];
+  if(S.langue!=='ha'||intlOk('ha'))return null;
+  const w=o.weekday?(o.weekday==='narrow'?HA_JOURS[d.getDay()][0]:HA_JOURS[d.getDay()]):'',m=o.month?(o.month==='short'?HA_MOIS[d.getMonth()].slice(0,3):HA_MOIS[d.getMonth()]):'';
+  if(w&&!o.day&&!o.month)return w;const s=[o.day?d.getDate():'',m,o.year?d.getFullYear():''].filter(x=>x!=='').join(' ');return w?w+', '+s:s}
+function fmt(d,o,cal='gregory'){if(cal==='gregory'){const x=fmtMain(d,o);if(x!==null)return x}try{return new Intl.DateTimeFormat(S.langue+'-u-ca-'+cal+'-nu-latn',o).format(d)}catch(e){return ''}}
 /* 2026-11-20 : noms des mois hégiriens À NOUS, dans les 9 langues. Le moteur web d'Android (ICU réduit) ne connaît
    les mois hégiriens qu'en arabe : il affichait « 10 juin 1448 av. J.-C. » (mois grégorien + ère « avant J.-C. »).
    On ne prend donc à Intl que les CHIFFRES (jour, mois, année Umm al-Qura, justes partout) et on écrit le reste. */
@@ -592,10 +615,10 @@ const MOIS_H={
   es:['Muharram','Safar','Rabí al-Awal','Rabí al-Thani','Yumada al-Ula','Yumada al-Thani','Rayab','Shabán','Ramadán','Shawwal','Dhu al-Qada','Dhu al-Hiyya'],
   it:['Muharram','Safar','Rabi al-Awwal','Rabi al-Thani','Jumada al-Ula','Jumada al-Thani','Rajab','Shaban','Ramadan','Shawwal','Dhu al-Qada','Dhu al-Hijja'],
   tr:['Muharrem','Safer','Rebiülevvel','Rebiülahir','Cemaziyelevvel','Cemaziyelahir','Recep','Şaban','Ramazan','Şevval','Zilkade','Zilhicce'],
-  id:['Muharram','Safar','Rabiul Awal','Rabiul Akhir','Jumadil Awal','Jumadil Akhir','Rajab','Syaban','Ramadan','Syawal','Zulkaidah','Zulhijah'],ms:["Muharam","Safar","Rabiulawal","Rabiulakhir","Jamadilawal","Jamadilakhir","Rejab","Syaaban","Ramadan","Syawal","Zulkaedah","Zulhijah"],
+  id:['Muharram','Safar','Rabiul Awal','Rabiul Akhir','Jumadil Awal','Jumadil Akhir','Rajab','Syaban','Ramadan','Syawal','Zulkaidah','Zulhijah'],ms:["Muharam","Safar","Rabiulawal","Rabiulakhir","Jamadilawal","Jamadilakhir","Rejab","Syaaban","Ramadan","Syawal","Zulkaedah","Zulhijah"],ur:["محرم","صفر","ربیع الاول","ربیع الثانی","جمادی الاول","جمادی الثانی","رجب","شعبان","رمضان","شوال","ذوالقعدہ","ذوالحجہ"],bn:["মহররম","সফর","রবিউল আউয়াল","রবিউস সানি","জমাদিউল আউয়াল","জমাদিউস সানি","রজব","শাবান","রমজান","শাওয়াল","জিলকদ","জিলহজ"],fa:["محرم","صفر","ربیع‌الاول","ربیع‌الثانی","جمادی‌الاول","جمادی‌الثانی","رجب","شعبان","رمضان","شوال","ذی‌القعده","ذی‌الحجه"],ru:["Мухаррам","Сафар","Раби аль-авваль","Раби ас-сани","Джумада аль-уля","Джумада ас-сани","Раджаб","Шаабан","Рамадан","Шавваль","Зуль-каада","Зуль-хиджа"],ha:["Muharram","Safar","Rabi'ul Awwal","Rabi'ul Akhir","Jimada Ula","Jimada Akhir","Rajab","Sha'aban","Ramadan","Shawwal","Dhul Qa'ada","Dhul Hijja"],sw:["Muharram","Safar","Rabiul Awwal","Rabiul Akhir","Jumada al-Ula","Jumada al-Akhira","Rajab","Shaabani","Ramadhani","Shawwal","Dhul Qaada","Dhul Hijja"],
   nl:['Muharram','Safar','Rabi al-Awwal','Rabi al-Thani','Djoemada al-Oela','Djoemada al-Thani','Radjab','Sjaban','Ramadan','Sjawwal','Dhoe al-Qada','Dhoe al-Hiddja'],
 };
-const ERE_H={fr:'H',en:'AH',ar:'هـ',de:'n. H.',es:'H',it:'AH',tr:'H.',id:'H',ms:"H",nl:'AH'};
+const ERE_H={fr:'H',en:'AH',ar:'هـ',de:'n. H.',es:'H',it:'AH',tr:'H.',id:'H',ms:"H",ur:"ھ",bn:"হিজরি",fa:"ق",ru:"г. х.",ha:"H",sw:"H",nl:'AH'};
 const moisH=(m,lg=S.langue)=>(MOIS_H[lg]||MOIS_H.en)[m-1]||'';
 const chiffresAr=n=>String(n).replace(/[0-9]/g,c=>'٠١٢٣٤٥٦٧٨٩'[c]);
 /** « 10 Joumada ath-Thania 1448 H » (sans jour : « Joumada ath-Thania 1448 H » ; sans année : « Joumada ath-Thania »). */
@@ -1153,7 +1176,7 @@ function groupesInv(){return contenu().invocations||CONTENU.fr.invocations}
 function listeInv(){return groupesInv().flatMap(g=>g.liste.map(d=>({...d,cat:g.cat})))}
 function favoris(){return S.favInv||(S.favInv=[])}
 function sansAccent(x){return String(x).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[ʿʾ'’]/g,'').toLowerCase()}
-function sensDe(d){if(d.v){const v=QURAN[d.v.slice(2)];return v.tr[S.langue]||v.tr.en}return d.sens}
+function sensDe(d){if(d.v){const v=QURAN[d.v.slice(2)];return v.tr[S.langue]||v.tr.en}if(d.coran&&!d.sens){const e=invEn(d.id);return e?e.sens:''}return d.sens}
 function ouvrirInvocations(){INV_RETOUR=null;   // 2026-11-23 : ouverte depuis Découvrir → le retour y ramène (INV_RETOUR)
   $('e-invocations').innerHTML=`<div class="tete-inv"><div><div class="surtitre">${ic('doua','sm')} ${t('tab_invocations')}</div><h2>${t('invTitre')}</h2></div>
       <button class="rond" onclick="S.vueInv=S.vueInv==='liste'?'grille':'liste';sauver();ouvrirInvocations()" aria-label="${t('changerVue')}">${ic(S.vueInv==='liste'?'grille':'liste')}</button></div>
@@ -1184,15 +1207,15 @@ function ouvrirInvocation(id){
   if(!LISTE_VUE.includes(id))LISTE_VUE=listeInv().map(d=>d.id);
   const d=listeInv().find(x=>x.id===id),i=LISTE_VUE.indexOf(id),n=REPET[id]||1,c=COMPTE[id]||0,fav=favoris().includes(id);
   let ar,ph,credit;
-  if(d.v){const v=QURAN[d.v.slice(2)];ar=v.ar;ph=S.langue==='tr'?v.tl.tr:v.tl.en;credit=t('tradCoran',{t:TRADUCTEURS_CORAN[S.langue]||TRADUCTEURS_CORAN.en})}
-  else{ar=d.ar;ph=d.ph;credit=d.coran?t('tradCoran',{t:TRADUCTEURS_CORAN.fr}):t('sensEquipe')}
+  if(d.v){const v=QURAN[d.v.slice(2)];ar=v.ar;ph=S.langue==='tr'?v.tl.tr:v.tl.en;credit=creditVerset(v)}
+  else{ar=d.ar;ph=d.ph;credit=d.coran?creditInvCoran(d):t('sensEquipe')}
   const srcs=d.v?[d.v]:d.src||[];
   $('e-invocation').innerHTML=`<div class="quiz-tete">${boutonRetour(INV_RETOUR||'ouvrirInvocations()')}
       <button class="fav grand ${fav?'on':''}" onclick="basculerFavori('${id}',1)" aria-label="${t('favori')}">${ic('etoile_v')}</button></div>
     <div class="inv-tete"><div class="pastille">${ic(ICONE_INV[id]||'doua')}</div><div><div class="surtitre">${t('inv_cat_'+d.cat)}</div><h2>${esc(d.titre)}</h2></div></div>
     <div class="carte invocation detail">${ar.split('\n').map(l=>`<p class="ar inv-ar" lang="ar" dir="rtl">${esc(l)}</p>`).join('')}
       ${S.langue!=='ar'?`<p class="ph" dir="ltr">(${esc(ph)})</p>`:''}
-      <p class="tr">${esc(sensDe(d))}</p>${d.note?`<p class="petit">${esc(d.note)}</p>`:''}<div class="credit">${esc(credit)}</div>
+      <p class="tr">${d.coran||d.v?trHTML(sensDe(d)):esc(sensDe(d))}</p>${d.note?`<p class="petit">${esc(d.note)}</p>`:''}<div class="credit">${esc(credit)}</div>${sigInv(d)}
       <div class="ornement"><span></span><svg viewBox="0 0 24 24" class="orn">${ETOILE4}</svg><span></span></div>
       <p class="ref-inv${d.v?' ca-ligne':''}">${srcs.map(s=>esc(refCourte(s))).join('<br>')}${d.v?caBouton([d.v.slice(2)]):''}</p>
       <div class="ornement"><span></span><svg viewBox="0 0 24 24" class="orn">${ETOILE4}</svg><span></span></div>
@@ -1228,3 +1251,9 @@ if(S.demarre||S.prenom)aller('accueil');else dessinerBienvenue();
 // 2026-12-02 : pas de zoom à deux doigts (iPhone ignore parfois user-scalable=no) ni au double appui
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
 document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+/* 2026-12-07 : lien R2 (js/signaler.js, chargé après ce fichier) et appels de note [n] des traductions QuranEnc
+   (ur, bn, ha, sw : texte gardé tel quel, affiché en petit exposant) */
+// invocation tirée du Coran : d.v (verset de sources.js) ou coran:true (verset cité dans src, sens de la langue sinon anglais)
+function sigInv(d){if(d.v)return sigVerset([d.v.slice(2)]);if(!d.coran)return '';const q=(d.src||[]).find(x=>x.startsWith('q:'));return q?sigVerset([q.slice(2)],d.sens?S.langue:'en'):''}
+function sigVerset(cles,lg){return typeof lienSigVerset==='function'?lienSigVerset(cles,lg):''}
+function trHTML(s){return esc(s||'').replace(/\[([0-9০-৯۰-۹٠-٩]+)\]/g,'<sup class="nt">$1</sup>')}

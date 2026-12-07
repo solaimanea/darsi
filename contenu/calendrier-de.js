@@ -16,7 +16,7 @@ CONTENU.de.calendrier={
  tachriq:"11., 12. und 13. Dhul-Hiddscha: Der Prophet ﷺ sagte, dass dies „Tage des Essens und Trinkens“ sind. An diesen Tagen fastet man nicht.",
  blancs:"Der 13., 14. und 15. jedes Mondmonats, wenn Vollmond ist. An diesen drei Tagen zu fasten ist eine Sunna des Propheten ﷺ.",
  lundiJeudi:"Der Prophet ﷺ fastete gerne am Montag und am Donnerstag, denn an diesen Tagen werden die Taten Allah vorgelegt.",
- jumua:"Jeden Freitag das große Mittagsgebet (Dschumu'a) in der Gemeinschaft, mit seiner Predigt. Allah sagt: „Wenn zum Gebet am Freitag gerufen wird, dann eilt zum Gedenken Allahs.“"
+ jumua:"Jeden Freitag das große Mittagsgebet (Dschumu'a) in der Gemeinschaft, mit seiner Predigt. Allah sagt: „O die ihr glaubt, wenn zum Gebet gerufen wird am Freitag, dann eilt zu Allahs Gedenken“ (Bubenheim & Elyas)."
 };
 Object.assign(CONTENU.de.resumes,{
  arafa_achoura:"Als der Prophet ﷺ über das Fasten befragt wurde, erklärte er unter anderem, dass das Fasten am Tag von Arafa die Sünden des vergangenen und des folgenden Jahres tilgt und dass das Fasten am Tag von Aschura die des vergangenen Jahres tilgt. Über das Fasten am Montag befragt, sagte er: „Das ist der Tag, an dem ich geboren wurde, und der Tag, an dem die Offenbarung auf mich herabgesandt wurde.“",
