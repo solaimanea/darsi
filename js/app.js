@@ -105,7 +105,8 @@ function rendreSource(cle){
     else corps=pliable(`<p class="tr">${esc(texte)}</p>`,texte.length>420)+`<div class="credit">${esc(credit)}</div>
       <details><summary>${t('texteArabe')}</summary>${arabe}</details>`;
     const ctx=cx&&cxT?`<div class="contexte"><p class="tr"><b>${esc(cxT[0])} :</b> ${esc(cx[0])}</p><p class="tr"><b>${esc(cxT[1])} :</b> ${esc(cx[1])}</p><p class="credit">${esc(cxT[2])}</p></div>`:'';   // 2026-11-29 : quand, pourquoi, et pourquoi on le dit
-    return `<div class="source h"><div class="src-tete">${ic('parchemin','sm')} ${t('hadith')} · ${esc(refsHadith(h.refs))}</div>${ctx}${corps}</div>`;
+    const grade=typeof gradeHadith==='function'?gradeHadith(a,h.refs,S.langue):'';   // 2026-12-07 : jugement des savants (js/grades.js)
+    return `<div class="source h"><div class="src-tete">${ic('parchemin','sm')} ${t('hadith')} · ${esc(refsHadith(h.refs))}</div>${grade?`<div class="credit">${esc(grade)}</div>`:''}${ctx}${corps}</div>`;
   }
   if(type==='f'){
     const f=(contenu().faits||{})[a]||CONTENU.fr.faits[a];if(!f)return'';

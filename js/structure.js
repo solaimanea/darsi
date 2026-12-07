@@ -61,9 +61,9 @@ const HADITHS_REFS={
   arafa_achoura:[['muslim',1162]], tasua:[['muslim',1134]], tachriq:[['muslim',1141]], dix_dhulhijja:[['bukhari',969]],
   aid_interdit:[['bukhari',1990]], blancs:[['tirmidhi',761]], lundi_jeudi:[['tirmidhi',747]],
   // Invocations
-  inv_manger:[['bukhari',5376]], inv_oubli_manger:[['abudawud',3767]], inv_apres_repas:[['abudawud',4023]], inv_sommeil:[['bukhari',6324]],
+  inv_manger:[['bukhari',5376]], inv_oubli_manger:[['abudawud',3767]], inv_apres_repas:[['abudawud',4023]], inv_apres_repas2:[['bukhari',5458]], inv_sommeil:[['bukhari',6324]],
   inv_toilettes:[['bukhari',142],['muslim',375]], inv_sortir:[['abudawud',5095]], inv_mosquee:[['muslim',713]], inv_wudu:[['muslim',234]],
-  inv_eternuement:[['bukhari',6224]], inv_toilettes_sortie:[['abudawud',30],['tirmidhi',7]], inv_maison:[['muslim',2018]], inv_pluie:[['bukhari',1032]], inv_rupture:[['abudawud',2357]], inv_istighfar:[['bukhari',6306]],
+  inv_eternuement:[['bukhari',6224]], inv_toilettes_sortie:[['abudawud',30],['tirmidhi',7]], inv_maison:[['muslim',2018]], inv_maison_salam:[['bukhari',4793]], inv_pluie:[['bukhari',1032]], inv_rupture:[['abudawud',2357]], inv_istighfar:[['bukhari',6306]],
   inv_detresse:[['bukhari',6346]], inv_tasbih:[['bukhari',6405]],
   dh_priere:[['muslim',597]], dh_quatre:[['muslim',2695]], dh_tahlil:[['bukhari',3293],['muslim',2691]], dh_matinsoir:[['muslim',2692]], dh_istighfar:[['bukhari',6307]], dh_istighfar100:[['muslim',2702]],
   dh_hawla:[['bukhari',6384]], dh_deux:[['bukhari',6406]], dh_salat:[['bukhari',3370]], dh_salat10:[['muslim',408]], dh_coucher:[['bukhari',3113]], dh_nuit:[['abudawud',5088]],
@@ -85,7 +85,7 @@ const HADITHS_REFS={
   riba_maudits:[['muslim',1598]], sept_peches:[['bukhari',2766],['muslim',89]], aumone_diminue:[['muslim',2588]], deux_anges:[['bukhari',1442],['muslim',1010]],
   bouchee:[['bukhari',56]], tromper:[['muslim',102]], vente_verite:[['bukhari',2079],['muslim',1532]], facile_vente:[['bukhari',2076]], dette_martyr:[['muslim',1886]],
   // Noms d'Allah & courtes sourates (2026-12-02)
-  rahma100:[['bukhari',6000],['muslim',2752]], repentants:[['tirmidhi',2499]], kawthar:[['muslim',400]], nasr:[['bukhari',4970]], muawwidhatan:[['muslim',814]]
+  rahma100:[['bukhari',6000],['muslim',2752]], repentants:[['muslim',2749]], kawthar:[['muslim',400]], nasr:[['bukhari',4970]], muawwidhatan:[['muslim',814]]
 };
 const RECUEILS={bukhari:'Sahih al-Bukhari',muslim:'Sahih Muslim',abudawud:'Sunan Abî Dâwûd',tirmidhi:'Sunan at-Tirmidhî',ibnmajah:'Sunan Ibn Mâjah'};
 
