@@ -1258,3 +1258,7 @@ document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault
 function sigInv(d){if(d.v)return sigVerset([d.v.slice(2)]);if(!d.coran)return '';const q=(d.src||[]).find(x=>x.startsWith('q:'));return q?sigVerset([q.slice(2)],d.sens?S.langue:'en'):''}
 function sigVerset(cles,lg){return typeof lienSigVerset==='function'?lienSigVerset(cles,lg):''}
 function trHTML(s){return esc(s||'').replace(/\[([0-9০-৯۰-۹٠-٩]+)\]/g,'<sup class="nt">$1</sup>')}
+/* 2026-12-08 : marge sous la barre d'onglets (--sbo) : ~45 % de la zone système avec la barre de gestes (< 40 px), entière avec les 3 boutons */
+function majMargeOnglets(){const s=document.createElement('div');s.style.cssText='position:fixed;visibility:hidden;height:var(--sb)';document.body.appendChild(s);
+  const sb=s.getBoundingClientRect().height;s.remove();document.documentElement.style.setProperty('--sbo',(sb>=40?sb:Math.max(2,Math.round(sb*.45)))+'px')}
+addEventListener('resize',majMargeOnglets);if(document.readyState==='loading')addEventListener('DOMContentLoaded',majMargeOnglets);else majMargeOnglets();setTimeout(majMargeOnglets,1500);

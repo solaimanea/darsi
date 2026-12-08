@@ -1448,3 +1448,7 @@ sup.nt{font-size:.65em;line-height:0;vertical-align:super;opacity:.8;margin:0 1p
 /* 2026-12-07 : contrastes (outils/lisibilite.mjs) : astuce de l'écran Adhkar sans transparence ; « niveau » un peu plus clair en grenade et terre (couleurs en hexa : l'outil ne lit pas color-mix) */
 .dh-astuce{opacity:1}
 html[data-theme="grenade"] .nv-rond span{color:#d6bcbc}html[data-theme="terre"] .nv-rond span{color:#fff4e8}
+/* 2026-12-08 (comme Qur'ani) : logo JINA Studios clair en bas de l'ouverture ; barre d'onglets plus près du bas
+   (--sbo calculé dans app.js : marge réduite avec la barre de gestes, entière avec les 3 boutons Android) */
+#intro .op-jina{width:124px;bottom:calc(14px + var(--sb))}
+.onglets{padding-bottom:calc(6px + var(--sbo,var(--sb)))}
