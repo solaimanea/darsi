@@ -2,7 +2,7 @@
 .onglets{left:16px!important;right:16px!important;bottom:calc(10px + var(--sbo,var(--sb)))!important;
   max-width:440px;height:66px;padding:6px!important;border-radius:999px;border:0!important;
   background:rgba(255,255,255,.10)!important;
-  -webkit-backdrop-filter:blur(16px) saturate(190%) brightness(1.08);backdrop-filter:blur(16px) saturate(190%) brightness(1.08);
+  -webkit-backdrop-filter:blur(7px) saturate(170%) brightness(1.06);backdrop-filter:blur(7px) saturate(170%) brightness(1.06);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,255,255,.18),0 10px 30px rgba(0,0,0,.28);
   overflow:visible;touch-action:none}
 /* reflet du verre (haut plus clair) */
@@ -42,3 +42,6 @@ body.ecran-accueil.avec-onglets .app{padding-bottom:calc(96px + var(--sbo,var(--
   body.ecran-accueil.avec-onglets .app{padding-bottom:calc(62px + var(--sbo,var(--sb,0px)))!important}
   body.avec-onglets #e-accueil.actif{min-height:calc(100dvh - var(--st,0px) - var(--sbo,var(--sb,0px)) - 12px - 62px)}
 }
+
+/* 2026-12-08 : flou léger identique Qur'ani/Darsi ; gardé même en mode « léger » (l'iPhone y passait et perdait le flou) */
+.leger .onglets{-webkit-backdrop-filter:blur(7px) saturate(170%) brightness(1.06)!important;backdrop-filter:blur(7px) saturate(170%) brightness(1.06)!important;background:rgba(255,255,255,.10)!important}
