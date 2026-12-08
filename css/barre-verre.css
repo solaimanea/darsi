@@ -1,0 +1,44 @@
+/* Barre d onglets « verre liquide » (2026-12-08) : flottante, translucide, goutte à ressorts, réduite au défilement. Commune à Qur ani et Darsi. */
+.onglets{left:16px!important;right:16px!important;bottom:calc(10px + var(--sbo,var(--sb)))!important;
+  max-width:440px;height:66px;padding:6px!important;border-radius:999px;border:0!important;
+  background:rgba(255,255,255,.10)!important;
+  -webkit-backdrop-filter:blur(16px) saturate(190%) brightness(1.08);backdrop-filter:blur(16px) saturate(190%) brightness(1.08);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,255,255,.18),0 10px 30px rgba(0,0,0,.28);
+  overflow:visible;touch-action:none}
+/* reflet du verre (haut plus clair) */
+.onglets::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 55%)}
+.onglet{z-index:2;justify-content:center;padding:0!important;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.onglet .ic{width:27px;height:27px}
+.onglet span{display:none}
+body.v-labels .onglet span{display:block;font-size:10px}
+body.v-labels .onglet .ic{width:23px;height:23px}
+.onglet.actif{transform:scale(1.08)}
+.onglet.actif .ic{filter:none}
+/* la goutte qui glisse d'un onglet à l'autre */
+.goutte{position:absolute;top:6px;bottom:6px;left:0;border-radius:999px;z-index:1;pointer-events:none;
+  background:rgba(255,255,255,.18);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 1px rgba(0,0,0,.10),inset 0 0 0 1px rgba(255,255,255,.22),0 2px 10px rgba(0,0,0,.12);
+  -webkit-backdrop-filter:blur(4px) saturate(160%);backdrop-filter:blur(4px) saturate(160%);will-change:transform,width}
+.goutte.tire{background:rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 0 0 1px rgba(255,255,255,.35),0 6px 18px rgba(0,0,0,.18)}
+body.avec-onglets:not(.mu-plein) .app{padding-bottom:calc(96px + var(--sbo,var(--sb)))!important}
+/* panneau de la maquette */
+/* rétrécit quand on descend, revient quand on remonte (comme Instagram / iOS 26) */
+.onglets{transform-origin:50% 100%;transition:transform .45s cubic-bezier(.25,1.35,.45,1),box-shadow .3s}
+body.barre-mini .onglets{transform:scale(.8) translateY(6px)}
+/* couleur de l'icône qui change en douceur, en même temps que la goutte arrive */
+.onglet{transition:color .4s ease,transform .5s cubic-bezier(.25,1.35,.45,1)!important}
+.onglet .ic{transition:filter .4s ease}
+/* Réglage du téléphone « Réduire la transparence » (Accessibilité) : barre opaque, sans flou */
+@media (prefers-reduced-transparency: reduce){.onglets,.goutte{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.onglets{background:var(--nuit,#1b0d14)!important}}
+/* l'accueil qui remplit l'écran s'arrête au-dessus de la barre flottante (sinon la dernière ligne passe dessous) */
+body.avec-onglets #e-accueil.actif{min-height:calc(100dvh - var(--st,0px) - var(--sbo,var(--sb,0px)) - 12px - 96px)}
+body.ecran-accueil.avec-onglets .app{padding-bottom:calc(96px + var(--sbo,var(--sb,0px)))!important}
+/* écrans peu hauts (≤ 780 px) : barre plus fine et plus basse, pour que l'accueil tienne sans défiler */
+@media (max-height:780px){
+  .onglets{height:56px;padding:5px!important;bottom:calc(4px + var(--sbo,var(--sb)))!important}
+  .goutte{top:5px;bottom:5px}
+  .onglet .ic{width:24px;height:24px}
+  body.ecran-accueil.avec-onglets .app{padding-bottom:calc(62px + var(--sbo,var(--sb,0px)))!important}
+  body.avec-onglets #e-accueil.actif{min-height:calc(100dvh - var(--st,0px) - var(--sbo,var(--sb,0px)) - 12px - 62px)}
+}
