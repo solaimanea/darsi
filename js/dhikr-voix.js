@@ -16,6 +16,9 @@ const DV_TXT={
  es:{dv_go:"Recitar en voz alta",dv_stop:"Dejar de escuchar",dv_ecoute:"Recita en árabe: cada palabra reconocida se ilumina. ¿Perdido? Toca la palabra en la que estás.",dv_refus:"Reconocimiento de voz no disponible. Permite el micrófono en los ajustes del teléfono o toca el círculo.",dv_note:"Tu voz la reconoce el servicio de voz del teléfono. ¿No puedes hablar aquí? Toca el círculo."},
  it:{dv_go:"Recita a voce alta",dv_stop:"Smetti di ascoltare",dv_ecoute:"Recita in arabo: ogni parola riconosciuta si illumina. Ti sei perso? Tocca la parola a cui sei.",dv_refus:"Riconoscimento vocale non disponibile. Consenti il microfono nelle impostazioni del telefono o tocca il cerchio.",dv_note:"La tua voce è riconosciuta dal servizio vocale del telefono. Non puoi parlare qui? Tocca il cerchio."}
 };
+// 2026-12-10 : mauvais dhikr récité (ex. « Subhanallah » alors qu'on est passé à « Alhamdulillah »)
+const DV_FAUX={"fr": "Ce n'est pas ce dhikr : regarde l'écran.", "en": "That's not this dhikr: look at the screen.", "ar": "ليس هذا هو الذكر: انظر إلى الشاشة.", "id": "Bukan dzikir ini: lihat layar.", "ms": "Bukan zikir ini: lihat skrin.", "ur": "یہ وہ ذکر نہیں: اسکرین دیکھیں۔", "bn": "এটি এই যিকির নয়: স্ক্রিনে দেখুন।", "fa": "این ذکر نیست: به صفحه نگاه کنید.", "ru": "Это не тот зикр: посмотри на экран.", "ha": "Ba wannan zikirin ba ne: duba allon.", "sw": "Si dhikri hii: angalia skrini.", "tr": "Bu zikir değil: ekrana bak.", "de": "Das ist nicht dieser Dhikr: schau auf den Bildschirm.", "nl": "Dat is niet deze dhikr: kijk naar het scherm.", "es": "No es este dhikr: mira la pantalla.", "it": "Non è questo dhikr: guarda lo schermo."};
+Object.keys(DV_FAUX).forEach(l=>{if(DV_TXT[l])DV_TXT[l].dv_faux=DV_FAUX[l]});
 Object.keys(DV_TXT).forEach(l=>Object.assign(I18N[l],DV_TXT[l]));
 
 /* ---------- Comparer les mots ---------- */
@@ -53,15 +56,31 @@ function dvSurligner(){
   if(v.classList.contains('saut')){void v.offsetWidth;v.classList.remove('saut')}
   if(r.top<80||r.bottom>innerHeight-110)ici.scrollIntoView({block:'center',behavior:DV.c?'smooth':'auto'});
 }
-function dvRecaler(k){if(!DV)return;clearTimeout(DV.tFin);DV.c=k;dvSurligner()}
+function dvRecaler(k){if(!DV)return;clearTimeout(DV.tFin);DV.c=k;DV.rejet=false;dvSurligner()}
 addEventListener('resize',()=>{if(DV)dvSurligner()});
 
 /* ---------- Avancer dans le texte ---------- */
+/* ---------- Mauvais dhikr (2026-12-10) ----------
+   On est passé à « Alhamdulillah » mais on dit encore « Subhanallah » : avant, « Allah » ressemblait à « lillah »
+   et la récitation était comptée. Maintenant : un mot d'un AUTRE dhikr court (absent du texte attendu) → son « faux »,
+   vibration, message, la récitation repart de zéro et rien n'est compté tant qu'on ne reprend pas au 1er mot. */
+let DV_VOC=null;
+function dvEtranger(h){if(!DV.garde||h.length<3)return false;
+  if(!DV_VOC){DV_VOC=new Set();['sub','ham','akb','tasbih','astagh','pardon','quatre','deux','hawla'].forEach(k=>{const f=DHIKR_F[k];if(!f||!f.ar)return;
+    const m=dvMots(f.ar);m.forEach((w,i)=>{if(w.length>=3&&!/^[وب]?ا?لله$/.test(w))DV_VOC.add(w);if(m[i+1])DV_VOC.add(w+m[i+1])})})}   // « Allah » seul est dans presque tout : jamais un signe
+  const E=DV.E;if(E.some(w=>dvProche(h,w))||E.slice(1).some((w,i)=>dvProche(h,E[i]+w)))return false;
+  for(const v of DV_VOC)if(h===v||dvTol(h,v))return true;return false}
+function dvFaux(){clearTimeout(DV.tFin);DV.c=0;DV.rejet=true;DV.douteux=true;dvSurligner();
+  const n=Date.now();if(n-(DV.tFaux||0)<1500)return;DV.tFaux=n;dvEtat('dv_faux');son('faux');vibrer([60,70,60]);
+  const z=DV.zone();if(z){z.classList.remove('dv-faux');void z.offsetWidth;z.classList.add('dv-faux')}}
 function dvEntendu(h){
   const E=DV.E;if(!E.length||DV.attente)return;let j=-1;
-  for(let k=DV.c;k<Math.min(E.length,DV.c+(DV.c?6:2));k++)if(dvProche(h,E[k])){j=k;break}   // le service saute parfois un mot
+  if(dvEtranger(h))return dvFaux();
+  if(DV.rejet){if(!dvProche(h,E[0]))return;DV.rejet=false;j=0}   // après une erreur : on ne repart que du 1er mot
+  // 1er mot pas entendu : sauté seulement si le texte a 3 mots ou plus et qu'il n'y a pas eu d'erreur (« lillah » seul ne compte plus « Alhamdulillah »)
+  if(j<0)for(let k=DV.c;k<Math.min(E.length,DV.c+(DV.c?6:DV.garde&&(E.length<3||DV.douteux)?1:2));k++)if(dvProche(h,E[k])){j=k;break}   // le service saute parfois un mot
   // dernier mot dit à l'arrêt (waqf) : « bi-ḥamdih » au lieu de « bi-ḥamdihi », le service ne rend parfois que le début du mot (2026-12-02)
-  if(j<0&&DV.c===E.length-1){const x=dvRac(h),y=dvRac(E[DV.c]),y2=y.replace(/^و/,'');if(x.length>=3&&(y.startsWith(x)||y2.startsWith(x))&&x.length>=Math.min(y.length,y2.length)-2)j=DV.c}
+  if(j<0&&DV.c===E.length-1&&!DV.douteux){const x=dvRac(h),y=dvRac(E[DV.c]),y2=y.replace(/^و/,'');if(x.length>=3&&(y.startsWith(x)||y2.startsWith(x))&&x.length>=Math.min(y.length,y2.length)-2)j=DV.c}
   if(j<0&&h.length>=6)for(let k=DV.c;k<Math.min(E.length-1,DV.c+3);k++)if(dvProche(h,E[k]+E[k+1])){j=k+1;break}   // récitation rapide : deux mots entendus collés (« سبحانالله »)
   if(j<0&&DV.c>0&&DV.c>=E.length-1&&dvProche(h,E[0])){dvFinTexte();if(!DV)return;j=0}   // dernier mot pas entendu : on est déjà à la récitation suivante
   if(j<0)return;DV.c=j+1;clearTimeout(DV.tFin);
@@ -70,13 +89,13 @@ function dvEntendu(h){
     // Formule courte d'un dhikr : l'avant-dernier mot entendu, on compte 0,9 s plus tard sans attendre le dernier.
     // 2026-12-06 : dernier mot dit à l'arrêt (sans sa voyelle finale) ou avalé par le service → la loupe restait bloquée dessus.
     // Tout dhikr : au dernier mot, plus rien de neuf entendu pendant 0,9 s (formule courte) ou 1,4 s → compté.
-    if(DV.dh&&DV.c===E.length-1){const D=DV;DV.tFin=setTimeout(()=>{if(DV===D&&DV.c===E.length-1&&!DV.attente){DV.c=E.length;dvFinTexte()}},E.length<=4?900:1400)}}
+    if(DV.dh&&DV.c===E.length-1&&!DV.douteux){const D=DV;DV.tFin=setTimeout(()=>{if(DV===D&&DV.c===E.length-1&&!DV.attente){DV.c=E.length;dvFinTexte()}},E.length<=4?900:1400)}}
 }
-function dvFinTexte(){clearTimeout(DV.tFin);DV.c=0;son('coche');DV.fin();if(DV){dvPreparer()}}
+function dvFinTexte(){clearTimeout(DV.tFin);DV.c=0;if(DV.douteux){DV.douteux=false;DV.rejet=false;dvEtat('dv_ecoute')}son('coche');DV.fin();if(DV){dvPreparer()}}
 // Résultats partiels : le dernier mot peut encore changer, on ne le prend qu'à la fin de la phrase
 function dvHyp(cle,txt,fin){if(!DV)return;DV.der=txt;const m=dvMots(txt);let i=DV.vus[cle]||0;
   for(;i<m.length-1&&DV;i++)dvEntendu(m[i]);
-  if(DV&&i===m.length-1&&(fin||DV.E.length&&dvProche(m[i],DV.E[Math.min(DV.c,DV.E.length-1)]))){dvEntendu(m[i]);i++}   // dernier mot déjà juste : on avance sans attendre
+  if(DV&&i===m.length-1&&(fin||DV.E.length&&(dvProche(m[i],DV.E[Math.min(DV.c,DV.E.length-1)])||dvEtranger(m[i])))){dvEntendu(m[i]);i++}   // dernier mot déjà juste : on avance sans attendre
   if(DV&&i>(DV.vus[cle]||0))DV.vus[cle]=i}
 
 /* ---------- Service vocal ---------- */
@@ -111,7 +130,7 @@ let DV=null;
 async function dvDemarrer(o,apercu){
   // Micro déjà allumé sur un autre texte (bouton « Suivant ») : on garde l'écoute, seul le texte change (2026-11-30)
   if(DV&&DV.id!==o.id&&!apercu){const z=DV.zone();if(z){const v=z.querySelector('.dv-verre');if(v)v.remove();z.classList.remove('dv-zone-lue')}
-    Object.assign(DV,o,{E:[],c:0,kv:null,attente:false});DV.vide=0;dvPreparer();dvMaj();return}
+    Object.assign(DV,o,{E:[],c:0,kv:null,attente:false,rejet:false,douteux:false});DV.vide=0;dvPreparer();dvMaj();return}
   if(DV)return dvArreter();
   DV={...o,E:[],c:0,vus:{},ses:0,vide:0};dvPreparer();dvMaj();if(apercu)return;
   DV.veille=setInterval(()=>{if(DV&&(!DV.ok()||document.hidden))dvArreter()},700);   // écran quitté
@@ -122,12 +141,12 @@ function dvArreter(){const D=DV;if(!D)return;DV=null;clearInterval(D.veille);cle
   const P=dvNatif();if(P){P.stop().catch(()=>{});(D.ec||[]).forEach(l=>l.remove())}
   const z=D.zone();if(z){z.querySelectorAll('.dv-m').forEach(e=>e.classList.remove('lu','ici'));const v=z.querySelector('.dv-verre');if(v)v.remove();z.classList.remove('dv-zone-lue')}
   dvMaj()}
-function dvEtat(cle){const p=$('dv-etat');if(p)p.textContent=t(cle);else if(cle==='dv_refus')toast(t(cle))}
+function dvEtat(cle){const p=$('dv-etat');if(p)p.textContent=t(cle);else if(cle==='dv_refus'||cle==='dv_faux')toast(t(cle))}
 function dvMaj(){document.querySelectorAll('.dv-mini').forEach(m=>{const on=!!DV&&DV.id===m.dataset.dv;m.classList.toggle('joue',on);m.setAttribute('aria-label',t(on?'dv_stop':'dv_go'))});const b=$('dv-bouton');if(!b)return;b.classList.toggle('actif',!!DV);$('dv-lib').textContent=t(DV?'dv_stop':'dv_go');dvEtat(DV?'dv_ecoute':'dv_note')}
 const dvBouton=a=>`<div class="dv-zone"><button class="btn sec dv-bouton" id="dv-bouton" onclick="${a}">${ic('micro','sm')} <span id="dv-lib"></span></button><p class="petit" id="dv-etat"></p></div>`;
 
 /* ---------- Dhikr du jour ---------- */
-function dvDhikr(id,apercu){const d=dhTrouve(id);dvDemarrer({id,dh:1,zone:()=>$('dh-corps'),
+function dvDhikr(id,apercu){const d=dhTrouve(id);dvDemarrer({id,dh:1,garde:1,zone:()=>$('dh-corps'),
   src:()=>dhFormule(d.p[dhEtape(d)][0]).ar,compte:()=>{const i=dhEtape(d),q=d.p[i][1];return dhN(d,i)+(q?' / '+q:'')},ok:()=>$('e-dhikr').classList.contains('actif')&&DH_ID===id,
   fin(){const d=dhTrouve(id),el=document.querySelector('#dh-corps .dh-cercle');if(!el)return dvArreter();
     if(!dhFini(d))dhCompter(id,el);if(dhFini(d)){if(dhSuivantDe(d))DV.attente=true;else dvArreter()}}},apercu)}
@@ -136,7 +155,7 @@ const dvFait=()=>`<span class="dv-fait" role="img" aria-label="${esc(t('dh_fini'
 const dvMicroFil=d=>dhFini(d)?dvFait():!dvDispo()?'':`<button class="ca-btn dv-mini" data-dv="${d.id}" onclick="event.stopPropagation();dvFil('${d.id}')" aria-label="${t('dv_go')}" title="${esc(t('dv_go'))}">${ic('micro','sm')}</button>`;
 function dvFil(id){const d=dhTrouve(id);
   const zone=()=>document.querySelector(`#fil .dh-carte[data-fil="${id}"]`);
-  dvDemarrer({id,zone,src:()=>dhFormule(d.p[dhEtape(d)][0]).ar,compte:()=>'',
+  dvDemarrer({id,zone,garde:1,src:()=>dhFormule(d.p[dhEtape(d)][0]).ar,compte:()=>'',
     ok:()=>{const z=zone();if(!z||!$('e-decouvrir').classList.contains('actif'))return false;const r=z.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight},
     fin(){const z=zone(),el=z&&z.querySelector('.dh-cercle');if(!el||dhFini(d))return dvArreter();
       dhCompter(id,el);if(dhFini(d)){dvArreter();const m=document.querySelector(`.dv-mini[data-dv="${id}"]`);if(m)m.outerHTML=dvFait()}}})}
