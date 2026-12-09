@@ -288,3 +288,20 @@ document.addEventListener('pointerdown',e=>{const c=e.target.closest&&e.target.c
 document.addEventListener('pointerup',e=>{const p=DH_PD;DH_PD=null;if(!p||p.id!==e.pointerId||Math.hypot(e.clientX-p.x,e.clientY-p.y)>12||!p.c.isConnected)return;
   DH_PT=Date.now();dhCompter(p.c.dataset.compte,p.c)},true);
 document.addEventListener('pointercancel',()=>{DH_PD=null},true);
+
+/* ---------- Partage avec Sunnati sur le même téléphone (2026-12-09, js/partage.js) ----------
+   Darsi écrit : adhkar après chaque prière finis (téléphone ou montre), matin fini, soir fini → Sunnati coche la prière.
+   Darsi lit : « Adhkar après {prière} » cochés dans Sunnati → le compteur de cette prière est mis à fini ici.
+   Un état de Sunnati n'est appliqué que s'il a changé : un compteur remis à zéro ici le reste. */
+function dhEtatPartage(){const G=m=>(DHIKR.find(g=>g.m===m)||{l:[]}).l,tous=l=>l.length>0&&l.every(dhFini);
+  return{apres:G('priere').filter(dhFini).map(d=>d.id),matin:tous(G('matin')),soir:tous(G('soir'))}}
+function partagerDhikr(){try{if(typeof PARTAGE!=='undefined')PARTAGE.ecrire('darsi',dhEtatPartage())}catch(e){}}
+{const _sauver=sauver;sauver=function(){_sauver.apply(this,arguments);partagerDhikr()}}
+async function dhDepuisSunnati(){if(typeof PARTAGE==='undefined')return;const o=await PARTAGE.lire('sunnati');
+  if(!S.vuPartage||typeof S.vuPartage!=='object')S.vuPartage={};
+  if(!o||S.vuPartage.sunnati===o.brut){partagerDhikr();return}
+  S.vuPartage.sunnati=o.brut;const c=dhC(),G=(DHIKR.find(g=>g.m==='priere')||{l:[]}).l;let ch=0;
+  for(const k of o.apres){const d=G.find(x=>x.id===k);if(d&&!dhFini(d)){d.p.forEach(([,q],i)=>{c[dhCle(d,i)]=q});ch=1}}
+  sauver();if(!ch)return;dhVersMontre();
+  if($('e-dhikr')&&$('e-dhikr').classList.contains('actif')){if(DH_ID)ouvrirCompteur(DH_ID);else ouvrirDhikr()}}
+if(typeof PARTAGE!=='undefined')PARTAGE.suivre(dhDepuisSunnati);

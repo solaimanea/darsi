@@ -838,6 +838,7 @@ function ouvrirParametres(section){
     ${carteEspaceImam()}
     <div class="carte"><h3 class="titre-carte">${t('progression')}</h3><p class="petit">${t('reinitInfo')}</p>
       <button class="btn danger" onclick="reinitialiser()">${t('reinit')}</button></div>
+    <div class="carte"><h3 class="titre-carte">JINA Studios</h3>${LIENS.carte('darsi','media/applis/',{sunnati:'wudu',qurani:'mushaf'})}</div>
     <p class="pied">${NOM_APP} · ${t('version',{v:VERSION_APP})}<br>JINA Studios</p>`;
   $('p-prenom').addEventListener('keydown',e=>{if(e.key==='Enter')enregistrerPrenom()});
   aller('parametres');
@@ -1260,5 +1261,11 @@ function sigVerset(cles,lg){return typeof lienSigVerset==='function'?lienSigVers
 function trHTML(s){return esc(s||'').replace(/\[([0-9০-৯۰-۹٠-٩]+)\]/g,'<sup class="nt">$1</sup>')}
 /* 2026-12-08 : marge sous la barre d'onglets (--sbo) : ~45 % de la zone système avec la barre de gestes (< 40 px), entière avec les 3 boutons */
 function majMargeOnglets(){const s=document.createElement('div');s.style.cssText='position:fixed;visibility:hidden;height:var(--sb)';document.body.appendChild(s);
-  const sb=s.getBoundingClientRect().height;s.remove();document.documentElement.style.setProperty('--sbo',(sb>=40?sb:Math.max(2,Math.round(sb*.45)))+'px')}
+  const sb=s.getBoundingClientRect().height;s.remove();document.documentElement.style.setProperty('--sbo',(sb>=40?sb:Math.max(2,Math.round(sb*.38)))+'px')}
 addEventListener('resize',majMargeOnglets);if(document.readyState==='loading')addEventListener('DOMContentLoaded',majMargeOnglets);else majMargeOnglets();setTimeout(majMargeOnglets,1500);
+
+/* 2026-12-09 : ouverte par une autre appli JINA (darsi://dhikr, darsi://qibla) */
+// darsi://dhikr/matin, darsi://dhikr/soir, darsi://dhikr/priere/fajr : directement sur le compteur (premier pas encore fini)
+LIENS.ecouter(([a,g,p])=>{if(a==='qibla')return ouvrirQibla();if(a!=='dhikr')return;ouvrirDhikr(null);
+  const G=DHIKR.find(x=>x.m===g);if(!G)return;const d=g==='priere'?G.l.find(x=>x.id===p):(G.l.find(x=>!dhFini(x))||G.l[0]);
+  if(d){DH_CRET='ouvrirDhikr()';ouvrirCompteur(d.id)}});

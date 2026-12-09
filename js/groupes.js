@@ -34,6 +34,15 @@ async function glCreer(nom,p,couleur){
   if(r&&r.erreur){const e=new Error(r.erreur);e.code=r.erreur;throw e}
   return r;
 }
+// Rejoindre (2026-12-10) : dz_g_rejoindre2 limite les essais par appareil et note les codes faux ; elle renvoie {erreur} au lieu de lever.
+// Serveur sans dz_g_rejoindre2 (PGRST202) : ancienne fonction.
+async function glRejoindre(code,p,couleur){
+  let r;
+  try{r=await rpc('dz_g_rejoindre2',{p_code:code,p_pseudo:p,p_couleur:couleur})}
+  catch(e){if(/dz_g_rejoindre2|PGRST202|Could not find/.test(e.message||''))return rpc('dz_g_rejoindre',{p_code:code,p_pseudo:p,p_couleur:couleur});throw e}
+  if(r&&r.erreur){const e=new Error(r.erreur);e.code=r.erreur;throw e}
+  return r;
+}
 const GL_FAITES=new Set();   // évite un double appui pendant un envoi
 async function glFaire(nom,f){if(GL_FAITES.has(nom))return;GL_FAITES.add(nom);try{return await f()}catch(e){if(e.code==='jeton'){S.gl=null;GL=null;FQ=null;sauver();if(famActive())glFormulaire('choix')}if(nom==='voir'&&e.code==='hors_ligne'){if(famActive())glHorsLigne()}else glErreur(e)}finally{GL_FAITES.delete(nom)}}
 /* 2026-11-25 : l'onglet Famille EST le quiz à distance (plus de groupe sur un seul téléphone ; les anciennes données S.groupe restent gardées). */
@@ -67,7 +76,7 @@ function glFormulaire(mode){
 function glValider(mode){return glFaire('entrer',async()=>{
   const p=$('gl-pseudo').value.trim(),couleur=COULEURS[Math.random()*COULEURS.length|0],nom=mode==='creer'?($('gl-nom').value.trim()||t('maFamilleDefaut')):'';
   if(p.length<2||(mode==='creer'&&nom.length<2)){toast(t('gl_e_champs'));return}
-  const r=mode==='creer'?await glCreer(nom,p,couleur):await rpc('dz_g_rejoindre',{p_code:$('gl-code').value,p_pseudo:p,p_couleur:couleur});
+  const r=mode==='creer'?await glCreer(nom,p,couleur):await glRejoindre($('gl-code').value,p,couleur);
   S.gl={jeton:r.jeton,code:r.code,joue:null,attente:null};delete S.invite;sauver();await glVoir();
 })}
 // Accès secret = le jeton de ce téléphone. Jamais dans une adresse web ni dans l'invitation.
