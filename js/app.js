@@ -53,7 +53,7 @@ function toutesQuestions(){return LECONS.flatMap(l=>questionsDe(l.id)).concat(S.
 
 /* ---------- Outils ---------- */
 const $=id=>document.getElementById(id);
-function esc(x){return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function esc(x){return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])).replace(/ (?=﴿|﴾)/g,'\u00A0')}   // 2026-12-10 : un numéro de verset ﴿n﴾ reste collé au mot d'avant
 function melanger(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
 function aujourdhui(){const d=new Date();d.setHours(0,0,0,0);return d}
 function dateCle(d=aujourdhui()){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
