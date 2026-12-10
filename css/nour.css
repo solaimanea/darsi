@@ -1467,3 +1467,6 @@ html[data-theme="grenade"] .nv-rond span{color:#d6bcbc}html[data-theme="terre"] 
 @keyframes dvFaux{0%,100%{transform:none}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
 .dv-faux{animation:dvFaux .38s ease-out}
 @media (prefers-reduced-motion:reduce){.dv-faux{animation:none}}
+
+/* Choisis ta mosquée : mosquée partenaire */
+.mq-darsi{font-size:11px;font-weight:700;padding:3px 8px;border-radius:10px;background:var(--or);color:var(--nuit);white-space:nowrap}

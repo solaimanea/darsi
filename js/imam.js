@@ -217,6 +217,9 @@ async function ouvrirImam(){
     <div class="carte"><p class="doux" style="line-height:1.6">${t('imamSous')}</p><p style="line-height:1.6;margin-top:10px">${t('imamBientot')}</p></div>`;aller('imam');return}
   if(!I.mosquee){choisirMosquee();return}
   const M=I.mosquee;
+  if(!M.id){z.innerHTML=boutonRetour('ouvrirFamille()')+`<div class="surtitre">${ic('mosquee','sm')} ${esc(M.ville)}</div><h2>${esc(M.nom)}</h2>
+    <div class="carte"><div class="etat etat-attente">${t('mqEnAttente')}</div><p style="line-height:1.6;margin-top:8px">${t('mqAttente')}</p></div>
+    <button class="btn sec" style="margin-top:18px" onclick="choisirMosquee()">${t('imamChanger')}</button>`;aller('imam');return}
   const mes=I.mesQ.slice().reverse().map(q=>`<div class="carte question-imam"><div class="etat etat-${q.statut}">${t(q.statut==='repondue'?'imamRepondue':q.statut==='refusee'?'imamRefusee':'imamAttente')}</div>
     <p class="q-texte">${esc(q.texte)}</p>${q.reponse?`<div class="reponse-imam">${paras(q.reponse)}</div>`:''}<div class="petit">${t('recue',{d:esc(dateCourte(q.le))})}</div></div>`).join('');
   z.innerHTML=boutonRetour('ouvrirFamille()')+`<div class="surtitre">${ic('mosquee','sm')} ${esc(M.ville)}</div><h2>${esc(M.nom)}</h2>
@@ -237,12 +240,8 @@ async function ouvrirImam(){
 }
 let MOSQUEES=[];
 async function choisirMosquee(pour='fidele'){
-  const z=$('e-mosquees');
-  z.innerHTML=boutonRetour(pour==='imam'?'ouvrirParametres()':'ouvrirFamille()')+`<h2>${t('imamChoisir')}</h2>
-    <input id="mq-cherche" placeholder="${t('imamCherche')}" autocomplete="off" oninput="listeMosquees('${pour}')"><div id="mq-liste"><div class="carte"><p class="doux">…</p></div></div>`;
-  aller('mosquees');
-  try{MOSQUEES=await rpc('dz_mosquees_liste')||[];listeMosquees(pour)}
-  catch(e){$('mq-liste').innerHTML=`<div class="carte"><p class="doux">${msgErreur(e)}</p></div>`}
+  try{MOSQUEES=await rpc('dz_mosquees_liste')||[]}catch(e){MOSQUEES=[]}
+  MQ.ouvrir(pour,MOSQUEES);
 }
 function listeMosquees(pour){
   const n=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase(),q=n(($('mq-cherche')||{}).value||'');
