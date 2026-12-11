@@ -18,13 +18,13 @@ CONTENU.fr.invocations=[
   sens:"Louange à Allah qui m'a nourri de ce repas et me l'a accordé, sans force ni puissance de ma part. Ou encore (al-Bukhârî) : « Louange à Allah, une louange abondante, pure et bénie ; une louange qui ne suffit jamais, qu'on n'abandonne jamais et dont on ne peut jamais se passer, notre Seigneur. »",src:['h:inv_apres_repas','h:inv_apres_repas2']},
  {id:'toilettes',titre:"Toilettes : en entrant et en sortant",ar:"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ\nغُفْرَانَكَ",
   ph:"Allâhumma innî aʿûdhu bika mina l-khubuthi wa l-khabâ'ith. — Ghufrânak.",sens:"En entrant : « Ô Allah, je cherche refuge auprès de Toi contre les démons, mâles et femelles. » En sortant : « (Je Te demande) Ton pardon. »",src:['h:inv_toilettes','h:inv_toilettes_sortie']},
- {id:'sortir',titre:"En sortant de la maison",ar:"بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ لاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ",
+ {id:'sortir',titre:"En sortant de la maison",ar:"بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، لاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ",
   ph:"Bismillâh, tawakkaltu ʿala llâh, lâ ḥawla wa lâ quwwata illâ billâh.",
   sens:"Au nom d'Allah, je place ma confiance en Allah ; il n'y a de force ni de puissance qu'en Allah.",src:['h:inv_sortir']},
  {id:'maison',titre:"En entrant à la maison",ar:"السَّلاَمُ عَلَيْكُمْ أَهْلَ الْبَيْتِ وَرَحْمَةُ اللَّهِ",
   ph:"As-salâmu ʿalaykum ahla l-bayti wa raḥmatu llâh.",
   sens:"En entrant, on mentionne le nom d'Allah, puis on salue ceux qui sont là. Le Prophète ﷺ a dit que si l'on mentionne Allah en entrant chez soi et au repas, le diable dit aux siens : « Pas de nuit ni de dîner pour vous ici. »",src:['h:inv_maison','h:inv_maison_salam','q:24:61']},
- {id:'wudu',titre:"Après les ablutions",ar:"أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ وَأَنَّ مُحَمَّدًا عَبْدُ اللَّهِ وَرَسُولُهُ",
+ {id:'wudu',titre:"Après les ablutions",ar:"أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ، وَأَنَّ مُحَمَّدًا عَبْدُ اللَّهِ وَرَسُولُهُ",
   ph:"Ash-hadu an lâ ilâha illa llâhu wa anna Muḥammadan ʿabdu llâhi wa rasûluh.",
   sens:"J'atteste qu'il n'y a de divinité qu'Allah, et que Muhammad est le serviteur d'Allah et Son messager.",
   note:"Selon le hadith, les huit portes du Paradis s'ouvrent pour celui qui fait bien ses ablutions puis dit cette phrase.",src:['h:inv_wudu']},
@@ -38,10 +38,10 @@ CONTENU.fr.invocations=[
  {id:'pluie',titre:"Quand il pleut",ar:"صَيِّبًا نَافِعًا",ph:"Ṣayyiban nâfiʿâ.",sens:"Une pluie abondante et bienfaisante.",src:['h:inv_pluie']}
 ]},
 {cat:'ramadan',liste:[
- {id:'rupture',titre:"À la rupture du jeûne",ar:"ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الأَجْرُ إِنْ شَاءَ اللَّهُ",
+ {id:'rupture',titre:"À la rupture du jeûne",ar:"ذَهَبَ الظَّمَأُ، وَابْتَلَّتِ الْعُرُوقُ، وَثَبَتَ الأَجْرُ إِنْ شَاءَ اللَّهُ",
   ph:"Dhahaba ḍh-ḍhama'u wa btallati l-ʿurûqu wa thabata l-ajru in shâ' Allâh.",
   sens:"La soif est partie, les veines sont humectées, et la récompense est acquise, si Allah le veut.",src:['h:inv_rupture']},
- {id:'qadr',titre:"Pendant la Nuit du Destin",ar:"اللَّهُمَّ إِنَّكَ عَفُوٌّ كَرِيمٌ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي",
+ {id:'qadr',titre:"Pendant la Nuit du Destin",ar:"اللَّهُمَّ إِنَّكَ عَفُوٌّ كَرِيمٌ تُحِبُّ الْعَفْوَ، فَاعْفُ عَنِّي",
   ph:"Allâhumma innaka ʿafuwwun karîmun tuḥibbu l-ʿafwa fa-ʿfu ʿannî.",
   sens:"Ô Allah, Tu es Celui qui pardonne, le Généreux, Tu aimes pardonner : pardonne-moi.",
   note:"ʿÂ'isha avait demandé au Prophète ﷺ quoi dire si elle savait quelle nuit est Laylat al-Qadr.",src:['h:afw']}

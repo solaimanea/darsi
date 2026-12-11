@@ -68,7 +68,7 @@ const HADITHS_REFS={
   dh_priere:[['muslim',597]], dh_quatre:[['muslim',2695]], dh_tahlil:[['bukhari',3293],['muslim',2691]], dh_matinsoir:[['muslim',2692]], dh_istighfar:[['bukhari',6307]], dh_istighfar100:[['muslim',2702]],
   dh_hawla:[['bukhari',6384]], dh_deux:[['bukhari',6406]], dh_salat:[['bukhari',3370]], dh_salat10:[['muslim',408]], dh_coucher:[['bukhari',3113]], dh_nuit:[['abudawud',5088]],
   dh_quls:[['abudawud',5082]], dh_mulk:[['muslim',2723]], dh_bika:[['abudawud',5068]], dh_bika_soir:[['ibnmajah',3868]], dh_afwa:[['ibnmajah',3871]], dh_ghayb:[['abudawud',5067]], dh_afini:[['abudawud',5090]], dh_adada:[['muslim',2726]], dh_tahlil1:[['abudawud',5077]], dh_kalimat:[['muslim',2709],['tirmidhi',3604]],
-  dh_salam:[['muslim',591]], dh_mani:[['bukhari',844]], dh_aini:[['abudawud',1522]], dh_quls_priere:[['abudawud',1523]], dh_ilm:[['ibnmajah',925]], dh_raditu:[['abudawud',1529]],
+  dh_salam:[['muslim',591]], dh_salam_ya:[['abudawud',1512]], dh_mani:[['bukhari',844]], dh_aini:[['abudawud',1522]], dh_quls_priere:[['abudawud',1523]], dh_ilm:[['ibnmajah',925]], dh_raditu:[['abudawud',1529]],
   dh_kursi:[['bukhari',2311]], dh_kursi_priere:[['nasaikubra',9848]], dh_kursi_jour:[['nasaikubra',10730],['ibnhibban',784]], dh_quls_nuit:[['bukhari',5017]], dh_baqara:[['bukhari',5009]], dh_janbi:[['bukhari',6320]], dh_qini:[['abudawud',5045]], dh_kafirun:[['abudawud',5055]], dh_aslamtu:[['bukhari',6313]],
   inv_yunus:[['tirmidhi',3505]],
   // Rappels « pourquoi j'apprends » (fil Découvrir, chemin, fin de quiz)

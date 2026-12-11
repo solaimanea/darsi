@@ -17,13 +17,13 @@ CONTENU.ms.invocations=[
   sens:"Segala puji bagi Allah yang memberi aku makan hidangan ini dan mengurniakannya kepadaku, tanpa sebarang daya dan kekuatan daripadaku. Atau (al-Bukhari): “Segala puji bagi Allah, pujian yang banyak, baik dan penuh berkat; pujian yang tidak pernah mencukupi, tidak ditinggalkan dan tidak dapat kami tinggalkan, wahai Tuhan kami.”",src:['h:inv_apres_repas','h:inv_apres_repas2']},
  {id:'toilettes',titre:"Tandas: ketika masuk dan ketika keluar",ar:"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ\nغُفْرَانَكَ",
   ph:"Allâhumma innî aʿûdhu bika mina l-khubuthi wa l-khabâ'ith. — Ghufrânak.",sens:"Ketika masuk: «Ya Allah, aku berlindung kepada-Mu daripada syaitan lelaki dan syaitan perempuan.» Ketika keluar: «(Aku memohon) keampunan-Mu.»",src:['h:inv_toilettes','h:inv_toilettes_sortie']},
- {id:'sortir',titre:"Ketika keluar dari rumah",ar:"بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ لاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ",
+ {id:'sortir',titre:"Ketika keluar dari rumah",ar:"بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، لاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ",
   ph:"Bismillâh, tawakkaltu ʿala llâh, lâ ḥawla wa lâ quwwata illâ billâh.",
   sens:"Dengan nama Allah, aku bertawakal kepada Allah; tiada daya dan kekuatan melainkan dengan pertolongan Allah.",src:['h:inv_sortir']},
  {id:'maison',titre:"Ketika masuk ke rumah",ar:"السَّلاَمُ عَلَيْكُمْ أَهْلَ الْبَيْتِ وَرَحْمَةُ اللَّهِ",
   ph:"As-salâmu ʿalaykum ahla l-bayti wa raḥmatu llâh.",
   sens:"Ketika masuk, kita menyebut nama Allah, kemudian memberi salam kepada mereka yang ada di situ. Nabi ﷺ bersabda bahawa jika seseorang menyebut nama Allah ketika masuk ke rumahnya dan ketika makan, syaitan berkata kepada kawan-kawannya: «Tiada tempat bermalam dan tiada makan malam untuk kamu di sini.»",src:['h:inv_maison','h:inv_maison_salam','q:24:61']},
- {id:'wudu',titre:"Selepas berwuduk",ar:"أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ وَأَنَّ مُحَمَّدًا عَبْدُ اللَّهِ وَرَسُولُهُ",
+ {id:'wudu',titre:"Selepas berwuduk",ar:"أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ، وَأَنَّ مُحَمَّدًا عَبْدُ اللَّهِ وَرَسُولُهُ",
   ph:"Ash-hadu an lâ ilâha illa llâhu wa anna Muḥammadan ʿabdu llâhi wa rasûluh.",
   sens:"Aku bersaksi bahawa tiada tuhan selain Allah, dan bahawa Muhammad ialah hamba Allah dan rasul-Nya.",
   note:"Menurut hadis, kelapan-lapan pintu Syurga dibukakan bagi sesiapa yang berwuduk dengan sempurna kemudian mengucapkan kalimah ini.",src:['h:inv_wudu']},
@@ -37,10 +37,10 @@ CONTENU.ms.invocations=[
  {id:'pluie',titre:"Ketika hujan turun",ar:"صَيِّبًا نَافِعًا",ph:"Ṣayyiban nâfiʿâ.",sens:"Hujan yang lebat lagi bermanfaat.",src:['h:inv_pluie']}
 ]},
 {cat:'ramadan',liste:[
- {id:'rupture',titre:"Ketika berbuka puasa",ar:"ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الأَجْرُ إِنْ شَاءَ اللَّهُ",
+ {id:'rupture',titre:"Ketika berbuka puasa",ar:"ذَهَبَ الظَّمَأُ، وَابْتَلَّتِ الْعُرُوقُ، وَثَبَتَ الأَجْرُ إِنْ شَاءَ اللَّهُ",
   ph:"Dhahaba ḍh-ḍhama'u wa btallati l-ʿurûqu wa thabata l-ajru in shâ' Allâh.",
   sens:"Dahaga telah hilang, urat-urat telah basah, dan pahala telah pasti, insya-Allah.",src:['h:inv_rupture']},
- {id:'qadr',titre:"Pada Lailatulqadar",ar:"اللَّهُمَّ إِنَّكَ عَفُوٌّ كَرِيمٌ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي",
+ {id:'qadr',titre:"Pada Lailatulqadar",ar:"اللَّهُمَّ إِنَّكَ عَفُوٌّ كَرِيمٌ تُحِبُّ الْعَفْوَ، فَاعْفُ عَنِّي",
   ph:"Allâhumma innaka ʿafuwwun karîmun tuḥibbu l-ʿafwa fa-ʿfu ʿannî.",
   sens:"Ya Allah, Engkau Maha Pemaaf lagi Maha Pemurah, Engkau suka memaafkan: maafkanlah aku.",
   note:"Aisyah pernah bertanya kepada Nabi ﷺ apa yang patut dia ucapkan jika dia tahu malam manakah Lailatulqadar.",src:['h:afw']}

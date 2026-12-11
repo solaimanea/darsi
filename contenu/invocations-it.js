@@ -18,13 +18,13 @@ CONTENU.it.invocations=[
   sens:"Lode ad Allah che mi ha nutrito con questo cibo e me lo ha concesso, senza forza né potenza da parte mia. Oppure (al-Bukhari): «Lode ad Allah, una lode abbondante, buona e benedetta; una lode mai sufficiente, mai abbandonata e di cui non possiamo mai fare a meno, Signore nostro.»",src:['h:inv_apres_repas','h:inv_apres_repas2']},
  {id:'toilettes',titre:"Bagno: entrando e uscendo",ar:"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ\nغُفْرَانَكَ",
   ph:"Allâhumma innî aʿûdhu bika mina l-khubuthi wa l-khabâ'ith. — Ghufrânak.",sens:"Entrando: «O Allah, mi rifugio in Te dai demoni maschi e femmine.» Uscendo: «(Chiedo) il Tuo perdono.»",src:['h:inv_toilettes','h:inv_toilettes_sortie']},
- {id:'sortir',titre:"Uscendo di casa",ar:"بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ لاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ",
+ {id:'sortir',titre:"Uscendo di casa",ar:"بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، لاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ",
   ph:"Bismillâh, tawakkaltu ʿala llâh, lâ ḥawla wa lâ quwwata illâ billâh.",
   sens:"Nel nome di Allah, ripongo la mia fiducia in Allah; non c'è forza né potenza se non in Allah.",src:['h:inv_sortir']},
  {id:'maison',titre:"Entrando in casa",ar:"السَّلاَمُ عَلَيْكُمْ أَهْلَ الْبَيْتِ وَرَحْمَةُ اللَّهِ",
   ph:"As-salâmu ʿalaykum ahla l-bayti wa raḥmatu llâh.",
   sens:"Entrando si menziona il nome di Allah, poi si salutano quelli di casa. Il Profeta ﷺ disse che se si menziona Allah entrando in casa e durante il pasto, il diavolo dice: «Qui non c'è per voi né alloggio né cena.»",src:['h:inv_maison','h:inv_maison_salam','q:24:61']},
- {id:'wudu',titre:"Dopo l'abluzione",ar:"أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ وَأَنَّ مُحَمَّدًا عَبْدُ اللَّهِ وَرَسُولُهُ",
+ {id:'wudu',titre:"Dopo l'abluzione",ar:"أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ، وَأَنَّ مُحَمَّدًا عَبْدُ اللَّهِ وَرَسُولُهُ",
   ph:"Ash-hadu an lâ ilâha illa llâhu wa anna Muḥammadan ʿabdu llâhi wa rasûluh.",
   sens:"Attesto che non c'è divinità all'infuori di Allah, e che Muhammad è il servo di Allah e il Suo messaggero.",
   note:"Secondo l'hadith, le otto porte del Paradiso si aprono per chi fa bene l'abluzione e poi pronuncia questa frase.",src:['h:inv_wudu']},
@@ -38,10 +38,10 @@ CONTENU.it.invocations=[
  {id:'pluie',titre:"Quando piove",ar:"صَيِّبًا نَافِعًا",ph:"Ṣayyiban nâfiʿâ.",sens:"Una pioggia abbondante e benefica.",src:['h:inv_pluie']}
 ]},
 {cat:'ramadan',liste:[
- {id:'rupture',titre:"Alla rottura del digiuno",ar:"ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الأَجْرُ إِنْ شَاءَ اللَّهُ",
+ {id:'rupture',titre:"Alla rottura del digiuno",ar:"ذَهَبَ الظَّمَأُ، وَابْتَلَّتِ الْعُرُوقُ، وَثَبَتَ الأَجْرُ إِنْ شَاءَ اللَّهُ",
   ph:"Dhahaba ḍh-ḍhama'u wa btallati l-ʿurûqu wa thabata l-ajru in shâ' Allâh.",
   sens:"La sete se n'è andata, le vene sono inumidite, e la ricompensa è acquisita, se Allah vuole.",src:['h:inv_rupture']},
- {id:'qadr',titre:"Durante la Notte del Destino",ar:"اللَّهُمَّ إِنَّكَ عَفُوٌّ كَرِيمٌ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي",
+ {id:'qadr',titre:"Durante la Notte del Destino",ar:"اللَّهُمَّ إِنَّكَ عَفُوٌّ كَرِيمٌ تُحِبُّ الْعَفْوَ، فَاعْفُ عَنِّي",
   ph:"Allâhumma innaka ʿafuwwun karîmun tuḥibbu l-ʿafwa fa-ʿfu ʿannî.",
   sens:"O Allah, Tu sei Colui che perdona, il Generoso, Tu ami perdonare: perdonami.",
   note:"ʿÂ'isha aveva chiesto al Profeta ﷺ che cosa dire se avesse saputo quale notte è Laylat al-Qadr.",src:['h:afw']}

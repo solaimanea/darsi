@@ -18,13 +18,13 @@ CONTENU.sw.invocations=[
   sens:"Sifa njema ni za Allah aliyenilisha chakula hiki na akaniruzuku, bila nguvu wala uwezo wowote kutoka kwangu. Au (al-Bukhari): “Sifa njema ni za Allah, sifa nyingi, nzuri na zenye baraka; sifa ambazo hazitoshi kamwe, haziachwi, wala hatuwezi kuzikosa, ewe Mola wetu.”",src:['h:inv_apres_repas','h:inv_apres_repas2']},
  {id:'toilettes',titre:"Chooni: unapoingia na unapotoka",ar:"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ\nغُفْرَانَكَ",
   ph:"Allâhumma innî aʿûdhu bika mina l-khubuthi wa l-khabâ'ith. — Ghufrânak.",sens:"Unapoingia: “Ewe Allah, najikinga Kwako dhidi ya mashetani wa kiume na wa kike.” Unapotoka: “(Ninakuomba) msamaha Wako.”",src:['h:inv_toilettes','h:inv_toilettes_sortie']},
- {id:'sortir',titre:"Unapotoka nyumbani",ar:"بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ لاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ",
+ {id:'sortir',titre:"Unapotoka nyumbani",ar:"بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، لاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ",
   ph:"Bismillâh, tawakkaltu ʿala llâh, lâ ḥawla wa lâ quwwata illâ billâh.",
   sens:"Kwa jina la Allah, ninamtegemea Allah; hakuna nguvu wala uwezo isipokuwa kwa Allah.",src:['h:inv_sortir']},
  {id:'maison',titre:"Unapoingia nyumbani",ar:"السَّلاَمُ عَلَيْكُمْ أَهْلَ الْبَيْتِ وَرَحْمَةُ اللَّهِ",
   ph:"As-salâmu ʿalaykum ahla l-bayti wa raḥmatu llâh.",
   sens:"Unapoingia, unataja jina la Allah, kisha unawasalimia waliopo. Mtume ﷺ alisema kwamba mtu akimtaja Allah anapoingia nyumbani kwake na wakati wa kula, Shetani huwaambia wenzake: “Hamna mahali pa kulala wala chakula cha jioni hapa.”",src:['h:inv_maison','h:inv_maison_salam','q:24:61']},
- {id:'wudu',titre:"Baada ya udhu",ar:"أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ وَأَنَّ مُحَمَّدًا عَبْدُ اللَّهِ وَرَسُولُهُ",
+ {id:'wudu',titre:"Baada ya udhu",ar:"أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ، وَأَنَّ مُحَمَّدًا عَبْدُ اللَّهِ وَرَسُولُهُ",
   ph:"Ash-hadu an lâ ilâha illa llâhu wa anna Muḥammadan ʿabdu llâhi wa rasûluh.",
   sens:"Nashuhudia kwamba hapana mungu anayestahiki kuabudiwa isipokuwa Allah, na kwamba Muhammad ni mja wa Allah na Mtume Wake.",
   note:"Kwa mujibu wa hadithi, milango minane ya Pepo hufunguliwa kwa anayetawadha vizuri kisha akasema maneno haya.",src:['h:inv_wudu']},
@@ -38,10 +38,10 @@ CONTENU.sw.invocations=[
  {id:'pluie',titre:"Mvua inaponyesha",ar:"صَيِّبًا نَافِعًا",ph:"Ṣayyiban nâfiʿâ.",sens:"Mvua nyingi yenye manufaa.",src:['h:inv_pluie']}
 ]},
 {cat:'ramadan',liste:[
- {id:'rupture',titre:"Wakati wa kufuturu",ar:"ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الأَجْرُ إِنْ شَاءَ اللَّهُ",
+ {id:'rupture',titre:"Wakati wa kufuturu",ar:"ذَهَبَ الظَّمَأُ، وَابْتَلَّتِ الْعُرُوقُ، وَثَبَتَ الأَجْرُ إِنْ شَاءَ اللَّهُ",
   ph:"Dhahaba ḍh-ḍhama'u wa btallati l-ʿurûqu wa thabata l-ajru in shâ' Allâh.",
   sens:"Kiu imeondoka, mishipa imeloweka, na malipo yamethibiti, Allah akipenda.",src:['h:inv_rupture']},
- {id:'qadr',titre:"Katika Usiku wa Cheo",ar:"اللَّهُمَّ إِنَّكَ عَفُوٌّ كَرِيمٌ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي",
+ {id:'qadr',titre:"Katika Usiku wa Cheo",ar:"اللَّهُمَّ إِنَّكَ عَفُوٌّ كَرِيمٌ تُحِبُّ الْعَفْوَ، فَاعْفُ عَنِّي",
   ph:"Allâhumma innaka ʿafuwwun karîmun tuḥibbu l-ʿafwa fa-ʿfu ʿannî.",
   sens:"Ewe Allah, hakika Wewe ni Mwingi wa kusamehe, Mkarimu, unapenda kusamehe: basi nisamehe.",
   note:"Aisha alimuuliza Mtume ﷺ aseme nini kama angejua usiku upi ndio Laylat al-Qadr.",src:['h:afw']}

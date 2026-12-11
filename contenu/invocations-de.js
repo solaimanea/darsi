@@ -18,13 +18,13 @@ CONTENU.de.invocations=[
   sens:"Lob sei Allah, der mich mit dieser Speise gespeist und sie mir gewährt hat, ohne Kraft und Macht von meiner Seite. Oder (al-Buchari): „Lob sei Allah, reichliches, gutes und gesegnetes Lob; ein Lob, das nie genügt, nie aufgegeben wird und auf das wir nie verzichten können, unser Herr.“",src:['h:inv_apres_repas','h:inv_apres_repas2']},
  {id:'toilettes',titre:"Toilette: beim Betreten und Verlassen",ar:"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ\nغُفْرَانَكَ",
   ph:"Allâhumma innî aʿûdhu bika mina l-khubuthi wa l-khabâ'ith. — Ghufrânak.",sens:"Beim Betreten: „O Allah, ich suche Zuflucht bei Dir vor den männlichen und weiblichen Teufeln.“ Beim Verlassen: „(Ich bitte um) Deine Vergebung.“",src:['h:inv_toilettes','h:inv_toilettes_sortie']},
- {id:'sortir',titre:"Beim Verlassen des Hauses",ar:"بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ لاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ",
+ {id:'sortir',titre:"Beim Verlassen des Hauses",ar:"بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، لاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ",
   ph:"Bismillâh, tawakkaltu ʿala llâh, lâ ḥawla wa lâ quwwata illâ billâh.",
   sens:"Im Namen Allahs, ich vertraue auf Allah; es gibt keine Kraft und keine Macht außer bei Allah.",src:['h:inv_sortir']},
  {id:'maison',titre:"Beim Betreten des Hauses",ar:"السَّلاَمُ عَلَيْكُمْ أَهْلَ الْبَيْتِ وَرَحْمَةُ اللَّهِ",
   ph:"As-salâmu ʿalaykum ahla l-bayti wa raḥmatu llâh.",
   sens:"Beim Eintreten erwähnt man den Namen Allahs und grüßt dann die Anwesenden. Der Prophet ﷺ sagte: Wenn man Allah beim Betreten des Hauses und beim Essen erwähnt, sagt der Teufel: „Hier gibt es für euch weder Übernachtung noch Abendessen.“",src:['h:inv_maison','h:inv_maison_salam','q:24:61']},
- {id:'wudu',titre:"Nach der rituellen Waschung",ar:"أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ وَأَنَّ مُحَمَّدًا عَبْدُ اللَّهِ وَرَسُولُهُ",
+ {id:'wudu',titre:"Nach der rituellen Waschung",ar:"أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ، وَأَنَّ مُحَمَّدًا عَبْدُ اللَّهِ وَرَسُولُهُ",
   ph:"Ash-hadu an lâ ilâha illa llâhu wa anna Muḥammadan ʿabdu llâhi wa rasûluh.",
   sens:"Ich bezeuge, dass es keinen Gott gibt außer Allah, und dass Muhammad der Diener Allahs und Sein Gesandter ist.",
   note:"Laut dem Hadith öffnen sich die acht Tore des Paradieses für den, der die rituelle Waschung gut verrichtet und dann diesen Satz spricht.",src:['h:inv_wudu']},
@@ -38,10 +38,10 @@ CONTENU.de.invocations=[
  {id:'pluie',titre:"Wenn es regnet",ar:"صَيِّبًا نَافِعًا",ph:"Ṣayyiban nâfiʿâ.",sens:"Ein reichlicher und nützlicher Regen.",src:['h:inv_pluie']}
 ]},
 {cat:'ramadan',liste:[
- {id:'rupture',titre:"Beim Fastenbrechen",ar:"ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الأَجْرُ إِنْ شَاءَ اللَّهُ",
+ {id:'rupture',titre:"Beim Fastenbrechen",ar:"ذَهَبَ الظَّمَأُ، وَابْتَلَّتِ الْعُرُوقُ، وَثَبَتَ الأَجْرُ إِنْ شَاءَ اللَّهُ",
   ph:"Dhahaba ḍh-ḍhama'u wa btallati l-ʿurûqu wa thabata l-ajru in shâ' Allâh.",
   sens:"Der Durst ist vergangen, die Adern sind befeuchtet, und die Belohnung ist sicher, so Allah will.",src:['h:inv_rupture']},
- {id:'qadr',titre:"In der Nacht der Bestimmung",ar:"اللَّهُمَّ إِنَّكَ عَفُوٌّ كَرِيمٌ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي",
+ {id:'qadr',titre:"In der Nacht der Bestimmung",ar:"اللَّهُمَّ إِنَّكَ عَفُوٌّ كَرِيمٌ تُحِبُّ الْعَفْوَ، فَاعْفُ عَنِّي",
   ph:"Allâhumma innaka ʿafuwwun karîmun tuḥibbu l-ʿafwa fa-ʿfu ʿannî.",
   sens:"O Allah, Du bist der Vergebende, der Großzügige, Du liebst das Vergeben: so vergib mir.",
   note:"Aischa hatte den Propheten ﷺ gefragt, was sie sagen solle, wenn sie wüsste, welche Nacht Laylat al-Qadr ist.",src:['h:afw']}

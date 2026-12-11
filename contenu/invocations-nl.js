@@ -17,13 +17,13 @@ CONTENU.nl.invocations=[
   sens:"Alle lof zij Allah, Die mij deze maaltijd te eten heeft gegeven en mij die heeft geschonken, zonder enige kracht of macht van mijn kant. Of (al-Boechari): ‘Alle lof zij Allah, overvloedige, goede en gezegende lof; lof die nooit genoeg is, nooit wordt opgegeven en die we nooit kunnen missen, onze Heer.’",src:['h:inv_apres_repas','h:inv_apres_repas2']},
  {id:'toilettes',titre:"Toilet: bij binnengaan en verlaten",ar:"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ\nغُفْرَانَكَ",
   ph:"Allâhumma innî aʿûdhu bika mina l-khubuthi wa l-khabâ'ith. — Ghufrânak.",sens:"Bij binnengaan: “O Allah, ik zoek bescherming bij U tegen de mannelijke en vrouwelijke duivels.” Bij verlaten: “(Ik vraag) Uw vergeving.”",src:['h:inv_toilettes','h:inv_toilettes_sortie']},
- {id:'sortir',titre:"Bij het verlaten van het huis",ar:"بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ لاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ",
+ {id:'sortir',titre:"Bij het verlaten van het huis",ar:"بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، لاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ",
   ph:"Bismillâh, tawakkaltu ʿala llâh, lâ ḥawla wa lâ quwwata illâ billâh.",
   sens:"In de naam van Allah, ik vertrouw op Allah; er is geen kracht en geen macht behalve bij Allah.",src:['h:inv_sortir']},
  {id:'maison',titre:"Bij het binnenkomen van het huis",ar:"السَّلاَمُ عَلَيْكُمْ أَهْلَ الْبَيْتِ وَرَحْمَةُ اللَّهِ",
   ph:"As-salâmu ʿalaykum ahla l-bayti wa raḥmatu llâh.",
   sens:"Bij binnenkomst noem je de naam van Allah en groet je de huisgenoten. De Profeet ﷺ zei: als iemand Allah noemt bij het binnenkomen en bij het eten, zegt de duivel: “Hier is voor jullie geen slaapplaats en geen avondeten.”",src:['h:inv_maison','h:inv_maison_salam','q:24:61']},
- {id:'wudu',titre:"Na de wassing (woedoe)",ar:"أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ وَأَنَّ مُحَمَّدًا عَبْدُ اللَّهِ وَرَسُولُهُ",
+ {id:'wudu',titre:"Na de wassing (woedoe)",ar:"أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ، وَأَنَّ مُحَمَّدًا عَبْدُ اللَّهِ وَرَسُولُهُ",
   ph:"Ash-hadu an lâ ilâha illa llâhu wa anna Muḥammadan ʿabdu llâhi wa rasûluh.",
   sens:"Ik getuig dat er geen god is dan Allah, en dat Mohammed de dienaar van Allah en Zijn boodschapper is.",
   note:"Volgens de hadith gaan de acht poorten van het Paradijs open voor wie zijn wassing goed verricht en daarna deze zin uitspreekt.",src:['h:inv_wudu']},
@@ -37,10 +37,10 @@ CONTENU.nl.invocations=[
  {id:'pluie',titre:"Als het regent",ar:"صَيِّبًا نَافِعًا",ph:"Ṣayyiban nâfiʿâ.",sens:"Een overvloedige en nuttige regen.",src:['h:inv_pluie']}
 ]},
 {cat:'ramadan',liste:[
- {id:'rupture',titre:"Bij het verbreken van het vasten",ar:"ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الأَجْرُ إِنْ شَاءَ اللَّهُ",
+ {id:'rupture',titre:"Bij het verbreken van het vasten",ar:"ذَهَبَ الظَّمَأُ، وَابْتَلَّتِ الْعُرُوقُ، وَثَبَتَ الأَجْرُ إِنْ شَاءَ اللَّهُ",
   ph:"Dhahaba ḍh-ḍhama'u wa btallati l-ʿurûqu wa thabata l-ajru in shâ' Allâh.",
   sens:"De dorst is verdwenen, de aderen zijn bevochtigd, en de beloning staat vast, als Allah het wil.",src:['h:inv_rupture']},
- {id:'qadr',titre:"In de Nacht van de Beschikking",ar:"اللَّهُمَّ إِنَّكَ عَفُوٌّ كَرِيمٌ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي",
+ {id:'qadr',titre:"In de Nacht van de Beschikking",ar:"اللَّهُمَّ إِنَّكَ عَفُوٌّ كَرِيمٌ تُحِبُّ الْعَفْوَ، فَاعْفُ عَنِّي",
   ph:"Allâhumma innaka ʿafuwwun karîmun tuḥibbu l-ʿafwa fa-ʿfu ʿannî.",
   sens:"O Allah, U bent Degene Die vergeeft, de Edelmoedige, U houdt van vergeven: vergeef mij.",
   note:"ʿAisja had de Profeet ﷺ gevraagd wat ze moest zeggen als ze wist welke nacht Laylat al-Qadr is.",src:['h:afw']}
