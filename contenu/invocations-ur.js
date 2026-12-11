@@ -13,8 +13,8 @@ CONTENU.ur.invocations=[
   note:"نبی ﷺ نے ایک بچے سے فرمایا: “اللہ کا نام لو، اپنے دائیں ہاتھ سے کھاؤ اور اپنے سامنے سے کھاؤ۔”",src:['h:inv_manger','h:inv_oubli_manger']},
  {id:'oubli_manger',titre:"اگر بسم اللہ کہنا بھول جائیں",ar:"بِسْمِ اللَّهِ أَوَّلَهُ وَآخِرَهُ",ph:"Bismillâhi awwalahu wa âkhirahu.",
   sens:"اللہ کے نام سے، اس کے شروع میں بھی اور آخر میں بھی۔",src:['h:inv_oubli_manger']},
- {id:'apres_repas',titre:"کھانے کے بعد",ar:"الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا الطَّعَامَ وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلاَ قُوَّةٍ\nالْحَمْدُ لِلَّهِ كَثِيرًا طَيِّبًا مُبَارَكًا فِيهِ، غَيْرَ مَكْفِيٍّ، وَلاَ مُوَدَّعٍ وَلاَ مُسْتَغْنًى عَنْهُ، رَبَّنَا",
-  ph:"Al-ḥamdu lillâhi lladhî aṭʿamanî hâdha ṭ-ṭaʿâma wa razaqanîhi min ghayri ḥawlin minnî wa lâ quwwa. — Al-ḥamdu lillâhi kathîran ṭayyiban mubârakan fîh, ghayra makfiyyin wa lâ muwaddaʿin wa lâ mustaghnan ʿanhu rabbanâ.",
+ {id:'apres_repas',titre:"کھانے کے بعد",ar:"الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا الطَّعَامَ، وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلاَ قُوَّةٍ\nالْحَمْدُ لِلَّهِ كَثِيرًا طَيِّبًا مُبَارَكًا فِيهِ، غَيْرَ مَكْفِيٍّ، وَلاَ مُوَدَّعٍ وَلاَ مُسْتَغْنًى عَنْهُ، رَبَّنَا",
+  ph:"Al-ḥamdu lillâhi lladhî aṭʿamanî hâdha ṭ-ṭaʿâma, wa razaqanîhi min ghayri ḥawlin minnî wa lâ quwwa. — Al-ḥamdu lillâhi kathîran ṭayyiban mubârakan fîh, ghayra makfiyyin, wa lâ muwaddaʿin wa lâ mustaghnan ʿanhu, rabbanâ.",
   sens:"تمام تعریفیں اللہ کے لیے ہیں جس نے مجھے یہ کھانا کھلایا اور مجھے یہ عطا کیا، میری کسی طاقت اور قوت کے بغیر۔ یا (بخاری): ”تمام تعریف اللہ کے لیے ہے، بہت زیادہ، پاکیزہ اور بابرکت تعریف؛ ایسی تعریف جو کبھی کافی نہیں ہوتی، جو چھوڑی نہیں جاتی اور جس سے ہم کبھی بے نیاز نہیں ہو سکتے، اے ہمارے رب۔“",src:['h:inv_apres_repas','h:inv_apres_repas2']},
  {id:'toilettes',titre:"بیت الخلاء: داخل ہوتے اور نکلتے وقت",ar:"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ\nغُفْرَانَكَ",
   ph:"Allâhumma innî aʿûdhu bika mina l-khubuthi wa l-khabâ'ith. — Ghufrânak.",sens:"داخل ہوتے وقت: “اے اللہ! میں نر اور مادہ شیطانوں سے تیری پناہ مانگتا ہوں۔” نکلتے وقت: “(میں) تیری مغفرت (چاہتا ہوں)۔”",src:['h:inv_toilettes','h:inv_toilettes_sortie']},
@@ -25,7 +25,7 @@ CONTENU.ur.invocations=[
   ph:"As-salâmu ʿalaykum ahla l-bayti wa raḥmatu llâh.",
   sens:"داخل ہوتے وقت اللہ کا نام لیا جاتا ہے، پھر گھر والوں کو سلام کیا جاتا ہے۔ نبی ﷺ نے فرمایا کہ جب آدمی گھر میں داخل ہوتے وقت اور کھانے کے وقت اللہ کا ذکر کرتا ہے تو شیطان اپنے ساتھیوں سے کہتا ہے: “یہاں تمہارے لیے نہ رات گزارنے کی جگہ ہے نہ رات کا کھانا۔”",src:['h:inv_maison','h:inv_maison_salam','q:24:61']},
  {id:'wudu',titre:"وضو کے بعد",ar:"أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ، وَأَنَّ مُحَمَّدًا عَبْدُ اللَّهِ وَرَسُولُهُ",
-  ph:"Ash-hadu an lâ ilâha illa llâhu wa anna Muḥammadan ʿabdu llâhi wa rasûluh.",
+  ph:"Ash-hadu an lâ ilâha illa llâhu, wa anna Muḥammadan ʿabdu llâhi wa rasûluh.",
   sens:"میں گواہی دیتا ہوں کہ اللہ کے سوا کوئی معبود نہیں، اور یہ کہ محمد اللہ کے بندے اور اس کے رسول ہیں۔",
   note:"حدیث کے مطابق جو اچھی طرح وضو کرے پھر یہ کلمہ پڑھے، اس کے لیے جنت کے آٹھوں دروازے کھول دیے جاتے ہیں۔",src:['h:inv_wudu']},
  {id:'mosquee_entree',titre:"مسجد میں داخل ہوتے وقت",ar:"اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ",
@@ -39,12 +39,12 @@ CONTENU.ur.invocations=[
 ]},
 {cat:'ramadan',liste:[
  {id:'rupture',titre:"روزہ افطار کرتے وقت",ar:"ذَهَبَ الظَّمَأُ، وَابْتَلَّتِ الْعُرُوقُ، وَثَبَتَ الأَجْرُ إِنْ شَاءَ اللَّهُ",
-  ph:"Dhahaba ḍh-ḍhama'u wa btallati l-ʿurûqu wa thabata l-ajru in shâ' Allâh.",
+  ph:"Dhahaba ḍh-ḍhama'u, wa btallati l-ʿurûqu, wa thabata l-ajru in shâ' Allâh.",
   sens:"پیاس چلی گئی، رگیں تر ہو گئیں، اور اجر ثابت ہو گیا، اگر اللہ نے چاہا۔",src:['h:inv_rupture']},
  {id:'qadr',titre:"لیلۃ القدر میں",ar:"اللَّهُمَّ إِنَّكَ عَفُوٌّ كَرِيمٌ تُحِبُّ الْعَفْوَ، فَاعْفُ عَنِّي",
-  ph:"Allâhumma innaka ʿafuwwun karîmun tuḥibbu l-ʿafwa fa-ʿfu ʿannî.",
+  ph:"Allâhumma innaka ʿafuwwun karîmun tuḥibbu l-ʿafwa, fa-ʿfu ʿannî.",
   sens:"اے اللہ! تو بہت معاف کرنے والا، کریم ہے، معاف کرنا پسند کرتا ہے: پس مجھے معاف فرما دے۔",
-  note:"حضرت عائشہ رضی اللہ عنہا نے نبی ﷺ سے پوچھا تھا کہ اگر انہیں معلوم ہو جائے کہ کون سی رات لیلۃ القدر ہے تو وہ کیا کہیں۔",src:['h:afw']}
+  note:"حضرت عائشہ رضی اللہ عنہا نے نبی ﷺ سے پوچھا تھا کہ اگر انہیں معلوم ہو جائے کہ کون سی رات لیلۃ القدر ہے، تو وہ کیا کہیں۔",src:['h:afw']}
 ]},
 {cat:'pardon',liste:[
  {id:'istighfar',titre:"سید الاستغفار",ar:"اللَّهُمَّ أَنْتَ رَبِّي، لاَ إِلَهَ إِلاَّ أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَىَّ وَأَبُوءُ لَكَ بِذَنْبِي، فَاغْفِرْ لِي، فَإِنَّهُ لاَ يَغْفِرُ الذُّنُوبَ إِلاَّ أَنْتَ",
