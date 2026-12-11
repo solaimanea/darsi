@@ -109,22 +109,30 @@ const dvAndroid=/Android/i.test(navigator.userAgent);
 async function dvNatifDemarrer(){const P=dvNatif();
   if(!(await P.available()).available)throw 0;
   let p=await P.checkPermissions();if(p.speechRecognition!=='granted')p=await P.requestPermissions();if(p.speechRecognition!=='granted')throw 0;
-  DV.ec=[await P.addListener('partialResults',d=>{if(!DV||!d.matches||!d.matches[0])return;DV.vide=0;
+  DV.ec=[await P.addListener('partialResults',d=>{if(!DV||!d.matches||!d.matches[0])return;DV.vide=0;DV.tRes=Date.now();
       if(DV.nFin)dvNatifSuite(d.matches[0]);else dvHyp('n'+DV.ses,d.matches[0],false)}),
     await P.addListener('listeningState',s=>{if(DV&&s.status==='stopped'&&!DV.nFin){const D=DV;DV.nFin=setTimeout(()=>{if(DV===D)dvNatifSuite(DV.der||'')},700)}})];
   dvNatifTour()}
 function dvNatifSuite(txt){if(!DV)return;clearTimeout(DV.nFin);DV.nFin=0;dvHyp('n'+DV.ses,txt,true);if(!DV)return;DV.ses++;DV.der='';dvNatifTour()}
-function dvNatifTour(){if(!DV)return;const s=DV.ses;
+function dvNatifTour(){if(!DV)return;const s=DV.ses;DV.t0=Date.now();
   dvNatif().start({language:'ar-SA',maxResults:1,partialResults:true,popup:false}).catch(()=>{if(!DV||DV.ses!==s)return;
     if(DV.nFin)return dvNatifSuite(DV.der||'');   // pause après des mots : pas de résultat final, on garde le dernier partiel
     if(++DV.vide>=(DV.attente?12:4))return dvArreter();setTimeout(()=>{if(DV&&DV.ses===s)dvNatifTour()},150)})}
 // Chrome Android : le mode continu y est mal géré (textes répétés, retards) → une phrase à la fois, relancée aussitôt (2026-12-05)
 function dvWebDemarrer(){const R=new (dvWeb())();R.lang='ar-SA';R.continuous=!dvAndroid;R.interimResults=true;R.maxAlternatives=1;DV.R=R;
-  R.onresult=e=>{DV.vide=0;if(dvAndroid){let t='',f=false;for(let i=0;i<e.results.length;i++){t+=' '+e.results[i][0].transcript;f=e.results[i].isFinal}dvHyp('w'+DV.ses,t,f);return}
+  R.onresult=e=>{DV.vide=0;DV.tRes=Date.now();if(dvAndroid){let t='',f=false;for(let i=0;i<e.results.length;i++){t+=' '+e.results[i][0].transcript;f=e.results[i].isFinal}dvHyp('w'+DV.ses,t,f);return}
     for(let i=e.resultIndex;i<e.results.length;i++)dvHyp('w'+DV.ses+'.'+i,e.results[i][0].transcript,e.results[i].isFinal)};
-  R.onend=()=>{if(DV&&DV.R===R){if(dvAndroid&&DV.der){dvHyp('w'+DV.ses,DV.der,true);if(!DV)return}else if(++DV.vide>=(DV.attente?12:4))return dvArreter();DV.der='';DV.ses++;setTimeout(()=>{if(DV&&DV.R===R)try{R.start()}catch(x){}},dvAndroid?0:60)}};
+  R.onend=()=>{if(DV&&DV.R===R){if(DV.force){DV.force=false;DV.t0=Date.now()}else if(dvAndroid&&DV.der){dvHyp('w'+DV.ses,DV.der,true);if(!DV)return}else if(++DV.vide>=(DV.attente?12:4))return dvArreter();DV.der='';DV.ses++;setTimeout(()=>{if(DV&&DV.R===R)try{R.start()}catch(x){}},dvAndroid?0:60)}};
   R.onerror=e=>{if(/not-allowed|service-not-allowed/.test(e.error)){dvArreter();dvEtat('dv_refus')}};
-  R.start()}
+  DV.t0=Date.now();R.start()}
+// 2026-12-11 : iOS coupe la reconnaissance après ~1 min (ou quand un son passe) sans prévenir :
+// micro « allumé » mais sourd. Relance si 6 s sans aucun mot, ou après 45 s d'écoute pendant une pause.
+function dvGarde(){if(!DV||DV.force)return;const n=Date.now(),t0=DV.t0||n,tr=Math.max(DV.tRes||0,t0);
+  if(!((n-tr>6000&&n-t0>6000)||(n-t0>45000&&n-tr>1500)))return;
+  DV.vide=0;DV.tRes=n;
+  if(DV.R){DV.force=true;try{DV.R.abort()}catch(e){DV.force=false}return}
+  const P=dvNatif();if(!P)return;const D=DV,s=DV.ses;DV.force=true;P.stop().catch(()=>{});
+  setTimeout(()=>{if(DV!==D)return;DV.force=false;if(DV.ses===s)dvNatifSuite(DV.der||'')},900)}
 
 let DV=null;
 async function dvDemarrer(o,apercu){
@@ -133,7 +141,7 @@ async function dvDemarrer(o,apercu){
     Object.assign(DV,o,{E:[],c:0,kv:null,attente:false,rejet:false,douteux:false});DV.vide=0;dvPreparer();dvMaj();return}
   if(DV)return dvArreter();
   DV={...o,E:[],c:0,vus:{},ses:0,vide:0};dvPreparer();dvMaj();if(apercu)return;
-  DV.veille=setInterval(()=>{if(DV&&(!DV.ok()||document.hidden))dvArreter()},700);   // écran quitté
+  DV.veille=setInterval(()=>{if(DV&&(!DV.ok()||document.hidden))dvArreter();else dvGarde()},700);   // écran quitté
   try{if(dvNatif())await dvNatifDemarrer();else dvWebDemarrer()}catch(e){dvArreter();dvEtat('dv_refus')}
 }
 function dvArreter(){const D=DV;if(!D)return;DV=null;clearInterval(D.veille);clearTimeout(D.tFin);clearTimeout(D.nFin);
@@ -173,7 +181,7 @@ ouvrirCompteur=function(id){
   const suite=DV&&DV.id!==id&&DV.dh;   // micro allumé dans le compteur : il reste allumé sur le dhikr suivant
   if(DV&&DV.id!==id&&!suite)dvArreter();
   _dvCompteur(id);if(!dvDispo()||dhFini(dhTrouve(id))||DH_ID!==id)return dvArreter();   // DH_ID vide : écran « trop tôt »
-  $('e-dhikr').querySelector('.dh-actions').insertAdjacentHTML('beforebegin',dvBouton(`dvDhikr('${id}')`));
+  $('dh-corps').insertAdjacentHTML('afterend',dvBouton(`dvDhikr('${id}')`));
   if(suite)dvDhikr(id);else{dvMaj();if(DV)dvPreparer()}
 };
 

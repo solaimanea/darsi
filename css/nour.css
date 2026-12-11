@@ -1470,3 +1470,40 @@ html[data-theme="grenade"] .nv-rond span{color:#d6bcbc}html[data-theme="terre"] 
 
 /* Choisis ta mosquée : mosquée partenaire */
 .mq-darsi{font-size:11px;font-weight:700;padding:3px 8px;border-radius:10px;background:var(--or);color:var(--nuit);white-space:nowrap}
+
+/* 2026-12-11 : compteur d'adhkar — Précédent + écran de fin (comme la montre) */
+.dh-nav{display:flex;gap:8px;flex:none;margin-top:4px}
+.dh-haut2 .dh-nav .dh-suivant{margin-top:0}
+.dh-prec{width:44px;padding:0;justify-content:center}
+.dh-haut2>div:first-child{min-width:0}
+.dh-fin{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:24px 16px}
+.dh-fin-rond{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:var(--or);color:var(--nuit);animation:dhFinIn .5s cubic-bezier(.2,.8,.2,1.2)}
+.dh-fin-rond svg{width:48px;height:48px;fill:none;stroke:currentColor;stroke-width:2.4}
+.dh-fin h2{margin:6px 0 0}.dh-fin p{margin:0;font-size:18px}
+.dh-fin-prec{margin-top:18px;display:inline-flex;align-items:center;gap:6px}
+.dh-fin-prec svg{fill:none;stroke:currentColor;stroke-width:2}
+@keyframes dhFinIn{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.dh-fin-rond{animation:none}}
+.dh-nav .dh-suivant.cache{display:none}
+.dh-fin-rond svg,.dh-fin-rond .ic{width:48px!important;height:48px!important}
+
+/* 2026-12-11 : −1 et recommencer de part et d'autre du cercle ; titre du compteur sur une ligne */
+.dh-rangee{display:flex;align-items:center;justify-content:center;gap:34px}
+.dh-rangee .dh-cercle{margin-left:0;margin-right:0}
+.dh-mini{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--bord);background:none;color:var(--doux);display:grid;place-items:center;cursor:pointer;touch-action:manipulation}
+.dh-mini svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fcarte .dh-mini{display:none}.fcarte .dh-rangee{gap:0}
+.dh-haut2 h2{font-size:21px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:370px){.dh-haut2 h2{font-size:18px}.dh-rangee{gap:24px}}
+/* 2026-12-11 (demande) : micro du compteur = un rond + la petite phrase à côté (plus de place pour la carte) */
+#e-dhikr .dv-zone{display:flex;align-items:center;gap:14px;margin:2px 4px 10px;text-align:left}
+#e-dhikr .dv-bouton{width:56px;height:56px;flex:none;padding:0;border-radius:50%;display:grid;place-items:center}
+#e-dhikr .dv-bouton svg{width:24px;height:24px}
+#e-dhikr #dv-lib{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#e-dhikr #dv-etat{margin:0;text-align:left;font-size:14px;line-height:1.35}
+/* Fin des adhkar : anneau doré + coche dorée, comme sur la montre (2026-12-11) */
+.dh-fin-rond{width:72px;height:72px;background:none;color:var(--or);border:4px solid var(--or);box-sizing:border-box}
+.dh-fin-rond svg,.dh-fin-rond .ic{width:34px!important;height:34px!important;stroke-width:3}
+/* Contraste 2026-12-11 : date hégirienne Sable, traduction du compteur en Vert */
+html:not([data-theme]) body .bd-hijri .or,html[data-theme="sable"] body .bd-hijri .or{color:#6f2a15!important}
+html[data-theme="vert"] #e-dhikr .dh-carte .tr{color:var(--texte)}

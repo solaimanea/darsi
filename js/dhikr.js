@@ -158,24 +158,39 @@ function dhCocher(id){
   const y=scrollY;ouvrirDhikr();requestAnimationFrame(()=>scrollTo(0,y));
 }
 /* ---------- Compteur ---------- */
+// 2026-12-11 (demande) : −1 à gauche du cercle, recommencer à droite (comme la montre), assez écartés pour ne pas les toucher par erreur
+const DH_IC_ANNULER='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>',
+  DH_IC_REFAIRE='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>';
 function dhCorps(d){
   const i=dhEtape(d),[k,q]=d.p[i],f=dhFormule(k),c=dhN(d,i),fini=dhFini(d);
   return `${f.coran?`<div class="ca-haut">${caBouton(DHIKR_F[k].v,DHIKR_F[k].b)}</div>`:''}<div class="dh-textes"><p class="ar inv-ar ${f.ar.length>90?'long':''}" lang="ar" dir="rtl">${f.ar.split('\n').map(l=>l===BASMALA?`<span class="basmala" role="img" aria-label="${esc(l)}">\uFDFD</span>`:esc(l)).join('<br>').replace(/<\/span><br>/g,'</span>')}</p>${S.langue!=='ar'?`<p class="ph" dir="ltr">${esc(f.ph)}</p><p class="tr">${f.coran?trHTML(f.sens):esc(f.sens)}</p>${f.coran?sigVerset(DHIKR_F[k].v):''}`:''}</div>
-    <button class="dh-cercle ${fini?'fini':''}" data-compte="${d.id}" onclick="if(Date.now()-DH_PT>700)dhCompter('${d.id}',this)" aria-label="${t('toucherCompter')}">${dhAnneau(q?c/q:0)}<span>${fini?ic('check','lg'):`<b>${c}</b>${q?`<small>/ ${q}</small>`:''}`}</span></button>
+    <div class="dh-rangee"><button class="dh-mini" onclick="dhMoins('${d.id}')" aria-label="${esc(t('dh_moins'))}" title="${esc(t('dh_moins'))}">${DH_IC_ANNULER}</button><button class="dh-cercle ${fini?'fini':''}" data-compte="${d.id}" onclick="if(Date.now()-DH_PT>700)dhCompter('${d.id}',this)" aria-label="${t('toucherCompter')}">${dhAnneau(q?c/q:0)}<span>${fini?ic('check','lg'):`<b>${c}</b>${q?`<small>/ ${q}</small>`:''}`}</span></button><button class="dh-mini" onclick="dhZero('${d.id}')" aria-label="${esc(t('dh_zero'))}" title="${esc(t('dh_zero'))}">${DH_IC_REFAIRE}</button></div>
     ${d.p.length>1?`<div class="dh-phases" dir="ltr">${d.p.map(([,n],x)=>`<i class="${dhN(d,x)>=n?'ok':x===i?'ici':''}">${n}</i>`).join('')}</div>`:''}`;
 }
 function ouvrirCompteur(id){
   const d=dhTrouve(id);DH_ID=id;
-  const sv=dhSuivantDe(d);
-  $('e-dhikr').innerHTML=`<div class="dh-haut dh-haut2"><div><span class="dh-retour-cache" hidden>${boutonRetour(DH_CRET||'ouvrirDhikr()')}</span><div class="surtitre">${ic('doua','sm')} ${t('dh_'+DHIKR.find(g=>g.l.includes(d)).m)}</div>${d.titre?`<h2>${esc(dhTitre(d))}</h2>`:''}</div>${sv?`<button class="dh-suivant ${dhFini(d)?'pret':'cache'}" aria-hidden="${!dhFini(d)}" id="dh-suivant" onclick="ouvrirCompteur('${sv.id}')">${t('dh_suite')} ${ic('droite','sm')}</button>`:''}</div>
+  const sv=dhSuivantDe(d),pv=dhPrecedentDe(d);clearTimeout(DH_AUTO);
+  // 2026-12-11 (demande) : le titre du dhikr est toujours affiché en haut ; « Précédent » pour revenir si on s'est trompé
+  $('e-dhikr').innerHTML=`<div class="dh-haut dh-haut2"><div><span class="dh-retour-cache" hidden>${boutonRetour(DH_CRET||'ouvrirDhikr()')}</span><div class="surtitre">${ic('doua','sm')} ${t('dh_'+DHIKR.find(g=>g.l.includes(d)).m)}</div><h2>${esc(dhTitre(d))}</h2></div><div class="dh-nav">${pv?`<button class="dh-suivant dh-prec" onclick="ouvrirCompteur('${pv.id}')" aria-label="${esc(t('dh_prec'))}" title="${esc(t('dh_prec'))}">${ic('gauche','sm')}</button>`:''}${sv?`<button class="dh-suivant ${dhFini(d)?'pret':'cache'}" aria-hidden="${!dhFini(d)}" id="dh-suivant" onclick="ouvrirCompteur('${sv.id}')">${t('dh_suite')} ${ic('droite','sm')}</button>`:''}</div></div>
     <div class="carte dh-carte" id="dh-corps">${dhCorps(d)}</div>
-    <div class="dh-actions"><button class="btn sec" onclick="dhMoins('${id}')">${t('dh_moins')}</button><button class="btn sec" onclick="dhZero('${id}')">${t('dh_zero')}</button></div>
     <div id="dh-suite">${dhSuiteHTML(d)}</div>
     <div class="carte"><p class="ref-inv">${d.s.map(s=>esc(refCourte(s))).join('<br>')}</p><p class="credit">${[d.p.some(([k])=>DHIKR_F[k].v)?creditVerset(QURAN[(d.p.map(([k])=>DHIKR_F[k].v).find(Boolean)||[])[0]]):'',d.p.some(([k])=>!DHIKR_F[k].v)&&S.langue!=='ar'?t('sensEquipe'):''].filter(Boolean).map(esc).join('<br>')}</p><details><summary>${t('voirSource')}</summary>${rendreSources(d.s)}</details></div>`;
   aller('dhikr');requestAnimationFrame(()=>dhAjuster());
 }
-function dhSuiteHTML(d){if(!dhFini(d))return '';const s=dhSuivantDe(d);
-  return s?'':`<p class="dh-bravo">${ic('check','sm')} ${t(dhAFaire().every(dhFini)?'dh_fini':'dh_groupeFini')}</p><button class="btn" onclick="${DH_CRET||'ouvrirDhikr()'}">${t('dh_liste')}</button>`}
+// 2026-12-11 (demande) : comme sur la montre, dhikr fini = passage automatique au suivant ; fin du groupe = écran « terminé »
+function dhSuiteHTML(d){return ''}
+let DH_AUTO=0;
+function dhPrecedentDe(d){const g=dhGroupe(d);if(g.m==='priere')return null;const i=g.l.indexOf(d);
+  return g.l.slice(0,i).reverse().find(x=>!dhLibre(x))||null}
+function dhAuto(id){clearTimeout(DH_AUTO);DH_AUTO=setTimeout(()=>{
+  if(DH_ID!==id||!$('e-dhikr').classList.contains('actif'))return;const d=dhTrouve(id);if(!dhFini(d))return;
+  const s=dhSuivantDe(d);if(s)ouvrirCompteur(s.id);else dhFin(d)},1100)}
+function dhFin(d){const g=dhGroupe(d),pv=d;DH_ID=null;if(typeof DV!=='undefined'&&DV&&typeof dvArreter==='function')dvArreter();
+  $('e-dhikr').innerHTML=`<span class="dh-retour-cache" hidden>${boutonRetour(DH_CRET||'ouvrirDhikr()')}</span><div class="dh-fin" id="dh-fin">
+    <div class="dh-fin-rond">${ic('check','lg')}</div><div class="surtitre">${t('dh_'+(g.m==='priere'?d.id:g.m))}</div>
+    <h2>${t('dh_finT')}</h2><p>${t('dh_accepte')}</p>
+    <button class="btn sec dh-fin-prec" onclick="ouvrirCompteur('${pv.id}')">${ic('gauche','sm')} ${t('dh_prec')}</button></div>`;
+  vibrer([40,60,40,60,90]);scrollTo(0,0);if(typeof centrerBloc==='function')requestAnimationFrame(()=>centrerBloc($('dh-fin')))}
 function dhPoser(d,i,n){const c=dhC();if(n>0)c[dhCle(d,i)]=n;else delete c[dhCle(d,i)];sauver();dhVersMontre()}
 /* Lien avec l'Apple Watch (appli iPhone seulement, 2026-12-02) : adhkar faits d'un côté = cochés de l'autre (plus grand compte gardé). */
 function dhLienMontre(){try{return window.webkit&&webkit.messageHandlers&&webkit.messageHandlers.darsiMontre}catch(e){return null}}
@@ -198,7 +213,7 @@ function dhCompter(id,el){
     if(dhEtape(d)===i||dhFini(d)){const a=z.querySelector('.dh-cercle'),b=nv.querySelector('.dh-cercle');if(a&&b){a.className=b.className;a.innerHTML=b.innerHTML}const f=z.querySelector('.dh-phases'),g=nv.querySelector('.dh-phases');if(f&&g)f.replaceWith(g)}else z.innerHTML=nv.innerHTML;
     const c=z.querySelector('.dh-cercle');if(c)c.focus({preventScroll:true});dhAjuster()}
   const sb=$('dh-suivant');if(sb&&DH_ID===id){const f=dhFini(d);sb.classList.toggle('pret',f);sb.classList.toggle('cache',!f);sb.setAttribute('aria-hidden',!f)}
-  if(bout&&$('dh-suite')&&DH_ID===id)$('dh-suite').innerHTML=dhSuiteHTML(d);
+  if(dhFini(d)&&DH_ID===id)dhAuto(id);
 }
 function dhMoins(id){const d=dhTrouve(id);let i=dhEtape(d);if(!dhN(d,i)&&i>0)i--;if(dhN(d,i))dhPoser(d,i,dhN(d,i)-1);ouvrirCompteur(id)}
 function dhZero(id){const d=dhTrouve(id);if(!d.p.some((x,i)=>dhN(d,i))||!confirm(t('dh_reset')))return;d.p.forEach((x,i)=>dhPoser(d,i,0));ouvrirCompteur(id)}
@@ -234,6 +249,10 @@ const DH_HTX={
  es:{dh_groupeFini:"Estos adhkar están completados. Que Allah los acepte.",dh_liste:"Volver a los adhkar",dh_des:"desde las {h}",dh_quand:"Hacerlos igualmente",dh_totSoir:"Aún es pronto para los adhkar de la tarde: empiezan en el Magrib, hacia las {h}. Vuelve más tarde, in shā' Allah.",dh_totMatin:"Aún es pronto para los adhkar de la mañana: empiezan en el Fayr, hacia las {h}. Vuelve más tarde, in shā' Allah.",dh_tardMatin:"Ya es de noche: es el momento de los adhkar de la tarde. Los de la mañana vuelven mañana con el Fayr."},
  it:{dh_groupeFini:"Questi adhkar sono completati. Che Allah li accetti.",dh_liste:"Torna agli adhkar",dh_des:"dalle {h}",dh_quand:"Farli comunque",dh_totSoir:"È ancora presto per gli adhkar della sera: iniziano al Maghrib, verso le {h}. Torna più tardi, in shā' Allah.",dh_totMatin:"È ancora presto per gli adhkar del mattino: iniziano al Fajr, verso le {h}. Torna più tardi, in shā' Allah.",dh_tardMatin:"È arrivata la sera: è il momento degli adhkar della sera. Quelli del mattino tornano domani al Fajr."}};
 Object.keys(DH_HTX).forEach(l=>Object.assign(I18N[l],DH_HTX[l]));
+
+// 2026-12-11 : écran de fin des adhkar + bouton Précédent
+const DH_FTX={fr:{dh_prec:"Précédent",dh_finT:"Adhkar terminés",dh_accepte:"Qu'Allah les accepte."},en:{dh_prec:"Previous",dh_finT:"Adhkar complete",dh_accepte:"May Allah accept them."},ar:{dh_prec:"السابق",dh_finT:"اكتملت الأذكار",dh_accepte:"تقبّلها الله."},id:{dh_prec:"Sebelumnya",dh_finT:"Zikir selesai",dh_accepte:"Semoga Allah menerimanya."},tr:{dh_prec:"Önceki",dh_finT:"Zikirler tamamlandı",dh_accepte:"Allah kabul etsin."},de:{dh_prec:"Zurück",dh_finT:"Adhkar abgeschlossen",dh_accepte:"Möge Allah sie annehmen."},nl:{dh_prec:"Vorige",dh_finT:"Adhkar voltooid",dh_accepte:"Moge Allah ze aanvaarden."},es:{dh_prec:"Anterior",dh_finT:"Adhkar completados",dh_accepte:"Que Allah los acepte."},it:{dh_prec:"Precedente",dh_finT:"Adhkar completati",dh_accepte:"Che Allah li accetti."},ms:{dh_prec:"Sebelumnya",dh_finT:"Zikir selesai",dh_accepte:"Semoga Allah menerimanya."}};
+Object.keys(DH_FTX).forEach(l=>{if(I18N[l])Object.assign(I18N[l],DH_FTX[l])});
 function dhBornes(){const n=new Date(),L=typeof lieuQibla==='function'&&lieuQibla();
   if(L&&typeof prHeures==='function'){const H=prHeures(n,L.lat,L.lon);return {fajr:H.fajr,maghrib:H.maghrib}}
   const j=h=>new Date(n.getFullYear(),n.getMonth(),n.getDate(),h);return {fajr:j(4),maghrib:j(17)}}
@@ -268,10 +287,10 @@ const _dhAllerEc=aller;aller=function(){const r=_dhAllerEc.apply(this,arguments)
 /* 2026-12-01 : compteur tenu dans l'écran — le texte défile dans la carte si besoin, le cercle, les pastilles
    et les boutons restent visibles au-dessus des onglets ; si tout tient, le bloc est centré verticalement. */
 function dhAjuster(){const e=$('e-dhikr'),carte=$('dh-corps');if(!e||!carte||!e.classList.contains('actif'))return;
-  const z=carte.querySelector('.dh-textes'),act=e.querySelector('.dh-actions'),fin=$('dh-suite');if(!z)return;
+  const z=carte.querySelector('.dh-textes'),act=e.querySelector('.dv-zone'),fin=$('dh-suite');if(!z)return;
   z.style.maxHeight='';z.classList.remove('dh-coupe');carte.style.marginTop='';
   const ong=document.querySelector('.onglets'),bas=(ong&&ong.getBoundingClientRect().height?ong.getBoundingClientRect().top:innerHeight)-12;
-  const dernier=(fin&&fin.offsetHeight?fin:(act&&act.previousElementSibling)||carte).getBoundingClientRect().bottom;   // carte + bouton micro visibles ; « Corriger / Recommencer » juste dessous
+  const dernier=(fin&&fin.offsetHeight?fin:act||carte).getBoundingClientRect().bottom;   // carte + bouton micro visibles ; « Corriger / Recommencer » juste dessous
   const trop=dernier-bas;
   if(trop>0){z.style.maxHeight=Math.max(140,z.offsetHeight-trop-14)+'px';z.classList.add('dh-coupe')}
 }   // carte en haut (pas centrée : demande du 2026-12-01)
