@@ -1507,3 +1507,13 @@ html[data-theme="grenade"] .nv-rond span{color:#d6bcbc}html[data-theme="terre"] 
 /* Contraste 2026-12-11 : date hégirienne Sable, traduction du compteur en Vert */
 html:not([data-theme]) body .bd-hijri .or,html[data-theme="sable"] body .bd-hijri .or{color:#6f2a15!important}
 html[data-theme="vert"] #e-dhikr .dh-carte .tr{color:var(--texte)}
+/* Fin des adhkar façon montre, en plus grand (2026-12-11, v2) : anneau dégradé doré qui se trace, puis coche dorée épaisse */
+.dh-fin-rond{width:112px!important;height:112px!important;border:0!important;background:none!important;border-radius:0;animation:none;margin-bottom:6px}
+.dh-fin-rond svg{width:112px!important;height:112px!important;fill:none;overflow:visible}
+.dh-fin-rond .fond{stroke:#E8BE6E;stroke-opacity:.18;stroke-width:7}
+.dh-fin-rond .arc{stroke:url(#dhFinG);stroke-width:7;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transform:rotate(-90deg);transform-origin:60px 60px;animation:dhFinArc .7s cubic-bezier(.3,.7,.3,1) forwards}
+.dh-fin-rond .coche{stroke:url(#dhFinG);stroke-width:9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100;animation:dhFinArc .35s .6s ease-out forwards}
+html:not([data-theme]) .dh-fin-rond .coche,html[data-theme="sable"] .dh-fin-rond .coche{stroke:#B98D3E}
+@keyframes dhFinArc{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.dh-fin-rond .arc,.dh-fin-rond .coche{animation:none;stroke-dashoffset:0}}
+.dh-fin-prec{margin-top:34px!important}

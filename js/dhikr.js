@@ -187,9 +187,9 @@ function dhAuto(id){clearTimeout(DH_AUTO);DH_AUTO=setTimeout(()=>{
   const s=dhSuivantDe(d);if(s)ouvrirCompteur(s.id);else dhFin(d)},1100)}
 function dhFin(d){const g=dhGroupe(d),pv=d;DH_ID=null;if(typeof DV!=='undefined'&&DV&&typeof dvArreter==='function')dvArreter();
   $('e-dhikr').innerHTML=`<span class="dh-retour-cache" hidden>${boutonRetour(DH_CRET||'ouvrirDhikr()')}</span><div class="dh-fin" id="dh-fin">
-    <div class="dh-fin-rond">${ic('check','lg')}</div><div class="surtitre">${t('dh_'+(g.m==='priere'?d.id:g.m))}</div>
+    <div class="dh-fin-rond"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="dhFinG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7DCA0"/><stop offset=".55" stop-color="#E8BE6E"/><stop offset="1" stop-color="#B98D3E"/></linearGradient></defs><circle class="fond" cx="60" cy="60" r="54"/><circle class="arc" cx="60" cy="60" r="54" pathLength="100"/><path class="coche" d="M38 61l15 15 29-31" pathLength="100"/></svg></div><div class="surtitre">${t('dh_'+(g.m==='priere'?d.id:g.m))}</div>
     <h2>${t('dh_finT')}</h2><p>${t('dh_accepte')}</p>
-    <button class="btn sec dh-fin-prec" onclick="ouvrirCompteur('${pv.id}')">${ic('gauche','sm')} ${t('dh_prec')}</button></div>`;
+    <button class="btn sec dh-fin-prec" onclick="ouvrirDhikr()">${ic('gauche','sm')} ${t('dh_liste')}</button></div>`;
   vibrer([40,60,40,60,90]);scrollTo(0,0);if(typeof centrerBloc==='function')requestAnimationFrame(()=>centrerBloc($('dh-fin')))}
 function dhPoser(d,i,n){const c=dhC();if(n>0)c[dhCle(d,i)]=n;else delete c[dhCle(d,i)];sauver();dhVersMontre()}
 /* Lien avec l'Apple Watch (appli iPhone seulement, 2026-12-02) : adhkar faits d'un côté = cochés de l'autre (plus grand compte gardé). */

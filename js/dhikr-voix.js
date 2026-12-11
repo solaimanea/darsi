@@ -65,7 +65,10 @@ addEventListener('resize',()=>{if(DV)dvSurligner()});
    et la récitation était comptée. Maintenant : un mot d'un AUTRE dhikr court (absent du texte attendu) → son « faux »,
    vibration, message, la récitation repart de zéro et rien n'est compté tant qu'on ne reprend pas au 1er mot. */
 let DV_VOC=null;
-function dvEtranger(h){if(!DV.garde||h.length<3)return false;
+// 2026-12-11 : « Bismillah ar-Rahman ar-Rahim » dit avant une sourate (Qul…) n'est jamais une erreur : ses mots sont ignorés.
+let DV_BASM=null;
+function dvBasmala(h){if(!DV_BASM){const m=dvMots('بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ');DV_BASM=m.concat(m.slice(1).map((w,i)=>m[i]+w))}return DV_BASM.some(w=>h===w||dvProche(h,w))}
+function dvEtranger(h){if(!DV.garde||h.length<3||dvBasmala(h))return false;
   if(!DV_VOC){DV_VOC=new Set();['sub','ham','akb','tasbih','astagh','pardon','quatre','deux','hawla'].forEach(k=>{const f=DHIKR_F[k];if(!f||!f.ar)return;
     const m=dvMots(f.ar);m.forEach((w,i)=>{if(w.length>=3&&!/^[وب]?ا?لله$/.test(w))DV_VOC.add(w);if(m[i+1])DV_VOC.add(w+m[i+1])})})}   // « Allah » seul est dans presque tout : jamais un signe
   const E=DV.E;if(E.some(w=>dvProche(h,w))||E.slice(1).some((w,i)=>dvProche(h,E[i]+w)))return false;
