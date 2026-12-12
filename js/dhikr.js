@@ -169,9 +169,9 @@ function dhCorps(d){
 }
 function ouvrirCompteur(id){
   const d=dhTrouve(id);DH_ID=id;
-  const sv=dhSuivantDe(d),pv=dhPrecedentDe(d);clearTimeout(DH_AUTO);
+  const pv=dhPrecedentDe(d);clearTimeout(DH_AUTO);
   // 2026-12-11 (demande) : le titre du dhikr est toujours affiché en haut ; « Précédent » pour revenir si on s'est trompé
-  $('e-dhikr').innerHTML=`<div class="dh-haut dh-haut2"><div><span class="dh-retour-cache" hidden>${boutonRetour(DH_CRET||'ouvrirDhikr()')}</span><div class="surtitre">${ic('doua','sm')} ${t('dh_'+DHIKR.find(g=>g.l.includes(d)).m)}</div><h2>${esc(dhTitre(d))}</h2></div><div class="dh-nav">${pv?`<button class="dh-suivant dh-prec" onclick="ouvrirCompteur('${pv.id}')" aria-label="${esc(t('dh_prec'))}" title="${esc(t('dh_prec'))}">${ic('gauche','sm')}</button>`:''}${sv?`<button class="dh-suivant ${dhFini(d)?'pret':'cache'}" aria-hidden="${!dhFini(d)}" id="dh-suivant" onclick="ouvrirCompteur('${sv.id}')">${t('dh_suite')} ${ic('droite','sm')}</button>`:''}</div></div>
+  $('e-dhikr').innerHTML=`<div class="dh-haut dh-haut2"><div><span class="dh-retour-cache" hidden>${boutonRetour(DH_CRET||'ouvrirDhikr()')}</span><div class="surtitre">${ic('doua','sm')} ${t('dh_'+DHIKR.find(g=>g.l.includes(d)).m)}</div><h2>${esc(dhTitre(d))}</h2></div><div class="dh-nav">${pv?`<button class="dh-suivant dh-prec" onclick="ouvrirCompteur('${pv.id}')" aria-label="${esc(t('dh_prec'))}" title="${esc(t('dh_prec'))}">${ic('gauche','sm')}</button>`:''}</div></div>
     <div class="carte dh-carte" id="dh-corps">${dhCorps(d)}</div>
     <div id="dh-suite">${dhSuiteHTML(d)}</div>
     <div class="carte"><p class="ref-inv">${d.s.map(s=>esc(refCourte(s))).join('<br>')}</p><p class="credit">${[d.p.some(([k])=>DHIKR_F[k].v)?creditVerset(QURAN[(d.p.map(([k])=>DHIKR_F[k].v).find(Boolean)||[])[0]]):'',d.p.some(([k])=>!DHIKR_F[k].v)&&S.langue!=='ar'?t('sensEquipe'):''].filter(Boolean).map(esc).join('<br>')}</p><details><summary>${t('voirSource')}</summary>${rendreSources(d.s)}</details></div>`;
@@ -182,9 +182,13 @@ function dhSuiteHTML(d){return ''}
 let DH_AUTO=0;
 function dhPrecedentDe(d){const g=dhGroupe(d);if(g.m==='priere')return null;const i=g.l.indexOf(d);
   return g.l.slice(0,i).reverse().find(x=>!dhLibre(x))||null}
-function dhAuto(id){clearTimeout(DH_AUTO);DH_AUTO=setTimeout(()=>{
-  if(DH_ID!==id||!$('e-dhikr').classList.contains('actif'))return;const d=dhTrouve(id);if(!dhFini(d))return;
-  const s=dhSuivantDe(d);if(s)ouvrirCompteur(s.id);else dhFin(d)},1100)}
+// 2026-12-12 (demande) : plus de bouton « Suivant » ; dhikr fini = la coche s'affiche, puis glissement en fondu vers le suivant
+function dhAuto(id){clearTimeout(DH_AUTO);const ok=()=>DH_ID===id&&$('e-dhikr').classList.contains('actif')&&dhFini(dhTrouve(id));
+  DH_AUTO=setTimeout(()=>{if(!ok())return;const d=dhTrouve(id),s=dhSuivantDe(d);
+    dhGlisser(()=>{if(!ok())return;if(s)ouvrirCompteur(s.id);else dhFin(d)})},650)}
+function dhGlisser(suite){const e=$('e-dhikr');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return suite();
+  e.classList.remove('dh-entre');e.classList.add('dh-sort');
+  DH_AUTO=setTimeout(()=>{e.classList.remove('dh-sort');suite();e.classList.add('dh-entre');setTimeout(()=>e.classList.remove('dh-entre'),420)},230)}
 function dhFin(d){const g=dhGroupe(d),pv=d;DH_ID=null;if(typeof DV!=='undefined'&&DV&&typeof dvArreter==='function')dvArreter();
   $('e-dhikr').innerHTML=`<span class="dh-retour-cache" hidden>${boutonRetour(DH_CRET||'ouvrirDhikr()')}</span><div class="dh-fin" id="dh-fin">
     <div class="dh-fin-rond"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="dhFinG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7DCA0"/><stop offset=".55" stop-color="#E8BE6E"/><stop offset="1" stop-color="#B98D3E"/></linearGradient></defs><circle class="fond" cx="60" cy="60" r="54"/><circle class="arc" cx="60" cy="60" r="54" pathLength="100"/><path class="coche" d="M38 61l15 15 29-31" pathLength="100"/></svg></div><div class="surtitre">${t('dh_'+(g.m==='priere'?d.id:g.m))}</div>
@@ -212,7 +216,6 @@ function dhCompter(id,el){
   const z=el.closest('.dh-carte');if(z){const nv=document.createElement('div');nv.innerHTML=dhCorps(d);
     if(dhEtape(d)===i||dhFini(d)){const a=z.querySelector('.dh-cercle'),b=nv.querySelector('.dh-cercle');if(a&&b){a.className=b.className;a.innerHTML=b.innerHTML}const f=z.querySelector('.dh-phases'),g=nv.querySelector('.dh-phases');if(f&&g)f.replaceWith(g)}else z.innerHTML=nv.innerHTML;
     const c=z.querySelector('.dh-cercle');if(c)c.focus({preventScroll:true});dhAjuster()}
-  const sb=$('dh-suivant');if(sb&&DH_ID===id){const f=dhFini(d);sb.classList.toggle('pret',f);sb.classList.toggle('cache',!f);sb.setAttribute('aria-hidden',!f)}
   if(dhFini(d)&&DH_ID===id)dhAuto(id);
 }
 function dhMoins(id){const d=dhTrouve(id);let i=dhEtape(d);if(!dhN(d,i)&&i>0)i--;if(dhN(d,i))dhPoser(d,i,dhN(d,i)-1);ouvrirCompteur(id)}
