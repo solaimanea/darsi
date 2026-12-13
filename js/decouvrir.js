@@ -74,7 +74,7 @@ function sensRappel(r){return (RAPPELS_SENS[S.langue]||{})[r.id]||(S.langue==='a
 function rappelHTML(r,compact=false){
   if(r.v){const v=QURAN[r.v.slice(2)];if(!v)return '';
     return `<p class="ar rap-ar" lang="ar" dir="rtl">${esc(v.ar)}</p>${phHTML(phVerset(r.v))}${S.langue!=='ar'?`<p class="rap-sens">${trHTML(v.tr[S.langue]||v.tr.en)}</p>`:''}
-      <p class="rap-ref ca-ligne">${esc(refCourte(r.v))}${caBouton([r.v.slice(2)])}</p><p class="ca-recit">${esc(t('ca_titre'))}</p>${compact?'':`<p class="credit">${esc(creditVerset(v))}</p>`}${sigVerset([r.v.slice(2)])}`}
+      <p class="rap-ref ca-ligne">${esc(refCourte(r.v))}${caBouton([r.v.slice(2)])}</p><p class="ca-recit">${esc(t('ca_titre'))}</p>${S.langue!=='ar'?`<p class="credit">${esc(creditVerset(v))}</p>`:''}${sigVerset([r.v.slice(2)])}`}
   const s=sensRappel(r);
   return `<p class="ar rap-ar" lang="ar" dir="rtl">${esc(r.ar)}</p>${phHTML(r.ph)}${s?`<p class="rap-sens">« ${esc(s)} »</p>`:''}
     <p class="rap-ref">${esc(refCourte(r.src))}</p>${compact||!s?'':`<p class="credit">${esc(t('sensEquipe'))}</p>`}`;
