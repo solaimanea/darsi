@@ -203,7 +203,7 @@ function dhEtatWidget(){dhC();const w={j:S.dhikr.j,pr:{},m:{}};
   try{const L=typeof lieuQibla==='function'&&lieuQibla(),H=L&&typeof prHeures==='function'?prHeures(new Date(),L.lat,L.lon):null;
     if(H)w.pr=Object.fromEntries(['fajr','dhuhr','asr','maghrib','isha'].map(k=>[k,H[k].getTime()]))}catch(e){}
   try{const G=k=>DHIKR.find(g=>g.m===k).l.filter(d=>!dhLibre(d));
-    for(const k of ['matin','soir'])w.m[k]=[G(k).filter(dhFini).length,G(k).length];
+    for(const k of ['reveil','matin','soir','coucher'])w.m[k]=[G(k).filter(dhFini).length,G(k).length];
     for(const d of DHIKR.find(g=>g.m==='priere').l)w.m[d.id]=[d.p.filter(([,n],i)=>dhN(d,i)>=n).length,d.p.length]}catch(e){}
   return w}
 let DH_WA=null;
