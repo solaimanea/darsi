@@ -71,3 +71,6 @@ body.ecran-accueil.avec-onglets .app{padding-bottom:calc(96px + var(--sbo,var(--
 /* même verre en mode « léger » (petits téléphones) : l iPhone y passait et perdait le flou */
 .leger .onglets{-webkit-backdrop-filter:blur(5px) saturate(190%) brightness(1.08)!important;backdrop-filter:blur(5px) saturate(190%) brightness(1.08)!important;background:rgba(140,140,150,.10)!important}
 .leger body.barre-claire .onglets{background:rgba(255,255,255,.40)!important}
+
+/* 2026-12-14 : iPhone iOS 26+ : la vraie barre d'Apple est dessinée par l'appli (Swift), la barre web est cachée */
+html.barre-native body .onglets,html.barre-native body.mu-plein .onglets,html.barre-native body.mu-plein.mu-barres .onglets{display:none!important}

@@ -102,3 +102,51 @@
   addEventListener('resize',()=>placer(false));
   setInterval(()=>{const b=bar();if(b&&(!g||!b.contains(g)))placer(false);majTon()},500);
 })();
+
+/* 2026-12-14 : sur iPhone (iOS 26 et plus), la vraie barre d'onglets d'Apple (Liquid Glass, comme Friday) remplace la barre web.
+   Partie native : BarreNativeHote + BarreNativePlugin (SceneDelegate.swift). La barre web reste dans la page, cachée :
+   un choix dans la barre native « clique » le bouton web correspondant, donc chaque appli garde sa propre navigation.
+   Android et web : rien ne change. */
+(function(){
+  const C=window.Capacitor;
+  if(!(C&&C.isNativePlatform&&C.isNativePlatform()&&C.getPlatform&&C.getPlatform()==='ios'))return;
+  const P=C.registerPlugin?C.registerPlugin('BarreNative'):(C.Plugins&&C.Plugins.BarreNative);if(!P)return;
+  let pret=false,sig='',dId=null,dVis=null,dTeinte='';
+  const bar=()=>document.getElementById('onglets');
+  function hex(c){const m=(c||'').match(/[\d.]+/g);return m&&m.length>=3?'#'+m.slice(0,3).map(x=>Math.round(+x).toString(16).padStart(2,'0')).join(''):''}
+  // icône SVG de la page → image PNG noire (l'iPhone la colore lui-même : gris ou couleur de l'appli)
+  function png(svg){return new Promise(res=>{try{
+    const cs=getComputedStyle(svg),s=svg.cloneNode(true),n=78;
+    s.setAttribute('xmlns','http://www.w3.org/2000/svg');s.setAttribute('width',n);s.setAttribute('height',n);s.removeAttribute('class');s.removeAttribute('style');
+    s.setAttribute('fill',cs.fill&&cs.fill!=='none'?'#000':'none');s.setAttribute('stroke',cs.stroke&&cs.stroke!=='none'?'#000':'none');
+    s.setAttribute('stroke-width',parseFloat(cs.strokeWidth)||1.7);s.setAttribute('stroke-linecap','round');s.setAttribute('stroke-linejoin','round');
+    const x=s.outerHTML.replace(/currentColor/g,'#000');
+    const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=n;c.getContext('2d').drawImage(im,0,0,n,n);res(c.toDataURL('image/png').split(',')[1])};
+    im.onerror=()=>res('');im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(x)}catch(e){res('')}})}
+  async function configurer(){const b=bar();if(!b)return;const o=[...b.querySelectorAll('.onglet')];if(!o.length)return;
+    const s=o.map(t=>t.dataset.o+'|'+(t.querySelector('span')||t).textContent.trim()+'|'+(t.querySelector('svg')||{innerHTML:''}).innerHTML.length).join(',');
+    if(s===sig)return;sig=s;
+    const onglets=await Promise.all(o.map(async t=>({id:t.dataset.o,titre:(t.querySelector('span')||t).textContent.trim(),icone:t.querySelector('svg')?await png(t.querySelector('svg')):''})));
+    try{await P.configurer({onglets});dId=null;dVis=null;dTeinte='';maj()}catch(e){}}
+  // une fenêtre de la page (dialogue, feuille, voile) passe au-dessus de l'endroit de la barre : on cache la barre native
+  function recouverte(){if(document.querySelector('dialog[open]'))return true;
+    let e=document.elementFromPoint(innerWidth/2,innerHeight-40);
+    while(e&&e!==document.body&&e!==document.documentElement){const cs=getComputedStyle(e);
+      if(cs.position==='fixed'&&(parseInt(cs.zIndex)||0)>20&&e.offsetHeight>innerHeight*.5)return true;e=e.parentElement}
+    return false}
+  function maj(){if(!pret)return;const b=bar();if(!b)return;const cl=document.body.classList;
+    const vis=cl.contains('avec-onglets')&&(!cl.contains('mu-plein')||cl.contains('mu-barres'))&&!recouverte();
+    if(vis!==dVis){dVis=vis;P.visible({visible:vis}).catch(()=>{})}
+    const a=b.querySelector('.onglet.actif');if(a&&a.dataset.o!==dId){dId=a.dataset.o;P.activer({id:dId}).catch(()=>{})}
+    const t=a?hex(getComputedStyle(a).color):'';if(t&&t!==dTeinte){dTeinte=t;P.teinte({teinte:t}).catch(()=>{})}}
+  P.etat().then(r=>{if(!r||!r.actif)return;pret=true;
+    document.documentElement.classList.add('barre-native');
+    P.addListener('choix',d=>{const b=bar();const t=b&&b.querySelector(`.onglet[data-o="${d.id}"]`);if(t){dId=d.id;t.click()}});
+    configurer();
+    const ob=new MutationObserver(()=>{configurer();maj()});
+    const brancher=()=>{const b=bar();if(b)ob.observe(b,{childList:true,subtree:true,attributes:true,attributeFilter:['class']})};
+    brancher();new MutationObserver(()=>{maj();configurer()}).observe(document.body,{attributes:true,attributeFilter:['class','data-theme']});
+    new MutationObserver(()=>{dTeinte='';maj()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','class']});
+    setInterval(()=>{brancher();configurer();maj()},400)}).catch(()=>{});
+})();
+
