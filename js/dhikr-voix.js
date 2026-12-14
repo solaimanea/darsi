@@ -120,18 +120,24 @@ function dvNatifSuite(txt){if(!DV)return;clearTimeout(DV.nFin);DV.nFin=0;dvHyp('
 function dvNatifTour(){if(!DV)return;const s=DV.ses;DV.t0=Date.now();
   dvNatif().start({language:'ar-SA',maxResults:1,partialResults:true,popup:false}).catch(()=>{if(!DV||DV.ses!==s)return;
     if(DV.nFin)return dvNatifSuite(DV.der||'');   // pause après des mots : pas de résultat final, on garde le dernier partiel
-    if(++DV.vide>=(DV.attente?12:4))return dvArreter();setTimeout(()=>{if(DV&&DV.ses===s)dvNatifTour()},150)})}
+    if(++DV.vide&&dvMuet())return dvArreter();setTimeout(()=>{if(DV&&DV.ses===s)dvNatifTour()},Math.min(2000,150*DV.vide))})}
 // Chrome Android : le mode continu y est mal géré (textes répétés, retards) → une phrase à la fois, relancée aussitôt (2026-12-05)
 function dvWebDemarrer(){const R=new (dvWeb())();R.lang='ar-SA';R.continuous=!dvAndroid;R.interimResults=true;R.maxAlternatives=1;DV.R=R;
   R.onresult=e=>{DV.vide=0;DV.tRes=Date.now();if(dvAndroid){let t='',f=false;for(let i=0;i<e.results.length;i++){t+=' '+e.results[i][0].transcript;f=e.results[i].isFinal}dvHyp('w'+DV.ses,t,f);return}
     for(let i=e.resultIndex;i<e.results.length;i++)dvHyp('w'+DV.ses+'.'+i,e.results[i][0].transcript,e.results[i].isFinal)};
-  R.onend=()=>{if(DV&&DV.R===R){if(DV.force){DV.force=false;DV.t0=Date.now()}else if(dvAndroid&&DV.der){dvHyp('w'+DV.ses,DV.der,true);if(!DV)return}else if(++DV.vide>=(DV.attente?12:4))return dvArreter();DV.der='';DV.ses++;setTimeout(()=>{if(DV&&DV.R===R)try{R.start()}catch(x){}},dvAndroid?0:60)}};
+  R.onend=()=>{if(DV&&DV.R===R){if(DV.force){DV.force=false;DV.t0=Date.now()}else if(dvAndroid&&DV.der){dvHyp('w'+DV.ses,DV.der,true);if(!DV)return}else if(++DV.vide&&dvMuet())return dvArreter();DV.der='';DV.ses++;setTimeout(()=>{if(DV&&DV.R===R)try{R.start()}catch(x){}},dvAndroid?0:60)}};
   R.onerror=e=>{if(/not-allowed|service-not-allowed/.test(e.error)){dvArreter();dvEtat('dv_refus')}};
   DV.t0=Date.now();R.start()}
 // 2026-12-11 : iOS coupe la reconnaissance après ~1 min (ou quand un son passe) sans prévenir :
 // micro « allumé » mais sourd. Relance si 6 s sans aucun mot, ou après 45 s d'écoute pendant une pause.
+// 2026-12-14 : avant, 4 écoutes vides de suite (4 petites pauses) éteignaient le micro → « il ne nous entend plus ».
+// Maintenant il ne s'éteint qu'après 3 min sans aucun mot reconnu (ou quand on quitte l'écran).
+const dvMuet=()=>Date.now()-Math.max(DV.tRes||0,DV.tDebut||0)>180000;
 function dvGarde(){if(!DV||DV.force)return;const n=Date.now(),t0=DV.t0||n,tr=Math.max(DV.tRes||0,t0);
   if(!((n-tr>6000&&n-t0>6000)||(n-t0>45000&&n-tr>1500)))return;
+  dvForcer()}
+// Coupe et relance la reconnaissance (écoute neuve) sans éteindre le micro à l'écran
+function dvForcer(){if(!DV||DV.force)return;const n=Date.now();
   DV.vide=0;DV.tRes=n;
   if(DV.R){DV.force=true;try{DV.R.abort()}catch(e){DV.force=false}return}
   const P=dvNatif();if(!P)return;const D=DV,s=DV.ses;DV.force=true;P.stop().catch(()=>{});
@@ -141,9 +147,12 @@ let DV=null;
 async function dvDemarrer(o,apercu){
   // Micro déjà allumé sur un autre texte (bouton « Suivant ») : on garde l'écoute, seul le texte change (2026-11-30)
   if(DV&&DV.id!==o.id&&!apercu){const z=DV.zone();if(z){const v=z.querySelector('.dv-verre');if(v)v.remove();z.classList.remove('dv-zone-lue')}
-    Object.assign(DV,o,{E:[],c:0,kv:null,attente:false,rejet:false,douteux:false});DV.vide=0;dvPreparer();dvMaj();return}
+    Object.assign(DV,o,{E:[],c:0,kv:null,attente:false,rejet:false,douteux:false});DV.vide=0;dvPreparer();dvMaj();
+    // 2026-12-14 (demande) : à chaque nouvel adhkar (glissement, « Suivant »), le micro repart sur une écoute neuve :
+    // les longues écoutes iOS finissaient sourdes et l'appli a quitté une fois au 4e adhkar du soir.
+    DV.der='';DV.tDebut=Date.now();dvForcer();return}
   if(DV)return dvArreter();
-  DV={...o,E:[],c:0,vus:{},ses:0,vide:0};dvPreparer();dvMaj();if(apercu)return;
+  DV={...o,E:[],c:0,vus:{},ses:0,vide:0,tDebut:Date.now()};dvPreparer();dvMaj();if(apercu)return;
   DV.veille=setInterval(()=>{if(DV&&(!DV.ok()||document.hidden))dvArreter();else dvGarde()},700);   // écran quitté
   try{if(dvNatif())await dvNatifDemarrer();else dvWebDemarrer()}catch(e){dvArreter();dvEtat('dv_refus')}
 }
