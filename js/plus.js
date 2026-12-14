@@ -148,9 +148,51 @@ const PLUS={
   }
 };
 
+
+/* ---------- Aperçu gratuit d'une leçon Plus (2026-12-14) ----------
+   Condition QuranEnc : les traductions du Coran ne sont jamais derrière un paiement.
+   Sans Darsi Plus, toucher une leçon Plus ouvre ses versets (libres), puis la carte Darsi Plus. */
+const PLUS_AP_K=['apTitre','apLibre','apCarteT','apCarte'];
+const PLUS_AP={
+fr:['Les versets de cette leçon','Les versets du Coran restent libres pour tous.','Le cours et le quiz font partie de Darsi Plus','L\'explication et les {n} questions du quiz.'],
+en:['The verses of this lesson','The verses of the Qur\'an stay free for everyone.','The lesson and the quiz are part of Darsi Plus','The explanation and the {n} quiz questions.'],
+ar:['آيات هذا الدرس','آيات القرآن متاحة للجميع مجانًا.','الدرس والاختبار من Darsi Plus','الشرح وأسئلة الاختبار ({n}).'],
+id:['Ayat-ayat dalam pelajaran ini','Ayat-ayat Al-Qur\'an tetap gratis untuk semua.','Pelajaran dan kuis termasuk Darsi Plus','Penjelasan dan {n} soal kuis.'],
+tr:['Bu dersin ayetleri','Kur\'an ayetleri herkes için ücretsiz kalır.','Ders ve test Darsi Plus\'a dahildir','Açıklama ve {n} test sorusu.'],
+de:['Die Verse dieser Lektion','Die Verse des Korans bleiben für alle frei.','Lektion und Quiz gehören zu Darsi Plus','Die Erklärung und die {n} Quizfragen.'],
+nl:['De verzen van deze les','De verzen van de Koran blijven gratis voor iedereen.','De les en de quiz horen bij Darsi Plus','De uitleg en de {n} quizvragen.'],
+es:['Los versículos de esta lección','Los versículos del Corán siguen siendo gratis para todos.','La lección y el quiz forman parte de Darsi Plus','La explicación y las {n} preguntas del quiz.'],
+it:['I versetti di questa lezione','I versetti del Corano restano gratuiti per tutti.','La lezione e il quiz fanno parte di Darsi Plus','La spiegazione e le {n} domande del quiz.'],
+ru:['Аяты этого урока','Аяты Корана остаются бесплатными для всех.','Урок и викторина входят в Darsi Plus','Объяснение и вопросы викторины ({n}).'],
+ms:['Ayat-ayat pelajaran ini','Ayat-ayat al-Quran kekal percuma untuk semua.','Pelajaran dan kuiz ialah sebahagian daripada Darsi Plus','Penerangan dan {n} soalan kuiz.'],
+ur:['اس سبق کی آیات','قرآن کی آیات سب کے لیے مفت رہیں گی۔','سبق اور کوئز Darsi Plus کا حصہ ہیں','وضاحت اور کوئز کے {n} سوالات۔'],
+bn:['এই পাঠের আয়াতসমূহ','কুরআনের আয়াত সবার জন্য বিনামূল্যে থাকবে।','পাঠ ও কুইজ Darsi Plus-এর অংশ','ব্যাখ্যা ও কুইজের {n}টি প্রশ্ন।'],
+fa:['آیات این درس','آیات قرآن برای همه رایگان می‌ماند.','درس و آزمون بخشی از Darsi Plus است','توضیح و {n} پرسش آزمون.'],
+ha:['Ayoyin wannan darasi','Ayoyin Alƙur\'ani kyauta ne ga kowa.','Darasi da tambayoyi suna cikin Darsi Plus','Bayani da tambayoyi {n}.'],
+sw:['Aya za somo hili','Aya za Qur\'ani zinabaki bure kwa wote.','Somo na maswali ni sehemu ya Darsi Plus','Maelezo na maswali {n} ya chemsha bongo.']};
+for(const l in PLUS_AP)if(I18N[l])PLUS_AP_K.forEach((k,i)=>{I18N[l]['pl_'+k]=PLUS_AP[l][i]});
+function plVersetsDe(id){const L=lecon(id),k=new Set();
+  (L.sources||[]).forEach(x=>x.startsWith('q:')&&k.add(x));(L.quiz||[]).forEach(q=>(q.s||[]).forEach(x=>x.startsWith('q:')&&k.add(x)));
+  return [...k].filter(x=>QURAN[x.slice(2)])}
+function plApercu(id,retour){
+  const L=lecon(id),m=LECONS.find(l=>l.id===id),V=plVersetsDe(id);
+  if(!L||!m||!V.length)return PLUS.offre('lecon');
+  vibrer(8);
+  $('e-lecon').innerHTML=boutonRetour(retour||"aller('accueil')")+`<div class="lecon">
+    <div class="surtitre">${ic(CATS[m.cat],'sm')} ${esc(nomCat(m.cat))}<span class="pl-badge">Plus</span></div><h2>${esc(L.titre)}</h2>
+    <div class="frise"></div>
+    <div class="surtitre" style="margin-top:6px">${ic('livre','sm')} ${esc(t('pl_apTitre'))}</div>
+    <p class="petit" style="margin:4px 0 10px">${esc(t('pl_apLibre'))}</p>
+    ${rendreSources(V)}
+    <div class="carte pl-apercu-carte" onclick="PLUS.offre('lecon')" style="margin-top:18px;display:flex;gap:12px;align-items:center;cursor:pointer">
+      <div class="pastille grande">${ic('cadenas','lg')}</div>
+      <div style="flex:1"><b>${esc(t('pl_apCarteT'))}</b><div class="petit">${esc(t('pl_apCarte',{n:questionsDe(id).length}))}</div></div></div>
+    </div><div class="bas"><button class="btn" onclick="PLUS.offre('lecon')">${esc(t('pl_voir'))}</button></div>`;
+  aller('lecon');window.scrollTo(0,0);
+}
 /* ---------- Leçons ---------- */
 const _plOuvrirLecon=ouvrirLecon;
-ouvrirLecon=function(id,ram=null,retour=null){if(!PLUS.peut(id))return PLUS.offre('lecon');return _plOuvrirLecon(id,ram,retour)};
+ouvrirLecon=function(id,ram=null,retour=null){if(!PLUS.peut(id))return plApercu(id,retour);return _plOuvrirLecon(id,ram,retour)};
 // Leçon du jour : sans Darsi Plus, la prochaine leçon gratuite
 const _plProchaine=prochaineLecon;
 prochaineLecon=function(){return PLUS.actif()?_plProchaine():(ORDRE.find(id=>!fait(id)&&PLUS.libre(id))||null)};
@@ -166,13 +208,13 @@ const _plChemin=ouvrirChemin;
 ouvrirChemin=function(){_plChemin();if(PLUS.actif())return;
   const ORD=[...ORDRE.filter(connu),...ORDRE.filter(id=>!connu(id))];
   document.querySelectorAll('#e-parcours .ch-etape').forEach((b,i)=>{const id=ORD[i];if(!id||PLUS.libre(id)||b.classList.contains('courante'))return;
-    b.classList.add('pl-verrou');if(!connu(id))b.innerHTML=ic('cadenas','sm');b.disabled=false;b.onclick=()=>PLUS.offre('lecon')});
+    b.classList.add('pl-verrou');if(!connu(id))b.innerHTML=ic('cadenas','sm');b.disabled=false;b.onclick=()=>plApercu(id,'ouvrirChemin()')});
 };
 const _plTheme=ouvrirTheme;
 ouvrirTheme=function(k){_plTheme(k);if(PLUS.actif())return;
   const arr=parTheme(k);
   document.querySelectorAll('#e-theme .ligne-lecon').forEach((b,i)=>{const l=arr[i];if(!l||PLUS.libre(l.id))return;
-    b.classList.remove('verrou');b.classList.add('pl-verrou');b.onclick=()=>PLUS.offre('lecon');
+    b.classList.remove('verrou');b.classList.add('pl-verrou');b.onclick=()=>plApercu(l.id,`ouvrirTheme('${k}')`);
     if(!connu(l.id)){const n=b.querySelector('.num');if(n)n.innerHTML=ic('cadenas','sm')}
     if(!b.querySelector('.pl-badge'))b.insertAdjacentHTML('beforeend',`<span class="pl-badge">Plus</span>`)});
 };
