@@ -1,48 +1,73 @@
-/* Barre d onglets « verre liquide » (2026-12-08) : flottante, translucide, goutte à ressorts, réduite au défilement. Commune à Qur ani et Darsi. */
-/* 2026-12-09 : hauteur et position mesurées sur les captures Instagram (iPhone, 3 px = 1 pt) : barre 59-60 pt, bas de la barre à 23 pt du bas de l écran. */
+/* Barre d onglets « verre liquide » v2 (2026-12-14) : refaite sur le modèle de la barre de Friday (barre native iOS 26).
+   Commune à Darsi, Qur ani et Sunnati. Ancienne version : _SAUVEGARDES_BARRE_2026-12-14/.
+   - barre en verre flottante, noms sous les icônes, pastille discrète derrière l onglet choisi ;
+   - au toucher, la pastille se soulève en lentille de verre (plus grande que la barre), suit le doigt,
+     s étire en glissant puis se repose sur l onglet en se dégonflant ; les icônes sous la lentille grossissent.
+   Mesures : barre 60 pt, bas à 23 pt du bas de l écran (captures iPhone, 2026-12-09). */
 .onglets{left:16px!important;right:16px!important;bottom:calc(10px + var(--sbo,var(--sb)))!important;
-  max-width:440px;height:60px;padding:5px!important;border-radius:999px;border:0!important;
-  background:rgba(255,255,255,.10)!important;
-  -webkit-backdrop-filter:blur(7px) saturate(170%) brightness(1.06);backdrop-filter:blur(7px) saturate(170%) brightness(1.06);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,255,255,.18),0 10px 30px rgba(0,0,0,.28);
-  overflow:visible;touch-action:none}
-/* reflet du verre (haut plus clair) */
+  max-width:440px;margin:0 auto;height:60px;padding:4px!important;border-radius:999px;border:0!important;
+  background:rgba(140,140,150,.10)!important;
+  -webkit-backdrop-filter:blur(5px) saturate(190%) brightness(1.08);backdrop-filter:blur(5px) saturate(190%) brightness(1.08);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(255,255,255,.10),inset 0 0 0 .5px rgba(255,255,255,.26),
+    inset 0 0 20px rgba(255,255,255,.08),inset 0 -8px 16px -10px rgba(0,0,0,.25),0 8px 26px rgba(0,0,0,.30),0 1px 3px rgba(0,0,0,.16);
+  will-change:transform;
+  overflow:visible;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+/* reflet du verre : bord haut plus clair, bords qui « réfractent » légèrement */
 .onglets::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 55%)}
-.onglet{z-index:2;justify-content:center;padding:0!important;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
-.onglet .ic{width:27px;height:27px}
-.onglet span{display:none}
-body.v-labels .onglet span{display:block;font-size:10px}
-body.v-labels .onglet .ic{width:23px;height:23px}
-.onglet.actif{transform:scale(1.08)}
+  background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 42%,rgba(255,255,255,0) 78%,rgba(255,255,255,.06)),
+    radial-gradient(28px 70% at 0% 50%,rgba(255,255,255,.14),rgba(255,255,255,0)),
+    radial-gradient(28px 70% at 100% 50%,rgba(255,255,255,.14),rgba(255,255,255,0))}
+.onglet{z-index:2;justify-content:center;gap:2px!important;padding:0!important;-webkit-tap-highlight-color:transparent;
+  will-change:transform;transform-origin:50% 55%}
+.onglet .ic{width:24px;height:24px}
+.onglet span{display:block;font-size:10px;font-weight:600;line-height:12px;letter-spacing:.01em;white-space:nowrap;
+  max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .onglet.actif .ic{filter:none}
-/* la goutte qui glisse d'un onglet à l'autre */
-.goutte{position:absolute;top:5px;bottom:5px;left:0;border-radius:999px;z-index:1;pointer-events:none;
-  background:rgba(255,255,255,.18);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 1px rgba(0,0,0,.10),inset 0 0 0 1px rgba(255,255,255,.22),0 2px 10px rgba(0,0,0,.12);
-  -webkit-backdrop-filter:blur(4px) saturate(160%);backdrop-filter:blur(4px) saturate(160%);will-change:transform,width}
-.goutte.tire{background:rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 0 0 1px rgba(255,255,255,.35),0 6px 18px rgba(0,0,0,.18)}
+/* couleur de l icône et du nom qui change en douceur pendant que la goutte arrive */
+.onglet{transition:color .35s ease!important}
+.onglet .ic{transition:filter .35s ease}
+
+/* la goutte : au repos une pastille discrète, au toucher une lentille de verre (--lift de 0 à 1, posé par barre-verre.js) */
+.goutte{--lift:0;position:absolute;top:4px;bottom:4px;left:0;border-radius:999px;z-index:1;pointer-events:none;
+  background:rgba(128,128,140,calc(.26 - .20*var(--lift)));
+  -webkit-backdrop-filter:blur(calc(6px - 5px*var(--lift))) saturate(160%) brightness(calc(1 + .08*var(--lift)));
+  backdrop-filter:blur(calc(6px - 5px*var(--lift))) saturate(160%) brightness(calc(1 + .08*var(--lift)));
+  will-change:transform,width}
+/* le contour de la lentille (reflets, bord lumineux, ombre portée) apparaît quand elle se soulève */
+.goutte::after{content:"";position:absolute;inset:0;border-radius:inherit;opacity:var(--lift);
+  background:radial-gradient(120% 90% at 50% 0%,rgba(255,255,255,.22),rgba(255,255,255,0) 55%),
+             radial-gradient(90% 70% at 50% 110%,rgba(255,255,255,.12),rgba(255,255,255,0) 60%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.50),inset 0 1.5px 1px rgba(255,255,255,.75),inset 0 -1.5px 2px rgba(255,255,255,.30),
+    inset 0 0 10px rgba(255,255,255,.22),0 6px 18px rgba(0,0,0,.28),0 1px 2px rgba(0,0,0,.20)}
+
+/* thèmes clairs (body.barre-claire, posé automatiquement selon la couleur du fond) : verre blanc comme iOS en mode clair */
+body.barre-claire .onglets{background:rgba(255,255,255,.40)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 0 0 .5px rgba(0,0,0,.08),inset 0 0 14px rgba(255,255,255,.35),
+    0 8px 26px rgba(0,0,0,.14),0 1px 3px rgba(0,0,0,.08)}
+body.barre-claire .onglets::before{background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0) 50%)}
+body.barre-claire .goutte{background:rgba(110,110,120,calc(.14 - .10*var(--lift)))}
+body.barre-claire .goutte::after{background:radial-gradient(120% 90% at 50% 0%,rgba(255,255,255,.7),rgba(255,255,255,0) 60%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),inset 0 1.5px 1px rgba(255,255,255,1),inset 0 -1px 2px rgba(0,0,0,.06),
+    inset 0 0 0 1.5px rgba(0,0,0,.04),0 6px 18px rgba(0,0,0,.16),0 1px 2px rgba(0,0,0,.10)}
+
 body.avec-onglets:not(.mu-plein) .app{padding-bottom:calc(96px + var(--sbo,var(--sb)))!important}
-/* panneau de la maquette */
-/* rétrécit quand on descend, revient quand on remonte (comme Instagram / iOS 26) */
-.onglets{transform-origin:50% 100%;transition:transform .45s cubic-bezier(.25,1.35,.45,1),box-shadow .3s}
-body.barre-mini .onglets{transform:scale(.85) translateY(-4px)}   /* mesuré sur Instagram : réduite 51 pt, à 27 pt du bas */
-/* couleur de l'icône qui change en douceur, en même temps que la goutte arrive */
-.onglet{transition:color .4s ease,transform .5s cubic-bezier(.25,1.35,.45,1)!important}
-.onglet .ic{transition:filter .4s ease}
+/* mouvements de la barre entière (grossit au toucher, suit le doigt, rétrécit au défilement) : animés par barre-verre.js */
+.onglets{transform-origin:50% 100%;transition:box-shadow .3s}
 /* Réglage du téléphone « Réduire la transparence » (Accessibilité) : barre opaque, sans flou */
-@media (prefers-reduced-transparency: reduce){.onglets,.goutte{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.onglets{background:var(--nuit,#1b0d14)!important}}
-/* l'accueil qui remplit l'écran s'arrête au-dessus de la barre flottante (sinon la dernière ligne passe dessous) */
+@media (prefers-reduced-transparency: reduce){.onglets,.goutte{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.onglets{background:var(--nuit,#1b0d14)!important}
+  body.barre-claire .onglets{background:var(--fond,#f4ede6)!important}}
+/* l accueil qui remplit l écran s arrête au-dessus de la barre flottante (sinon la dernière ligne passe dessous) */
 body.avec-onglets #e-accueil.actif{min-height:calc(100dvh - var(--st,0px) - var(--sbo,var(--sb,0px)) - 12px - 96px)}
 body.ecran-accueil.avec-onglets .app{padding-bottom:calc(96px + var(--sbo,var(--sb,0px)))!important}
-/* écrans peu hauts (≤ 780 px) : barre plus fine et plus basse, pour que l'accueil tienne sans défiler */
+/* écrans peu hauts (≤ 780 px) : barre plus fine et plus basse, pour que l accueil tienne sans défiler */
 @media (max-height:780px){
-  .onglets{height:56px;padding:5px!important;bottom:calc(4px + var(--sbo,var(--sb)))!important}
-  .goutte{top:5px;bottom:5px}
-  .onglet .ic{width:24px;height:24px}
+  .onglets{height:56px;padding:4px!important;bottom:calc(4px + var(--sbo,var(--sb)))!important}
+  .goutte{top:4px;bottom:4px}
+  .onglet .ic{width:22px;height:22px}
+  .onglet span{font-size:9.5px;line-height:11px}
   body.ecran-accueil.avec-onglets .app{padding-bottom:calc(62px + var(--sbo,var(--sb,0px)))!important}
   body.avec-onglets #e-accueil.actif{min-height:calc(100dvh - var(--st,0px) - var(--sbo,var(--sb,0px)) - 12px - 62px)}
 }
-
-/* 2026-12-08 : flou léger identique Qur'ani/Darsi ; gardé même en mode « léger » (l'iPhone y passait et perdait le flou) */
-.leger .onglets{-webkit-backdrop-filter:blur(7px) saturate(170%) brightness(1.06)!important;backdrop-filter:blur(7px) saturate(170%) brightness(1.06)!important;background:rgba(255,255,255,.10)!important}
+/* même verre en mode « léger » (petits téléphones) : l iPhone y passait et perdait le flou */
+.leger .onglets{-webkit-backdrop-filter:blur(5px) saturate(190%) brightness(1.08)!important;backdrop-filter:blur(5px) saturate(190%) brightness(1.08)!important;background:rgba(140,140,150,.10)!important}
+.leger body.barre-claire .onglets{background:rgba(255,255,255,.40)!important}

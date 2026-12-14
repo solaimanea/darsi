@@ -52,7 +52,7 @@ CONTENU.id.invocations=[
   note:"Menurut hadis, siapa yang mengucapkannya pada siang hari dengan penuh keyakinan lalu meninggal sebelum sore, ia masuk surga; demikian pula pada malam hari.",src:['h:inv_istighfar']},
  {id:'yunus',titre:"Doa Nabi Yunus",ar:"لَآ إِلَٰهَ إِلَّآ أَنتَ سُبْحَٰنَكَ إِنِّى كُنتُ مِنَ ٱلظَّٰلِمِينَ",
   ph:"Lâ ilâha illâ anta, subḥânaka, innî kuntu mina ḍh-ḍhâlimîn.",
-  sens:"Bahwa tidak ada Tuhan selain Engkau. Maha Suci Engkau, sesungguhnya aku adalah termasuk orang-orang yang zalim",coran:true,
+  sens:"Tidak ada tuhan selain Engkau, Mahasuci Engkau. Sungguh, aku termasuk orang-orang yang zalim.",coran:true,
   note:"Yunus mengucapkannya di dalam perut ikan. Menurut hadis, tidaklah seorang muslim berdoa dengannya untuk suatu hal kecuali Allah mengabulkannya.",src:['q:21:87','h:inv_yunus']},
  {id:'detresse',titre:"Saat cemas atau dalam kesulitan",ar:"لاَ إِلَهَ إِلاَّ اللَّهُ الْعَظِيمُ الْحَلِيمُ، لاَ إِلَهَ إِلاَّ اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لاَ إِلَهَ إِلاَّ اللَّهُ رَبُّ السَّمَوَاتِ، وَرَبُّ الأَرْضِ، وَرَبُّ الْعَرْشِ الْكَرِيمِ",
   ph:"Lâ ilâha illa llâhu l-ʿaḍhîmu l-ḥalîm, lâ ilâha illa llâhu rabbu l-ʿarshi l-ʿaḍhîm, lâ ilâha illa llâhu rabbu s-samâwâti wa rabbu l-arḍi wa rabbu l-ʿarshi l-karîm.",

@@ -1,48 +1,104 @@
-/* Barre d'onglets « verre liquide » : goutte animée par ressorts (physique image par image).
-   Le bord avant part vite, le bord arrière suit plus mollement : la goutte s'étire, puis se resserre
-   en douceur sur l'onglet, avec un léger écrasement vertical selon la vitesse. */
+/* Barre d'onglets « verre liquide » v2 (2026-12-14), sur le modèle de la barre de Friday (iOS 26).
+   Commune à Darsi, Qur'ani et Sunnati. Ancienne version : _SAUVEGARDES_BARRE_2026-12-14/.
+   Physique image par image :
+   - les deux bords de la goutte sont des ressorts : le bord avant part vite, le bord arrière suit plus mollement,
+     la goutte s'étire puis se resserre sur l'onglet, avec un léger écrasement selon la vitesse ;
+   - « lift » (0 → 1, ressort lui aussi) : la pastille se soulève en lentille de verre quand on touche la barre
+     ou pendant qu'elle voyage vers un autre onglet, puis se dégonfle en arrivant ;
+   - les icônes sous la lentille grossissent comme sous une loupe. */
 (function(){
   const bar=()=>document.getElementById('onglets');
-  let g=null,L=0,R=0,vL=0,vR=0,tL=0,tR=0,anim=0,dernierT=0,pret=false,tire=false;
+  const calme=matchMedia('(prefers-reduced-motion: reduce)');
+  let g=null,L=0,R=0,vL=0,vR=0,tL=0,tR=0,lift=0,vLift=0,anim=0,dernierT=0,pret=false,tire=false,voyage=false;
+  let depX=0,doigtX=0,bouge=false,ignorerClic=false;
+  // la barre entière est du verre souple : elle grossit au toucher, se laisse tirer vers le doigt,
+  // s'étire puis revient en tremblant légèrement (ressorts peu amortis), comme la barre de Friday
+  let bx=0,vbx=0,bs=1,vbs=0,be=0,vbe=0,mini=0,vmini=0;
   function goutte(){const b=bar();if(!b)return null;if(!g||!b.contains(g)){g=document.createElement('div');g.className='goutte';b.prepend(g);pret=false}return g}
   function cibleActif(){const b=bar();const a=b&&b.querySelector('.onglet.actif');return a?[a.offsetLeft,a.offsetLeft+a.offsetWidth]:null}
-  function dessiner(){const sp=(Math.abs(vL)+Math.abs(vR))/2;const ecr=Math.min(.16,sp/5200);
-    g.style.width=(R-L)+'px';g.style.transform=`translateX(${L}px) scale(${tire?1.06:1},${(tire?1.1:1)*(1-ecr)})`}
+  function loupe(){const b=bar();if(!b)return;const c=(L+R)/2;
+    b.querySelectorAll('.onglet').forEach(o=>{const w=o.offsetWidth||1,d=Math.abs(o.offsetLeft+w/2-c)/w;
+      const s=1+.2*lift*Math.max(0,1-d);o.style.transform=s>1.002?`scale(${s.toFixed(3)})`:''})}
+  function dessiner(){const sp=(Math.abs(vL)+Math.abs(vR))/2;const ecr=Math.min(.14,sp/5600)*(1-.5*lift);
+    const sx=1+.16*lift,sy=(1+.34*lift)*(1-ecr);
+    g.style.width=Math.max(20,R-L)+'px';g.style.transform=`translateX(${L.toFixed(2)}px) scale(${sx.toFixed(3)},${sy.toFixed(3)})`;
+    g.style.setProperty('--lift',Math.max(0,Math.min(1,lift)).toFixed(3));loupe()}
   function pas(t){const dt=Math.min(.032,(t-(dernierT||t))/1000)||.016;dernierT=t;
     const dir=Math.sign((tL+tR)-(L+R));
-    // bord avant = ressort raide, bord arrière = ressort souple
-    const kA=420,cA=32,kB=190,cB=24;
+    // bord avant = ressort raide, bord arrière = ressort souple (plus souple encore quand la lentille est soulevée)
+    const kA=430,cA=32,kB=170,cB=22;
     const [kl,cl,kr,cr]=dir>0?[kB,cB,kA,cA]:[kA,cA,kB,cB];
     vL+=(kl*(tL-L)-cl*vL)*dt;L+=vL*dt;vR+=(kr*(tR-R)-cr*vR)*dt;R+=vR*dt;
     if(R-L<20)R=L+20;
+    const reste=Math.abs(tL-L)+Math.abs(tR-R);
+    if(voyage&&reste<4&&!tire)voyage=false;
+    const but=(tire||voyage)&&!calme.matches?1:0;
+    // ressort du soulèvement : monte vite, redescend avec un petit rebond
+    const kz=but?520:300,cz=but?34:18;
+    vLift+=(kz*(but-lift)-cz*vLift)*dt;lift+=vLift*dt;if(lift<0&&!but){lift=0;vLift=0}
+    // ressorts de la barre entière
+    const b=bar(),w=(b&&b.offsetWidth)||360;
+    let tx=0,ts=1,te=0;
+    if(tire&&!calme.matches){const d=doigtX-depX;tx=Math.max(-14,Math.min(14,d*.07));ts=1.035;te=Math.min(.035,Math.abs(d)/w*.09)}
+    const tm=document.body.classList.contains('barre-mini')?1:0;
+    vbx+=(260*(tx-bx)-13*vbx)*dt;bx+=vbx*dt;
+    vbs+=(330*(ts-bs)-15*vbs)*dt;bs+=vbs*dt;
+    vbe+=(300*(te-be)-12*vbe)*dt;be+=vbe*dt;
+    vmini+=(280*(tm-mini)-26*vmini)*dt;mini+=vmini*dt;
+    const barreBouge=Math.abs(tx-bx)+Math.abs(vbx)/40+Math.abs(ts-bs)*40+Math.abs(vbs)/5+Math.abs(te-be)*40+Math.abs(vbe)/5+Math.abs(tm-mini)*20+Math.abs(vmini)/5>.02;
+    if(b){if(!barreBouge&&!tire&&tx===0&&ts===1&&te===0&&tm===mini&&Math.abs(bx)<.05){b.style.transform=tm?'translateY(-4px) scale(.85)':''}
+      else{const m=1-.15*mini,sx=bs*m*(1+be),sy=bs*m*(1-.6*be);
+        b.style.transform=`translate(${bx.toFixed(2)}px,${(-4*mini).toFixed(2)}px) scale(${sx.toFixed(4)},${sy.toFixed(4)})`}}
     dessiner();
-    if(Math.abs(tL-L)+Math.abs(tR-R)+Math.abs(vL)+Math.abs(vR)>.6||tire)anim=requestAnimationFrame(pas);
-    else{L=tL;R=tR;vL=vR=0;dessiner();anim=0;dernierT=0}}
+    if(barreBouge||reste+Math.abs(vL)+Math.abs(vR)>.6||tire||voyage||Math.abs(lift-but)>.004||Math.abs(vLift)>.02)anim=requestAnimationFrame(pas);
+    else{L=tL;R=tR;vL=vR=0;lift=but;vLift=0;dessiner();anim=0;dernierT=0}}
   function lancer(){if(!anim){dernierT=0;anim=requestAnimationFrame(pas)}}
   function placer(anime){if(!goutte())return;const c=cibleActif();if(!c){g.style.opacity=0;return}g.style.opacity=1;
-    [tL,tR]=c;if(!pret||!anime){L=tL;R=tR;vL=vR=0;pret=true;dessiner();return}lancer()}
+    [tL,tR]=c;if(!pret||!anime||calme.matches){L=tL;R=tR;vL=vR=0;lift=0;vLift=0;pret=true;dessiner();return}
+    if(Math.abs(tL-L)>4){voyage=true;   // un autre onglet : la lentille se soulève pendant le trajet
+      if(!tire&&!calme.matches){const d=Math.sign(tL-L);vbx+=d*70;vbe+=.5}}   // et la barre suit l'élan, en se déformant un peu
+    lancer()}
   const orig=window.majOnglets;
   window.majOnglets=function(nom){orig(nom);requestAnimationFrame(()=>placer(true))};
 
-  // glisser le doigt : la goutte suit (toujours par ressort), puis se pose sur l'onglet le plus proche
-  function suivre(e){const b=bar(),r=b.getBoundingClientRect(),w=tR-tL;const x=Math.max(6,Math.min(r.width-6-w,e.clientX-r.left-w/2));tL=x;tR=x+w}
-  document.addEventListener('pointerdown',e=>{const b=bar();if(!b||!b.contains(e.target)||!g)return;tire=true;g.classList.add('tire');suivre(e);lancer()});
-  document.addEventListener('pointermove',e=>{if(tire)suivre(e)});
-  document.addEventListener('pointerup',e=>{if(!tire)return;tire=false;g.classList.remove('tire');const b=bar();
-    const o=[...b.querySelectorAll('.onglet')].reduce((m,t)=>{const tr=t.getBoundingClientRect();const d=Math.abs(tr.left+tr.width/2-e.clientX);return d<m.d?{t,d}:m},{d:1e9}).t;
-    if(o&&!o.classList.contains('actif'))o.click();else placer(true)});
+  // glisser le doigt : la lentille suit (toujours par ressort), puis se pose sur l'onglet le plus proche
+  function suivre(e){const b=bar(),r=b.getBoundingClientRect(),w=tR-tL;const x=Math.max(4,Math.min(r.width-4-w,e.clientX-r.left-w/2));tL=x;tR=x+w}
+  document.addEventListener('pointerdown',e=>{const b=bar();if(!b||!b.contains(e.target)||!g)return;
+    tire=true;bouge=false;depX=doigtX=e.clientX;document.body.classList.add('barre-touchee');suivre(e);lancer()});
+  document.addEventListener('pointermove',e=>{if(!tire)return;doigtX=e.clientX;if(Math.abs(e.clientX-depX)>8)bouge=true;suivre(e);lancer()});
+  function lacher(e,annule){if(!tire)return;tire=false;document.body.classList.remove('barre-touchee');const b=bar();
+    const o=annule?null:[...b.querySelectorAll('.onglet')].reduce((m,t)=>{const tr=t.getBoundingClientRect();const d=Math.abs(tr.left+tr.width/2-e.clientX);return d<m.d?{t,d}:m},{d:1e9}).t;
+    if(o&&!o.classList.contains('actif')){
+      // simple toucher : le clic natif du bouton fait le travail ; glissé jusqu'à un autre onglet : on clique nous-mêmes
+      if(bouge){ignorerClic=true;setTimeout(()=>ignorerClic=false,400);o.click()}
+      else placer(true)}
+    else placer(true)}
+  document.addEventListener('pointerup',e=>lacher(e,false));
+  document.addEventListener('pointercancel',e=>lacher(e,true));
+  // après un glissé, le navigateur peut envoyer un clic en plus sur le bouton de départ : on l'écarte
+  document.addEventListener('click',e=>{if(ignorerClic&&e.isTrusted&&e.target.closest&&e.target.closest('.onglets')){ignorerClic=false;e.stopPropagation();e.preventDefault()}},true);
 
   // défilement : vers le bas = barre réduite, vers le haut (ou tout en haut) = barre normale
   let cumul=0;
   document.addEventListener('scroll',e=>{const t=e.target===document?document.scrollingElement:e.target;if(!t)return;
     const y=t.scrollTop||0,d=y-(t.__yPrec||0);t.__yPrec=y;if(!d)return;
     if(Math.sign(d)!==Math.sign(cumul))cumul=0;cumul+=d;
-    if(y<20||cumul<-24)document.body.classList.remove('barre-mini');else if(cumul>24)document.body.classList.add('barre-mini')},{capture:true,passive:true});
-  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.onglets'))document.body.classList.remove('barre-mini')},true);
+    const avant=document.body.classList.contains('barre-mini');
+    if(y<20||cumul<-24)document.body.classList.remove('barre-mini');else if(cumul>24)document.body.classList.add('barre-mini');
+    if(avant!==document.body.classList.contains('barre-mini'))lancer()},{capture:true,passive:true});
+  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.onglets')){document.body.classList.remove('barre-mini');lancer()}},true);
+
+  // thème clair ou foncé : on lit la couleur réelle du fond et on adapte le verre (body.barre-claire)
+  function lum(c){const m=(c||'').match(/[\d.]+/g);if(!m||m.length<3||(m.length>3&&+m[3]===0))return null;
+    const [r,v,b]=m.slice(0,3).map(x=>{x/=255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)});return .2126*r+.7152*v+.0722*b}
+  function majTon(){if(!document.body)return;let l=lum(getComputedStyle(document.body).backgroundColor);
+    if(l===null)l=lum(getComputedStyle(document.documentElement).backgroundColor);
+    document.body.classList.toggle('barre-claire',l!==null&&l>.45)}
+  new MutationObserver(()=>requestAnimationFrame(majTon)).observe(document.documentElement,{attributes:true,attributeFilter:['class','data-theme','style'],subtree:false});
+  function surveillerCorps(){if(!document.body)return;majTon();
+    new MutationObserver(()=>requestAnimationFrame(majTon)).observe(document.body,{attributes:true,attributeFilter:['data-theme','style']})}
+  if(document.body)surveillerCorps();else addEventListener('DOMContentLoaded',surveillerCorps);
 
   addEventListener('resize',()=>placer(false));
-  setInterval(()=>{const b=bar();if(b&&(!g||!b.contains(g)))placer(false)},500);
-  // panneau de la maquette (seulement dans la maquette)
-  addEventListener('load',()=>{if(!/MAQUETTES/.test(location.pathname))return;const p=document.createElement('div');p.id='mq';p.innerHTML='MAQUETTE <button id="mqL">Avec noms</button>';document.body.appendChild(p);
-    document.getElementById('mqL').onclick=function(){document.body.classList.toggle('v-labels');this.textContent=document.body.classList.contains('v-labels')?'Sans noms':'Avec noms';placer(false)}});
+  setInterval(()=>{const b=bar();if(b&&(!g||!b.contains(g)))placer(false);majTon()},500);
 })();

@@ -52,7 +52,7 @@ CONTENU.es.invocations=[
   note:"Según el hadiz, quien la dice durante el día con convicción y muere antes de la tarde entra en el Paraíso; y lo mismo por la noche.",src:['h:inv_istighfar']},
  {id:'yunus',titre:"La súplica de Yunus (Jonás)",ar:"لَآ إِلَٰهَ إِلَّآ أَنتَ سُبْحَٰنَكَ إِنِّى كُنتُ مِنَ ٱلظَّٰلِمِينَ",
   ph:"Lâ ilâha illâ anta, subḥânaka, innî kuntu mina ḍh-ḍhâlimîn.",
-  sens:"¡No hay más dios que Tú! ¡Gloria a Ti! He sido de los impíos",coran:true,
+  sens:"No hay otra divinidad más que Tú. ¡Glorificado seas! En verdad he sido de los injustos.",coran:true,
   note:"Yunus la dijo en el vientre del pez. Según el hadiz, ningún musulmán la dice pidiendo algo sin que Allah le responda.",src:['q:21:87','h:inv_yunus']},
  {id:'detresse',titre:"En la angustia o la dificultad",ar:"لاَ إِلَهَ إِلاَّ اللَّهُ الْعَظِيمُ الْحَلِيمُ، لاَ إِلَهَ إِلاَّ اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لاَ إِلَهَ إِلاَّ اللَّهُ رَبُّ السَّمَوَاتِ، وَرَبُّ الأَرْضِ، وَرَبُّ الْعَرْشِ الْكَرِيمِ",
   ph:"Lâ ilâha illa llâhu l-ʿaḍhîmu l-ḥalîm, lâ ilâha illa llâhu rabbu l-ʿarshi l-ʿaḍhîm, lâ ilâha illa llâhu rabbu s-samâwâti wa rabbu l-arḍi wa rabbu l-ʿarshi l-karîm.",

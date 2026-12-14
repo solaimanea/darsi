@@ -52,7 +52,7 @@ CONTENU.nl.invocations=[
   note:"Volgens de hadith gaat wie haar overdag met overtuiging uitspreekt en vóór de avond sterft het Paradijs binnen; en zo ook voor de nacht.",src:['h:inv_istighfar']},
  {id:'yunus',titre:"De smeekbede van Yoenoes (Jona)",ar:"لَآ إِلَٰهَ إِلَّآ أَنتَ سُبْحَٰنَكَ إِنِّى كُنتُ مِنَ ٱلظَّٰلِمِينَ",
   ph:"Lâ ilâha illâ anta, subḥânaka, innî kuntu mina ḍh-ḍhâlimîn.",
-  sens:"Er is geen god dan U, Heilig bent U: voorwaar, ik behoorde tot de onrechtvaardigen.",coran:true,
+  sens:"Niets of niemand heeft het recht op mijn aanbidding dan U. Perfect en verheerlijkt ben U. Want waarlijk, ik behoorde tot de zondaren.",coran:true,
   note:"Yoenoes sprak haar uit in de buik van de vis. Volgens de hadith spreekt geen moslim haar uit voor iets zonder dat Allah hem verhoort.",src:['q:21:87','h:inv_yunus']},
  {id:'detresse',titre:"Bij angst of moeilijkheden",ar:"لاَ إِلَهَ إِلاَّ اللَّهُ الْعَظِيمُ الْحَلِيمُ، لاَ إِلَهَ إِلاَّ اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لاَ إِلَهَ إِلاَّ اللَّهُ رَبُّ السَّمَوَاتِ، وَرَبُّ الأَرْضِ، وَرَبُّ الْعَرْشِ الْكَرِيمِ",
   ph:"Lâ ilâha illa llâhu l-ʿaḍhîmu l-ḥalîm, lâ ilâha illa llâhu rabbu l-ʿarshi l-ʿaḍhîm, lâ ilâha illa llâhu rabbu s-samâwâti wa rabbu l-arḍi wa rabbu l-ʿarshi l-karîm.",

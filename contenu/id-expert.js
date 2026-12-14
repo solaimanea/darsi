@@ -31,7 +31,7 @@ CONTENU.id.experts={
  {q:"Mana lagi yang juga termasuk lima rukun Islam?",c:["Salat","Puasa Ramadan","Iktikaf","Tarawih","Sedekah"],b:[0,1],e:"Iktikaf, tarawih, dan sedekah dianjurkan, tetapi bukan rukun.",s:['h:piliers']}],
 'p-shahada':[
  {q:"Apa isi syahadat?",c:["Persaksian bahwa tiada tuhan selain Allah","Persaksian bahwa Muhammad ﷺ adalah utusan Allah","Kewajiban berhaji","Daftar para nabi","Jumlah salat"],b:[0,1],e:"Syahadat terdiri dari dua bagian.",s:['f:shahada']},
- {q:"Menurut surah Al-Ikhlas, pernyataan mana yang benar tentang Allah?",c:["Dia Maha Esa","Dia tidak beranak","Dia tidak diperanakkan","Dia memiliki tandingan","Dia membutuhkan yang lain"],b:[0,1,2],e:"“Dan tidak ada seorangpun yang setara dengan Dia.” (Kementerian Agama RI)",s:['q:112:1','q:112:3','q:112:4']}],
+ {q:"Menurut surah Al-Ikhlas, pernyataan mana yang benar tentang Allah?",c:["Dia Maha Esa","Dia tidak beranak","Dia tidak diperanakkan","Dia memiliki tandingan","Dia membutuhkan yang lain"],b:[0,1,2],e:"“Dan tidak ada sesuatu yang setara dengan Dia.” (Kementerian Agama RI)",s:['q:112:1','q:112:3','q:112:4']}],
 'p-priere':[
  {q:"Salat wajib mana yang terdiri dari 4 rakaat?",c:["Zuhur","Asar","Isya","Subuh","Magrib"],b:[0,1,2],e:"Subuh terdiri dari 2 rakaat dan Magrib 3.",s:['f:rakat']},
  {q:"Pernyataan mana yang benar tentang salat?",c:["Salat dilakukan menghadap Kakbah","Salat diwajibkan pada waktu-waktu tertentu","Azan mengumumkan masuknya waktu salat","Salat dilakukan sekali seminggu","Salat dilakukan menghadap Madinah"],b:[0,1,2],e:"Lima kali sehari, menghadap kiblat.",s:['q:2:144','q:4:103']}],

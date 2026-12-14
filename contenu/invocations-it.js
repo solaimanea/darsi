@@ -53,7 +53,7 @@ CONTENU.it.invocations=[
   note:"Secondo l'hadith, chi la dice di giorno con convinzione e muore prima di sera entra in Paradiso; lo stesso vale per la notte.",src:['h:inv_istighfar']},
  {id:'yunus',titre:"L'invocazione di Yûnus (Giona)",ar:"لَآ إِلَٰهَ إِلَّآ أَنتَ سُبْحَٰنَكَ إِنِّى كُنتُ مِنَ ٱلظَّٰلِمِينَ",
   ph:"Lâ ilâha illâ anta, subḥânaka, innî kuntu mina ḍh-ḍhâlimîn.",
-  sens:"Non c'è altro dio all'infuori di Te! Gloria a Te! Io sono stato un ingiusto!",coran:true,
+  sens:"Non c’è divinità all’infuori di Te. Gloria Tua! Sono stato, in verità, tra gli ingiusti!",coran:true,
   note:"Yûnus la pronunciò nel ventre del pesce. Secondo l'hadith, nessun musulmano la pronuncia per una cosa senza che Allah gli risponda.",src:['q:21:87','h:inv_yunus']},
  {id:'detresse',titre:"Nell'angoscia o nella difficoltà",ar:"لاَ إِلَهَ إِلاَّ اللَّهُ الْعَظِيمُ الْحَلِيمُ، لاَ إِلَهَ إِلاَّ اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لاَ إِلَهَ إِلاَّ اللَّهُ رَبُّ السَّمَوَاتِ، وَرَبُّ الأَرْضِ، وَرَبُّ الْعَرْشِ الْكَرِيمِ",
   ph:"Lâ ilâha illa llâhu l-ʿaḍhîmu l-ḥalîm, lâ ilâha illa llâhu rabbu l-ʿarshi l-ʿaḍhîm, lâ ilâha illa llâhu rabbu s-samâwâti wa rabbu l-arḍi wa rabbu l-ʿarshi l-karîm.",
