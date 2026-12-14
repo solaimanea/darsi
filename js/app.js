@@ -1267,5 +1267,7 @@ addEventListener('resize',majMargeOnglets);if(document.readyState==='loading')ad
 /* 2026-12-09 : ouverte par une autre appli JINA (darsi://dhikr, darsi://qibla) */
 // darsi://dhikr/matin, darsi://dhikr/soir, darsi://dhikr/priere/fajr : directement sur le compteur (premier pas encore fini)
 LIENS.ecouter(([a,g,p])=>{if(a==='qibla')return ouvrirQibla();if(a!=='dhikr')return;ouvrirDhikr(null);
-  const G=DHIKR.find(x=>x.m===g);if(!G)return;const d=g==='priere'?G.l.find(x=>x.id===p):(G.l.find(x=>!dhFini(x))||G.l[0]);
+  const G=DHIKR.find(x=>x.m===g);if(!G)return;// 2026-12-14 (widgets) : darsi://dhikr/priere sans nom → la dernière prière commencée
+  if(g==='priere'&&!p){try{const L=lieuQibla(),H=L&&prHeures(new Date(),L.lat,L.lon),n=new Date();p=H&&['isha','maghrib','asr','dhuhr','fajr'].find(x=>n>=H[x])}catch(e){}if(!p){const h=new Date().getHours();p=h<12?'fajr':h<15?'dhuhr':h<18?'asr':h<20?'maghrib':'isha'}}
+  const d=g==='priere'?G.l.find(x=>x.id===p):(G.l.find(x=>!dhFini(x))||G.l[0]);
   if(d){DH_CRET='ouvrirDhikr()';ouvrirCompteur(d.id)}});

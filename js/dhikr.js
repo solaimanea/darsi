@@ -198,15 +198,28 @@ function dhFin(d){const g=dhGroupe(d),pv=d;DH_ID=null;if(typeof DV!=='undefined'
 function dhPoser(d,i,n){const c=dhC();if(n>0)c[dhCle(d,i)]=n;else delete c[dhCle(d,i)];sauver();dhVersMontre()}
 /* Lien avec l'Apple Watch (appli iPhone seulement, 2026-12-02) : adhkar faits d'un côté = cochés de l'autre (plus grand compte gardé). */
 function dhLienMontre(){try{return window.webkit&&webkit.messageHandlers&&webkit.messageHandlers.darsiMontre}catch(e){return null}}
-function dhVersMontre(){const h=dhLienMontre();if(h){dhC();const m={j:S.dhikr.j,c:S.dhikr.c};
-  // 2026-12-03 : heures des prières du jour pour la montre, qui range alors son « après la prière » sous la bonne prière (dhuhr.3…)
+// 2026-12-14 : résumé pour les widgets (iPhone et Android) : heures des prières + [faits, total] du matin, du soir et de chaque prière
+function dhEtatWidget(){dhC();const w={j:S.dhikr.j,pr:{},m:{}};
   try{const L=typeof lieuQibla==='function'&&lieuQibla(),H=L&&typeof prHeures==='function'?prHeures(new Date(),L.lat,L.lon):null;
-    if(H)m.pr=Object.fromEntries(['fajr','dhuhr','asr','maghrib','isha'].map(k=>[k,H[k].getTime()]))}catch(e){}
+    if(H)w.pr=Object.fromEntries(['fajr','dhuhr','asr','maghrib','isha'].map(k=>[k,H[k].getTime()]))}catch(e){}
+  try{const G=k=>DHIKR.find(g=>g.m===k).l.filter(d=>!dhLibre(d));
+    for(const k of ['matin','soir'])w.m[k]=[G(k).filter(dhFini).length,G(k).length];
+    for(const d of DHIKR.find(g=>g.m==='priere').l)w.m[d.id]=[d.p.filter(([,n],i)=>dhN(d,i)>=n).length,d.p.length]}catch(e){}
+  return w}
+let DH_WA=null;
+function dhWidgetAndroid(){try{const C=window.Capacitor;if(!C||!C.getPlatform||C.getPlatform()!=='android')return null;
+  return DH_WA||(DH_WA=C.registerPlugin?C.registerPlugin('WidgetDarsi'):C.Plugins&&C.Plugins.WidgetDarsi)}catch(e){return null}}
+function dhVersMontre(){let w=null;try{w=dhEtatWidget()}catch(e){}
+  const A=dhWidgetAndroid();if(A&&w){try{A.ecrire({etat:JSON.stringify(w)}).catch(()=>{})}catch(e){}}
+  const h=dhLienMontre();if(h){dhC();const m={j:S.dhikr.j,c:S.dhikr.c};
+  // 2026-12-03 : heures des prières du jour pour la montre, qui range alors son « après la prière » sous la bonne prière (dhuhr.3…)
+  if(w){if(Object.keys(w.pr).length)m.pr=w.pr;m.w=w}
   try{h.postMessage(m)}catch(e){}}}
 window.dhDepuisMontre=function(o){if(!o||!o.c)return;const c=dhC();if(o.j!==S.dhikr.j)return;let ch=0;
   for(const k in o.c)if(o.c[k]>(c[k]||0)){c[k]=o.c[k];ch=1}
   if(!ch)return;sauver();
   if($('e-dhikr')&&$('e-dhikr').classList.contains('actif')){if(DH_ID)ouvrirCompteur(DH_ID);else ouvrirDhikr()}};
+if(dhWidgetAndroid()){setTimeout(dhVersMontre,1200);document.addEventListener('visibilitychange',()=>{if(!document.hidden)dhVersMontre()})}
 if(dhLienMontre()){setTimeout(()=>{const h=dhLienMontre();try{h.postMessage({demande:1})}catch(e){}dhVersMontre()},800);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){try{dhLienMontre().postMessage({demande:1})}catch(e){}}})}
 function dhCompter(id,el){
