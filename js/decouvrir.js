@@ -107,7 +107,8 @@ function frais(pool,cle,poids,large){poids=poids||(()=>0);if(!pool.length&&large
   if(m>0&&large){const L=large();if(L.length){let m2=Infinity;L.forEach(x=>{m2=Math.min(m2,sc(x))});if(m2<m){pool=L;m=m2}}}
   const x=hasard(pool.filter(y=>sc(y)===m));filMarquer(cle(x));return x}
 // sans Darsi Plus, le fil ne montre pas le contenu des leçons payantes
-const filLecons=cat=>(cat?parTheme(cat):LECONS).filter(l=>typeof PLUS==='undefined'||PLUS.peut(l.id));
+// 2026-12-15 : le fil ne montre que les leçons écrites dans la langue choisie (plus de carte en français dans une autre langue)
+const filLecons=cat=>{const L=(cat?parTheme(cat):LECONS).filter(l=>typeof PLUS==='undefined'||PLUS.peut(l.id)),T=L.filter(l=>!lecon(l.id).repli);return T.length||!cat?(T.length?T:L):T};
 const filQuestions=cat=>filLecons(cat).flatMap(l=>questionsDe(l.id)).filter(x=>!x.m);
 const filParas=cat=>filLecons(cat).flatMap(l=>lecon(l.id).texte.map((_,i)=>({id:l.id,i})));
 function fabriquerCarte(){
