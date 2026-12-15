@@ -141,10 +141,12 @@ function aller(nom){
   accFixe();setTimeout(accFixe,800);
 }
 // 2026-12-01 : l'accueil ne défile pas (pas de barre à droite) quand tout tient au-dessus des onglets
+// 2026-12-16 : barre Apple (iOS 26) = barre web cachée (haut 0) : on mesure alors au-dessus de la barre native, sinon l'accueil n'était jamais bloqué
 function accFixe(){const H=document.documentElement,e=$('e-accueil');H.classList.remove('acc-fixe');
+  H.classList.toggle('acc-sans-rebond',!!(e&&e.classList.contains('actif')));   // 2026-12-16 : accueil = jamais de rebond élastique
   if(!e||!e.classList.contains('actif'))return;
   requestAnimationFrame(()=>{const o=document.querySelector('nav');let bas=0;for(const x of e.children){const r=x.getBoundingClientRect();if(r.height)bas=Math.max(bas,r.bottom+scrollY)}
-    const lim=o?o.getBoundingClientRect().top:innerHeight;H.classList.toggle('acc-fixe',bas<=lim+4)})}
+    const ro=o&&o.getBoundingClientRect(),lim=ro&&ro.height?ro.top:innerHeight-(parseFloat(getComputedStyle(H).getPropertyValue('--bn-bas'))||100);H.classList.toggle('acc-fixe',bas<=lim+4)})}
 addEventListener('resize',()=>accFixe());
 function boutonRetour(action,cle='retour'){return `<button class="retour" onclick="${action}">${ic('gauche','sm')} ${t(cle)}</button>`}
 function selecteurLangue(compact=false){

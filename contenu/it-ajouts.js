@@ -1,0 +1,97 @@
+/* Darsi — Destin, révélation, al-Fâtiha, sincérité, voisin (italiano), traduit du français le 2026-12-15. */
+'use strict';
+Object.assign(CONTENU.it.lecons,{
+
+/* ---------- Fede ---------- */
+'f-qadar':{titre:"Credere nel destino (al-qadar)",
+ texte:["Credere nel destino è il sesto pilastro della fede. Quando Jibrîl interrogò il Profeta ﷺ sulla fede, egli rispose: credere in Allah, nei Suoi angeli, nei Suoi Libri, nei Suoi messaggeri, nell'Ultimo Giorno, e credere nel destino, nel suo bene come nel suo male.",
+  "Allah sa tutto e ha scritto tutto. Egli dice: «In verità Noi abbiamo creato ogni cosa con criterio». Il Profeta ﷺ disse che Allah ha scritto i destini delle creature cinquantamila anni prima di creare i cieli e la terra. Nulla accade senza il Suo permesso.",
+  "Credere nel destino non vuol dire restare senza fare nulla. Il Profeta ﷺ disse: «Agite, perché a ciascuno sarà reso facile ciò per cui è stato creato». Si fa del proprio meglio, poi ci si affida ad Allah. Se capita una disgrazia, non si dice «se solo avessi…», ma: Allah lo ha decretato, ed Egli fa ciò che vuole."],
+ retenir:"Tutto accade per la scienza e la volontà di Allah; il credente fa del suo meglio, si affida ad Allah, ringrazia nella gioia ed è paziente nella prova.",
+ sources:['h:jibril','q:54:49','h:qadar_ecrit','q:57:22','h:qadar_agir','q:3:159','h:croyant_fort','h:croyant_affaire'],
+ quiz:[
+  {q:"Che posto ha la fede nel destino tra i pilastri della fede?",c:["Il primo","Il terzo","Il sesto","Il decimo"],b:2,e:"Nel hadith di Jibrîl il destino è citato per ultimo, dopo Allah, gli angeli, i Libri, i messaggeri e l'Ultimo Giorno.",s:['h:jibril']},
+  {q:"Completa il versetto: «In verità Noi abbiamo creato ogni cosa…»",c:["…in un istante","…con criterio","…senza scopo","…per divertirCi"],b:1,e:"«In verità Noi abbiamo creato ogni cosa con criterio» (Al-Qamar, 54:49).",s:['q:54:49']},
+  {q:"Quanto tempo prima della creazione dei cieli e della terra Allah ha scritto i destini?",c:["Mille anni","Cento anni","Un giorno","Cinquantamila anni"],b:3,e:"Il Profeta ﷺ disse che Allah ha scritto i destini delle creature cinquantamila anni prima di creare i cieli e la terra.",s:['h:qadar_ecrit']},
+  {q:"Il destino comprende solo le cose buone?",c:["Sì, solo il bene","No: il bene come il male","Solo ciò che scegliamo","Solo ciò che accade ai profeti"],b:1,e:"Il hadith di Jibrîl dice di credere nel destino, nel suo bene come nel suo male.",s:['h:jibril']},
+  {q:"Alcuni compagni chiedono se bisogna contare su ciò che è scritto e smettere di agire. Che cosa risponde il Profeta ﷺ?",c:["Sì, tutto è già scritto","Solo i sapienti devono agire","Bisogna aspettare un segno","Agite, a ciascuno sarà reso facile ciò per cui è stato creato"],b:3,e:"Il destino non sostituisce l'impegno: si agisce, e Allah rende facile a ciascuno la via per cui è stato creato.",s:['h:qadar_agir']},
+  {q:"Secondo la sura Al-Ḥadîd, dove è scritta ogni sventura prima che avvenga?",c:["In un Libro","Nelle stelle","Nei sogni","Da nessuna parte"],b:0,e:"«Non capita sventura in terra, né a voi stessi, che non sia stata già scritta in un Libro prima che avvenga».",s:['q:57:22']},
+  {q:"Che cosa dice Allah al Profeta ﷺ una volta presa una decisione?",c:["Di cambiare idea","Di aspettare l'accordo di tutti","Di affidarsi ad Allah","Di lasciar perdere tutto"],b:2,e:"«Ma se prendi la tua decisione, affidati ad Allāh: in verità Allāh ama quelli che si affidano a Lui».",s:['q:3:159']},
+  {q:"La tua squadra perde nonostante i tuoi sforzi. Che cosa consiglia di dire il Profeta ﷺ?",c:["«Se solo avessi fatto diversamente…»","Allah lo ha decretato, ed Egli fa ciò che vuole","Che è colpa degli altri","Niente, bisogna tenere il broncio"],b:1,e:"Il Profeta ﷺ disse di non dire «se avessi fatto questo…», perché il «se» apre la porta allo Shayṭân.",s:['h:croyant_fort']},
+  {q:"Secondo il hadith del credente forte, che cosa deve fare il credente?",c:["Cercare ciò che gli è utile e chiedere l'aiuto di Allah","Non provare più nulla","Contare solo su sé stesso","Arrendersi al primo fallimento"],b:0,e:"«Impegnati in ciò che ti è utile, chiedi l'aiuto di Allah e non arrenderti».",s:['h:croyant_fort']},
+  {q:"Perché la condizione del credente è sorprendente?",c:["Non gli accade mai nulla di male","Diventa sempre ricco","Tutto è un bene per lui: ringrazia nella gioia ed è paziente nella prova","Non ha mai preoccupazioni"],b:2,e:"Il Profeta ﷺ disse che tutto è un bene per il credente: se gli capita una gioia, ringrazia; se gli capita una prova, è paziente.",s:['h:croyant_affaire']}]},
+
+/* ---------- Corano ---------- */
+'c-revelation':{titre:"La rivelazione del Corano",
+ texte:["Il Corano cominciò a scendere durante il mese di Ramadan, in una notte benedetta. Allah dice: «In verità (il Libro) lo facemmo discendere nella notte del Prestigio». Questa notte «è migliore di mille mesi».",
+  "Al Profeta ﷺ piaceva ritirarsi nella grotta di Hira, vicino alla Mecca. Un giorno l'angelo venne e gli disse: «Leggi!». Egli rispose: «Non so leggere». Alla terza volta l'angelo recitò: «Leggi nel nome del tuo Dio, Colui che creò». Il Profeta ﷺ tornò da Khadîja con il cuore tremante, ed ella lo rassicurò.",
+  "Il Profeta ﷺ ricevette la rivelazione a quarant'anni. Poi rimase tredici anni alla Mecca e dieci anni a Medina: il Corano scese poco a poco, per circa ventitré anni. Ogni notte di Ramadan Jibrîl veniva a studiare il Corano con lui."],
+ retenir:"Il Corano cominciò a scendere nella Notte del Destino (al-Qadr), nella grotta di Hira, per mezzo dell'angelo Jibrîl; scese poco a poco per circa 23 anni.",
+ sources:['q:97:1','q:97:3','q:2:185','h:hira','q:96:1','q:26:193','h:vie','q:17:106','h:jibril_ramadan'],
+ quiz:[
+  {q:"In quale mese il Corano cominciò a scendere?",c:["Shawwâl","Ramadan","Muḥarram","Rajab"],b:1,e:"«Il Mese di Ramadhan, ﴿شَهْرُ رَمَضَانَ﴾ in cui il Corano è stato fatto discendere».",s:['q:2:185']},
+  {q:"In quale notte è stato fatto discendere il Corano?",c:["La Notte del Destino (al-Qadr)","La notte del viaggio notturno","La notte dell'ʿÎd","La prima notte dell'anno"],b:0,e:"«In verità (il Libro) lo facemmo discendere nella notte del Prestigio».",s:['q:97:1']},
+  {q:"La Notte del Destino è migliore di…",c:["cento giorni","dieci anni","una settimana","mille mesi"],b:3,e:"«La notte del Prestigio è migliore di mille mesi».",s:['q:97:3']},
+  {q:"Dove ricevette il Profeta ﷺ la prima rivelazione?",c:["Nella moschea di Medina","Nella grotta di Hira","Vicino alla Kaʿba","Nel deserto di Siria"],b:1,e:"Gli piaceva ritirarsi nella grotta di Hira; è lì che gli giunse la verità.",s:['h:hira']},
+  {q:"Quale angelo portò la rivelazione?",c:["Mikâ'îl","Isrâfîl","Jibrîl","Mâlik"],b:2,e:"Il Corano lo chiama «l’Angelo fedele»: è Jibrîl, che ripassava anche il Corano con il Profeta ﷺ.",s:['q:26:193','h:jibril_ramadan']},
+  {q:"Qual è la prima parola rivelata?",c:["«Leggi!»","«Prega!»","«Di’!»","«Alzati!»"],b:0,e:"«Leggi nel nome del tuo Dio, Colui che creò»: sono le prime parole rivelate.",s:['q:96:1','h:hira']},
+  {q:"Che cosa rispose il Profeta ﷺ quando l'angelo gli disse «Leggi!»?",c:["«Sono pronto»","«Chi sei?»","«Più tardi»","«Non so leggere»"],b:3,e:"Non sapeva leggere. L'angelo ripeté tre volte, poi recitò i primi versetti della sura Al-ʿAlaq.",s:['h:hira']},
+  {q:"Da chi tornò il Profeta ﷺ dopo questo incontro?",c:["Abû Bakr","Khadîja","ʿAlî","Suo zio Abû Ṭâlib"],b:1,e:"Le disse: «Copritemi!». Ella lo rassicurò: Allah non ti umilierà mai, perché sei buono con i tuoi parenti e aiuti i poveri.",s:['h:hira']},
+  {q:"Per quanti anni circa è sceso il Corano?",c:["3 anni","10 anni","23 anni","40 anni"],b:2,e:"Rivelazione ricevuta a 40 anni, poi 13 anni alla Mecca e 10 anni a Medina: «perché tu lo reciti alla gente gradualmente, e l’abbiamo fatto discendere come Rivelazione».",s:['h:vie','q:17:106']},
+  {q:"Che cosa faceva Jibrîl ogni notte di Ramadan con il Profeta ﷺ?",c:["Studiava il Corano con lui","Gli portava da mangiare","Viaggiava con lui","Niente di particolare"],b:0,e:"Jibrîl lo incontrava ogni notte di Ramadan per studiare il Corano con lui, e il Profeta ﷺ era allora ancora più generoso.",s:['h:jibril_ramadan']}]},
+
+'c-fatiha':{titre:"La sura Al-Fâtiha",
+ texte:["Al-Fâtiha, «l'Aprente», è la prima sura del Corano. Conta sette versetti: i «sette versetti ripetuti». Il Profeta ﷺ l'ha chiamata la Madre del Corano, e ha detto che è la sura più grande del Corano.",
+  "Si recita in ogni rakʿa della preghiera. Il Profeta ﷺ disse: «Non c'è preghiera per chi non recita la Fâtiha del Libro». La recitava in ogni rakʿa, seguita da un'altra sura nelle prime due.",
+  "Comincia con la lode: «La lode sia ad Allāh, Dio dei Mondi». Si riconosce che Allah è il Compassionevole, «il Sovrano del Giorno del Giudizio». Gli si dice che serviamo Lui solo e a Lui solo chiediamo aiuto, poi si chiede: «Guidaci alla retta via»."],
+ retenir:"Al-Fâtiha, Madre del Corano, ha sette versetti; si recita in ogni rakʿa: lode, misericordia, Giorno del Giudizio e richiesta della retta via.",
+ sources:['q:1:1','q:1:2','q:1:4','q:1:5','q:1:6','q:1:7','q:15:87','h:fatiha_mere','h:fatiha_grande','h:fatiha','h:fatiha_rakaat','h:fatiha_partage'],
+ quiz:[
+  {q:"Che cosa significa «Al-Fâtiha»?",c:["La Fine","La Luce","L'Aprente","La Vacca"],b:2,e:"È l'apertura del Libro: la sura che apre il Corano.",s:['h:fatiha']},
+  {q:"Quanti versetti conta Al-Fâtiha?",c:["Cinque","Sei","Sette","Dieci"],b:2,e:"Sono i «sette versetti ripetuti», come ha spiegato il Profeta ﷺ.",s:['q:15:87','h:fatiha_grande']},
+  {q:"Quale nome dà il Profeta ﷺ ad Al-Fâtiha?",c:["La Madre del Corano","Il Cuore del Corano","La Chiave del Paradiso","La sura della luce"],b:0,e:"Il Profeta ﷺ disse che la Madre del Corano sono i sette versetti ripetuti e il Sublime Corano.",s:['h:fatiha_mere']},
+  {q:"Secondo il Profeta ﷺ, qual è la sura più grande del Corano?",c:["Al-Baqara","Yâ-Sîn","Al-Ikhlâs","Al-Fâtiha"],b:3,e:"Lo insegnò a un compagno: «La lode sia ad Allāh, Dio dei Mondi» è la sura più grande del Corano.",s:['h:fatiha_grande']},
+  {q:"Che ne è di una preghiera senza Al-Fâtiha?",c:["Vale doppio","Non è valida","È solo più corta","Niente di speciale"],b:1,e:"«Non c'è preghiera per chi non recita la Fâtiha del Libro».",s:['h:fatiha']},
+  {q:"In quali rakʿa il Profeta ﷺ recitava Al-Fâtiha?",c:["Solo nella prima","Solo nelle prime due","In ogni rakʿa","Solo il venerdì"],b:2,e:"Recitava Al-Fâtiha in ogni rakʿa, seguita da un'altra sura nelle prime due.",s:['h:fatiha_rakaat']},
+  {q:"Completa: «La lode sia ad Allāh, …»",c:["Dio dei Mondi","Re dei re","il Potente, il Saggio","Creatore dei cieli"],b:0,e:"«La lode sia ad Allāh, Dio dei Mondi» (1:2).",s:['q:1:2']},
+  {q:"Chi è «il Sovrano del Giorno del Giudizio»?",c:["Un angelo","Il Profeta ﷺ","Allah","Il più anziano dei giudici"],b:2,e:"È Allah: Lui solo giudicherà tutti nell'Ultimo Giorno.",s:['q:1:4']},
+  {q:"Che cosa si chiede ad Allah in Al-Fâtiha?",c:["Ricchezze","Una lunga vita","Di vedere gli angeli","Di guidarci alla retta via"],b:3,e:"«Guidaci alla retta via, la via di quelli a cui hai concesso la Tua grazia».",s:['q:1:6','q:1:7']},
+  {q:"Secondo un hadith, tra chi Allah ha diviso la preghiera?",c:["Tra l'imam e i fedeli","Tra Allah e il Suo servo","Tra gli angeli e gli uomini","Tra il mattino e la sera"],b:1,e:"Allah ha detto: Ho diviso la preghiera tra Me e il Mio servo, e il Mio servo avrà ciò che chiede. Quando dice «La lode sia ad Allāh, Dio dei Mondi», Allah dice: Il Mio servo Mi ha lodato.",s:['h:fatiha_partage']}]},
+
+/* ---------- Comportamento ---------- */
+'m-verite':{titre:"Dire la verità",
+ texte:["La sincerità è una bella qualità del credente. Allah dice: «O credenti, temete Allāh e siate tra i veritieri!». Il credente dice la verità, anche quando è difficile, anche per una piccola cosa.",
+  "Il Profeta ﷺ disse: «La sincerità conduce alla pietà, e la pietà conduce al Paradiso». Si continua a dire la verità fino a essere registrati presso Allah come veritieri. La menzogna invece conduce al male, e il male conduce al Fuoco.",
+  "La menzogna è un segno dell'ipocrita: «quando parla, mente; quando promette, non mantiene la parola; quando gli si affida qualcosa, tradisce». Se si è fatta una sciocchezza, è meglio ammetterlo che mentire. Allah dice: «temete Allāh e pronunciate parole utili»."],
+ retenir:"La sincerità conduce al Paradiso, la menzogna conduce al Fuoco; il credente dice la verità, mantiene le promesse e restituisce ciò che gli è stato affidato.",
+ sources:['q:9:119','q:33:70','q:39:33','h:verite','h:hypocrite'],
+ quiz:[
+  {q:"Tra chi Allah chiede ai credenti di stare?",c:["Tra i ricchi","Tra i veritieri","Tra i più forti","Tra i più numerosi"],b:1,e:"«O credenti, temete Allāh e siate tra i veritieri!»",s:['q:9:119']},
+  {q:"Dove conduce la sincerità, secondo il hadith?",c:["Alla fama","Alla ricchezza","Alla pietà, poi al Paradiso","Alla solitudine"],b:2,e:"«La sincerità conduce alla pietà, e la pietà conduce al Paradiso».",s:['h:verite']},
+  {q:"Dove conduce la menzogna?",c:["Al male, poi al Fuoco","Al successo","A niente","Alla felicità"],b:0,e:"La menzogna conduce al male, e il male conduce al Fuoco.",s:['h:verite']},
+  {q:"Chi continua a dire la verità finisce per essere…",c:["dimenticato da tutti","deriso dagli altri","più povero","registrato presso Allah come veritiero"],b:3,e:"Si continua a dire la verità fino a essere registrati presso Allah come veritieri.",s:['h:verite']},
+  {q:"Quanti segni dell'ipocrita cita il hadith?",c:["Uno","Due","Tre","Sette"],b:2,e:"Tre segni: mente quando parla, non mantiene le promesse, tradisce ciò che gli si affida.",s:['h:hypocrite']},
+  {q:"Quale di questi è un segno dell'ipocrita?",c:["Sorride spesso","Quando promette, non mantiene la parola","Prega di notte","Aiuta i suoi vicini"],b:1,e:"Non mantenere la promessa è uno dei tre segni dell'ipocrita.",s:['h:hypocrite']},
+  {q:"Hai rotto un bicchiere per sbaglio. Che cosa fai?",c:["Dire che è stato il tuo fratellino","Nascondere i pezzi e non dire nulla","Dire la verità, anche se è difficile","Dire che è stato il gatto"],b:2,e:"Il credente dice la verità anche quando è difficile: la sincerità conduce al bene.",s:['q:9:119','h:verite']},
+  {q:"Che cosa chiede Allah nella sura Al-Aḥzâb (33:70)?",c:["Pronunciate parole utili","Parlate il meno possibile","Parlate ad alta voce","Parlate solo con i sapienti"],b:0,e:"«O credenti, temete Allāh e pronunciate parole utili».",s:['q:33:70']},
+  {q:"Secondo la sura Az-Zumar (39:33), chi sono i timorati?",c:["Quelli che parlano molto","Colui che è venuto con la verità e colui che ci ha creduto","Quelli che vincono sempre","Quelli che non dicono nulla"],b:1,e:"«E colui che è venuto con la verità e colui che ci ha creduto, quelli sono i timorati».",s:['q:39:33']},
+  {q:"Un amico ti presta un libro e tu non glielo restituisci mai. È…",c:["Non è grave","Permesso se il libro è vecchio","Un regalo","Tradire la fiducia, un segno dell'ipocrita"],b:3,e:"Quando si affida qualcosa all'ipocrita, egli tradisce. Il credente restituisce ciò che gli è stato affidato.",s:['h:hypocrite']}]},
+
+'m-voisin':{titre:"I diritti del vicino",
+ texte:["Allah ordina di essere buoni con il vicino. Nella sura An-Nisâ' cita, tra coloro verso cui agire con bontà, «il parente vicino, il vicino di casa». Il Profeta ﷺ disse che Jibrîl non smise di raccomandargli il vicino, al punto che pensò che ne avrebbe fatto un erede.",
+  "Non fare del male al proprio vicino fa parte della fede. Il Profeta ﷺ disse tre volte: «Per Allah, non è credente!». Gli chiesero: chi dunque? Rispose: colui il cui vicino non è al sicuro dai suoi misfatti. Disse anche: «Chi crede in Allah e nell'Ultimo Giorno non faccia del male al suo vicino».",
+  "Essere un buon vicino significa anche donare. Il Profeta ﷺ disse che una vicina non deve disprezzare il regalo della sua vicina, fosse anche un semplice zoccolo di pecora. E ad ʿÂ'isha consigliò di donare prima al vicino la cui porta è più vicina. Salutare, fare meno rumore, condividere un piatto: questi piccoli gesti contano."],
+ retenir:"Il vicino ha grandi diritti: non fargli mai del male, essere buoni con lui e fargli dei doni, cominciando dalla porta più vicina.",
+ sources:['q:4:36','h:voisin','h:voisin_securite','h:parler_bien','h:voisin_cadeau','h:voisin_porte'],
+ quiz:[
+  {q:"Chi cita il Corano in An-Nisâ' (4:36) tra coloro verso cui essere buoni?",c:["Solo i ricchi","Il parente vicino e il vicino di casa","Solo la propria famiglia","Nessuno"],b:1,e:"Allah chiede di essere benevoli verso i genitori, i parenti… «il parente vicino, il vicino di casa».",s:['q:4:36']},
+  {q:"Chi non smise di raccomandare il vicino al Profeta ﷺ?",c:["Abû Bakr","Khadîja","ʿUmar","Jibrîl"],b:3,e:"Il Profeta ﷺ disse che Jibrîl non smise di raccomandargli il vicino.",s:['h:voisin']},
+  {q:"Fino a che punto Jibrîl gli raccomandò il vicino?",c:["Pensò che il vicino sarebbe diventato suo erede","Pensò di dover traslocare","Pensò che il vicino dovesse pregare con lui","Pensò che il vicino dovesse pagare per lui"],b:0,e:"Al punto che il Profeta ﷺ pensò che Jibrîl avrebbe fatto del vicino un erede.",s:['h:voisin']},
+  {q:"Quante volte il Profeta ﷺ disse «Per Allah, non è credente!»?",c:["Una volta","Due volte","Tre volte","Sette volte"],b:2,e:"Lo ripeté tre volte per mostrare quanto è grave.",s:['h:voisin_securite']},
+  {q:"Di chi parlava dicendo «non è credente»?",c:["Di chi non presta nulla","Di colui il cui vicino non è al sicuro dai suoi misfatti","Di chi abita lontano","Di chi non ha vicini"],b:1,e:"Colui il cui vicino non è al sicuro dai suoi misfatti non ha una fede completa.",s:['h:voisin_securite']},
+  {q:"Secondo Sahih Muslim, chi non entrerà in Paradiso?",c:["Chi ha una casa piccola","Chi non conosce i suoi vicini","Colui il cui vicino non è al sicuro dai suoi misfatti","Chi trasloca spesso"],b:2,e:"«Non entrerà in Paradiso colui il cui vicino non è al sicuro dai suoi misfatti».",s:['h:voisin_securite']},
+  {q:"Completa: «Chi crede in Allah e nell'Ultimo Giorno…»",c:["…non faccia del male al suo vicino","…non parli mai con il suo vicino","…viva da solo","…cambi quartiere"],b:0,e:"Non fare del male al proprio vicino è un segno di fede in Allah e nell'Ultimo Giorno.",s:['h:parler_bien']},
+  {q:"La tua vicina ti regala una cosa piccolissima. Che cosa fai?",c:["Rifiutarla","Prenderla in giro","Non disprezzarla e ringraziarla","Buttarla via"],b:2,e:"Il Profeta ﷺ disse che una vicina non deve disprezzare il regalo della sua vicina, fosse anche uno zoccolo di pecora.",s:['h:voisin_cadeau']},
+  {q:"A quale vicino donare per primo?",c:["Al più ricco","Al più anziano","A quello che conosci meglio","A quello la cui porta è più vicina"],b:3,e:"ʿÂ'isha chiese a quale di due vicini donare; egli rispose: a quello la cui porta è più vicina.",s:['h:voisin_porte']},
+  {q:"Fai rumore la sera tardi e il tuo vicino ha un neonato. Che cosa fai?",c:["Continuare, sono a casa mia","Abbassare il rumore per non disturbarlo","Alzare la musica","Aspettare che si lamenti"],b:1,e:"Il credente non fa del male al suo vicino: rispettarlo vuol dire anche rispettare il suo riposo.",s:['h:parler_bien','h:voisin_securite']}]}
+});

@@ -74,3 +74,8 @@ body.ecran-accueil.avec-onglets .app{padding-bottom:calc(96px + var(--sbo,var(--
 
 /* 2026-12-14 : iPhone iOS 26+ : la vraie barre d'Apple est dessinée par l'appli (Swift), la barre web est cachée */
 html.barre-native body .onglets,html.barre-native body.mu-plein .onglets,html.barre-native body.mu-plein.mu-barres .onglets{display:none!important}
+
+/* 2026-12-16 : avec la barre Apple, l'accueil s'étire jusqu'au-dessus d'elle (hauteur mesurée par l'appli : --bn-bas).
+   Avant, le calcul gardait la place de la barre web : tuiles rétrécies et ~90 px vides en bas. */
+html.barre-native body.avec-onglets #e-accueil.actif{min-height:calc(100dvh - var(--st,0px) - var(--bn-bas,96px) - 22px)}
+html.barre-native body.ecran-accueil.avec-onglets .app{padding-bottom:calc(var(--bn-bas,96px) + 10px)!important}

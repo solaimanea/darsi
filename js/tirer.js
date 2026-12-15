@@ -3,6 +3,22 @@
    Pas pendant un quiz, ni dans Découvrir / Qibla (gestes à eux), ni quand un champ est en cours de saisie. */
 'use strict';
 Object.assign(I18N.fr,{tr_tire:"Tire pour actualiser",tr_lache:"Relâche",tr_cours:"Actualisation…",tr_ok:"À jour",tr_non:"Pas de connexion"});
+// 2026-12-15 : les autres langues (avant : français partout)
+Object.assign(I18N.en=I18N.en||{},{"tr_tire": "Pull to refresh", "tr_lache": "Release", "tr_cours": "Refreshing…", "tr_ok": "Up to date", "tr_non": "No connection"});
+Object.assign(I18N.ar=I18N.ar||{},{"tr_tire": "اسحب للتحديث", "tr_lache": "اترك", "tr_cours": "جارٍ التحديث…", "tr_ok": "محدَّث", "tr_non": "لا يوجد اتصال"});
+Object.assign(I18N.de=I18N.de||{},{"tr_tire": "Zum Aktualisieren ziehen", "tr_lache": "Loslassen", "tr_cours": "Wird aktualisiert…", "tr_ok": "Aktuell", "tr_non": "Keine Verbindung"});
+Object.assign(I18N.id=I18N.id||{},{"tr_tire": "Tarik untuk memuat ulang", "tr_lache": "Lepaskan", "tr_cours": "Memuat ulang…", "tr_ok": "Sudah terbaru", "tr_non": "Tidak ada koneksi"});
+Object.assign(I18N.ms=I18N.ms||{},{"tr_tire": "Tarik untuk muat semula", "tr_lache": "Lepaskan", "tr_cours": "Memuat semula…", "tr_ok": "Terkini", "tr_non": "Tiada sambungan"});
+Object.assign(I18N.tr=I18N.tr||{},{"tr_tire": "Yenilemek için çek", "tr_lache": "Bırak", "tr_cours": "Yenileniyor…", "tr_ok": "Güncel", "tr_non": "Bağlantı yok"});
+Object.assign(I18N.nl=I18N.nl||{},{"tr_tire": "Trek om te vernieuwen", "tr_lache": "Loslaten", "tr_cours": "Vernieuwen…", "tr_ok": "Bijgewerkt", "tr_non": "Geen verbinding"});
+Object.assign(I18N.es=I18N.es||{},{"tr_tire": "Desliza para actualizar", "tr_lache": "Suelta", "tr_cours": "Actualizando…", "tr_ok": "Actualizado", "tr_non": "Sin conexión"});
+Object.assign(I18N.it=I18N.it||{},{"tr_tire": "Trascina per aggiornare", "tr_lache": "Rilascia", "tr_cours": "Aggiornamento…", "tr_ok": "Aggiornato", "tr_non": "Nessuna connessione"});
+Object.assign(I18N.ur=I18N.ur||{},{"tr_tire": "تازہ کرنے کے لیے کھینچیں", "tr_lache": "چھوڑ دیں", "tr_cours": "تازہ کیا جا رہا ہے…", "tr_ok": "تازہ ترین", "tr_non": "کنکشن نہیں"});
+Object.assign(I18N.fa=I18N.fa||{},{"tr_tire": "برای به‌روزرسانی بکشید", "tr_lache": "رها کنید", "tr_cours": "در حال به‌روزرسانی…", "tr_ok": "به‌روز است", "tr_non": "اتصال نیست"});
+Object.assign(I18N.bn=I18N.bn||{},{"tr_tire": "রিফ্রেশ করতে টানুন", "tr_lache": "ছেড়ে দিন", "tr_cours": "রিফ্রেশ হচ্ছে…", "tr_ok": "হালনাগাদ", "tr_non": "সংযোগ নেই"});
+Object.assign(I18N.ru=I18N.ru||{},{"tr_tire": "Потяните, чтобы обновить", "tr_lache": "Отпустите", "tr_cours": "Обновление…", "tr_ok": "Обновлено", "tr_non": "Нет соединения"});
+Object.assign(I18N.ha=I18N.ha||{},{"tr_tire": "Ja don sabuntawa", "tr_lache": "Saki", "tr_cours": "Ana sabuntawa…", "tr_ok": "An sabunta", "tr_non": "Babu sadarwa"});
+Object.assign(I18N.sw=I18N.sw||{},{"tr_tire": "Vuta ili kuonyesha upya", "tr_lache": "Achilia", "tr_cours": "Inaonyesha upya…", "tr_ok": "Imesasishwa", "tr_non": "Hakuna muunganisho"});
 (function(){
   const SEUIL=108,MAXI=148;
   const z=document.createElement('div');z.id='tirer';z.setAttribute('role','status');

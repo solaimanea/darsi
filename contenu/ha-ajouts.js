@@ -1,0 +1,97 @@
+/* Darsi — Destin, révélation, al-Fâtiha, sincérité, voisin (haoussa), traduit du français le 2026-12-15. */
+'use strict';
+Object.assign(CONTENU.ha.lecons,{
+
+/* ---------- Imani ---------- */
+'f-qadar':{titre:"Imani da ƙaddara (al-ƙadar)",
+ texte:["Imani da ƙaddara shi ne rukuni na shida na imani. Lokacin da Jibrilu ya tambayi Annabi ﷺ game da imani, ya amsa: ka yi imani da Allah, da mala'ikunSa, da LittattafanSa, da ManzanninSa, da Ranar Lahira, kuma ka yi imani da ƙaddara, alherinta da sharrinta.",
+  "Allah Ya san komai kuma Ya rubuta komai. Ya ce: “kõwane irin abu Mun halitta shi a kan tsãri”. Annabi ﷺ ya ce Allah Ya rubuta ƙaddarorin halittu shekaru dubu hamsin kafin Ya halicci sammai da ƙasa. Babu abin da ke faruwa sai da izininSa.",
+  "Imani da ƙaddara ba yana nufin zama ba tare da yin komai ba. Annabi ﷺ ya ce: “Ku yi aiki, domin kowa za a sauƙaƙa masa abin da aka halicce shi dominsa.” Mukan yi iya ƙoƙarinmu, sannan mu dogara ga Allah. Idan masifa ta auku, ba a cewa “da ma na yi…”, sai dai a ce: Allah ne Ya ƙaddara, kuma Yana aikata abin da Ya so."],
+ retenir:"Komai yana faruwa ne da sanin Allah da nufinSa; mumini yana yin iya ƙoƙarinsa, yana dogara ga Allah, yana godiya cikin farin ciki kuma yana haƙuri cikin jarrabawa.",
+ sources:['h:jibril','q:54:49','h:qadar_ecrit','q:57:22','h:qadar_agir','q:3:159','h:croyant_fort','h:croyant_affaire'],
+ quiz:[
+  {q:"Imani da ƙaddara rukuni na nawa ne a cikin rukunan imani?",c:["Na farko","Na uku","Na shida","Na goma"],b:2,e:"A hadisin Jibrilu, an ambaci ƙaddara a ƙarshe, bayan Allah, mala'iku, Littattafai, Manzanni da Ranar Lahira.",s:['h:jibril']},
+  {q:"Cika ayar: “Lalle Mũ, kõwane irin abu Mun halitta shi…”",c:["…a cikin ɗan lokaci","…a kan tsãri","…ba tare da manufa ba","…don wasa"],b:1,e:"“Lalle Mũ, kõwane irin abu Mun halitta shi a kan tsãri” (al-Ƙamar, 54:49).",s:['q:54:49']},
+  {q:"Tsawon wane lokaci kafin halittar sammai da ƙasa Allah Ya rubuta ƙaddarori?",c:["Shekaru dubu","Shekaru ɗari","Kwana ɗaya","Shekaru dubu hamsin"],b:3,e:"Annabi ﷺ ya ce Allah Ya rubuta ƙaddarorin halittu shekaru dubu hamsin kafin Ya halicci sammai da ƙasa.",s:['h:qadar_ecrit']},
+  {q:"Shin ƙaddara ta ƙunshi abubuwa masu kyau kaɗai?",c:["I, alheri kaɗai","A'a: alheri da sharri","Abin da muka zaɓa kaɗai","Abin da ke faruwa ga annabawa kaɗai"],b:1,e:"Hadisin Jibrilu ya ce a yi imani da ƙaddara, alherinta da sharrinta.",s:['h:jibril']},
+  {q:"Sahabbai sun tambaya ko su dogara ga abin da aka rubuta su daina aiki. Me Annabi ﷺ ya amsa?",c:["I, komai an riga an rubuta shi","Malamai kaɗai ya kamata su yi aiki","Sai a jira wata alama","Ku yi aiki, kowa za a sauƙaƙa masa abin da aka halicce shi dominsa"],b:3,e:"Ƙaddara ba ta maye gurbin ƙoƙari: muna aiki, kuma Allah Yana sauƙaƙa wa kowa hanyar da aka halicce shi dominta.",s:['h:qadar_agir']},
+  {q:"Bisa ga Suratul Hadid, ina aka rubuta kowace masifa kafin ta auku?",c:["A cikin littafi","A cikin taurari","A cikin mafarki","Babu inda"],b:0,e:"“Wata masifa bã zã ta auku ba a cikin ƙasã kõ a cikin rayukanku fãce tanã a cikin littãfi a gabãnin Mu halitta ta.”",s:['q:57:22']},
+  {q:"Me Allah Ya ce wa Annabi ﷺ bayan ya yanke shawara?",c:["Ya canza ra'ayi","Ya jira yardar kowa","Ya dogara ga Allah","Ya bar komai"],b:2,e:"“Sa'an nan kuma idan ka yi niyyar zartarwa, to, ka dõgara ga Allah, lalle ne, Allah Yana son mãsu tawakkali.”",s:['q:3:159']},
+  {q:"Ƙungiyarku ta sha kaye duk da ƙoƙarinka. Me Annabi ﷺ ya ba da shawarar a faɗa?",c:["“Da ma na yi wani abu dabam…”","Allah ne Ya ƙaddara, kuma Yana aikata abin da Ya so","Laifin wasu ne","Babu komai, sai a yi fushi"],b:1,e:"Annabi ﷺ ya ce kada a ce “da na yi kaza…”, domin “da” yana buɗe ƙofa ga Shaiɗan.",s:['h:croyant_fort']},
+  {q:"Bisa ga hadisin mumini mai ƙarfi, me ya kamata mumini ya yi?",c:["Ya nemi abin da zai amfane shi kuma ya roƙi taimakon Allah","Kada ya ƙara gwada komai","Ya dogara ga kansa kaɗai","Ya karaya a gazawar farko"],b:0,e:"“Ka yi ƙwazo kan abin da zai amfane ka, ka nemi taimakon Allah, kuma kada ka gajiya.”",s:['h:croyant_fort']},
+  {q:"Me ya sa al'amarin mumini yake da ban mamaki?",c:["Babu wani mummunan abu da ke same shi","Kullum yana zama mawadaci","Komai alheri ne gare shi: yana godiya cikin farin ciki kuma yana haƙuri cikin jarrabawa","Ba shi da wata damuwa"],b:2,e:"Annabi ﷺ ya ce komai alheri ne ga mumini: idan farin ciki ya same shi, yana godiya; idan jarrabawa ta same shi, yana haƙuri.",s:['h:croyant_affaire']}]},
+
+/* ---------- Alƙur'ani ---------- */
+'c-revelation':{titre:"Saukar Alƙur'ani",
+ texte:["Alƙur'ani ya fara sauka ne a cikin watan Ramadan, a wani dare mai albarka. Allah Ya ce: “Lalle ne Mũ, Mun saukar da shi (Alƙur'ãni) a cikin Lailatul ƙadari (daren daraja)”. Wannan dare “mafi alheri ne daga wasu watanni dubu”.",
+  "Annabi ﷺ yana son keɓewa a kogon Hira, kusa da Makka. Wata rana, mala'ika ya zo ya ce masa: “Karanta!” Ya amsa: “Ni ban iya karatu ba.” A karo na uku, mala'ikan ya karanta: “Ka yi karatu da sunan Ubangijinka, wanda Ya yi halitta.” Annabi ﷺ ya koma wurin Khadija, zuciyarsa na rawa, kuma ta kwantar masa da hankali.",
+  "Annabi ﷺ ya sami wahayi yana da shekara arba'in. Sannan ya zauna shekara goma sha uku a Makka, sannan shekara goma a Madina: Alƙur'ani ya sauka kaɗan-kaɗan, cikin kimanin shekara ashirin da uku. Kowane dare na Ramadan, Jibrilu yana zuwa ya yi nazarinsa tare da shi."],
+ retenir:"Alƙur'ani ya fara sauka a daren Lailatul Ƙadri, a kogon Hira, ta hannun mala'ika Jibrilu; ya sauka kaɗan-kaɗan cikin kimanin shekara 23.",
+ sources:['q:97:1','q:97:3','q:2:185','h:hira','q:96:1','q:26:193','h:vie','q:17:106','h:jibril_ramadan'],
+ quiz:[
+  {q:"A wane wata ne Alƙur'ani ya fara sauka?",c:["Shawwal","Ramadan","Muharram","Rajab"],b:1,e:"“Watan Ramalãna ne wanda aka saukar da Alƙur'ãni a cikinsa”.",s:['q:2:185']},
+  {q:"A wane dare ne aka saukar da Alƙur'ani?",c:["Daren Lailatul Ƙadri","Daren Isra'i","Daren Idi","Daren farko na shekara"],b:0,e:"“Lalle ne Mũ, Mun saukar da shi (Alƙur'ãni) a cikin Lailatul ƙadari (daren daraja)”.",s:['q:97:1']},
+  {q:"Daren Lailatul Ƙadri ya fi…",c:["kwana ɗari","shekara goma","mako ɗaya","watanni dubu"],b:3,e:"“Lailatul ƙadari mafi alheri ne daga wasu watanni dubu.”",s:['q:97:3']},
+  {q:"A ina Annabi ﷺ ya sami wahayi na farko?",c:["A masallacin Madina","A kogon Hira","Kusa da Ka'aba","A hamadar Sham"],b:1,e:"Yana son keɓewa a kogon Hira; a can ne gaskiya ta zo masa.",s:['h:hira']},
+  {q:"Wane mala'ika ne ya kawo wahayi?",c:["Mika'ilu","Israfilu","Jibrilu","Malik"],b:2,e:"Alƙur'ani yana kiransa “Rũhi amintacce”: shi ne Jibrilu, wanda kuma yake bitar Alƙur'ani tare da Annabi ﷺ.",s:['q:26:193','h:jibril_ramadan']},
+  {q:"Wace kalma ce ta fara sauka?",c:["“Karanta!”","“Ka yi sallah!”","“Ka ce!”","“Ka tashi!”"],b:0,e:"“Ka yi karatu da sunan Ubangijinka, wanda Ya yi halitta”: waɗannan su ne kalmomin farko da suka sauka.",s:['q:96:1','h:hira']},
+  {q:"Me Annabi ﷺ ya amsa lokacin da mala'ikan ya ce masa “Karanta!”?",c:["“Na shirya”","“Kai wane ne?”","“Sai anjima”","“Ni ban iya karatu ba”"],b:3,e:"Bai iya karatu ba. Mala'ikan ya maimaita sau uku, sannan ya karanta ayoyin farko na Suratul Alaq.",s:['h:hira']},
+  {q:"Wurin wa Annabi ﷺ ya koma bayan wannan haɗuwa?",c:["Abubakar","Khadija","Ali","Baffansa Abu Talib"],b:1,e:"Ya ce mata: “Ku lulluɓe ni!” Ta kwantar masa da hankali: Allah ba zai taɓa ƙasƙantar da kai ba, domin kana kyautata wa 'yan uwanka kuma kana taimakon talakawa.",s:['h:hira']},
+  {q:"Kimanin shekaru nawa Alƙur'ani ya ɗauka yana sauka?",c:["Shekara 3","Shekara 10","Shekara 23","Shekara 40"],b:2,e:"Ya sami wahayi yana da shekara 40, sannan shekara 13 a Makka da shekara 10 a Madina. “kuma Mun sassaukar da shi sassaukarwa.”",s:['h:vie','q:17:106']},
+  {q:"Me Jibrilu yake yi tare da Annabi ﷺ kowane dare na Ramadan?",c:["Yana nazarin Alƙur'ani tare da shi","Yana kawo masa abinci","Yana tafiya tare da shi","Babu wani abu na musamman"],b:0,e:"Jibrilu yana haɗuwa da shi kowane dare na Ramadan don nazarin Alƙur'ani tare da shi, kuma a lokacin Annabi ﷺ ya fi kowane lokaci karimci.",s:['h:jibril_ramadan']}]},
+
+'c-fatiha':{titre:"Suratul Fatiha",
+ texte:["Al-Fatiha, “Mabuɗi”, ita ce sura ta farko a Alƙur'ani. Tana da ayoyi bakwai: “bakwai waɗan da ake maimaita karatunsu”. Annabi ﷺ ya kira ta Uwar Alƙur'ani, kuma ya ce ita ce sura mafi girma a Alƙur'ani.",
+  "Ana karanta ta a kowace raka'a ta sallah. Annabi ﷺ ya ce: “Babu sallah ga wanda bai karanta Fatihar Littafi ba.” Yana karanta ta a kowace raka'a, tare da wata sura a raka'o'i biyu na farko.",
+  "Tana farawa da yabo: “Godiya ta tabbata ga Allah, Ubangijin halittu.” Muna shaida cewa Allah Mai rahama ne, kuma Shi ne “Mai nuna Mulkin Rãnar Sakamako”. Muna gaya masa cewa Shi kaɗai muke bauta wa kuma Shi kaɗai muke neman taimakonSa, sannan mu roƙa: “Ka shiryar da mu ga hanya madaidaiciya.”"],
+ retenir:"Al-Fatiha, Uwar Alƙur'ani, tana da ayoyi bakwai; ana karanta ta a kowace raka'a: yabo, rahama, Ranar Sakamako, da roƙon hanya madaidaiciya.",
+ sources:['q:1:1','q:1:2','q:1:4','q:1:5','q:1:6','q:1:7','q:15:87','h:fatiha_mere','h:fatiha_grande','h:fatiha','h:fatiha_rakaat','h:fatiha_partage'],
+ quiz:[
+  {q:"Me “al-Fatiha” ke nufi?",c:["Ƙarshe","Haske","Mabuɗi","Saniya"],b:2,e:"Ita ce mabuɗin Littafi: surar da ke buɗe Alƙur'ani.",s:['h:fatiha']},
+  {q:"Ayoyi nawa ne a cikin al-Fatiha?",c:["Biyar","Shida","Bakwai","Goma"],b:2,e:"Su ne “bakwai waɗan da ake maimaita karatunsu”, kamar yadda Annabi ﷺ ya bayyana.",s:['q:15:87','h:fatiha_grande']},
+  {q:"Wane suna Annabi ﷺ ya ba al-Fatiha?",c:["Uwar Alƙur'ani","Zuciyar Alƙur'ani","Mabuɗin Aljanna","Surar haske"],b:0,e:"Annabi ﷺ ya ce Uwar Alƙur'ani ita ce ayoyi bakwai da ake maimaitawa da Alƙur'ani mai girma.",s:['h:fatiha_mere']},
+  {q:"A cewar Annabi ﷺ, wace ce sura mafi girma a Alƙur'ani?",c:["Al-Baƙara","Yasin","Al-Ikhlas","Al-Fatiha"],b:3,e:"Ya koya wa wani sahabi: “Godiya ta tabbata ga Allah, Ubangijin halittu” ita ce sura mafi girma a Alƙur'ani.",s:['h:fatiha_grande']},
+  {q:"Yaya sallah take idan babu al-Fatiha?",c:["Ana ninka ladanta","Ba ta inganta ba","Ta fi gajarta kawai","Babu wani abu na musamman"],b:1,e:"“Babu sallah ga wanda bai karanta Fatihar Littafi ba.”",s:['h:fatiha']},
+  {q:"A waɗanne raka'o'i Annabi ﷺ yake karanta al-Fatiha?",c:["A ta farko kaɗai","A biyu na farko kaɗai","A kowace raka'a","Ranar Juma'a kaɗai"],b:2,e:"Yana karanta al-Fatiha a kowace raka'a, tare da wata sura a raka'o'i biyu na farko.",s:['h:fatiha_rakaat']},
+  {q:"Cika: “Godiya ta tabbata ga Allah, …”",c:["Ubangijin halittu","Sarkin sarakuna","Mabuwayi, Mai hikima","Mahaliccin sammai"],b:0,e:"“Godiya ta tabbata ga Allah, Ubangijin halittu.” (1:2)",s:['q:1:2']},
+  {q:"Wane ne “Mai nuna Mulkin Rãnar Sakamako”?",c:["Wani mala'ika","Annabi ﷺ","Allah","Alƙali mafi tsufa"],b:2,e:"Shi ne Allah: Shi kaɗai zai yi wa kowa hisabi a Ranar Lahira.",s:['q:1:4']},
+  {q:"Me muke roƙon Allah a cikin al-Fatiha?",c:["Arziki","Tsawon rai","Ganin mala'iku","Ya shiryar da mu ga hanya madaidaiciya"],b:3,e:"“Ka shiryar da mu ga hanya madaidaiciya. Hanyar waɗanda Ka yi wa ni'ima”.",s:['q:1:6','q:1:7']},
+  {q:"Bisa ga wani hadisi, tsakanin su wa Allah Ya raba sallah?",c:["Tsakanin liman da mamu","Tsakanin Allah da bawanSa","Tsakanin mala'iku da mutane","Tsakanin safe da yamma"],b:1,e:"Allah Ya ce: Na raba sallah tsakanina da bawana, kuma bawana zai sami abin da ya roƙa. Idan ya ce “Godiya ta tabbata ga Allah, Ubangijin halittu”, Allah Yana cewa: Bawana ya gode Mini.",s:['h:fatiha_partage']}]},
+
+/* ---------- Ɗabi'u ---------- */
+'m-verite':{titre:"Faɗin gaskiya",
+ texte:["Gaskiya kyakkyawar ɗabi'a ce ta mumini. Allah Ya ce: “Ya ku waɗanda suka yi ĩmãni! Ku bi Allah da taƙawa, kuma ku kasance tãre da mãsu gaskiya.” Mumini yana faɗin gaskiya, ko da yake da wuya, ko da a kan ƙaramin abu ne.",
+  "Annabi ﷺ ya ce: “Gaskiya tana kai wa ga biyayya, biyayya kuma tana kai wa ga Aljanna.” Mutum yana ci gaba da faɗin gaskiya har a rubuta shi a wurin Allah mai gaskiya. Ƙarya kuwa tana kai wa ga mugunta, mugunta kuma tana kai wa ga Wuta.",
+  "Ƙarya alama ce ta munafuki: “idan ya yi magana, ya yi ƙarya; idan ya yi alkawari, ya saɓa; idan aka amince masa da wani abu, ya ci amana.” Idan ka yi wani laifi, gara ka amsa da ka yi ƙarya. Allah Ya ce: “Ku bi Allah da taƙawa kuma ku faɗi magana madaidaiciya.”"],
+ retenir:"Gaskiya tana kai wa ga Aljanna, ƙarya tana kai wa ga Wuta; mumini yana faɗin gaskiya, yana cika alkawari kuma yana mayar da amana.",
+ sources:['q:9:119','q:33:70','q:39:33','h:verite','h:hypocrite'],
+ quiz:[
+  {q:"Tare da su wa Allah Ya umarci muminai su kasance?",c:["Tare da mawadata","Tare da masu gaskiya","Tare da mafiya ƙarfi","Tare da mafiya yawa"],b:1,e:"“Ya ku waɗanda suka yi ĩmãni! Ku bi Allah da taƙawa, kuma ku kasance tãre da mãsu gaskiya.”",s:['q:9:119']},
+  {q:"Ina gaskiya take kai wa, bisa ga hadisi?",c:["Ga shahara","Ga arziki","Ga biyayya, sannan ga Aljanna","Ga kaɗaici"],b:2,e:"“Gaskiya tana kai wa ga biyayya, biyayya kuma tana kai wa ga Aljanna.”",s:['h:verite']},
+  {q:"Ina ƙarya take kai wa?",c:["Ga mugunta, sannan ga Wuta","Ga nasara","Ba ta kai wa ko'ina","Ga farin ciki"],b:0,e:"Ƙarya tana kai wa ga mugunta, mugunta kuma tana kai wa ga Wuta.",s:['h:verite']},
+  {q:"Wanda ya ci gaba da faɗin gaskiya daga ƙarshe…",c:["kowa ya manta da shi","wasu suna yi masa dariya","ya ƙara talauci","a rubuta shi a wurin Allah mai gaskiya"],b:3,e:"Mutum yana ci gaba da faɗin gaskiya har a rubuta shi a wurin Allah mai gaskiya.",s:['h:verite']},
+  {q:"Alamomin munafuki nawa hadisin ya ambata?",c:["Ɗaya","Biyu","Uku","Bakwai"],b:2,e:"Alamomi uku: idan ya yi magana ya yi ƙarya, ba ya cika alkawari, yana cin amanar abin da aka ba shi.",s:['h:hypocrite']},
+  {q:"Wanne ne alamar munafuki?",c:["Yana yawan murmushi","Idan ya yi alkawari, ya saɓa","Yana sallah da dare","Yana taimakon maƙwabtansa"],b:1,e:"Saɓa alkawari yana cikin alamomi uku na munafuki.",s:['h:hypocrite']},
+  {q:"Ka fasa kofi ba da gangan ba. Me za ka yi?",c:["Ka ce ƙaninka ne","Ka ɓoye ɓarakar ka yi shiru","Ka faɗi gaskiya, ko da tana da wuya","Ka ce mage ce ta yi"],b:2,e:"Mumini yana faɗin gaskiya ko da tana da wuya: gaskiya tana kai wa ga alheri.",s:['q:9:119','h:verite']},
+  {q:"Me Allah Ya umarta a Suratul Ahzab (33:70)?",c:["Ku faɗi magana madaidaiciya","Ku rage magana gwargwadon iko","Ku yi magana da ƙarfi","Ku yi magana da malamai kaɗai"],b:0,e:"“Yã kũ waɗanda suka yi ĩmãni! Ku bi Allah da taƙawa kuma ku faɗi magana madaidaiciya.”",s:['q:33:70']},
+  {q:"Bisa ga Suratuz Zumar (39:33), su wane ne masu taƙawa?",c:["Masu yawan magana","Wanda ya zo da gaskiya, kuma ya gaskata a game da ita","Waɗanda kullum suke yin nasara","Waɗanda ba sa cewa komai"],b:1,e:"“Kuma wanda ya zo da gaskiya, kuma ya gaskata a game da ita, waɗancan sũ ne mãsu taƙawa.”",s:['q:39:33']},
+  {q:"Abokinka ya ara maka littafi, amma ba ka taɓa mayar masa ba. Wannan…",c:["Ba komai ba ne","Ya halatta idan littafin ya tsufa","Kyauta ce","Cin amana ne, alamar munafuki"],b:3,e:"Idan aka amince wa munafuki da wani abu, yakan ci amana. Mumini yana mayar da amanar da aka ba shi.",s:['h:hypocrite']}]},
+
+'m-voisin':{titre:"Haƙƙoƙin maƙwabci",
+ texte:["Allah Ya yi umarni da kyautata wa maƙwabci. A Suratun Nisa'i, cikin waɗanda za a kyautata wa, Ya ambaci “maƙwabci ma'abũcin kusanta, da maƙwabci manĩsanci”. Annabi ﷺ ya ce Jibrilu bai daina yi masa wasiyya da maƙwabci ba, har ya zaci zai sanya shi magaji.",
+  "Rashin cutar da maƙwabci yana cikin imani. Annabi ﷺ ya ce sau uku: “Wallahi, bai yi imani ba!” Aka tambaye shi: wane ne? Ya ce: wanda maƙwabcinsa ba ya tsira daga sharrinsa. Ya kuma ce: “Duk wanda ya yi imani da Allah da Ranar Lahira, kada ya cutar da maƙwabcinsa.”",
+  "Zama maƙwabci nagari kuma shi ne bayar da kyauta. Annabi ﷺ ya ce kada maƙwabciya ta raina kyautar maƙwabciyarta, ko da kofaton akuya ne. Kuma ya shawarci A'isha ta fara ba maƙwabcin da ƙofarsa ta fi kusa. Yin sallama, rage hayaniya, raba abinci: waɗannan ƙananan ayyuka suna da muhimmanci."],
+ retenir:"Maƙwabci yana da manyan haƙƙoƙi: kada a taɓa cutar da shi, a kyautata masa kuma a ba shi kyauta, farawa da wanda ƙofarsa ta fi kusa.",
+ sources:['q:4:36','h:voisin','h:voisin_securite','h:parler_bien','h:voisin_cadeau','h:voisin_porte'],
+ quiz:[
+  {q:"Su wa Alƙur'ani ya ambata a Suratun Nisa'i (4:36) cikin waɗanda za a kyautata wa?",c:["Mawadata kaɗai","Maƙwabci na kusa da maƙwabci na nesa","'Yan uwa kaɗai","Babu kowa"],b:1,e:"Allah Ya yi umarni da kyautata wa iyaye, 'yan uwa… “maƙwabci ma'abũcin kusanta, da maƙwabci manĩsanci”.",s:['q:4:36']},
+  {q:"Wane ne bai daina yi wa Annabi ﷺ wasiyya da maƙwabci ba?",c:["Abubakar","Khadija","Umar","Jibrilu"],b:3,e:"Annabi ﷺ ya ce Jibrilu bai daina yi masa wasiyya da maƙwabci ba.",s:['h:voisin']},
+  {q:"Har ina Jibrilu ya kai wajen yi masa wasiyya da maƙwabci?",c:["Ya zaci maƙwabci zai zama magajinsa","Ya zaci sai ya canza gida","Ya zaci maƙwabci zai yi sallah tare da shi","Ya zaci maƙwabci zai biya masa"],b:0,e:"Har Annabi ﷺ ya zaci Jibrilu zai sanya maƙwabci magaji.",s:['h:voisin']},
+  {q:"Sau nawa Annabi ﷺ ya ce “Wallahi, bai yi imani ba!”?",c:["Sau ɗaya","Sau biyu","Sau uku","Sau bakwai"],b:2,e:"Ya maimaita shi sau uku don ya nuna girman al'amarin.",s:['h:voisin_securite']},
+  {q:"Game da wa yake magana lokacin da ya ce “bai yi imani ba”?",c:["Wanda ba ya ba da aro","Wanda maƙwabcinsa ba ya tsira daga sharrinsa","Wanda yake zaune nesa","Wanda ba shi da maƙwabci"],b:1,e:"Wanda maƙwabcinsa ba ya tsira daga sharrinsa, imaninsa bai cika ba.",s:['h:voisin_securite']},
+  {q:"Bisa ga Sahihu Muslim, wane ne ba zai shiga Aljanna ba?",c:["Wanda yake da ƙaramin gida","Wanda bai san maƙwabtansa ba","Wanda maƙwabcinsa ba ya tsira daga sharrinsa","Wanda yake yawan canza gida"],b:2,e:"“Ba zai shiga Aljanna ba wanda maƙwabcinsa ba ya tsira daga sharrinsa.”",s:['h:voisin_securite']},
+  {q:"Cika: “Duk wanda ya yi imani da Allah da Ranar Lahira…”",c:["…kada ya cutar da maƙwabcinsa","…kada ya taɓa yin magana da maƙwabcinsa","…ya zauna shi kaɗai","…ya canza unguwa"],b:0,e:"Rashin cutar da maƙwabci alama ce ta imani da Allah da Ranar Lahira.",s:['h:parler_bien']},
+  {q:"Maƙwabciyarka ta ba ka ƙaramar kyauta. Me za ka yi?",c:["Ka ƙi karɓa","Ka yi mata dariya","Kada ka raina ta kuma ka gode mata","Ka jefar da ita"],b:2,e:"Annabi ﷺ ya ce kada maƙwabciya ta raina kyautar maƙwabciyarta, ko da kofaton akuya ne.",s:['h:voisin_cadeau']},
+  {q:"Wane maƙwabci za a fara ba kyauta?",c:["Mafi arziki","Mafi tsufa","Wanda aka fi sani","Wanda ƙofarsa ta fi kusa"],b:3,e:"A'isha ta tambaya wa za ta ba kyauta tsakanin maƙwabta biyu; ya ce: wanda ƙofarsa ta fi kusa da ke.",s:['h:voisin_porte']},
+  {q:"Kana hayaniya da daddare kuma maƙwabcinka yana da jariri. Me za ka yi?",c:["Ka ci gaba, gidana ne","Ka rage hayaniya don kada ka dame shi","Ka ƙara ƙarar kiɗa","Ka jira sai ya yi ƙorafi"],b:1,e:"Mumini ba ya cutar da maƙwabcinsa: girmama shi har da girmama hutunsa.",s:['h:parler_bien','h:voisin_securite']}]}
+});

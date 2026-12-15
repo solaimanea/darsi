@@ -111,7 +111,7 @@
   const C=window.Capacitor;
   if(!(C&&C.isNativePlatform&&C.isNativePlatform()&&C.getPlatform&&C.getPlatform()==='ios'))return;
   const P=C.registerPlugin?C.registerPlugin('BarreNative'):(C.Plugins&&C.Plugins.BarreNative);if(!P)return;
-  let pret=false,sig='',dId=null,dVis=null,dTeinte='';
+  let pret=false,sig='',dId=null,dVis=null,dTeinte='',dFixe=null,dBn=-1;
   const bar=()=>document.getElementById('onglets');
   function hex(c){const m=(c||'').match(/[\d.]+/g);return m&&m.length>=3?'#'+m.slice(0,3).map(x=>Math.round(+x).toString(16).padStart(2,'0')).join(''):''}
   // icône SVG de la page → image PNG noire (l'iPhone la colore lui-même : gris ou couleur de l'appli)
@@ -137,6 +137,11 @@
   function maj(){if(!pret)return;const b=bar();if(!b)return;const cl=document.body.classList;
     const vis=cl.contains('avec-onglets')&&(!cl.contains('mu-plein')||cl.contains('mu-barres'))&&!recouverte();
     if(vis!==dVis){dVis=vis;P.visible({visible:vis}).catch(()=>{})}
+    // 2026-12-16 : hauteur réelle de la barre Apple → --bn-bas (l'accueil s'étire jusqu'à elle, comme avec la barre web)
+    if(vis&&P.mesure)P.mesure().then(m=>{const h=m&&+m.barre;if(h>0&&Math.abs(h-dBn)>.5){dBn=h;document.documentElement.style.setProperty('--bn-bas',h+'px');if(typeof accFixe==='function')accFixe()}}).catch(()=>{});
+    // 2026-12-16 : accueil fixe (html.acc-fixe) = défilement natif coupé ; accueil (html.acc-sans-rebond) = plus de rebond élastique iOS
+    const hc=document.documentElement.classList,fx=hc.contains('acc-fixe'),sr=fx||hc.contains('acc-sans-rebond'),ks=fx+'|'+sr;
+    if(ks!==dFixe){dFixe=ks;P.defilement({actif:!fx,rebond:!sr}).catch(()=>{})}
     const a=b.querySelector('.onglet.actif');if(a&&a.dataset.o!==dId){dId=a.dataset.o;P.activer({id:dId}).catch(()=>{})}
     const t=a?hex(getComputedStyle(a).color):'';if(t&&t!==dTeinte){dTeinte=t;P.teinte({teinte:t}).catch(()=>{})}}
   P.etat().then(r=>{if(!r||!r.actif)return;pret=true;

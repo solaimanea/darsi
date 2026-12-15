@@ -1,0 +1,97 @@
+/* Darsi — Destin, révélation, al-Fâtiha, sincérité, voisin (swahili), traduit du français le 2026-12-15. */
+'use strict';
+Object.assign(CONTENU.sw.lecons,{
+
+/* ---------- Imani ---------- */
+'f-qadar':{titre:"Kuamini Qadari (al-qadar)",
+ texte:["Kuamini Qadari ni nguzo ya sita ya imani. Jibril alipomuuliza Mtume ﷺ kuhusu imani, alijibu: kumwamini Mwenyezi Mungu, Malaika Wake, Vitabu Vyake, Mitume Wake, Siku ya Mwisho, na kuamini Qadari, kheri yake na shari yake.",
+  "Mwenyezi Mungu anajua kila kitu na ameandika kila kitu. Anasema: “Kwa hakika Sisi tumekiumba kila kitu kwa kipimo.” Mtume ﷺ alisema kwamba Mwenyezi Mungu aliandika makadirio ya viumbe miaka elfu hamsini kabla ya kuumba mbingu na ardhi. Hakuna kinachotokea bila idhini Yake.",
+  "Kuamini Qadari hakumaanishi kukaa bila kufanya lolote. Mtume ﷺ alisema: “Fanyeni amali, kwani kila mmoja atawezeshwa kwa kile alichoumbiwa.” Tunafanya kadiri ya uwezo wetu, kisha tunamtegemea Mwenyezi Mungu. Msiba ukitokea, hatusemi “laiti ningeli…”, bali tunasema: Mwenyezi Mungu amekadiria, na Yeye hufanya apendavyo."],
+ retenir:"Kila kitu hutokea kwa ujuzi na matakwa ya Mwenyezi Mungu; muumini hufanya kadiri ya uwezo wake, humtegemea Mwenyezi Mungu, hushukuru katika furaha na husubiri katika mtihani.",
+ sources:['h:jibril','q:54:49','h:qadar_ecrit','q:57:22','h:qadar_agir','q:3:159','h:croyant_fort','h:croyant_affaire'],
+ quiz:[
+  {q:"Kuamini Qadari ni nguzo ya ngapi kati ya nguzo za imani?",c:["Ya kwanza","Ya tatu","Ya sita","Ya kumi"],b:2,e:"Katika hadithi ya Jibril, Qadari imetajwa mwisho, baada ya Mwenyezi Mungu, Malaika, Vitabu, Mitume na Siku ya Mwisho.",s:['h:jibril']},
+  {q:"Kamilisha aya: “Kwa hakika Sisi tumekiumba kila kitu…”",c:["…kwa papo hapo","…kwa kipimo","…bila lengo","…kwa mchezo"],b:1,e:"“Kwa hakika Sisi tumekiumba kila kitu kwa kipimo” (al-Qamar, 54:49).",s:['q:54:49']},
+  {q:"Mwenyezi Mungu aliandika makadirio muda gani kabla ya kuumba mbingu na ardhi?",c:["Miaka elfu moja","Miaka mia moja","Siku moja","Miaka elfu hamsini"],b:3,e:"Mtume ﷺ alisema kwamba Mwenyezi Mungu aliandika makadirio ya viumbe miaka elfu hamsini kabla ya kuumba mbingu na ardhi.",s:['h:qadar_ecrit']},
+  {q:"Je, Qadari inajumuisha mambo mazuri tu?",c:["Ndiyo, kheri tu","Hapana: kheri na shari","Tunachochagua tu","Kinachowapata manabii tu"],b:1,e:"Hadithi ya Jibril inasema kuamini Qadari, kheri yake na shari yake.",s:['h:jibril']},
+  {q:"Maswahaba waliuliza kama wategemee kilichoandikwa na waache kufanya amali. Mtume ﷺ alijibu nini?",c:["Ndiyo, kila kitu kimekwisha andikwa","Wanazuoni tu ndio wafanye amali","Tusubiri ishara","Fanyeni amali, kila mmoja atawezeshwa kwa kile alichoumbiwa"],b:3,e:"Qadari haichukui nafasi ya juhudi: tunafanya amali, na Mwenyezi Mungu humwezeshea kila mmoja njia aliyoumbiwa.",s:['h:qadar_agir']},
+  {q:"Kwa mujibu wa sura al-Hadid, kila msiba umeandikwa wapi kabla haujatokea?",c:["Katika Kitabu","Katika nyota","Katika ndoto","Popote"],b:0,e:"“Hautokei msiba katika ardhi wala katika nafsi zenu ila umekwisha andikwa katika Kitabu kabla hatujauumba.”",s:['q:57:22']},
+  {q:"Mwenyezi Mungu anamwambia Mtume ﷺ nini akishakata shauri?",c:["Abadilishe msimamo","Angoje ridhaa ya kila mtu","Amtegemee Mwenyezi Mungu","Aache kila kitu"],b:2,e:"“Na ukisha kata shauri basi mtegemee Mwenyezi Mungu. Hakika Mwenyezi Mungu huwapenda wanao mtegemea.”",s:['q:3:159']},
+  {q:"Timu yako imeshindwa licha ya juhudi zako. Mtume ﷺ anashauri kusema nini?",c:["“Laiti ningelifanya vinginevyo…”","Mwenyezi Mungu amekadiria, na Yeye hufanya apendavyo","Ni kosa la wengine","Hakuna, nisusie tu"],b:1,e:"Mtume ﷺ alisema tusiseme “laiti ningelifanya hivi…”, kwa sababu “laiti” hufungua mlango wa Shetani.",s:['h:croyant_fort']},
+  {q:"Kwa mujibu wa hadithi ya muumini mwenye nguvu, muumini afanye nini?",c:["Atafute kinachomnufaisha na aombe msaada wa Mwenyezi Mungu","Asijaribu tena chochote","Ajitegemee yeye mwenyewe tu","Akate tamaa mara ya kwanza anaposhindwa"],b:0,e:"“Pupia kile kinachokunufaisha, omba msaada wa Mwenyezi Mungu, na usikate tamaa.”",s:['h:croyant_fort']},
+  {q:"Kwa nini jambo la muumini linashangaza?",c:["Hakuna baya linalompata kamwe","Daima anakuwa tajiri","Kila kitu ni kheri kwake: hushukuru katika furaha na husubiri katika mtihani","Hana wasiwasi wowote"],b:2,e:"Mtume ﷺ alisema kwamba kila kitu ni kheri kwa muumini: akipatwa na furaha, hushukuru; akipatwa na mtihani, husubiri.",s:['h:croyant_affaire']}]},
+
+/* ---------- Qur'ani ---------- */
+'c-revelation':{titre:"Kuteremshwa kwa Qur'ani",
+ texte:["Qur'ani ilianza kuteremka katika mwezi wa Ramadhani, katika usiku uliobarikiwa. Mwenyezi Mungu anasema: “Hakika Sisi tumeiteremsha Qur'ani katika Laylatul Qadri, Usiku wa Cheo Kitukufu.” Usiku huu “ni bora kuliko miezi elfu”.",
+  "Mtume ﷺ alipenda kujitenga katika pango la Hira, karibu na Makka. Siku moja, Malaika alikuja akamwambia: “Soma!” Akajibu: “Mimi sijui kusoma.” Mara ya tatu, Malaika akasoma: “Soma kwa jina la Mola wako Mlezi aliye umba!” Mtume ﷺ akarudi kwa Khadija, moyo wake ukitetemeka, naye akamtuliza.",
+  "Mtume ﷺ alipokea wahyi akiwa na miaka arobaini. Kisha akakaa miaka kumi na tatu Makka, na miaka kumi Madina: Qur'ani iliteremka kidogo kidogo, kwa takriban miaka ishirini na tatu. Kila usiku wa Ramadhani, Jibril alikuja kuisoma pamoja naye."],
+ retenir:"Qur'ani ilianza kuteremka katika Laylatul Qadri, katika pango la Hira, kupitia Malaika Jibril; iliteremka kidogo kidogo kwa takriban miaka 23.",
+ sources:['q:97:1','q:97:3','q:2:185','h:hira','q:96:1','q:26:193','h:vie','q:17:106','h:jibril_ramadan'],
+ quiz:[
+  {q:"Qur'ani ilianza kuteremka katika mwezi gani?",c:["Shawwal","Ramadhani","Muharram","Rajab"],b:1,e:"“Mwezi wa Ramadhani ambao imeteremshwa humo Qur'ani”.",s:['q:2:185']},
+  {q:"Qur'ani iliteremshwa katika usiku gani?",c:["Laylatul Qadri","Usiku wa Safari ya Usiku (Israa)","Usiku wa Idi","Usiku wa kwanza wa mwaka"],b:0,e:"“Hakika Sisi tumeiteremsha Qur'ani katika Laylatul Qadri, Usiku wa Cheo Kitukufu.”",s:['q:97:1']},
+  {q:"Laylatul Qadri ni bora kuliko…",c:["siku mia moja","miaka kumi","wiki moja","miezi elfu"],b:3,e:"“Laylatul Qadri ni bora kuliko miezi elfu.”",s:['q:97:3']},
+  {q:"Mtume ﷺ alipokea wahyi wa kwanza wapi?",c:["Katika msikiti wa Madina","Katika pango la Hira","Karibu na Al-Kaaba","Katika jangwa la Sham"],b:1,e:"Alipenda kujitenga katika pango la Hira; hapo ndipo haki ilipomjia.",s:['h:hira']},
+  {q:"Ni Malaika gani aliyeleta wahyi?",c:["Mikail","Israfil","Jibril","Malik"],b:2,e:"Qur'ani inamwita “Roho muaminifu”: ni Jibril, ambaye pia alidurusu Qur'ani pamoja na Mtume ﷺ.",s:['q:26:193','h:jibril_ramadan']},
+  {q:"Ni neno gani lililoteremshwa kwanza?",c:["“Soma!”","“Swali!”","“Sema!”","“Simama!”"],b:0,e:"“Soma kwa jina la Mola wako Mlezi aliye umba!”: haya ndiyo maneno ya kwanza kuteremshwa.",s:['q:96:1','h:hira']},
+  {q:"Mtume ﷺ alijibu nini Malaika alipomwambia “Soma!”?",c:["“Niko tayari”","“Wewe ni nani?”","“Baadaye”","“Mimi sijui kusoma”"],b:3,e:"Hakujua kusoma. Malaika alirudia mara tatu, kisha akasoma aya za kwanza za sura al-'Alaq.",s:['h:hira']},
+  {q:"Mtume ﷺ alirudi kwa nani baada ya tukio hilo?",c:["Abu Bakr","Khadija","Ali","Ami yake Abu Talib"],b:1,e:"Alimwambia: “Nifunikeni!” Akamtuliza: Mwenyezi Mungu hatakudhalilisha kamwe, kwa sababu unawatendea wema jamaa zako na unawasaidia masikini.",s:['h:hira']},
+  {q:"Qur'ani iliteremka kwa takriban miaka mingapi?",c:["Miaka 3","Miaka 10","Miaka 23","Miaka 40"],b:2,e:"Wahyi ulikuja akiwa na miaka 40, kisha miaka 13 Makka na miaka 10 Madina. “na tumeiteremsha kidogo kidogo.”",s:['h:vie','q:17:106']},
+  {q:"Jibril alifanya nini pamoja na Mtume ﷺ kila usiku wa Ramadhani?",c:["Alidurusu Qur'ani pamoja naye","Alimletea chakula","Alisafiri pamoja naye","Hakuna jambo maalumu"],b:0,e:"Jibril alikutana naye kila usiku wa Ramadhani ili kudurusu Qur'ani pamoja naye, na Mtume ﷺ alikuwa wakati huo mkarimu zaidi.",s:['h:jibril_ramadan']}]},
+
+'c-fatiha':{titre:"Sura al-Fatiha",
+ texte:["Al-Fatiha, “Ufunguzi”, ni sura ya kwanza ya Qur'ani. Ina aya saba: “Aya saba zinazo somwa mara kwa mara”. Mtume ﷺ aliiita Mama wa Qur'ani, na alisema kwamba ndiyo sura kubwa kuliko zote katika Qur'ani.",
+  "Husomwa katika kila rakaa ya swala. Mtume ﷺ alisema: “Hakuna swala kwa asiyesoma Fatiha ya Kitabu.” Alikuwa akiisoma katika kila rakaa, ikifuatiwa na sura nyingine katika rakaa mbili za kwanza.",
+  "Inaanza kwa sifa: “Sifa njema zote ni za Mwenyeezi Mungu, Mola Mlezi wa viumbe vyote.” Tunakiri kwamba Mwenyezi Mungu ni Mwingi wa Rehema, na ndiye “Mwenye kumiliki siku ya malipo”. Tunamwambia kwamba Yeye tu ndiye tunayemwabudu na Yeye tu ndiye tunayemwomba msaada, kisha tunaomba: “Tuongoe njia iliyonyooka.”"],
+ retenir:"Al-Fatiha, Mama wa Qur'ani, ina aya saba; husomwa katika kila rakaa: sifa, rehema, Siku ya Malipo, na kuomba njia iliyonyooka.",
+ sources:['q:1:1','q:1:2','q:1:4','q:1:5','q:1:6','q:1:7','q:15:87','h:fatiha_mere','h:fatiha_grande','h:fatiha','h:fatiha_rakaat','h:fatiha_partage'],
+ quiz:[
+  {q:"“Al-Fatiha” maana yake ni nini?",c:["Mwisho","Nuru","Ufunguzi","Ng'ombe"],b:2,e:"Ni ufunguzi wa Kitabu: sura inayofungua Qur'ani.",s:['h:fatiha']},
+  {q:"Al-Fatiha ina aya ngapi?",c:["Tano","Sita","Saba","Kumi"],b:2,e:"Ni “Aya saba zinazo somwa mara kwa mara”, kama Mtume ﷺ alivyoeleza.",s:['q:15:87','h:fatiha_grande']},
+  {q:"Mtume ﷺ aliipa al-Fatiha jina gani?",c:["Mama wa Qur'ani","Moyo wa Qur'ani","Ufunguo wa Pepo","Sura ya nuru"],b:0,e:"Mtume ﷺ alisema kwamba Mama wa Qur'ani ni aya saba zinazosomwa mara kwa mara na Qur'ani Tukufu.",s:['h:fatiha_mere']},
+  {q:"Kwa mujibu wa Mtume ﷺ, ni sura gani iliyo kubwa kuliko zote katika Qur'ani?",c:["Al-Baqara","Yasin","Al-Ikhlas","Al-Fatiha"],b:3,e:"Alimfundisha swahaba mmoja: “Sifa njema zote ni za Mwenyeezi Mungu, Mola Mlezi wa viumbe vyote” ndiyo sura kubwa kuliko zote katika Qur'ani.",s:['h:fatiha_grande']},
+  {q:"Swala isiyo na al-Fatiha ina hali gani?",c:["Inahesabiwa mara mbili","Haisihi","Ni fupi zaidi tu","Hakuna jambo maalumu"],b:1,e:"“Hakuna swala kwa asiyesoma Fatiha ya Kitabu.”",s:['h:fatiha']},
+  {q:"Mtume ﷺ alisoma al-Fatiha katika rakaa zipi?",c:["Ya kwanza tu","Mbili za kwanza tu","Katika kila rakaa","Siku ya Ijumaa tu"],b:2,e:"Alisoma al-Fatiha katika kila rakaa, ikifuatiwa na sura nyingine katika rakaa mbili za kwanza.",s:['h:fatiha_rakaat']},
+  {q:"Kamilisha: “Sifa njema zote ni za Mwenyeezi Mungu, …”",c:["Mola Mlezi wa viumbe vyote","Mfalme wa wafalme","Mwenye nguvu, Mwenye hekima","Muumba wa mbingu"],b:0,e:"“Sifa njema zote ni za Mwenyeezi Mungu, Mola Mlezi wa viumbe vyote.” (1:2)",s:['q:1:2']},
+  {q:"Ni nani “Mwenye kumiliki siku ya malipo”?",c:["Malaika","Mtume ﷺ","Mwenyezi Mungu","Hakimu mzee kuliko wote"],b:2,e:"Ni Mwenyezi Mungu: Yeye peke yake atamhukumu kila mtu Siku ya Mwisho.",s:['q:1:4']},
+  {q:"Tunamwomba Mwenyezi Mungu nini katika al-Fatiha?",c:["Utajiri","Umri mrefu","Kuwaona Malaika","Atuongoe njia iliyonyooka"],b:3,e:"“Tuongoe njia iliyonyooka. Njia ya ulio waneemesha”.",s:['q:1:6','q:1:7']},
+  {q:"Kwa mujibu wa hadithi, Mwenyezi Mungu aligawanya swala kati ya nani na nani?",c:["Kati ya imamu na maamuma","Kati ya Mwenyezi Mungu na mja Wake","Kati ya Malaika na wanadamu","Kati ya asubuhi na jioni"],b:1,e:"Mwenyezi Mungu alisema: Nimeigawanya swala kati Yangu na mja Wangu, na mja Wangu atapata alichoomba. Anaposema “Sifa njema zote ni za Mwenyeezi Mungu, Mola Mlezi wa viumbe vyote”, Mwenyezi Mungu husema: Mja Wangu amenisifu.",s:['h:fatiha_partage']}]},
+
+/* ---------- Tabia ---------- */
+'m-verite':{titre:"Kusema ukweli",
+ texte:["Ukweli ni sifa nzuri ya muumini. Mwenyezi Mungu anasema: “Enyi mlio amini! Mcheni Mwenyezi Mungu, na kuweni pamoja na wakweli.” Muumini husema ukweli, hata pale inapokuwa vigumu, hata kwa jambo dogo.",
+  "Mtume ﷺ alisema: “Ukweli huongoza kwenye wema, na wema huongoza Peponi.” Mtu huendelea kusema ukweli mpaka anaandikwa mbele ya Mwenyezi Mungu kuwa mkweli. Ama uongo, huongoza kwenye uovu, na uovu huongoza Motoni.",
+  "Uongo ni alama ya mnafiki: “anapozungumza, husema uongo; anapoahidi, hatimizi ahadi; anapoaminiwa, hufanya khiyana.” Ukifanya kosa, ni bora kukiri kuliko kusema uongo. Mwenyezi Mungu anasema: “Mcheni Mwenyezi Mungu na semeni maneno ya sawasawa.”"],
+ retenir:"Ukweli huongoza Peponi, uongo huongoza Motoni; muumini husema ukweli, hutimiza ahadi zake na hurudisha amana.",
+ sources:['q:9:119','q:33:70','q:39:33','h:verite','h:hypocrite'],
+ quiz:[
+  {q:"Mwenyezi Mungu anawaamuru waumini wawe pamoja na nani?",c:["Pamoja na matajiri","Pamoja na wakweli","Pamoja na wenye nguvu zaidi","Pamoja na walio wengi"],b:1,e:"“Enyi mlio amini! Mcheni Mwenyezi Mungu, na kuweni pamoja na wakweli.”",s:['q:9:119']},
+  {q:"Kwa mujibu wa hadithi, ukweli huongoza wapi?",c:["Kwenye umaarufu","Kwenye utajiri","Kwenye wema, kisha Peponi","Kwenye upweke"],b:2,e:"“Ukweli huongoza kwenye wema, na wema huongoza Peponi.”",s:['h:verite']},
+  {q:"Uongo huongoza wapi?",c:["Kwenye uovu, kisha Motoni","Kwenye mafanikio","Popote","Kwenye furaha"],b:0,e:"Uongo huongoza kwenye uovu, na uovu huongoza Motoni.",s:['h:verite']},
+  {q:"Anayeendelea kusema ukweli mwishowe…",c:["husahauliwa na wote","hudhihakiwa na wengine","huwa maskini zaidi","huandikwa mbele ya Mwenyezi Mungu kuwa mkweli"],b:3,e:"Mtu huendelea kusema ukweli mpaka anaandikwa mbele ya Mwenyezi Mungu kuwa mkweli.",s:['h:verite']},
+  {q:"Hadithi inataja alama ngapi za mnafiki?",c:["Moja","Mbili","Tatu","Saba"],b:2,e:"Alama tatu: anapozungumza husema uongo, hatimizi ahadi zake, hufanya khiyana katika amana.",s:['h:hypocrite']},
+  {q:"Ipi ni alama ya mnafiki?",c:["Hutabasamu mara nyingi","Anapoahidi, hatimizi ahadi","Huswali usiku","Huwasaidia majirani zake"],b:1,e:"Kutotimiza ahadi ni mojawapo ya alama tatu za mnafiki.",s:['h:hypocrite']},
+  {q:"Umevunja glasi bila kukusudia. Ufanye nini?",c:["Kusema ni mdogo wako","Kuficha vipande na kunyamaza","Kusema ukweli, hata kama ni vigumu","Kusema paka ndiye aliyefanya"],b:2,e:"Muumini husema ukweli hata pale inapokuwa vigumu: ukweli huongoza kwenye kheri.",s:['q:9:119','h:verite']},
+  {q:"Mwenyezi Mungu anaamuru nini katika sura al-Ahzab (33:70)?",c:["Semeni maneno ya sawasawa","Semeni kidogo iwezekanavyo","Semeni kwa sauti kubwa","Semeni na wanazuoni tu"],b:0,e:"“Enyi mlio amini! Mcheni Mwenyezi Mungu na semeni maneno ya sawasawa.”",s:['q:33:70']},
+  {q:"Kwa mujibu wa sura az-Zumar (39:33), wachamungu ni akina nani?",c:["Wanaozungumza sana","Aliye ileta Kweli na akaithibitisha","Wanaoshinda daima","Wasiosema chochote"],b:1,e:"“Na aliye ileta Kweli na akaithibitisha - hao ndio wachamngu.”",s:['q:39:33']},
+  {q:"Rafiki amekuazima kitabu na hujawahi kukirudisha. Hilo ni…",c:["Si kitu","Inaruhusiwa kama kitabu ni cha zamani","Zawadi","Kufanya khiyana katika amana, alama ya mnafiki"],b:3,e:"Mnafiki anapoaminiwa, hufanya khiyana. Muumini hurudisha alichoaminiwa.",s:['h:hypocrite']}]},
+
+'m-voisin':{titre:"Haki za jirani",
+ texte:["Mwenyezi Mungu anaamuru kumtendea jirani wema. Katika sura an-Nisa, miongoni mwa wale wa kutendewa wema, anawataja “jirani wa karibu na jirani wa mbali”. Mtume ﷺ alisema kwamba Jibril hakuacha kumuusia kuhusu jirani, mpaka akadhani kwamba atamfanya jirani kuwa mrithi.",
+  "Kutomdhuru jirani ni sehemu ya imani. Mtume ﷺ alisema mara tatu: “Wallahi, si muumini!” Akaulizwa: ni nani? Akajibu: yule ambaye jirani yake hayuko salama na maovu yake. Pia alisema: “Anayemwamini Mwenyezi Mungu na Siku ya Mwisho, asimdhuru jirani yake.”",
+  "Kuwa jirani mwema pia ni kutoa zawadi. Mtume ﷺ alisema kwamba jirani mwanamke asidharau zawadi ya jirani yake, hata kama ni kwato ya kondoo tu. Na alimshauri Aisha ampe kwanza jirani ambaye mlango wake uko karibu zaidi. Kusalimia, kupunguza kelele, kugawana chakula: matendo haya madogo yana thamani."],
+ retenir:"Jirani ana haki kubwa: usimdhuru kamwe, mtendee wema na umpe zawadi, ukianza na yule ambaye mlango wake uko karibu zaidi.",
+ sources:['q:4:36','h:voisin','h:voisin_securite','h:parler_bien','h:voisin_cadeau','h:voisin_porte'],
+ quiz:[
+  {q:"Qur'ani inawataja akina nani katika an-Nisa (4:36) miongoni mwa wa kutendewa wema?",c:["Matajiri tu","Jirani wa karibu na jirani wa mbali","Watu wa familia tu","Hakuna mtu"],b:1,e:"Mwenyezi Mungu anaamuru kuwatendea wema wazazi, jamaa… “jirani wa karibu na jirani wa mbali”.",s:['q:4:36']},
+  {q:"Ni nani ambaye hakuacha kumuusia Mtume ﷺ kuhusu jirani?",c:["Abu Bakr","Khadija","Umar","Jibril"],b:3,e:"Mtume ﷺ alisema kwamba Jibril hakuacha kumuusia kuhusu jirani.",s:['h:voisin']},
+  {q:"Jibril alimuusia kuhusu jirani kwa kiasi gani?",c:["Alidhani jirani atakuwa mrithi wake","Alidhani atalazimika kuhama","Alidhani jirani atalazimika kuswali pamoja naye","Alidhani jirani atalazimika kumlipia"],b:0,e:"Mpaka Mtume ﷺ akadhani kwamba Jibril atamfanya jirani kuwa mrithi.",s:['h:voisin']},
+  {q:"Mtume ﷺ alisema mara ngapi “Wallahi, si muumini!”?",c:["Mara moja","Mara mbili","Mara tatu","Mara saba"],b:2,e:"Alilirudia mara tatu ili kuonyesha uzito wa jambo hilo.",s:['h:voisin_securite']},
+  {q:"Alikuwa akimzungumzia nani aliposema “si muumini”?",c:["Asiyeazimisha kitu","Yule ambaye jirani yake hayuko salama na maovu yake","Anayeishi mbali","Asiye na jirani"],b:1,e:"Yule ambaye jirani yake hayuko salama na maovu yake, imani yake haijakamilika.",s:['h:voisin_securite']},
+  {q:"Kwa mujibu wa Sahih Muslim, ni nani hataingia Peponi?",c:["Mwenye nyumba ndogo","Asiyewajua majirani zake","Yule ambaye jirani yake hayuko salama na maovu yake","Anayehama mara kwa mara"],b:2,e:"“Hataingia Peponi yule ambaye jirani yake hayuko salama na maovu yake.”",s:['h:voisin_securite']},
+  {q:"Kamilisha: “Anayemwamini Mwenyezi Mungu na Siku ya Mwisho…”",c:["…asimdhuru jirani yake","…asizungumze kamwe na jirani yake","…aishi peke yake","…ahamie mtaa mwingine"],b:0,e:"Kutomdhuru jirani ni alama ya kumwamini Mwenyezi Mungu na Siku ya Mwisho.",s:['h:parler_bien']},
+  {q:"Jirani yako amekupa zawadi ndogo sana. Ufanye nini?",c:["Kuikataa","Kuidhihaki","Kutoidharau na kumshukuru","Kuitupa"],b:2,e:"Mtume ﷺ alisema kwamba jirani mwanamke asidharau zawadi ya jirani yake, hata kama ni kwato ya kondoo.",s:['h:voisin_cadeau']},
+  {q:"Umpe zawadi jirani yupi kwanza?",c:["Tajiri zaidi","Mzee zaidi","Unayemjua zaidi","Yule ambaye mlango wake uko karibu zaidi"],b:3,e:"Aisha aliuliza ampe zawadi yupi kati ya majirani wawili; akajibu: yule ambaye mlango wake uko karibu nawe zaidi.",s:['h:voisin_porte']},
+  {q:"Unapiga kelele usiku na jirani yako ana mtoto mchanga. Ufanye nini?",c:["Kuendelea, niko nyumbani kwangu","Kupunguza kelele ili usimsumbue","Kuongeza sauti ya muziki","Kusubiri mpaka alalamike"],b:1,e:"Muumini hamdhuru jirani yake: kumheshimu ni pamoja na kuheshimu mapumziko yake.",s:['h:parler_bien','h:voisin_securite']}]}
+});

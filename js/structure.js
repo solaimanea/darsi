@@ -32,13 +32,15 @@ const LECONS=[
   ['a-gagner','argent'],['a-riba','argent'],['a-depenser','argent'],['a-commerce','argent'],
   // Darsi Plus (2026-12-02) : premiers sujets ajoutés après les 41 leçons de départ
   ['n-intro','noms'],['n-rahma','noms'],['n-pardon','noms'],['n-unique','noms'],
-  ['q-asr','sourates'],['q-fil','sourates'],['q-kawthar','sourates'],['q-falaq','sourates']
+  ['q-asr','sourates'],['q-fil','sourates'],['q-kawthar','sourates'],['q-falaq','sourates'],
+  // 2026-12-15 : 5 leçons ajoutées (thèmes les plus courts)
+  ['f-qadar','foi'],['c-revelation','coran'],['c-fatiha','coran'],['m-verite','comportement'],['m-voisin','comportement']
 ].map(([id,cat])=>({id,cat}));
 
 // Ordre de la « leçon du jour » toute l'année (thèmes alternés, ordre interne respecté)
 const ORDRE=['f-iman','p-piliers','m-parents','c-coran','pr-adam','f-tawhid','h-khadija','p-shahada','m-parole','a-gagner','r-bienvenue',
   'pr-ibrahim','f-anges','h-hegire','p-priere','m-autres','c-sourates','r-jeuner','pr-yunus','f-dernier','h-badr','p-ablutions','m-colere','a-riba',
-  'r-rompt','pr-musa','c-ikhlas','h-fath','r-suhur','p-zakat','r-merites','a-depenser','pr-isa','h-califes','p-hajj','r-nuits','pr-muhammad','a-commerce','r-qadr','pr-livres','r-aid','n-intro','q-asr','n-rahma','q-fil','n-pardon','q-kawthar','n-unique','q-falaq'];   // 2026-11-24 : la foi d'abord, le Ramadan n'ouvre plus le parcours
+  'r-rompt','pr-musa','c-ikhlas','h-fath','r-suhur','p-zakat','r-merites','a-depenser','pr-isa','h-califes','p-hajj','r-nuits','pr-muhammad','a-commerce','r-qadr','pr-livres','r-aid','n-intro','q-asr','n-rahma','q-fil','n-pardon','q-kawthar','n-unique','q-falaq','f-qadar','c-revelation','m-verite','c-fatiha','m-voisin'];   // 2026-11-24 : la foi d'abord, le Ramadan n'ouvre plus le parcours
 
 // Programme des 29 premiers jours du Ramadan (jour 30 = Grand Quiz)
 const PROG_RAMADAN=['r-bienvenue','r-jeuner','r-rompt','r-suhur','r-merites','p-piliers','p-shahada','p-priere','p-ablutions',
@@ -48,6 +50,8 @@ const PROG_RAMADAN=['r-bienvenue','r-jeuner','r-rompt','r-suhur','r-merites','p-
 // Hadiths : références (recueil, numéro officiel). Le premier sert pour le texte affiché.
 // Numérotation : Bukhari (Fath al-Bârî), Muslim (Fuad ʿAbd al-Bâqî), Abû Dâwûd et Tirmidhî (numérotation courante).
 const HADITHS_REFS={
+  // 2026-12-15 : leçons f-qadar, c-revelation, c-fatiha, m-verite, m-voisin
+  qadar_ecrit:[['muslim',2653]], qadar_agir:[['bukhari',6605],['muslim',2647]], croyant_fort:[['muslim',2664]], croyant_affaire:[['muslim',2999]], jibril_ramadan:[['bukhari',6]], fatiha_mere:[['bukhari',4704]], fatiha_grande:[['bukhari',4474]], fatiha_rakaat:[['bukhari',776]], fatiha_partage:[['muslim',395]], hypocrite:[['bukhari',33],['muslim',59]], voisin_securite:[['bukhari',6016],['muslim',46]], voisin_cadeau:[['bukhari',6017]], voisin_porte:[['bukhari',6020]],
   piliers:[['bukhari',8],['muslim',16]], croissant:[['bukhari',1909],['muslim',1081]], cinq:[['bukhari',349],['muslim',162]],
   enfants:[['bukhari',1960]], regles:[['muslim',335]], coucher:[['bukhari',1954],['muslim',1100]], oubli:[['bukhari',1933],['muslim',1155]],
   suhur:[['bukhari',1923],['muslim',1095]], dattes:[['abudawud',2356],['tirmidhi',696]], hater:[['bukhari',1957],['muslim',1098]],

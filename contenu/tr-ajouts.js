@@ -1,0 +1,97 @@
+/* Darsi — Destin, révélation, al-Fâtiha, sincérité, voisin (turc), traduit du français le 2026-12-15. */
+'use strict';
+Object.assign(CONTENU.tr.lecons,{
+
+/* ---------- İman ---------- */
+'f-qadar':{titre:"Kadere iman (el-kader)",
+ texte:["Kadere iman, imanın altıncı şartıdır. Cebrail, Peygamber ﷺ'e imanı sorduğunda o şöyle cevap verdi: Allah'a, meleklerine, kitaplarına, peygamberlerine, ahiret gününe iman etmen ve kadere, hayrına da şerrine de iman etmendir.",
+  "Allah her şeyi bilir ve her şeyi yazmıştır. Şöyle buyurur: “Biz, her şeyi bir ölçüye göre yarattık.” Peygamber ﷺ, Allah'ın gökleri ve yeri yaratmadan elli bin yıl önce yaratılmışların kaderlerini yazdığını söylemiştir. O'nun izni olmadan hiçbir şey olmaz.",
+  "Kadere iman etmek, hiçbir şey yapmadan oturmak demek değildir. Peygamber ﷺ şöyle buyurdu: “Çalışın! Çünkü herkes, ne için yaratıldıysa ona kolaylaştırılmıştır.” Elimizden gelenin en iyisini yaparız, sonra Allah'a tevekkül ederiz. Başımıza bir musibet gelirse “keşke şöyle yapsaydım…” demeyiz; şöyle deriz: Allah takdir etti, O dilediğini yapar."],
+ retenir:"Her şey Allah'ın ilmi ve iradesiyle olur; mümin elinden gelenin en iyisini yapar, Allah'a tevekkül eder, sevinçte şükreder ve sıkıntıda sabreder.",
+ sources:['h:jibril','q:54:49','h:qadar_ecrit','q:57:22','h:qadar_agir','q:3:159','h:croyant_fort','h:croyant_affaire'],
+ quiz:[
+  {q:"Kadere iman, imanın şartları arasında kaçıncı sıradadır?",c:["Birinci","Üçüncü","Altıncı","Onuncu"],b:2,e:"Cibril hadisinde kader en sonda, Allah'tan, meleklerden, kitaplardan, peygamberlerden ve ahiret gününden sonra sayılır.",s:['h:jibril']},
+  {q:"Âyeti tamamla: “Biz, her şeyi … yarattık.”",c:["bir anda","bir ölçüye göre","amaçsızca","eğlence olsun diye"],b:1,e:"“Biz, her şeyi bir ölçüye göre yarattık.” (Kamer, 54:49).",s:['q:54:49']},
+  {q:"Allah, gökleri ve yeri yaratmadan ne kadar önce kaderleri yazmıştır?",c:["Bin yıl","Yüz yıl","Bir gün","Elli bin yıl"],b:3,e:"Peygamber ﷺ, Allah'ın gökleri ve yeri yaratmadan elli bin yıl önce yaratılmışların kaderlerini yazdığını söylemiştir.",s:['h:qadar_ecrit']},
+  {q:"Kader sadece iyi şeyleri mi kapsar?",c:["Evet, sadece hayrı","Hayır: hayrı da şerri de","Sadece bizim seçtiklerimizi","Sadece peygamberlerin başına gelenleri"],b:1,e:"Cibril hadisi, kadere hayrıyla da şerriyle de iman etmeyi söyler.",s:['h:jibril']},
+  {q:"Sahabeler, yazılmış olana güvenip amel etmeyi bırakıp bırakmamayı sordular. Peygamber ﷺ ne cevap verdi?",c:["Evet, her şey zaten yazılmış","Sadece âlimler amel etmeli","Bir işaret beklemek gerekir","Çalışın, herkes ne için yaratıldıysa ona kolaylaştırılmıştır"],b:3,e:"Kader, çabanın yerini tutmaz: biz çalışırız, Allah da herkese yaratıldığı yolu kolaylaştırır.",s:['h:qadar_agir']},
+  {q:"Hadîd suresine göre her musibet, gerçekleşmeden önce nerede yazılıdır?",c:["Bir kitapta","Yıldızlarda","Rüyalarda","Hiçbir yerde"],b:0,e:"“Yeryüzünde vuku bulan ve sizin başınıza gelen herhangi bir musibet yoktur ki, biz onu yaratmadan önce, bir kitapta yazılmış olmasın.”",s:['q:57:22']},
+  {q:"Allah, Peygamber ﷺ bir karar verdiğinde ona ne yapmasını söyler?",c:["Fikrini değiştirmesini","Herkesin onayını beklemesini","Allah'a dayanıp güvenmesini","Her şeyi bırakmasını"],b:2,e:"“Kararını verdiğin zaman da artık Allah’a dayanıp güven. Çünkü Allah, kendisine dayanıp güvenenleri sever.”",s:['q:3:159']},
+  {q:"Tüm çabana rağmen takımın kaybetti. Peygamber ﷺ ne dememizi tavsiye eder?",c:["“Keşke başka türlü yapsaydım…”","Allah takdir etti, O dilediğini yapar","Bu başkalarının suçu","Hiçbir şey, küsmek lazım"],b:1,e:"Peygamber ﷺ “şöyle yapsaydım…” dememeyi söylemiştir, çünkü “keşke” sözü şeytanın amelinin kapısını açar.",s:['h:croyant_fort']},
+  {q:"Güçlü mümin hadisine göre mümin ne yapmalıdır?",c:["Kendisine faydalı olanı istemeli ve Allah'tan yardım dilemeli","Artık hiçbir şey denememeli","Sadece kendine güvenmeli","İlk başarısızlıkta vazgeçmeli"],b:0,e:"“Sana fayda verecek şeye karşı hırslı ol, Allah'tan yardım iste ve acizlik gösterme.”",s:['h:croyant_fort']},
+  {q:"Müminin durumu neden hayret vericidir?",c:["Başına hiç kötü bir şey gelmez","Her zaman zengin olur","Her şey onun için hayırdır: sevinçte şükreder, sıkıntıda sabreder","Hiç derdi olmaz"],b:2,e:"Peygamber ﷺ, müminin her işinin kendisi için hayır olduğunu söylemiştir: başına sevindirici bir şey gelirse şükreder; bir sıkıntı gelirse sabreder.",s:['h:croyant_affaire']}]},
+
+/* ---------- Kur'an ---------- */
+'c-revelation':{titre:"Kur'an'ın inişi",
+ texte:["Kur'an, Ramazan ayında mübarek bir gecede inmeye başladı. Allah şöyle buyurur: “Biz onu (Kur'an'ı) Kadir gecesinde indirdik.” Bu gece “bin aydan hayırlıdır”.",
+  "Peygamber ﷺ, Mekke yakınlarındaki Hira mağarasında yalnız kalmayı severdi. Bir gün melek gelip ona: “Oku!” dedi. O da: “Ben okuma bilmem.” diye cevap verdi. Üçüncü seferde melek şunu okudu: “Yaratan Rabbinin adıyla oku!” Peygamber ﷺ kalbi titreyerek Hatice'nin yanına döndü, o da onu teselli etti.",
+  "Peygamber ﷺ'e vahiy kırk yaşında geldi. Sonra on üç yıl Mekke'de, ardından on yıl Medine'de kaldı: Kur'an yaklaşık yirmi üç yıl boyunca parça parça indi. Ramazan'ın her gecesi Cebrail gelir, Kur'an'ı onunla birlikte müzakere ederdi."],
+ retenir:"Kur'an, Kadir gecesinde, Hira mağarasında, Cebrail aracılığıyla inmeye başladı; yaklaşık 23 yıl boyunca parça parça indi.",
+ sources:['q:97:1','q:97:3','q:2:185','h:hira','q:96:1','q:26:193','h:vie','q:17:106','h:jibril_ramadan'],
+ quiz:[
+  {q:"Kur'an hangi ayda inmeye başladı?",c:["Şevval","Ramazan","Muharrem","Recep"],b:1,e:"“Ramazan ayı, insanlara yol gösterici, doğrunun ve doğruyu eğriden ayırmanın açık delilleri olarak Kur'an' ın indirildiği aydır.”",s:['q:2:185']},
+  {q:"Kur'an hangi gecede indirildi?",c:["Kadir gecesinde","İsrâ gecesinde","Bayram gecesinde","Yılın ilk gecesinde"],b:0,e:"“Biz onu (Kur'an'ı) Kadir gecesinde indirdik.”",s:['q:97:1']},
+  {q:"Tamamla: “Kadir gecesi, … hayırlıdır.”",c:["yüz günden","on yıldan","bir haftadan","bin aydan"],b:3,e:"“Kadir gecesi, bin aydan hayırlıdır.”",s:['q:97:3']},
+  {q:"Peygamber ﷺ ilk vahyi nerede aldı?",c:["Medine'deki mescitte","Hira mağarasında","Kâbe'nin yanında","Şam çölünde"],b:1,e:"Hira mağarasında yalnız kalmayı severdi; hak ona orada geldi.",s:['h:hira']},
+  {q:"Vahyi hangi melek getirdi?",c:["Mikail","İsrafil","Cebrail","Mâlik"],b:2,e:"Kur'an ona “Rûhu'l-emîn” der: o, Kur'an'ı Peygamber ﷺ ile birlikte müzakere eden Cebrail'dir.",s:['q:26:193','h:jibril_ramadan']},
+  {q:"İnen ilk kelime hangisidir?",c:["“Oku!”","“Namaz kıl!”","“De ki!”","“Kalk!”"],b:0,e:"“Yaratan Rabbinin adıyla oku!”: İlk inen sözler bunlardır.",s:['q:96:1','h:hira']},
+  {q:"Melek ona “Oku!” dediğinde Peygamber ﷺ ne cevap verdi?",c:["“Hazırım”","“Sen kimsin?”","“Sonra”","“Ben okuma bilmem”"],b:3,e:"Okuma bilmiyordu. Melek üç kez tekrarladı, sonra Alak suresinin ilk âyetlerini okudu.",s:['h:hira']},
+  {q:"Peygamber ﷺ bu karşılaşmadan sonra kimin yanına döndü?",c:["Ebû Bekir","Hatice","Ali","Amcası Ebû Tâlib"],b:1,e:"Ona: “Beni örtün!” dedi. Hatice onu teselli etti: Allah seni asla utandırmaz, çünkü sen akrabana iyilik eder, yoksullara yardım edersin.",s:['h:hira']},
+  {q:"Kur'an yaklaşık kaç yıl boyunca indi?",c:["3 yıl","10 yıl","23 yıl","40 yıl"],b:2,e:"Vahiy 40 yaşında geldi, ardından 13 yıl Mekke'de ve 10 yıl Medine'de. “ve onu peyderpey indirdik.”",s:['h:vie','q:17:106']},
+  {q:"Cebrail, Ramazan'ın her gecesi Peygamber ﷺ ile ne yapardı?",c:["Kur'an'ı onunla müzakere ederdi","Ona yiyecek getirirdi","Onunla yolculuk ederdi","Özel bir şey yapmazdı"],b:0,e:"Cebrail, Ramazan'ın her gecesi onunla buluşup Kur'an'ı müzakere ederdi; Peygamber ﷺ de o zaman daha da cömert olurdu.",s:['h:jibril_ramadan']}]},
+
+'c-fatiha':{titre:"Fâtiha suresi",
+ texte:["Fâtiha, yani “Açış”, Kur'an'ın ilk suresidir. Yedi âyettir. Allah şöyle buyurur: “Andolsun ki, biz sana tekrarlanan yedi âyeti ve Yüce Kur'an'ı verdik.” Peygamber ﷺ ona Ümmü'l-Kur'an (Kur'an'ın anası) adını vermiş ve onun Kur'an'ın en büyük suresi olduğunu söylemiştir.",
+  "Namazın her rekâtında okunur. Peygamber ﷺ şöyle buyurdu: “Fâtiha'yı okumayanın namazı yoktur.” O, Fâtiha'yı her rekâtta okur, ilk iki rekâtta ardından başka bir sure okurdu.",
+  "Sure hamd ile başlar: “Hamd (övme ve övülme) Âlemlerin Rabbi Allah'a mahsustur.” Allah'ın Rahmân olduğunu, “Din (hesap) gününün mâliki” olduğunu kabul ederiz. Yalnız O'na ibadet ettiğimizi ve yalnız O'ndan yardım istediğimizi söyleriz, sonra şöyle dua ederiz: “Bize doğru yolu göster.”"],
+ retenir:"Kur'an'ın anası Fâtiha yedi âyettir; her rekâtta okunur: hamd, rahmet, hesap günü ve doğru yol duası.",
+ sources:['q:1:1','q:1:2','q:1:4','q:1:5','q:1:6','q:1:7','q:15:87','h:fatiha_mere','h:fatiha_grande','h:fatiha','h:fatiha_rakaat','h:fatiha_partage'],
+ quiz:[
+  {q:"“Fâtiha” ne demektir?",c:["Son","Nur","Açış","İnek"],b:2,e:"Kitabın açılışıdır: Kur'an'ı açan suredir.",s:['h:fatiha']},
+  {q:"Fâtiha kaç âyettir?",c:["Beş","Altı","Yedi","On"],b:2,e:"“Andolsun ki, biz sana tekrarlanan yedi âyeti ve Yüce Kur'an'ı verdik.” Peygamber ﷺ bunun Fâtiha olduğunu açıklamıştır.",s:['q:15:87','h:fatiha_grande']},
+  {q:"Peygamber ﷺ Fâtiha'ya hangi adı verdi?",c:["Kur'an'ın anası (Ümmü'l-Kur'an)","Kur'an'ın kalbi","Cennetin anahtarı","Nur suresi"],b:0,e:"Peygamber ﷺ, Kur'an'ın anasının tekrarlanan yedi âyet ve yüce Kur'an olduğunu söylemiştir.",s:['h:fatiha_mere']},
+  {q:"Peygamber ﷺ'e göre Kur'an'ın en büyük suresi hangisidir?",c:["Bakara","Yâsîn","İhlâs","Fâtiha"],b:3,e:"Bunu bir sahabeye öğretti: “Hamd (övme ve övülme) Âlemlerin Rabbi Allah'a mahsustur” Kur'an'ın en büyük suresidir.",s:['h:fatiha_grande']},
+  {q:"Fâtiha okunmadan kılınan namaz nasıldır?",c:["İki kat sevap olur","Geçerli değildir","Sadece daha kısa olur","Özel bir durumu yoktur"],b:1,e:"“Fâtiha'yı okumayanın namazı yoktur.”",s:['h:fatiha']},
+  {q:"Peygamber ﷺ Fâtiha'yı hangi rekâtlarda okurdu?",c:["Sadece birincide","Sadece ilk ikisinde","Her rekâtta","Sadece cuma günü"],b:2,e:"Fâtiha'yı her rekâtta okur, ilk iki rekâtta ardından başka bir sure okurdu.",s:['h:fatiha_rakaat']},
+  {q:"Tamamla: “Hamd (övme ve övülme) … Allah'a mahsustur.”",c:["Âlemlerin Rabbi","Hükümdarların hükümdarı","Aziz ve Hakîm olan","Göklerin yaratıcısı"],b:0,e:"“Hamd (övme ve övülme) Âlemlerin Rabbi Allah'a mahsustur.” (1:2)",s:['q:1:2']},
+  {q:"“Din (hesap) gününün mâliki” kimdir?",c:["Bir melek","Peygamber ﷺ","Allah","Hâkimlerin en yaşlısı"],b:2,e:"Allah'tır: ahiret gününde herkesi yalnız O hesaba çekecektir.",s:['q:1:4']},
+  {q:"Fâtiha'da Allah'tan ne isteriz?",c:["Zenginlik","Uzun bir ömür","Melekleri görmeyi","Bizi doğru yola iletmesini"],b:3,e:"“Bize doğru yolu göster. Kendilerine nimet verdiğin kimselerin yolunu”.",s:['q:1:6','q:1:7']},
+  {q:"Bir hadise göre Allah namazı kimin arasında paylaştırmıştır?",c:["İmam ile cemaat arasında","Allah ile kulu arasında","Melekler ile insanlar arasında","Sabah ile akşam arasında"],b:1,e:"Allah şöyle buyurdu: Namazı Kendimle kulum arasında paylaştırdım; kuluma istediği verilecektir. Kul “Hamd (övme ve övülme) Âlemlerin Rabbi Allah'a mahsustur” dediğinde Allah: Kulum Bana hamd etti, buyurur.",s:['h:fatiha_partage']}]},
+
+/* ---------- Ahlak ---------- */
+'m-verite':{titre:"Doğru söylemek",
+ texte:["Doğruluk, müminin güzel bir vasfıdır. Allah şöyle buyurur: “Ey iman edenler! Allah'tan korkun ve sadıklarla beraber olun.” Mümin, zor olsa da, küçük bir şey için bile olsa doğruyu söyler.",
+  "Peygamber ﷺ şöyle buyurdu: “Doğruluk iyiliğe götürür, iyilik de cennete götürür.” İnsan doğru söylemeye devam ede ede Allah katında sıddîk (çok doğru sözlü) diye yazılır. Yalan ise kötülüğe götürür, kötülük de cehenneme götürür.",
+  "Yalan, münafığın alametidir: “konuştuğunda yalan söyler; söz verdiğinde sözünde durmaz; kendisine bir şey emanet edildiğinde hıyanet eder”. Bir yaramazlık yaptıysak, yalan söylemektense itiraf etmek daha iyidir. Allah şöyle buyurur: “Allah'tan korkun ve doğru söz söyleyin.”"],
+ retenir:"Doğruluk cennete, yalan cehenneme götürür; mümin doğruyu söyler, sözünü tutar ve emaneti sahibine verir.",
+ sources:['q:9:119','q:33:70','q:39:33','h:verite','h:hypocrite'],
+ quiz:[
+  {q:"Allah müminlerden kimlerle beraber olmalarını ister?",c:["Zenginlerle","Sadıklarla","En güçlülerle","En kalabalık olanlarla"],b:1,e:"“Ey iman edenler! Allah'tan korkun ve sadıklarla beraber olun.”",s:['q:9:119']},
+  {q:"Hadise göre doğruluk nereye götürür?",c:["Şöhrete","Zenginliğe","İyiliğe, sonra cennete","Yalnızlığa"],b:2,e:"“Doğruluk iyiliğe götürür, iyilik de cennete götürür.”",s:['h:verite']},
+  {q:"Yalan nereye götürür?",c:["Kötülüğe, sonra cehenneme","Başarıya","Hiçbir yere","Mutluluğa"],b:0,e:"Yalan kötülüğe götürür, kötülük de cehenneme götürür.",s:['h:verite']},
+  {q:"Doğru söylemeye devam eden kişi sonunda…",c:["herkes tarafından unutulur","başkalarının alay konusu olur","daha fakir olur","Allah katında sıddîk diye yazılır"],b:3,e:"İnsan doğru söylemeye devam ede ede Allah katında sıddîk diye yazılır.",s:['h:verite']},
+  {q:"Hadis münafığın kaç alametini sayar?",c:["Bir","İki","Üç","Yedi"],b:2,e:"Üç alamet: konuştuğunda yalan söyler, sözünde durmaz, kendisine emanet edilene hıyanet eder.",s:['h:hypocrite']},
+  {q:"Hangisi münafığın alametidir?",c:["Sık sık gülümser","Söz verdiğinde sözünde durmaz","Gece namaz kılar","Komşularına yardım eder"],b:1,e:"Sözünde durmamak, münafığın üç alametinden biridir.",s:['h:hypocrite']},
+  {q:"Yanlışlıkla bir bardak kırdın. Ne yapmalısın?",c:["Küçük kardeşin kırdı demek","Parçaları saklayıp hiçbir şey dememek","Zor olsa da doğruyu söylemek","Kedi yaptı demek"],b:2,e:"Mümin zor olsa da doğruyu söyler: doğruluk iyiliğe götürür.",s:['q:9:119','h:verite']},
+  {q:"Allah Ahzâb suresinde (33:70) ne emreder?",c:["Doğru söz söyleyin","Olabildiğince az konuşun","Yüksek sesle konuşun","Sadece âlimlerle konuşun"],b:0,e:"“Ey iman edenler! Allah'tan korkun ve doğru söz söyleyin.”",s:['q:33:70']},
+  {q:"Zümer suresine (39:33) göre kötülükten sakınanlar kimlerdir?",c:["Çok konuşanlar","Doğruyu getiren ve onu tasdik edenler","Her zaman kazananlar","Hiçbir şey söylemeyenler"],b:1,e:"“Doğruyu getiren ve onu tasdik edenler var ya, işte kötülükten sakınanlar onlardır.”",s:['q:39:33']},
+  {q:"Bir arkadaşın sana bir kitap ödünç verdi ve sen onu hiç geri vermedin. Bu…",c:["Önemli değil","Kitap eskiyse caizdir","Bir hediyedir","Emanete hıyanettir, münafığın alametidir"],b:3,e:"Münafığa bir şey emanet edildiğinde hıyanet eder. Mümin ise kendisine emanet edileni geri verir.",s:['h:hypocrite']}]},
+
+'m-voisin':{titre:"Komşu hakları",
+ texte:["Allah komşuya iyilik etmeyi emreder. Nisâ suresinde iyilik edilmesi gerekenler arasında “yakın komşuya, uzak komşuya” der. Peygamber ﷺ, Cebrail'in kendisine komşu hakkında o kadar çok tavsiyede bulunduğunu söyledi ki, onu mirasçı kılacağını sandı.",
+  "Komşuya eziyet etmemek imandandır. Peygamber ﷺ üç kez şöyle buyurdu: “Allah'a yemin ederim ki iman etmiş olmaz!” Kim, diye soruldu. Şöyle cevap verdi: Komşusu kötülüklerinden emin olmayan kimse. Şunu da buyurdu: “Allah'a ve ahiret gününe iman eden, komşusuna eziyet etmesin.”",
+  "İyi komşu olmak, hediye vermek demektir de. Peygamber ﷺ, bir kadının komşusunun hediyesini, bir koyun paçası bile olsa küçük görmemesi gerektiğini söyledi. Âişe'ye de önce kapısı en yakın olan komşuya hediye vermesini tavsiye etti. Selam vermek, daha az gürültü yapmak, bir tabak yemek paylaşmak: Bu küçük davranışlar önemlidir."],
+ retenir:"Komşunun büyük hakları vardır: Ona asla eziyet etme, ona iyilik et ve kapısı en yakın olandan başlayarak hediye ver.",
+ sources:['q:4:36','h:voisin','h:voisin_securite','h:parler_bien','h:voisin_cadeau','h:voisin_porte'],
+ quiz:[
+  {q:"Kur'an Nisâ suresinde (4:36) iyilik edilmesi gerekenler arasında kimleri sayar?",c:["Sadece zenginleri","Yakın komşuyu ve uzak komşuyu","Sadece kendi ailesini","Hiç kimseyi"],b:1,e:"Allah ana-babaya, akrabaya… “yakın komşuya, uzak komşuya” iyi davranmayı emreder.",s:['q:4:36']},
+  {q:"Peygamber ﷺ'e komşu hakkında durmadan tavsiyede bulunan kimdi?",c:["Ebû Bekir","Hatice","Ömer","Cebrail"],b:3,e:"Peygamber ﷺ, Cebrail'in kendisine komşu hakkında durmadan tavsiyede bulunduğunu söyledi.",s:['h:voisin']},
+  {q:"Cebrail ona komşuyu ne ölçüde tavsiye etti?",c:["Komşuyu mirasçı kılacağını sandı","Taşınması gerektiğini sandı","Komşunun onunla namaz kılması gerektiğini sandı","Komşunun onun yerine ödeme yapması gerektiğini sandı"],b:0,e:"Öyle ki Peygamber ﷺ, Cebrail'in komşuyu mirasçı kılacağını sandı.",s:['h:voisin']},
+  {q:"Peygamber ﷺ “Allah'a yemin ederim ki iman etmiş olmaz!” sözünü kaç kez söyledi?",c:["Bir kez","İki kez","Üç kez","Yedi kez"],b:2,e:"Bunun ne kadar ağır olduğunu göstermek için üç kez tekrarladı.",s:['h:voisin_securite']},
+  {q:"“İman etmiş olmaz” derken kimden bahsediyordu?",c:["Hiçbir şey ödünç vermeyenden","Komşusu kötülüklerinden emin olmayandan","Uzakta oturandan","Hiç komşusu olmayandan"],b:1,e:"Komşusu kötülüklerinden emin olmayan kimsenin imanı tam değildir.",s:['h:voisin_securite']},
+  {q:"Sahîh-i Müslim'e göre kim cennete giremez?",c:["Evi küçük olan","Komşularını tanımayan","Komşusu kötülüklerinden emin olmayan","Sık sık taşınan"],b:2,e:"“Komşusu kötülüklerinden emin olmayan kimse cennete giremez.”",s:['h:voisin_securite']},
+  {q:"Tamamla: “Allah'a ve ahiret gününe iman eden…”",c:["…komşusuna eziyet etmesin","…komşusuyla hiç konuşmasın","…yalnız yaşasın","…mahallesini değiştirsin"],b:0,e:"Komşuya eziyet etmemek, Allah'a ve ahiret gününe imanın alametidir.",s:['h:parler_bien']},
+  {q:"Komşun sana çok küçük bir hediye verdi. Ne yapmalısın?",c:["Reddetmek","Alay etmek","Küçük görmeyip ona teşekkür etmek","Atmak"],b:2,e:"Peygamber ﷺ, bir kadının komşusunun hediyesini, bir koyun paçası bile olsa küçük görmemesi gerektiğini söyledi.",s:['h:voisin_cadeau']},
+  {q:"Önce hangi komşuya hediye verilir?",c:["En zengin olana","En yaşlı olana","En iyi tanıdığımıza","Kapısı en yakın olana"],b:3,e:"Âişe, iki komşudan hangisine hediye vereceğini sordu; o da: Kapısı sana en yakın olana, diye cevap verdi.",s:['h:voisin_porte']},
+  {q:"Gece geç saatte gürültü yapıyorsun ve komşunun bir bebeği var. Ne yapmalısın?",c:["Devam etmek, burası benim evim","Onu rahatsız etmemek için sesi azaltmak","Müziğin sesini açmak","Şikâyet etmesini beklemek"],b:1,e:"Mümin komşusuna eziyet etmez: Ona saygı göstermek, onun dinlenmesine de saygı göstermektir.",s:['h:parler_bien','h:voisin_securite']}]}
+});

@@ -1526,3 +1526,8 @@ html:not([data-theme]) .dh-fin-rond .coche,html[data-theme="sable"] .dh-fin-rond
 html[dir="rtl"] #e-dhikr.dh-sort>*{animation-name:dhSortR}html[dir="rtl"] #e-dhikr.dh-entre>*{animation-name:dhEntreR}
 @keyframes dhSortR{to{opacity:0;transform:translateX(28px)}}
 @keyframes dhEntreR{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+html.acc-sans-rebond,html.acc-sans-rebond body{overscroll-behavior-y:none}
+/* 2026-12-15 : heure du rappel du quiz (Paramètres > Notifications, js/notifs.js) : on touche l'heure soulignée */
+#p-notifs input.nq-heure{font:inherit!important;color:inherit!important;background:transparent!important;border:0!important;border-bottom:1.5px solid currentColor!important;border-radius:0!important;box-shadow:none!important;padding:0 1px!important;margin:0 2px!important;width:auto!important;min-width:0!important;height:auto!important;min-height:0!important;display:inline-block!important;vertical-align:baseline;line-height:1.2;-webkit-appearance:none;appearance:none}
+#p-notifs input.nq-heure::-webkit-calendar-picker-indicator{display:none}
+#p-notifs input.nq-heure::-webkit-date-and-time-value{text-align:left}
