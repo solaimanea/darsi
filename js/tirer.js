@@ -33,6 +33,19 @@ Object.assign(I18N.fr,{tr_tire:"Tire pour actualiser",tr_lache:"Relâche",tr_cou
     const p=v>=SEUIL;if(p!==pret){pret=p;z.classList.toggle('pret',p);if(p)vibrer(14)}
     txt.textContent=t(p?'tr_lache':'tr_tire');
   },{passive:false});
+  // 2026-12-15 : accueil qui tient à l'écran (html.acc-fixe) : plus aucun défilement ni rebond élastique iOS.
+  // Seul le geste vers le bas (actualiser, géré ci-dessus) reste ; une zone intérieure qui défile vraiment garde son défilement.
+  let fy=0,fx=0,fzone=null;
+  const defile=el=>{for(let x=el;x&&x.id!=='e-accueil'&&x!==document.body;x=x.parentElement){const c=getComputedStyle(x);
+    if((/(auto|scroll)/.test(c.overflowY)&&x.scrollHeight>x.clientHeight+1)||(/(auto|scroll)/.test(c.overflowX)&&x.scrollWidth>x.clientWidth+1))return x}return null};
+  addEventListener('touchstart',e=>{if(e.touches.length===1){fy=e.touches[0].clientY;fx=e.touches[0].clientX;fzone=defile(e.target)}},{passive:true});
+  addEventListener('touchmove',e=>{
+    if(!document.documentElement.classList.contains('acc-fixe')||ecran()!=='accueil'||e.touches.length>1||!e.cancelable)return;
+    const dy=e.touches[0].clientY-fy,dx=e.touches[0].clientX-fx;
+    if(Math.abs(dx)>Math.abs(dy))return;            // geste de côté (retour, bandeau) : libre
+    if(fzone&&fzone.scrollHeight>fzone.clientHeight+1)return;   // zone intérieure qui défile
+    e.preventDefault();
+  },{passive:false});
   async function lacher(annule){
     if(y0===null||!tire){y0=null;return}y0=null;tire=false;
     if(annule||!pret){rentrer();return}
