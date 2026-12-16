@@ -1531,3 +1531,6 @@ html.acc-sans-rebond,html.acc-sans-rebond body{overscroll-behavior-y:none}
 #p-notifs input.nq-heure{font:inherit!important;color:inherit!important;background:transparent!important;border:0!important;border-bottom:1.5px solid currentColor!important;border-radius:0!important;box-shadow:none!important;padding:0 1px!important;margin:0 2px!important;width:auto!important;min-width:0!important;height:auto!important;min-height:0!important;display:inline-block!important;vertical-align:baseline;line-height:1.2;-webkit-appearance:none;appearance:none}
 #p-notifs input.nq-heure::-webkit-calendar-picker-indicator{display:none}
 #p-notifs input.nq-heure::-webkit-date-and-time-value{text-align:left}
+
+/* 2026-12-17 : nom de la formule en cours (adhkar après la prière) */
+.dh-nomrang{justify-content:space-between;align-items:center;gap:10px;min-height:34px}.dh-nomf{font-weight:700;font-size:17px;color:var(--or);text-align:start;line-height:1.25}

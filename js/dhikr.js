@@ -161,9 +161,23 @@ function dhCocher(id){
 // 2026-12-11 (demande) : −1 à gauche du cercle, recommencer à droite (comme la montre), assez écartés pour ne pas les toucher par erreur
 const DH_IC_ANNULER='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>',
   DH_IC_REFAIRE='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>';
+// 2026-12-17 (demande) : après la prière, l'en-tête dit seulement « Dhuhr » → nom de la formule en cours en haut de la carte
+const DH_SOURATES={ikhlas:'Al-Ikhlâs',falaq:'Al-Falaq',nas:'An-Nâs'},DH_SOURATES_L={
+ ar:{ikhlas:'سورة الإخلاص',falaq:'سورة الفلق',nas:'سورة الناس'},ur:{ikhlas:'سورۃ الاخلاص',falaq:'سورۃ الفلق',nas:'سورۃ الناس'},
+ fa:{ikhlas:'سورهٔ اخلاص',falaq:'سورهٔ فلق',nas:'سورهٔ ناس'},bn:{ikhlas:'সূরা ইখলাস',falaq:'সূরা ফালাক',nas:'সূরা নাস'},
+ ru:{ikhlas:'Аль-Ихлас',falaq:'Аль-Фаляк',nas:'Ан-Нас'}};
+function dhNomFormule(k){
+  if(k==='kursi')return t('dh_kursi');
+  if(DH_SOURATES[k])return (DH_SOURATES_L[S.langue]||{})[k]||DH_SOURATES[k];
+  const F=DHIKR_F[k];if(!F||F.v)return '';if(F.inv)return dhFormule(k).titre||'';
+  const ar=S.langue==='ar',m=k==='mani'?(ar?'مَانِعَ':'mâni'):null,
+    seg=(ar?F.ar.split('،'):F.ph.split(',')).map(x=>x.trim()),x=m?seg.find(y=>y.includes(m)):seg[0];
+  return (x||'').split(/\.\s+/).pop().replace(/\.$/,'');
+}
 function dhCorps(d){
-  const i=dhEtape(d),[k,q]=d.p[i],f=dhFormule(k),c=dhN(d,i),fini=dhFini(d);
-  return `${f.coran?`<div class="ca-haut">${caBouton(DHIKR_F[k].v,DHIKR_F[k].b)}</div>`:''}<div class="dh-textes"><p class="ar inv-ar ${f.ar.length>90?'long':''}" lang="ar" dir="rtl">${f.ar.split('\n').map(l=>l===BASMALA?`<span class="basmala" role="img" aria-label="${esc(l)}">\uFDFD</span>`:esc(l)).join('<br>').replace(/<\/span><br>/g,'</span>')}</p>${S.langue!=='ar'?`<p class="ph" dir="ltr">${esc(f.ph)}</p><p class="tr">${f.coran?trHTML(f.sens):esc(f.sens)}</p>${f.coran?sigVerset(DHIKR_F[k].v):''}`:''}</div>
+  const i=dhEtape(d),[k,q]=d.p[i],f=dhFormule(k),c=dhN(d,i),fini=dhFini(d),
+    nom=DHIKR.find(g=>g.l.includes(d)).m==='priere'?dhNomFormule(k):'';
+  return `${nom?`<div class="ca-haut dh-nomrang"><span class="dh-nomf" dir="auto">${esc(nom)}</span>${f.coran?caBouton(DHIKR_F[k].v,DHIKR_F[k].b):''}</div>`:f.coran?`<div class="ca-haut">${caBouton(DHIKR_F[k].v,DHIKR_F[k].b)}</div>`:''}<div class="dh-textes"><p class="ar inv-ar ${f.ar.length>90?'long':''}" lang="ar" dir="rtl">${f.ar.split('\n').map(l=>l===BASMALA?`<span class="basmala" role="img" aria-label="${esc(l)}">\uFDFD</span>`:esc(l)).join('<br>').replace(/<\/span><br>/g,'</span>')}</p>${S.langue!=='ar'?`<p class="ph" dir="ltr">${esc(f.ph)}</p><p class="tr">${f.coran?trHTML(f.sens):esc(f.sens)}</p>${f.coran?sigVerset(DHIKR_F[k].v):''}`:''}</div>
     <div class="dh-rangee"><button class="dh-mini" onclick="dhMoins('${d.id}')" aria-label="${esc(t('dh_moins'))}" title="${esc(t('dh_moins'))}">${DH_IC_ANNULER}</button><button class="dh-cercle ${fini?'fini':''}" data-compte="${d.id}" onclick="if(Date.now()-DH_PT>700)dhCompter('${d.id}',this)" aria-label="${t('toucherCompter')}">${dhAnneau(q?c/q:0)}<span>${fini?ic('check','lg'):`<b>${c}</b>${q?`<small>/ ${q}</small>`:''}`}</span></button><button class="dh-mini" onclick="dhZero('${d.id}')" aria-label="${esc(t('dh_zero'))}" title="${esc(t('dh_zero'))}">${DH_IC_REFAIRE}</button></div>
     ${d.p.length>1?`<div class="dh-phases" dir="ltr">${d.p.map(([,n],x)=>`<i class="${dhN(d,x)>=n?'ok':x===i?'ici':''}">${n}</i>`).join('')}</div>`:''}`;
 }
