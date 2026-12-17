@@ -183,9 +183,9 @@ function dhCorps(d){
 }
 function ouvrirCompteur(id){
   const d=dhTrouve(id);DH_ID=id;
-  const pv=dhPrecedentDe(d);clearTimeout(DH_AUTO);
+  const pv=dhPrecedentDe(d),sv=dhFini(d)?dhRevenirDe(d):null;clearTimeout(DH_AUTO);
   // 2026-12-11 (demande) : le titre du dhikr est toujours affiché en haut ; « Précédent » pour revenir si on s'est trompé
-  $('e-dhikr').innerHTML=`<div class="dh-haut dh-haut2"><div><span class="dh-retour-cache" hidden>${boutonRetour(DH_CRET||'ouvrirDhikr()')}</span><div class="surtitre">${ic('doua','sm')} ${t('dh_'+DHIKR.find(g=>g.l.includes(d)).m)}</div><h2>${esc(dhTitre(d))}</h2></div><div class="dh-nav">${pv?`<button class="dh-suivant dh-prec" onclick="ouvrirCompteur('${pv.id}')" aria-label="${esc(t('dh_prec'))}" title="${esc(t('dh_prec'))}">${ic('gauche','sm')}</button>`:''}</div></div>
+  $('e-dhikr').innerHTML=`<div class="dh-haut dh-haut2"><div><span class="dh-retour-cache" hidden>${boutonRetour(DH_CRET||'ouvrirDhikr()')}</span><div class="surtitre">${ic('doua','sm')} ${t('dh_'+DHIKR.find(g=>g.l.includes(d)).m)}</div><h2>${esc(dhTitre(d))}</h2></div><div class="dh-nav">${pv?`<button class="dh-suivant dh-prec" onclick="ouvrirCompteur('${pv.id}')" aria-label="${esc(t('dh_prec'))}" title="${esc(t('dh_prec'))}">${ic('gauche','sm')}</button>`:''}${sv?`<button class="dh-suivant dh-prec dh-suiv" onclick="ouvrirCompteur('${sv.id}')" aria-label="${esc(t('dh_suite'))}" title="${esc(t('dh_suite'))}">${ic('droite','sm')}</button>`:''}</div></div>
     <div class="carte dh-carte" id="dh-corps">${dhCorps(d)}</div>
     <div id="dh-suite">${dhSuiteHTML(d)}</div>
     <div class="carte"><p class="ref-inv">${d.s.map(s=>esc(refCourte(s))).join('<br>')}</p><p class="credit">${[d.p.some(([k])=>DHIKR_F[k].v)?creditVerset(QURAN[(d.p.map(([k])=>DHIKR_F[k].v).find(Boolean)||[])[0]]):'',d.p.some(([k])=>!DHIKR_F[k].v)&&S.langue!=='ar'?t('sensEquipe'):''].filter(Boolean).map(esc).join('<br>')}</p><details><summary>${t('voirSource')}</summary>${rendreSources(d.s)}</details></div>`;
@@ -194,6 +194,8 @@ function ouvrirCompteur(id){
 // 2026-12-11 (demande) : comme sur la montre, dhikr fini = passage automatique au suivant ; fin du groupe = écran « terminé »
 function dhSuiteHTML(d){return ''}
 let DH_AUTO=0;
+// 2026-12-17 (demande, maquette validée) : revenu sur un dhikr déjà fait avec « < » → flèche « > » pour retourner au dhikr en cours (1er pas fini après lui, sinon le suivant)
+function dhRevenirDe(d){const g=dhGroupe(d);if(g.m==='priere')return null;const a=g.l.slice(g.l.indexOf(d)+1).filter(x=>!dhLibre(x));return a.find(x=>!dhFini(x))||a[0]||null}
 function dhPrecedentDe(d){const g=dhGroupe(d);if(g.m==='priere')return null;const i=g.l.indexOf(d);
   return g.l.slice(0,i).reverse().find(x=>!dhLibre(x))||null}
 // 2026-12-12 (demande) : plus de bouton « Suivant » ; dhikr fini = la coche s'affiche, puis glissement en fondu vers le suivant

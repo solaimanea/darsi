@@ -1534,3 +1534,5 @@ html.acc-sans-rebond,html.acc-sans-rebond body{overscroll-behavior-y:none}
 
 /* 2026-12-17 : nom de la formule en cours (adhkar après la prière) */
 .dh-nomrang{justify-content:space-between;align-items:center;gap:10px;min-height:34px}.dh-nomf{font-weight:700;font-size:17px;color:var(--or);text-align:start;line-height:1.25}
+/* 2026-12-17 : flèches précédent/suivant du compteur dans le sens de lecture en arabe, ourdou, persan */
+html[dir="rtl"] .dh-nav svg{transform:scaleX(-1)}
