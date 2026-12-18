@@ -276,7 +276,7 @@ lecons:{
   {q:"Sur combien d'années environ le Coran a-t-il été révélé ?",c:["23 ans","1 an","40 ans","10 ans"],b:0,e:"Environ 13 ans à La Mecque et 10 ans à Médine.",s:['h:vie']},
   {q:"En combien de parties (juz') le Coran est-il divisé pour sa lecture ?",c:["30","114","7","12"],b:0,e:"Trente parties : par exemple une par jour pendant le Ramadan.",s:['f:coran']},
   {q:"Dans quelle langue le Coran a-t-il été révélé ?",c:["En arabe","En hébreu","En persan","En araméen"],b:0,e:"« Nous l'avons fait descendre, un Coran en langue arabe. »",s:['q:12:2']},
-  {q:"Selon le Coran, qui assure la préservation du Coran ?",c:["Allah","Les savants seulement","Les califes","Personne"],b:0,e:"« C'est Nous qui avons fait descendre le Coran, et c'est Nous qui en sommes gardien. »",s:['q:15:9']},
+  {q:"Selon le Coran, qui assure la préservation du Coran ?",c:["Allah","Les savants seulement","Les califes","Personne"],b:0,e:"« C’est Nous qui avons fait descendre le Coran, et c’est Nous qui en sommes gardien. »",s:['q:15:9']},
   {q:"Quel âge avait le Prophète ﷺ lors de la première révélation ?",c:["40 ans","25 ans","63 ans","13 ans"],b:0,e:"Il a commencé à recevoir la révélation à 40 ans.",s:['h:vie']},
   {q:"Comment appelle-t-on un verset du Coran en arabe ?",c:["Une âya","Une sourate","Un juz'","Un hadith"],b:0,e:"Un verset se dit âya ; un chapitre, sourate.",s:['f:coran']}
  ]},
@@ -440,7 +440,7 @@ lecons:{
   {q:"Croire aux livres révélés fait-il partie de la foi du musulman ?",c:["Oui, c'est un pilier de la foi","Non, seulement au Coran","Non, c'est facultatif","Seulement pendant le Ramadan"],b:0,e:"Les croyants croient en Allah, Ses anges, Ses livres et Ses messagers.",s:['q:2:285']},
   {q:"Combien de piliers compte la foi (îmân) ?",c:["6","5","4","10"],b:0,e:"Allah, les anges, les livres, les messagers, le Jour dernier et le destin.",s:['h:jibril']},
   {q:"Lequel de ces éléments n'est PAS un pilier de la foi (îmân) ?",c:["Le jeûne du Ramadan","La croyance aux anges","La croyance au Jour dernier","La croyance aux livres"],b:0,e:"Le jeûne est un pilier de l'islam (la pratique), pas de la foi (la croyance).",s:['h:jibril']},
-  {q:"Quel livre Allah s'est-Il engagé à préserver ?",c:["Le Coran","La Tawrât","Le Zabûr","Tous les livres des rois"],b:0,e:"« C'est Nous qui en sommes gardien. »",s:['q:15:9']},
+  {q:"Quel livre Allah s'est-Il engagé à préserver ?",c:["Le Coran","La Tawrât","Le Zabûr","Tous les livres des rois"],b:0,e:"« C’est Nous qui en sommes gardien. »",s:['q:15:9']},
   {q:"Le Coran raconte-t-il l'histoire de tous les messagers envoyés par Allah ?",c:["Non, seulement de certains","Oui, de tous","Il n'en raconte aucun","Seulement des Arabes"],b:0,e:"« Il y a des messagers dont Nous t'avons raconté l'histoire, et d'autres dont Nous ne t'avons pas raconté l'histoire. »",s:['q:4:164']},
   {q:"Selon le Coran, les croyants font-ils une distinction entre les messagers dans leur foi ?",c:["Non, ils croient en tous","Oui, ils n'en croient qu'un","Oui, ils rejettent les anciens","Ils n'en croient aucun"],b:0,e:"« Nous ne faisons aucune distinction entre Ses messagers. »",s:['q:2:285']}
  ]},
