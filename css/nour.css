@@ -817,7 +817,7 @@ body.ecran-fil .app{padding-bottom:0}
 .fc-glisser{position:absolute;bottom:18px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:6px;font-size:12px;color:var(--texte);
   animation:glisse 1.8s ease-in-out infinite;pointer-events:none}
 .fc-glisser .ic{transform:rotate(-90deg)}
-@keyframes glisse{0%,100%{transform:translateY(0);opacity:.6}50%{transform:translateY(-8px);opacity:1}}
+@keyframes glisse{0%,100%{transform:translateY(0);opacity:.8}50%{transform:translateY(-8px);opacity:1}}
 .fc-rappel .rap-ar{font-size:25px}
 .fc-pas{margin-top:16px;font-size:15px;line-height:1.5;color:var(--texte)}
 .fc-total{margin-top:12px;display:flex;justify-content:center;align-items:center;gap:6px;color:var(--or2);font-size:14px}
