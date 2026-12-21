@@ -16,12 +16,19 @@ if(!S.langue){const n=(navigator.language||'fr').slice(0,2);S.langue=LANGUES.som
 function t(cle,v={}){
   v={app:NOM_APP,...v};
   let s=(I18N[S.langue]||{})[cle];if(s===undefined)s=I18N.fr[cle];
-  if(Array.isArray(s))s=s[plurielUn(v.n,s)?0:1];
+  const nP=v.pl!==undefined?v.pl:v.n;   // v.pl : nombre brut quand {n} est déjà mis en forme (ex. « 1 000 »)
+  if(Array.isArray(s))s=s[plurielUn(nP,s)?0:1];
+  else if(s&&typeof s==='object'&&s.other!==undefined)s=formePlurielle(nP,s);
   return String(s).replace(/\{(\w+)\}/g,(m,k)=>v[k]!==undefined?v[k]:m);
 }
 /* Pluriels (2026-12-07) : les tableaux ont 2 formes [une, autres]. Intl.PluralRules dit si n prend la forme « one » dans la langue
    (russe : 1, 21, 31… ; bengali/persan : 0 et 1). Si la 1re forme est une phrase pour « un seul » (sans {n}) alors que l'autre a {n}, on la garde pour n = 1. */
 const PLUR={};
+/* Pluriels complets (2026-12-21) : objet {one, two, few, many, other} choisi par Intl.PluralRules.
+   Sert à l'arabe (1 يوم واحد, 2 يومين, 3-10 أيام, 11-99 يومًا, 100 يوم) et au russe (1 очко, 2 очка, 5 очков). */
+function formePlurielle(n,o){let c='other';
+  if(typeof n==='number')try{c=(PLUR[S.langue]||(PLUR[S.langue]=new Intl.PluralRules(S.langue))).select(n)}catch(e){}
+  return o[c]!==undefined?o[c]:o.other}
 function plurielUn(n,s){if(typeof n!=='number')return false;if(n===1)return true;
   try{const r=PLUR[S.langue]||(PLUR[S.langue]=new Intl.PluralRules(S.langue));
     return r.select(n)==='one'&&!(!String(s[0]).includes('{n}')&&String(s[1]).includes('{n}'))}catch(e){return false}}
@@ -100,11 +107,11 @@ function rendreSource(cle){
     const arabe=`<p class="ar petit-ar" lang="ar" dir="rtl">${esc(h.txt.ar||'')}</p>`;
     let corps;
     if(S.langue==='ar') corps=pliable(arabe,(h.txt.ar||'').length>380);
-    else if(resume) corps=`<p class="tr"><b>${t('resume')} :</b> ${esc(resume)}</p>
+    else if(resume) corps=`<p class="tr"><b>${t('resume')}${dp().trimEnd()}</b> ${esc(resume)}</p>
       <details><summary>${t('lireHadith')}</summary><p class="tr">${esc(texte)}</p><div class="credit">${esc(credit)}</div>${arabe}</details>`;
     else corps=pliable(`<p class="tr">${esc(texte)}</p>`,texte.length>420)+`<div class="credit">${esc(credit)}</div>
       <details><summary>${t('texteArabe')}</summary>${arabe}</details>`;
-    const ctx=cx&&cxT?`<div class="contexte"><p class="tr"><b>${esc(cxT[0])} :</b> ${esc(cx[0])}</p><p class="tr"><b>${esc(cxT[1])} :</b> ${esc(cx[1])}</p><p class="credit">${esc(cxT[2])}</p></div>`:'';   // 2026-11-29 : quand, pourquoi, et pourquoi on le dit
+    const ctx=cx&&cxT?`<div class="contexte"><p class="tr"><b>${esc(cxT[0])}${dp().trimEnd()}</b> ${esc(cx[0])}</p><p class="tr"><b>${esc(cxT[1])}${dp().trimEnd()}</b> ${esc(cx[1])}</p><p class="credit">${esc(cxT[2])}</p></div>`:'';   // 2026-11-29 : quand, pourquoi, et pourquoi on le dit
     const grade=typeof gradeHadith==='function'?gradeHadith(a,h.refs,S.langue):'';   // 2026-12-07 : jugement des savants (js/grades.js)
     return `<div class="source h"><div class="src-tete">${ic('parchemin','sm')} ${t('hadith')} · ${esc(refsHadith(h.refs))}</div>${grade?`<div class="credit">${esc(grade)}</div>`:''}${ctx}${corps}</div>`;
   }
@@ -180,7 +187,7 @@ function aVenir(){const auj=aujourdhui(),vus=new Set();return evenements().filte
 function joursAvant(e){return Math.round((e.d-aujourdhui())/864e5)}
 // 2026-12-01 : la barre de points est dans Découvrir ; l'accueil garde le niveau (→ Découvrir) et la Qibla, côte à côte
 function carteNiveau(){const N=niveauDe(S.points);
-  return `<div class="acc-raccourcis"><button class="carte acc-rac" onclick="retourFil()"><span class="nv-rond"><b>${N.n}</b><span>${esc(t('niveauMot'))}</span></span><span class="acc-nv"><span class="acc-nv-tete"><small>${esc(t('monNiveau'))}</small><small><b>${S.points}</b> ${esc(t('points'))}</small></span><span class="ft-barre acc-barre"><i style="width:${N.p}%"></i></span><b class="nv-go">${t('continuerFil')}</b></span></button>
+  return `<div class="acc-raccourcis"><button class="carte acc-rac" onclick="retourFil()"><span class="nv-rond"><b>${N.n}</b><span>${esc(t('niveauMot'))}</span></span><span class="acc-nv"><span class="acc-nv-tete"><small>${esc(t('monNiveau'))}</small><small><b>${S.points}</b> ${esc(t('points',{n:S.points}))}</small></span><span class="ft-barre acc-barre"><i style="width:${N.p}%"></i></span><b class="nv-go">${t('continuerFil')}</b></span></button>
     <button class="carte acc-rac acc-qb" onclick="ouvrirQibla()"><span class="nv-rond qb">${ic('boussole','lg')}</span><b class="nv-go">${t('tab_qibla')}</b></button></div>`}
 function blocDecompte(){
   const L=aVenir();if(!L.length)return '';
@@ -229,7 +236,7 @@ function dessinerAccueil(){
   h+=`<div class="grille-ic">${T.map(([i2,c,lib,act,pastille])=>`<button class="tuile-ic t-${c} ${pastille==='verrou'?'verrou':''}" ${act?`onclick="${act}"`:'disabled'}>
       <span class="rond-ic">${ic(pastille==='verrou'?'cadenas':i2,'lg')}</span><span class="lib">${lib}</span>
       ${pastille&&pastille!=='verrou'?`<span class="pastille-num ${pastille==='ok'?'ok':''}">${pastille==='ok'?ic('check','sm'):esc(pastille)}</span>`:''}</button>`).join('')}</div>
-    <div class="mini-stats"><span>${ic('etoile','sm')} <b>${S.points}</b> ${t('points')}</span><span>${ic('flamme','sm')} <b>${S.serie}</b> ${t('serie',{n:S.serie})}</span><span>${ic('ampoule','sm')} <b>${apprisTotal()}</b> ${t('appris',{n:apprisTotal()})}</span></div>`;
+    <div class="mini-stats"><span>${ic('etoile','sm')} <b>${S.points}</b> ${t('points',{n:S.points})}</span><span>${ic('flamme','sm')} <b>${S.serie}</b> ${t('serie',{n:S.serie})}</span><span>${ic('ampoule','sm')} <b>${apprisTotal()}</b> ${t('appris',{n:apprisTotal()})}</span></div>`;
   $('e-accueil').innerHTML=h;
 }
 
@@ -465,7 +472,7 @@ function finir(){
   REP.forEach(x=>{noterErreur(x.q,x.juste);vue(x.q)});   // erreurs à revoir dans Découvrir
   const r=bonnes/TOT,titreRes=r===1?t('resParfait'):r>=.5?t('resBravo'):t('resProgres');
   if(CTX.mode==='bilan'){sauver();montrerResultat(bonnes,TOT,titreRes,'',"RETOUR='accueil';afficherBilan('moi')",REP);return}
-  let gagnes=0,texte='',suite="aller('accueil')";const gainTxt=()=>t('gain',{p:gagnes,j:t('jours',{n:S.serie})});
+  let gagnes=0,texte='',suite="aller('accueil')";const gainTxt=()=>t('gain',{p:gagnes,pl:gagnes,j:t('jours',{n:S.serie})});
   if(CTX.mode==='lecon'){
     const nouvelle=!fait(CTX.id),nouveauJour=CTX.ram&&ramDonnees(CTX.ram.an).jours[CTX.ram.jour]===undefined;
     if(nouvelle||nouveauJour)gagnes=PTS*POINTS_BONNE+activite();
@@ -517,7 +524,7 @@ function correctionHTML(rep,filtre){
     let src=rendreSources(q.s);
     if(!q.s&&q.src)src=`<div class="sources"><div class="source f"><div class="src-tete">${ic('repere','sm')} ${esc(t('sourceDonnee',{n:membre(q.auteur).nom}))}</div><p class="tr">${esc(q.src)}</p></div></div>`;
     return `<div class="carte corrige ${neutre?'':r.juste?'ok':'ko'}"><div class="cor-tete">${neutre?ic('livre','sm'):ic(r.juste?'ok':'ko','sm')} ${t('question',{i:r.i+1,n:rep.length})}${q.m?` <span class="tag-expert">${ic('etoile','sm')} ${t('expert')}</span>`:''}</div>
-      <p class="cor-q">${esc(q.q)} ${boutonSignaler([q.uid])}</p>${choix}${r.vfDit?`<p class="petit">${esc(t('propose'))} : « ${esc(q.c[q.vf])} » · ${esc(t('tuAsDit',{r:t(r.vfDit==='v'?'vrai':'faux')}))}</p>`
+      <p class="cor-q">${esc(q.q)} ${boutonSignaler([q.uid])}</p>${choix}${r.vfDit?`<p class="petit">${esc(t('propose'))}${dp()}${citer(q.c[q.vf])} · ${esc(t('tuAsDit',{r:t(r.vfDit==='v'?'vrai':'faux')}))}</p>`
         :r.paire?`<p class="petit">${esc(t('tuAsRelie',{r:r.paire}))}</p>`:!neutre&&!r.choisis.length&&r.paire===undefined?`<p class="petit">${t('sansReponse')}</p>`:''}
       <p class="explic">${esc(q.e||t('poseePar',{n:membre(q.auteur).nom}))}</p>${src?`<details><summary>${t('voirSources')}</summary>${src}</details>`:''}</div>`}).join('');
 }
@@ -891,10 +898,16 @@ function infosDuJour(){
   if(j===5)L.push({ic:'mosquee',txt:t('cal_jumua'),tag:''});
   return L;
 }
+/* 2026-12-21 : deux-points selon la langue (espace insécable avant en français seulement : « Next date: », pas « Next date : »)
+   et minuscule sur la 1re lettre seulement (l'allemand garde ses noms : « in 23 Tagen », pas « in 23 tagen »). */
+function dp(){return S.langue==='fr'?'\u00A0: ':': '}
+function citer(x){const l=S.langue,e=esc(x);   // guillemets de chaque langue
+  return l==='fr'?'«\u00A0'+e+'\u00A0»':l==='de'?'„'+e+'“':['es','it','ar','ru','fa','ur'].includes(l)?'«'+e+'»':'“'+e+'”'}
+function minInitiale(x){x=String(x);return x.charAt(0).toLocaleLowerCase(S.langue||'fr')+x.slice(1)}
 function bandeau(){
   const L=infosDuJour(),P=L.length?null:prochaineFete();
   const info=L.length?L.map(x=>`<span class="bd-pilule">${ic(x.ic,'sm')} <b>${t('auj')}</b> · ${x.txt}${x.tag?` <em>${x.tag}</em>`:''}</span>`).join('')
-    :P?`<span class="bd-pilule">${ic(P.f.ic,'sm')} ${t('calProchain')} : <b>${t('cal_'+P.f.id)}</b> · ${quand(P).toLowerCase()}</span>`:'';
+    :P?`<span class="bd-pilule">${ic(P.f.ic,'sm')} ${t('calProchain')}${dp()}<b>${t('cal_'+P.f.id)}</b> · ${minInitiale(quand(P))}</span>`:'';
   return `<div class="bandeau" id="bandeau" onclick="ouvrirCalendrier()" role="button" aria-label="${t('calendrier')}">
     <div class="bd-haut"><span>${ic('calendrier','sm')} ${esc(dateGreg())}</span>${ic('droite','sm')}</div>
     <div class="bd-hijri"><span class="or">${esc(dateHijri())}</span>${S.langue!=='ar'?`<span class="bd-ar" lang="ar" dir="rtl">${esc(dateHijriAr())}</span>`:''}</div>

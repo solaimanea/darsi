@@ -1536,3 +1536,11 @@ html.acc-sans-rebond,html.acc-sans-rebond body{overscroll-behavior-y:none}
 .dh-nomrang{justify-content:space-between;align-items:center;gap:10px;min-height:34px}.dh-nomf{font-weight:700;font-size:17px;color:var(--or);text-align:start;line-height:1.25}
 /* 2026-12-17 : flèches précédent/suivant du compteur dans le sens de lecture en arabe, ourdou, persan */
 html[dir="rtl"] .dh-nav svg{transform:scaleX(-1)}
+
+/* 2026-12-21 : pastilles de la Qibla (lieu, GPS, direction) : retour à la ligne si elles ne tiennent pas (« 119° Südosten » coupé au bord en allemand). */
+#e-qibla .q-puces{flex-wrap:wrap;overflow:visible;row-gap:5px;column-gap:5px;margin:10px -8px 0;padding:0}
+#e-qibla .q-puces .puce{font-size:12px;padding:5px 9px;gap:4px}
+@media (max-width:370px){#e-qibla .q-puces .puce{font-size:11px;padding:4px 7px;gap:3px}}
+/* contraste (2026-12-21) : les pastilles et la carte des ablutions descendent un peu avec le retour à la ligne */
+html[data-theme="vert"] #e-qibla .q-puces .puce.discrete{color:var(--texte)}
+html:not([data-theme]) #e-qibla .q-wudu small,html[data-theme="sable"] #e-qibla .q-wudu small{color:var(--texte)}

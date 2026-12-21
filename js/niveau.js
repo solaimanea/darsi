@@ -64,7 +64,7 @@ function nvFin(){
     <button class="btn" onclick="aller('accueil')">${t('nv_fin')}</button>
     ${R.length?`<h3 class="nv-corr-t">${t('nv_corr')}</h3>${R.map(({q,o},i)=>{const ok=o===q.b;return `<div class="carte nv-corr ${ok?'ok':'ko'}">
       <div class="nv-corr-q"><span class="nv-ic">${ic(ok?'ok':'ko','sm')}</span><b dir="auto">${esc(q.q)}</b></div>
-      ${ok?`<p class="vert" dir="auto">${esc(q.c[q.b])}</p>`:`<p class="rouge" dir="auto">${o<0?esc(t('nv_passe')):esc(t('nv_toi'))+' : '+esc(q.c[o])}</p><p class="vert" dir="auto">${esc(t('nv_bonne'))} : ${esc(q.c[q.b])}</p>`}
+      ${ok?`<p class="vert" dir="auto">${esc(q.c[q.b])}</p>`:`<p class="rouge" dir="auto">${o<0?esc(t('nv_passe')):esc(t('nv_toi'))+dp()+esc(q.c[o])}</p><p class="vert" dir="auto">${esc(t('nv_bonne'))}${dp()}${esc(q.c[q.b])}</p>`}
       ${q.e?`<p class="petit doux" dir="auto">${esc(q.e)}</p>`:''}</div>`}).join('')}<button class="btn" style="margin-top:6px" onclick="aller('accueil')">${t('nv_fin')}</button>`:''}`;
   aller('niveau');
 }

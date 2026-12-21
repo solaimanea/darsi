@@ -1,7 +1,7 @@
 /* Darsi — Inhalte „Geld & Halal“ (de), traduit du français le 2026-12-06. À faire relire. */
 'use strict';
 Object.assign(CONTENU.de.lecons,{
-'a-gagner':{titre:"Seinen Lebensunterhalt auf halal-Weise verdienen",
+'a-gagner':{titre:"Seinen Lebensunterhalt halal verdienen",
  texte:["Zu arbeiten, um seinen Lebensunterhalt zu verdienen, ist ein Gottesdienst, wenn die Absicht gut ist. Allah sagt nach dem Freitagsgebet: „dann breitet euch im Land aus und trachtet nach etwas von Allahs Huld“ (Bubenheim & Elyas).",
   "Der Prophet ﷺ sagte, dass noch nie jemand eine bessere Nahrung gegessen hat als die, die er mit seinen eigenen Händen verdient hat, und dass der Prophet Dâwûd von der Arbeit seiner Hände aß. Er zog es vor, dass ein Mann Holz hacken geht, statt die Hand nach den Leuten auszustrecken.",
   "Allah ist gut und nimmt nur Gutes an: Geld, das durch Diebstahl, Betrug oder einen verbotenen Beruf verdient wurde, verdirbt die Bittgebete. Am Jüngsten Tag wird jeder nach seinem Besitz gefragt werden: woher er ihn hatte und wofür er ihn ausgegeben hat."],

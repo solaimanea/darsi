@@ -1,7 +1,7 @@
 /* Darsi — Money & halal (English), traduit du français le 2026-12-06. À faire relire. */
 'use strict';
 Object.assign(CONTENU.en.lecons,{
-'a-gagner':{titre:"Earning a living in the halal",
+'a-gagner':{titre:"Earning a halal living",
  texte:["Working to earn a living is an act of worship when the intention is good. Allah says, after the Friday prayer: “disperse within the land and seek from the bounty of Allah” (Saheeh International).",
   "The Prophet ﷺ said that no one has ever eaten better food than what he earned with his own hands, and that the prophet Dawud ate from the work of his hands. He preferred that a man go and cut wood rather than hold out his hand to people.",
   "Allah is Good and accepts only what is good: money earned through theft, cheating or a forbidden job spoils supplications. On the Last Day, everyone will be asked about their wealth: where they got it and how they spent it."],

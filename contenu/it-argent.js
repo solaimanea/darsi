@@ -1,7 +1,7 @@
 /* Darsi — contenuto ITALIANO aggiunto: tema «Denaro e halal» (4 lezioni) (italiano), traduit du français le 2026-12-06. À faire relire. */
 'use strict';
 Object.assign(CONTENU.it.lecons,{
-'a-gagner':{titre:"Guadagnarsi da vivere nell'halal",
+'a-gagner':{titre:"Guadagnarsi da vivere in modo halal",
  texte:["Lavorare per guadagnarsi da vivere è un atto di adorazione quando l'intenzione è buona. Allah dice, dopo la preghiera del venerdì: «sparpagliatevi e camminate in cerca della Grazia di Allāh» (Centro di traduzione Rowwad, QuranEnc).",
   "Il Profeta ﷺ ha detto che nessuno ha mai mangiato cibo migliore di ciò che ha guadagnato con le proprie mani, e che il profeta Dâwûd mangiava del lavoro delle proprie mani. Preferiva che un uomo andasse a tagliare legna piuttosto che tendere la mano alla gente.",
   "Allah è Buono e accetta solo ciò che è buono: il denaro guadagnato con il furto, l'inganno o un mestiere vietato rovina le invocazioni. Nell'Ultimo Giorno, ciascuno sarà interrogato sui propri beni: da dove li ha ricavati e come li ha spesi."],

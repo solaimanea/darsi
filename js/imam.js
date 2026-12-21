@@ -19,7 +19,7 @@ fr:{boiteTitre:"Boîte à questions",boiteSous:"Pose une question sur la religio
  imamNouvelle:["L'imam a répondu à ta question","L'imam a répondu à {n} de tes questions"],imamChoisir:"Choisis ta mosquée",imamChanger:"Changer de mosquée",imamCherche:"Ville ou mosquée",imamAucuneMosquee:"Aucune mosquée trouvée.",
  imamHorsLigne:"Pas de connexion internet. Réessaie plus tard.",imamTrop:"La mosquée reçoit beaucoup de questions en ce moment. Réessaie plus tard.",imamLongueur:"Ta question doit faire entre 10 et 600 caractères.",imamErreur:"Une erreur est survenue. Réessaie plus tard.",
  espaceImam:"Espace imam",espaceImamSous:"Réservé aux imams des mosquées partenaires",espaceCode:"Code de la mosquée",espaceEntrer:"Se connecter",espaceQuitter:"Se déconnecter",
- espaceCodeFaux:"Code incorrect.",espaceBloque:"Trop d'essais. Réessaie dans une heure.",espaceAttente:"Questions en attente",espaceRien:"Aucune question en attente. Barak Allahu fik.",
+ espaceCodeFaux:"Code incorrect.",espaceBloque:"Trop d'essais. Réessayez dans une heure.",espaceAttente:"Questions en attente",espaceRien:"Aucune question en attente. Barak Allahu fik.",
  espacePublier:"Publier la réponse",espaceRefuser:"Ne pas retenir",espaceRefuserOk:"Ne pas retenir cette question ? Elle ne sera jamais publiée.",espacePubliees:"Réponses publiées",espaceRetirer:"Retirer",espaceRetirerOk:"Retirer cette réponse ? Elle ne sera plus visible.",
  espaceInfo:"Les questions sont anonymes. Seules celles auxquelles vous répondez sont publiées, avec votre réponse.",recue:"Reçue le {d}",
  j_vendredi:"vendredi",j_samedi:"samedi",j_dimanche:"dimanche",j_lundi:"lundi",j_mardi:"mardi",j_mercredi:"mercredi",j_jeudi:"jeudi"},
