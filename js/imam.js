@@ -219,7 +219,11 @@ async function ouvrirImam(){
   const M=I.mosquee;
   if(!M.id){z.innerHTML=boutonRetour('ouvrirFamille()')+`<div class="surtitre">${ic('mosquee','sm')} ${esc(M.ville)}</div><h2>${esc(M.nom)}</h2>
     <div class="carte"><div class="etat etat-attente">${t('mqEnAttente')}</div><p style="line-height:1.6;margin-top:8px">${t('mqAttente')}</p></div>
-    <button class="btn sec" style="margin-top:18px" onclick="choisirMosquee()">${t('imamChanger')}</button>`;aller('imam');return}
+    <button class="btn sec" style="margin-top:18px" onclick="choisirMosquee()">${t('imamChanger')}</button>`;aller('imam');
+    // 2026-12-22 : a-t-elle rejoint Darsi depuis ? On le revérifie à chaque ouverture, comme promis
+    try{const p=MQ.partenaire({id:M.osm,n:M.nom,v:M.ville},await rpc('dz_mosquees_liste'));
+      if(p&&imamEtat().mosquee===M){M.id=p.id;M.jour_reponse=p.jour_reponse;sauver();if(z.classList.contains('actif'))ouvrirImam()}}catch(e){}
+    return}
   const mes=I.mesQ.slice().reverse().map(q=>`<div class="carte question-imam"><div class="etat etat-${q.statut}">${t(q.statut==='repondue'?'imamRepondue':q.statut==='refusee'?'imamRefusee':'imamAttente')}</div>
     <p class="q-texte">${esc(q.texte)}</p>${q.reponse?`<div class="reponse-imam">${paras(q.reponse)}</div>`:''}<div class="petit">${t('recue',{d:esc(dateCourte(q.le))})}</div></div>`).join('');
   z.innerHTML=boutonRetour('ouvrirFamille()')+`<div class="surtitre">${ic('mosquee','sm')} ${esc(M.ville)}</div><h2>${esc(M.nom)}</h2>

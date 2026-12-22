@@ -508,7 +508,7 @@ lecons:{
  sources:['q:17:81','h:idoles','q:110:1'],
  quiz:[
   {q:"En quelle année de l'Hégire La Mecque fut-elle conquise ?",c:["L'an 8","L'an 2","L'an 1","L'an 11"],b:0,e:"En 630 de l'ère chrétienne.",s:['f:fath']},
-  {q:"Pendant quel mois eut lieu la conquête de La Mecque ?",c:["Ramadan","Shawwâl","Dhû l-Hijja","Muharram"],b:0,e:"La conquête de La Mecque eut lieu en Ramadan.",s:['f:fath']},
+  {q:"Pendant quel mois eut lieu la conquête de La Mecque ?",c:["Ramadan","Shawwâl","Dhû l-Hijja","Muharram"],b:0,e:"La conquête de La Mecque eut lieu pendant le Ramadan.",s:['f:fath']},
   {q:"Combien de musulmans environ accompagnaient le Prophète ﷺ lors de la conquête de La Mecque ?",c:["Environ 10 000","Environ 313","Environ 1 000","Environ 100"],b:0,e:"Une armée d'environ 10 000 hommes.",s:['f:fath']},
   {q:"Combien d'idoles entouraient la Kaaba le jour de la conquête de La Mecque ?",c:["360","12","99","1 000"],b:0,e:"ʿAbdallah ibn Masʿûd rapporte qu'il y en avait 360.",s:['h:idoles']},
   {q:"Quel verset le Prophète ﷺ récita-t-il en abattant les idoles de la Kaaba ?",c:["« La vérité est venue et l'erreur a disparu »","« Au nom d'Allah »","« Dis : Il est Allah, Unique »","« Lis ! »"],b:0,e:"C'est le verset 81 de la sourate Al-Isrâ'.",s:['q:17:81','h:idoles']},
@@ -559,7 +559,7 @@ faits:{
  debuts:{titre:"Repère historique",texte:"Khadîja, riche commerçante, épousa le Prophète ﷺ quand il avait 25 ans. Parmi les tout premiers musulmans : Khadîja, Abû Bakr, ʿAlî (encore enfant), Zayd ibn Ḥâritha. Bilâl, esclave persécuté puis affranchi, devint le premier muezzin. Sumayya, mère de ʿAmmâr, fut la première martyre."},
  hegire:{titre:"Repère historique",texte:"L'Hégire eut lieu en 622. Le Prophète ﷺ et Abû Bakr se cachèrent dans la grotte de Thawr. Médine s'appelait Yathrib. Le Prophète ﷺ y construisit sa mosquée. Le calendrier hégirien fut adopté sous le califat de ʿUmar."},
  badr:{titre:"Repère historique",texte:"La bataille de Badr eut lieu le 17 Ramadan de l'an 2 (624). Environ 313 musulmans firent face à près de 1 000 combattants de Quraysh."},
- fath:{titre:"Repère historique",texte:"La Mecque fut ouverte en Ramadan de l'an 8 (630), presque sans combat, par environ 10 000 musulmans. Le Prophète ﷺ accorda un pardon général aux Mecquois."},
+ fath:{titre:"Repère historique",texte:"La Mecque fut ouverte pendant le Ramadan de l'an 8 (630), presque sans combat, par environ 10 000 musulmans. Le Prophète ﷺ accorda un pardon général aux Mecquois."},
  califes:{titre:"Repère historique",texte:"Les quatre califes bien guidés : Abû Bakr aṣ-Ṣiddîq (632-634), ʿUmar al-Fârûq (634-644), ʿUthmân Dhû n-Nûrayn (644-656), qui épousa deux filles du Prophète ﷺ, Ruqayya puis Umm Kulthûm, et ʿAlî (656-661), cousin du Prophète ﷺ et époux de sa fille Fâṭima."}
 },
 

@@ -8,9 +8,9 @@ const TEINTES={noir:[8,8,10],nuit:[8,20,48],vert:[3,33,26],brun:[46,26,12],borde
 function partieCarte(C,brut){
   const v=k=>{const x=QURAN[k.slice(2)];return{ar:x.ar,ph:phVerset(k),tr:S.langue==='ar'?'':(x.tr[S.langue]||x.tr.en),ref:refCourte(k),credit:S.langue==='ar'?'':t('tradCoran',{t:TRADUCTEURS_CORAN[S.langue]||TRADUCTEURS_CORAN.en}),brut}};
   if(C.type==='verset')return v(C.v);
-  if(C.r){if(C.r.v)return v(C.r.v);const s=sensRappel(C.r);return{ar:C.r.ar,ph:C.r.ph,tr:s&&'« '+s+' »',ref:refCourte(C.r.src),credit:s?t('sensEquipe'):'',brut}}
+  if(C.r){if(C.r.v)return v(C.r.v);const s=sensRappel(C.r);return{ar:C.r.ar,ph:C.r.ph,tr:s&&citer('§').replace('§',()=>s),ref:refCourte(C.r.src),credit:s?t('sensEquipe'):'',brut}}
   if(C.type==='inv'){const d=C.d;if(d.v)return{...v(d.v),titre:d.titre};
-    return{titre:d.titre,ar:d.ar,ph:d.ph,tr:S.langue==='ar'?'':sensDe(d),ref:(d.src||[]).map(refCourte).filter(Boolean)[0]||'',credit:S.langue==='ar'?'':d.coran?t('tradCoran',{t:TRADUCTEURS_CORAN.fr}):t('sensEquipe'),brut}}
+    return{titre:d.titre,ar:d.ar,ph:d.ph,tr:S.langue==='ar'?'':sensDe(d),ref:(d.src||[]).map(refCourte).filter(Boolean)[0]||'',credit:S.langue==='ar'?'':d.coran?creditInvCoran(d):t('sensEquipe'),brut}}
   return{titre:C.titre,tr:C.texte,ref:lecon(C.id).titre===C.titre?'':lecon(C.id).titre,brut};
 }
 const chargerImg=u=>new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=u});
@@ -25,13 +25,14 @@ function lignes(x,texte,larg){const out=[];
     for(const m of par.split(/\s+/)){const e=l?l+' '+m:m;if(l&&x.measureText(e).width>larg){out.push(l);l=m}else l=e}
     if(l)out.push(l)}
   return out}
+const pfSens=k=>k==='ar'||k!=='ph'&&['ar','ur','fa'].includes(S.langue)?'rtl':'ltr';   // 2026-12-22 : ourdou et persan aussi (le point final se plaçait à droite)
 function mettreEnPage(x,P,larg,haut,f,M){
   const rtl=S.langue==='ar',corps=rtl?'Tajawal':'Inter',ar=P.ar&&M.ar,tr=P.tr&&(!P.ar||M.tr),ph=P.ph&&!rtl&&M.ph;
   const defs=[['titre',P.ar?'':P.titre,`700 ${40*f}px ${rtl?'Tajawal':'Fraunces'},serif`,1.32,'#f7dca0'],['ar',ar?P.ar:'',`700 ${62*f}px Amiri,"Geeza Pro",serif`,2.25,'#fff6dc'],
     ['ph',ph?P.ph:'',`italic 400 ${30*f}px ${corps},sans-serif`,1.4,'#f7dca0'],['tr',tr?P.tr:'',`500 ${39*f}px ${corps},sans-serif`,1.42,'#ffffff'],
     ['ref',P.ref,`600 ${25*f}px ${corps},sans-serif`,1.4,'#f0cf88'],['credit',tr&&P.ar?P.credit:'',`400 ${19*f}px ${corps},sans-serif`,1.4,'#e4e4e0']];   // la référence reste toujours : on ne partage pas un verset sans sa source
   let h=0;const L=[];
-  for(const [k,txt,font,lh,coul] of defs){if(!txt)continue;x.font=font;x.direction=k==='ar'||rtl?'rtl':'ltr';const px=parseFloat(font.match(/([\d.]+)px/)[1]),ll=lignes(x,txt,larg);
+  for(const [k,txt,font,lh,coul] of defs){if(!txt)continue;x.font=font;x.direction=pfSens(k);const px=parseFloat(font.match(/([\d.]+)px/)[1]),ll=lignes(x,txt,larg);
     if(L.length)h+=22*f;L.push({k,font,coul,px,lh:px*lh,ll,y:h});h+=ll.length*px*lh}
   return{L,h,ok:h<=haut};
 }
@@ -50,7 +51,7 @@ async function dessinerCarte(cv,P,O){
     const d=Math.max(0,y0-(story?360:220));g=x.createLinearGradient(0,d,0,H);const k=Math.max(.05,Math.min(.9,(y0-d)/(H-d)));
     g.addColorStop(0,rgba(0));g.addColorStop(k,rgba(O.force*.8));g.addColorStop(1,rgba(Math.min(1,O.force*1.05)));x.fillStyle=g;x.fillRect(0,d,W,H-d)}
   x.textAlign='center';x.textBaseline='middle';x.shadowColor='rgba(0,0,0,.85)';x.shadowBlur=14;x.shadowOffsetY=2;
-  for(const q of M.L){x.font=q.font;x.fillStyle=q.coul;x.direction=q.k==='ar'||S.langue==='ar'?'rtl':'ltr';q.ll.forEach((l,i)=>x.fillText(l,W/2,y0+q.y+q.lh*(i+.5)))}
+  for(const q of M.L){x.font=q.font;x.fillStyle=q.coul;x.direction=pfSens(q.k);q.ll.forEach((l,i)=>x.fillText(l,W/2,y0+q.y+q.lh*(i+.5)))}
   // logo discret : le coin le plus uni et le plus sombre (les coins du bas sont sous le texte)
   const lw=story?138:118,lh=lw*logo.height/logo.width,yh=story?170:marge,yb=story?H-marge-lh-70:H-32-lh;
   let best=null;[[W-marge-lw,yb],[marge,yb],[W-marge-lw,yh],[marge,yh]].forEach(([cx,cy],i)=>{if(i>1&&cy+lh>y0-20)return;const d=x.getImageData(cx,cy,lw,lh).data;let s=0,s2=0,n=0;
@@ -63,7 +64,20 @@ async function dessinerCarte(cv,P,O){
   return{ok:true,coin:['bd','bg','hd','hg'][best.i],f,y0};
 }
 function texteComplet(P){return P.brut+'\n\n— '+t('partageVia',{app:NOM_APP})+'\n'+URL_APP}
+// 2026-12-22 : appli Android et iPhone. La page web d'Android n'a ni navigator.share ni téléchargement : image écrite dans le cache
+// (Filesystem) puis feuille de partage du téléphone (Share), qui sert aussi à enregistrer. Rend vrai seulement si c'est vraiment parti.
+const pfModule=n=>{const C=window.Capacitor;return C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins[n]||null};
+const pfNatif=()=>!!(pfModule('Share')&&pfModule('Filesystem'));
+const pfBase64=b=>new Promise((ok,ko)=>{const l=new FileReader();l.onload=()=>ok(String(l.result).split(',')[1]);l.onerror=ko;l.readAsDataURL(b)});
+async function pfEnvoyer(fichier,texte){
+  if(fichier&&navigator.canShare&&navigator.canShare({files:[fichier]}))
+    return navigator.share(texte?{files:[fichier],text:texte}:{files:[fichier]}).then(()=>true,e=>{if(e&&e.name==='AbortError')return false;throw e});
+  const F=pfModule('Filesystem'),o={dialogTitle:t('partager')};if(texte)o.text=texte;
+  if(fichier){await F.rmdir({path:'partage',directory:'CACHE',recursive:true}).catch(()=>{});   // jamais plus d'une image gardée
+    o.files=[(await F.writeFile({path:'partage/darsi-'+Date.now()+'.jpg',data:await pfBase64(fichier),directory:'CACHE',recursive:true})).uri]}
+  return pfModule('Share').share(o).then(r=>!!(r&&r.activityType),e=>{if(/cancel|in progress/i.test(e&&e.message||''))return false;throw e})}   // Android : pas d'appli choisie = pas parti
 function partagerTexte(P){const tout=texteComplet(P),fini=()=>toast(t('partageFin'));
+  if(!navigator.share&&pfNatif())return pfEnvoyer(null,tout).then(ok=>{if(ok)fini()}).catch(()=>{});
   if(navigator.share)navigator.share({text:tout}).then(fini).catch(()=>{});
   else if(navigator.clipboard)navigator.clipboard.writeText(tout).then(()=>toast(t('copie')+' '+t('partageFin'))).catch(()=>{})}
 // Ne jamais rester sans réponse : si l'écran d'image ne peut pas s'ouvrir, on partage le texte
@@ -93,13 +107,14 @@ function ouvrirPartage(P){
     cv.width=tmp.width;cv.height=tmp.height;cv.getContext('2d').drawImage(tmp,0,0);const z=FONDS.find(y=>y[0]===O.cle);nom.textContent=z?(S.langue==='fr'?z[2]:z[3]):t('pf_vert');
     tmp.toBlob(b=>{if(n!==tour||!b)return;fichier=new File([b],'darsi.jpg',{type:'image/jpeg'});bP.disabled=bE.disabled=false},'image/jpeg',.92)};
   const garder=()=>{S.partage=O;sauver();maj()};
-  const enregistrer_=()=>{const a=document.createElement('a'),u=URL.createObjectURL(fichier);a.href=u;a.download='darsi.jpg';a.click();setTimeout(()=>URL.revokeObjectURL(u),5000);toast(t('partageFin'))};
+  const natif_=(texte,fermer)=>pfEnvoyer(fichier,texte).then(ok=>{if(!ok)return;if(fermer)d.close();toast(t('partageFin'))}).catch(()=>{d.close();partagerTexte(P)});
+  const enregistrer_=()=>{if(pfNatif())return natif_('',false);const a=document.createElement('a'),u=URL.createObjectURL(fichier);a.href=u;a.download='darsi.jpg';a.click();setTimeout(()=>URL.revokeObjectURL(u),5000);toast(t('partageFin'))};
   d.querySelectorAll('[data-fmt]').forEach(b=>b.onclick=()=>{O.format=b.dataset.fmt;garder()});
   d.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{O.cle=b.dataset.k;garder()});
   d.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{O.teinte=b.dataset.c;garder()});
   d.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const k=b.dataset.m,n={...O.montre,[k]:!O.montre[k]};if(PARTS.some(y=>n[y])){O.montre=n;garder()}});   // toujours au moins un texte
   $d('input[type=range]').onchange=e=>{O.force=e.target.value/100;garder()};
-  bP.onclick=()=>{if(navigator.canShare&&navigator.canShare({files:[fichier]}))navigator.share({files:[fichier],text:t('partageVia',{app:NOM_APP})+'\n'+URL_APP}).then(()=>{d.close();toast(t('partageFin'))}).catch(e=>{if(e.name!=='AbortError')enregistrer_()});else enregistrer_()};
+  bP.onclick=()=>{if(pfNatif())return natif_(t('partageVia',{app:NOM_APP})+'\n'+URL_APP,true);if(navigator.canShare&&navigator.canShare({files:[fichier]}))navigator.share({files:[fichier],text:t('partageVia',{app:NOM_APP})+'\n'+URL_APP}).then(()=>{d.close();toast(t('partageFin'))}).catch(e=>{if(e.name!=='AbortError')enregistrer_()});else enregistrer_()};
   bE.onclick=enregistrer_;$d('[data-t]').onclick=()=>{d.close();partagerTexte(P)};$d('[data-f]').onclick=()=>d.close();
   d.onclick=e=>{if(e.target===d)d.close()};d.onclose=()=>{tour++;d.remove()};
   document.body.appendChild(d);d.showModal();const on=d.querySelector(`[data-k="${O.cle}"]`);if(on)on.scrollIntoView({inline:'center',block:'nearest'});maj();

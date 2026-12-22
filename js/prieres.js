@@ -75,15 +75,15 @@ prMaj();
 /* ---------- Notifications ---------- */
 const PR_ID=72000,PR_JOURS=7,PR_APRES=20,PR_MS=45;
 function prListe(){const L=lieuQibla();if(!L)return [];const n=new Date(),out=[];
-  for(let j=0;j<PR_JOURS;j++){const jour=new Date(n.getFullYear(),n.getMonth(),n.getDate()+j),H=prHeures(jour,L.lat,L.lon);
-    PR_NOMS.forEach((p,k)=>{const at=new Date(+H[p]+PR_APRES*6e4);if(at<=n||(j===0&&dhFini(dhTrouve(p))))return;
+  for(let j=0;j<PR_JOURS;j++){const jour=new Date(n.getFullYear(),n.getMonth(),n.getDate()+j),H=prHeures(jour,L.lat,L.lon),auj=j===0&&dhJourCle()===dateCle(jour);   // 2026-12-22 : avant 4 h, les compteurs sont encore ceux d'hier
+    PR_NOMS.forEach((p,k)=>{const at=new Date(+H[p]+PR_APRES*6e4);if(at<=n||(auj&&dhFini(dhTrouve(p))))return;
       out.push({id:PR_ID+j*10+k,isExactNotification:false,title:t('pr_pastille',{p:t('dh_'+p)}),body:t('pr_corps'),schedule:{at,allowWhileIdle:true},extra:{pr:p}})});
-    [['matin',H.fajr,5],['soir',H.maghrib,6]].forEach(([m,h,k])=>{const at=new Date(+h+PR_MS*6e4);if(at<=n||(j===0&&prGroupeFini(m)))return;   // après la notification de la prière
+    [['matin',H.fajr,5],['soir',H.maghrib,6]].forEach(([m,h,k])=>{const at=new Date(+h+PR_MS*6e4);if(at<=n||(auj&&prGroupeFini(m)))return;   // après la notification de la prière
       out.push({id:PR_ID+j*10+k,isExactNotification:false,title:t('pr_'+m),body:t('pr_'+m+'C'),schedule:{at,allowWhileIdle:true},extra:{pr:m}})});
     // 100 tahlil et 100 istighfar : une heure au hasard dans la journée, fixe pour un jour donné (2026-11-30)
     const de=+H.lever+90*6e4,a=+H.maghrib-60*6e4;
     if(a>de)[['j1',7],['j2',8]].forEach(([id,k])=>{const at=new Date(de+prHasard(jour,k)*(a-de));at.setSeconds(0,0);
-      if(at<=n||(j===0&&dhFini(dhTrouve(id))))return;
+      if(at<=n||(auj&&dhFini(dhTrouve(id))))return;
       out.push({id:PR_ID+j*10+k,isExactNotification:false,title:t('pr_'+id),body:t('pr_'+id+'C'),schedule:{at,allowWhileIdle:true},extra:{pr:id}})})}
   return out}
 function prHasard(jour,k){let x=(jour.getFullYear()*372+jour.getMonth()*31+jour.getDate())*7919+k*104729;x=Math.imul(x^(x>>>15),2246822507);x=Math.imul(x^(x>>>13),3266489909);return ((x^(x>>>16))>>>0)/4294967296}

@@ -5,7 +5,7 @@
 'use strict';
 // 2026-11-29 : la source colle la Basmala au verset 1 de certaines sourates ; on l'enlève, l'affichage la pose seule sur sa ligne
 const BASMALA=QURAN['1:1'].ar.replace(/^\uFEFF/,'');
-Object.keys(QURAN).forEach(k=>{const v=QURAN[k];if(v.v===1&&v.s!==1&&v.ar.startsWith(BASMALA))v.ar=v.ar.slice(BASMALA.length).trim()});
+Object.keys(QURAN).forEach(k=>{const v=QURAN[k];if(v.v!==1||v.s===1)return;const a=v.ar.replace(/^\u0628\u0651/,'\u0628');if(a.startsWith(BASMALA))v.ar=a.slice(BASMALA.length).trim()});   // 97:1 : shadda sur la 1re lettre
 const DHIKR_F={
  sub:{ar:"سُبْحَانَ اللَّهِ",ph:"Subḥâna llâh."},
  ham:{ar:"الْحَمْدُ لِلَّهِ",ph:"Al-ḥamdu lillâh."},
@@ -214,8 +214,35 @@ function dhFin(d){const g=dhGroupe(d),pv=d;DH_ID=null;if(typeof DV!=='undefined'
 function dhPoser(d,i,n){const c=dhC();if(n>0)c[dhCle(d,i)]=n;else delete c[dhCle(d,i)];sauver();dhVersMontre()}
 /* Lien avec l'Apple Watch (appli iPhone seulement, 2026-12-02) : adhkar faits d'un côté = cochés de l'autre (plus grand compte gardé). */
 function dhLienMontre(){try{return window.webkit&&webkit.messageHandlers&&webkit.messageHandlers.darsiMontre}catch(e){return null}}
+// 2026-12-22 : textes courts des widgets, du cadran et de la montre (le français est aussi écrit dans le code natif : il sert si un texte manque)
+const DW_TXT={
+ fr:{dw_matin:"Matin",dw_soir:"Soir",dw_reveil:"Réveil",dw_coucher:"Coucher",dw_jour:"Journée",dw_priereT:"Après la prière",dw_priere:"Prière",dw_ap:"Après {p}",dw_des:"dès {h}",dw_cinq:"5 fois par jour",dw_adhkar:"Adhkar",dw_fait:"Fait"},
+ en:{dw_matin:"Morning",dw_soir:"Evening",dw_reveil:"Waking",dw_coucher:"Bedtime",dw_jour:"Day",dw_priereT:"After prayer",dw_priere:"Prayer",dw_ap:"After {p}",dw_des:"from {h}",dw_cinq:"5 times a day",dw_adhkar:"Adhkar",dw_fait:"Done"},
+ ar:{dw_matin:"الصباح",dw_soir:"المساء",dw_reveil:"الاستيقاظ",dw_coucher:"النوم",dw_jour:"النهار",dw_priereT:"بعد الصلاة",dw_priere:"الصلاة",dw_ap:"بعد صلاة {p}",dw_des:"من {h}",dw_cinq:"5 مرات يوميًا",dw_adhkar:"الأذكار",dw_fait:"تم"},
+ id:{dw_matin:"Pagi",dw_soir:"Petang",dw_reveil:"Bangun",dw_coucher:"Tidur",dw_jour:"Siang",dw_priereT:"Setelah salat",dw_priere:"Salat",dw_ap:"Setelah {p}",dw_des:"mulai {h}",dw_cinq:"5 kali sehari",dw_adhkar:"Zikir",dw_fait:"Selesai"},
+ ms:{dw_matin:"Pagi",dw_soir:"Petang",dw_reveil:"Bangun",dw_coucher:"Tidur",dw_jour:"Siang",dw_priereT:"Selepas solat",dw_priere:"Solat",dw_ap:"Selepas {p}",dw_des:"mulai {h}",dw_cinq:"5 kali sehari",dw_adhkar:"Zikir",dw_fait:"Selesai"},
+ ur:{dw_matin:"صبح",dw_soir:"شام",dw_reveil:"جاگنا",dw_coucher:"نیند",dw_jour:"دن بھر",dw_priereT:"نماز کے بعد",dw_priere:"نماز",dw_ap:"{p} کے بعد",dw_des:"{h} سے",dw_cinq:"دن میں 5 بار",dw_adhkar:"اذکار",dw_fait:"مکمل"},
+ bn:{dw_matin:"সকাল",dw_soir:"সন্ধ্যা",dw_reveil:"জাগরণ",dw_coucher:"ঘুম",dw_jour:"সারাদিন",dw_priereT:"নামাজের পর",dw_priere:"নামাজ",dw_ap:"{p} নামাজের পর",dw_des:"{h} থেকে",dw_cinq:"দিনে ৫ বার",dw_adhkar:"জিকির",dw_fait:"সম্পন্ন"},
+ fa:{dw_matin:"بامداد",dw_soir:"شامگاه",dw_reveil:"بیداری",dw_coucher:"خواب",dw_jour:"روز",dw_priereT:"پس از نماز",dw_priere:"نماز",dw_ap:"پس از نماز {p}",dw_des:"از {h}",dw_cinq:"روزی ۵ بار",dw_adhkar:"اذکار",dw_fait:"تمام شد"},
+ ru:{dw_matin:"Утро",dw_soir:"Вечер",dw_reveil:"Подъём",dw_coucher:"Сон",dw_jour:"День",dw_priereT:"После намаза",dw_priere:"Намаз",dw_ap:"После намаза {p}",dw_des:"с {h}",dw_cinq:"5 раз в день",dw_adhkar:"Азкары",dw_fait:"Готово"},
+ ha:{dw_matin:"Safiya",dw_soir:"Yamma",dw_reveil:"Farkawa",dw_coucher:"Barci",dw_jour:"Yini",dw_priereT:"Bayan sallah",dw_priere:"Sallah",dw_ap:"Bayan sallar {p}",dw_des:"daga {h}",dw_cinq:"sau 5 a rana",dw_adhkar:"Adhkar",dw_fait:"An gama"},
+ sw:{dw_matin:"Asubuhi",dw_soir:"Jioni",dw_reveil:"Kuamka",dw_coucher:"Kulala",dw_jour:"Mchana",dw_priereT:"Baada ya swala",dw_priere:"Swala",dw_ap:"Baada ya {p}",dw_des:"kuanzia {h}",dw_cinq:"mara 5 kwa siku",dw_adhkar:"Adhkar",dw_fait:"Tayari"},
+ tr:{dw_matin:"Sabah",dw_soir:"Akşam",dw_reveil:"Uyanış",dw_coucher:"Uyku",dw_jour:"Gün içi",dw_priereT:"Namazdan sonra",dw_priere:"Namaz",dw_ap:"{p} sonrası",dw_des:"{h} sonrası",dw_cinq:"Günde 5 kez",dw_adhkar:"Zikirler",dw_fait:"Tamam"},
+ de:{dw_matin:"Morgen",dw_soir:"Abend",dw_reveil:"Aufwachen",dw_coucher:"Schlafen",dw_jour:"Tagsüber",dw_priereT:"Nach dem Gebet",dw_priere:"Gebet",dw_ap:"Nach {p}",dw_des:"ab {h}",dw_cinq:"5-mal am Tag",dw_adhkar:"Adhkar",dw_fait:"Fertig"},
+ nl:{dw_matin:"Ochtend",dw_soir:"Avond",dw_reveil:"Ontwaken",dw_coucher:"Slapen",dw_jour:"Overdag",dw_priereT:"Na het gebed",dw_priere:"Gebed",dw_ap:"Na {p}",dw_des:"vanaf {h}",dw_cinq:"5 keer per dag",dw_adhkar:"Adhkar",dw_fait:"Klaar"},
+ es:{dw_matin:"Mañana",dw_soir:"Tarde",dw_reveil:"Despertar",dw_coucher:"Dormir",dw_jour:"Día",dw_priereT:"Tras la oración",dw_priere:"Oración",dw_ap:"Tras {p}",dw_des:"desde las {h}",dw_cinq:"5 veces al día",dw_adhkar:"Adhkar",dw_fait:"Hecho"},
+ it:{dw_matin:"Mattino",dw_soir:"Sera",dw_reveil:"Risveglio",dw_coucher:"Notte",dw_jour:"Giorno",dw_priereT:"Dopo la preghiera",dw_priere:"Preghiera",dw_ap:"Dopo {p}",dw_des:"dalle {h}",dw_cinq:"5 volte al giorno",dw_adhkar:"Adhkar",dw_fait:"Fatto"}
+};
+Object.keys(DW_TXT).forEach(l=>Object.assign(I18N[l],DW_TXT[l]));
+// Libellés envoyés avec l'état du jour ; vide en français (= textes du code natif)
+function dhLibelles(){if(S.langue==='fr'||!I18N[S.langue])return {};
+  const o={code:S.langue,matinT:t('pr_matin'),soirT:t('pr_soir'),reveilT:t('dh_reveil'),coucherT:t('dh_coucher'),jourT:t('dh_jour'),duJour:t('dh_titre'),matinR:t('pr_matinC'),soirR:t('pr_soirC'),fin:t('dh_finT'),accepte:t('dh_accepte'),encore:t('dh_zero'),param:t('parametres')};
+  if((LANGUES.find(l=>l.code===S.langue)||{}).rtl)o.sens='rtl';
+  for(const k in DW_TXT.fr)o[k.slice(3)]=I18N[S.langue][k];
+  for(const k of ['fajr','dhuhr','asr','maghrib','isha'])o[k]=t('dh_'+k);
+  return o}
 // 2026-12-14 : résumé pour les widgets (iPhone et Android) : heures des prières + [faits, total] du matin, du soir et de chaque prière
-function dhEtatWidget(){dhC();const w={j:S.dhikr.j,pr:{},m:{}};
+function dhEtatWidget(){dhC();const w={j:S.dhikr.j,pr:{},m:{}};try{w.l=dhLibelles()}catch(e){}
   try{const L=typeof lieuQibla==='function'&&lieuQibla(),H=L&&typeof prHeures==='function'?prHeures(new Date(),L.lat,L.lon):null;
     if(H)w.pr=Object.fromEntries(['fajr','dhuhr','asr','maghrib','isha'].map(k=>[k,H[k].getTime()]))}catch(e){}
   try{const G=k=>DHIKR.find(g=>g.m===k).l.filter(d=>!dhLibre(d));
@@ -235,6 +262,7 @@ window.dhDepuisMontre=function(o){if(!o||!o.c)return;const c=dhC();if(o.j!==S.dh
   for(const k in o.c)if(o.c[k]>(c[k]||0)){c[k]=o.c[k];ch=1}
   if(!ch)return;sauver();
   if($('e-dhikr')&&$('e-dhikr').classList.contains('actif')){if(DH_ID)ouvrirCompteur(DH_ID);else ouvrirDhikr()}};
+{const _dhLg=changerLangue;changerLangue=function(c){_dhLg(c);if(dhLienMontre()||dhWidgetAndroid())dhVersMontre()}}   // 2026-12-22 : widgets et montre changent de langue tout de suite
 if(dhWidgetAndroid()){setTimeout(dhVersMontre,1200);document.addEventListener('visibilitychange',()=>{if(!document.hidden)dhVersMontre()})}
 if(dhLienMontre()){setTimeout(()=>{const h=dhLienMontre();try{h.postMessage({demande:1})}catch(e){}dhVersMontre()},800);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){try{dhLienMontre().postMessage({demande:1})}catch(e){}}})}

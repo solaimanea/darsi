@@ -81,12 +81,12 @@ async function rsBasculer(){
 /** Liste des rappels à venir (30 au plus), sans ceux d'aujourd'hui si tout est déjà fait. */
 function rsListe(maintenant=new Date()){
   const R=ramadanCourant();if(!R||R.etat==='fini')return [];
-  const D=ramDonnees(R.an),[a,m,d]=R.debut.split('-').map(Number),L=[];
-  for(let n=1;n<=30;n++){
+  const D=ramDonnees(R.an),[a,m,d]=R.debut.split('-').map(Number),L=[],N=ramDuree(R);   // 2026-12-22 : dernier jour = Grand Quiz ; aucun rappel le jour de l'Aïd
+  for(let n=1;n<=N;n++){
     const jour=new Date(a,m-1,d+n-1),at=rsHeure(jour);if(at<=maintenant)continue;
-    const soi=n===30?D.final!==null:D.jours[n]!==undefined,fam=!S.gl||S.gl.joue===dateCle(jour);
+    const soi=n===N?D.final!==null&&(n===30||D.jours[n]!==undefined):D.jours[n]!==undefined,fam=!S.gl||S.gl.joue===dateCle(jour);
     if(soi&&fam&&dateCle(jour)===dateCle())continue;
-    L.push({id:RS_ID+n,isExactNotification:false,title:t('rs_titre'),body:n===30?t('rs_corps30'):t('rs_corps',{n}),schedule:{at,allowWhileIdle:true}});
+    L.push({id:RS_ID+n,isExactNotification:false,title:t('rs_titre'),body:n===N?t('rs_corps30'):t('rs_corps',{n}),schedule:{at,allowWhileIdle:true}});
   }
   return L;
 }

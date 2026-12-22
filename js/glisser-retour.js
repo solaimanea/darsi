@@ -5,7 +5,9 @@
 'use strict';
 (function(){
   const RTL=()=>document.documentElement.dir==='rtl',actif=()=>document.querySelector('.ecran.actif');
-  const bouton=()=>{const e=actif();return e&&e.querySelector('.retour')};
+  const bouton=()=>{const e=actif();return e&&e.querySelector('.retour:not([data-exclure]):not([data-suppr])')};
+  // 2026-12-22 : un quiz commencé ne se quitte que par son bouton (le geste effaçait les réponses sans demander)
+  const enQuiz=()=>{const n=actif()&&actif().id;return n==='e-quiz'||n==='e-relais'||(n==='e-niveau'&&!!NV)};
   const EXCLUS='.dh-cercle,#cpt,.choix,.dv-m,input,select,textarea';
 
   /* ---------- Pile des pages quittées : nom de l'écran, position, copie ---------- */
@@ -43,7 +45,7 @@
       dessous.style.transition=anim?'clip-path .24s cubic-bezier(.2,.8,.2,1)':'none';
       dessous.style.clipPath=RTL()?`inset(0 0 0 ${W-d}px)`:`inset(0 ${W-d}px 0 0)`;dessous.style.setProperty('--gr-o',((1-p)*.35).toFixed(3))}}
   function nettoyer(){if(ec){ec.style.transition='';ec.style.transform=''}if(dessous)dessous.remove();dessous=null;ec=null}
-  addEventListener('touchstart',e=>{x0=null;lance=false;dx=0;if(e.touches.length!==1||!bouton()||ec)return;
+  addEventListener('touchstart',e=>{x0=null;lance=false;dx=0;if(e.touches.length!==1||!bouton()||ec||enQuiz())return;
     const t=e.target;if(t.closest('input,textarea,select,[contenteditable],.dv-m')||defileCote(t))return;
     x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
   addEventListener('touchmove',e=>{if(x0===null)return;let d=e.touches[0].clientX-x0;if(RTL())d=-d;const dy=Math.abs(e.touches[0].clientY-y0);
@@ -58,4 +60,16 @@
       if(e){e.style.transition='none';e.style.transform=''}ec=null;
       requestAnimationFrame(()=>requestAnimationFrame(()=>{if(dessous)dessous.remove();dessous=null}))},250)};
   addEventListener('touchend',fin,{passive:true});addEventListener('touchcancel',fin,{passive:true});
+
+  /* ---------- Android : touche ou geste « retour » du téléphone (2026-12-22 ; sans écouteur, Capacitor l'avale et rien ne bouge) ---------- */
+  // Dans l'ordre : ce qui est ouvert par-dessus, puis le bouton Retour de l'écran, puis l'accueil, puis l'appli en arrière-plan
+  const A=window.Capacitor&&Capacitor.getPlatform&&Capacitor.getPlatform()==='android'&&Capacitor.Plugins&&Capacitor.Plugins.App;
+  if(A)A.addListener('backButton',()=>{
+    const d=[...document.querySelectorAll('dialog[open]')].pop();if(d){d.close();return}
+    const o=['plus-merci','plus-offre','tuto'].map(i=>document.getElementById(i)).find(Boolean);
+    if(o){const f=!o.classList.contains('sort')&&o.querySelector('#pm-ok,#po-fermer,#cp-tard,#nf-non,#tu-non');if(f)f.click();return}
+    if(document.querySelector('.liste-langues.ouvert')){fermerLangues();return}
+    if(enQuiz())return;
+    const n=actif()?actif().id:'',b=bouton();if(b){b.click();return}
+    if(n==='e-accueil'||n==='e-bienvenue'||(n==='e-niveau'&&S.nvAFaire))A.minimizeApp();else aller('accueil')});
 })();

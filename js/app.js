@@ -84,12 +84,13 @@ function pliable(html,long){ // bloc repliable pour les textes longs
 function plier(b){const p=b.previousElementSibling;p.classList.toggle('ouvert');b.textContent=p.classList.contains('ouvert')?t('reduire'):t('lireSuite')}
 
 /* ---------- Sources ---------- */
-function refsHadith(refs){return refs.map(([c,n])=>RECUEILS[c]+' '+t('num',{n})).join(' · ')}
+function refsHadith(refs){const R=RECUEILS_LG[S.langue]||RECUEILS;return refs.map(([c,n])=>(R[c]||RECUEILS[c])+' '+t('num',{n})).join(' · ')}
+function nomSourate(v){return S.langue==='ar'?v.nom.ar:(SOURATES_LG[S.langue]||[])[SOURATES_N.indexOf(v.s)]||v.nom.lat}
 function rendreSource(cle){
   const [type,a,b]=cle.split(':');
   if(type==='q'){
     const v=QURAN[a+':'+b];if(!v)return'';
-    const nom=S.langue==='ar'?v.nom.ar:v.nom.lat;
+    const nom=nomSourate(v);
     const tr=v.tr[S.langue]||v.tr.en, tl=S.langue==='tr'?v.tl.tr:v.tl.en;
     const corps=`<p class="ar" lang="ar" dir="rtl">${esc(v.ar)}</p>`+
       (S.langue!=='ar'?`<p class="ph" dir="ltr">${esc(tl)}</p>`:'')+`<p class="tr">${trHTML(tr)}</p>`;
@@ -101,7 +102,7 @@ function rendreSource(cle){
     const coll=h.refs[0][0];
     const resume=(contenu().resumes||{})[a],cx=(contenu().contextes||{})[a],cxT=contenu().contextesTitres;
     let lg=S.langue==='ar'?null:(h.txt[S.langue]?S.langue:'en');
-    const credit=lg===null?'':lg==='en'&&S.langue!=='en'?t('tradAnglaise',{t:TRAD_HADITHS.en[coll]}):
+    const credit=lg===null||!h.txt[lg]?'':lg==='en'&&S.langue!=='en'?t('tradAnglaise',{t:TRAD_HADITHS.en[coll]||t('tradInconnue')}):
       t('tradHadith',{t:(TRAD_HADITHS[lg]&&TRAD_HADITHS[lg][coll])||t('tradInconnue')});
     const texte=lg?(h.txt[lg]||''):'';   // traduction absente : on garde l'arabe et la référence
     const arabe=`<p class="ar petit-ar" lang="ar" dir="rtl">${esc(h.txt.ar||'')}</p>`;
@@ -124,17 +125,20 @@ function rendreSource(cle){
 function rendreSources(liste){return liste&&liste.length?'<div class="sources">'+liste.map(rendreSource).join('')+'</div>':''}
 
 /* ---------- Ramadan (événement annuel) ---------- */
+// 2026-12-22 : 29 ou 30 jours selon le calendrier de l'appli ; le jour de l'Aïd, le défi n'est plus « en cours » (les jours restent ouverts)
+function ramDuree(R){const d=new Date(R.debut+'T00:00:00');d.setDate(d.getDate()+29);return hijriDe(d).month===9?30:29}
+const ramValides=D=>Object.keys(D.jours||{}).length+(D.final!=null?1:0);   // le Grand Quiz compte pour le 30e jour
 function ramadanCourant(){
   const tj=aujourdhui();
   for(const R of RAMADANS){
-    let j=Math.floor((tj-new Date(R.debut+'T00:00:00'))/864e5)+1;
+    let j=Math.round((tj-new Date(R.debut+'T00:00:00'))/864e5)+1;
     if(DEMO_RAMADAN&&R===RAMADANS[0])j=5;
-    if(j<=40){const etat=j<1?(1-j>40?'loin':'bientot'):j<=30?'pendant':'fini';return{...R,jour:j,etat,reste:1-j}}
+    if(j<=40){const etat=j<1?(1-j>40?'loin':'bientot'):j<=ramDuree(R)?'pendant':'fini';return{...R,jour:j,etat,reste:1-j}}
   }
   return null;
 }
 function ramDonnees(an){const D=S.ram[an]=S.ram[an]||{jours:{},final:null};D.semaines=D.semaines||{};return D}
-function ramOuvert(R,n){return DEMO||(R.etat==='pendant'&&n<=R.jour)||R.etat==='fini'}
+function ramOuvert(R,n){return DEMO||(R.etat==='pendant'&&(n<=R.jour||(n===30&&R.jour===29)))||R.etat==='fini'}
 
 /* ---------- Navigation ---------- */
 let RETOUR='accueil';
@@ -204,12 +208,13 @@ function blocDecompte(){
 /* ---------- Accueil ---------- */
 function prochaineLecon(){return ORDRE.find(id=>!fait(id))||null}
 function dessinerAccueil(){
+  JOUR_ACC=dateCle();
   const R=ramadanCourant();
   let h=`<div class="marque"><h1><img src="pwa/logo-darsi.png" alt="${NOM_APP} — درسي" class="logo-darsi petit"></h1><button class="lunette" onclick="ouvrirLune()" aria-label="${t('lu_titre')}">${typeof luneSVG==='function'?luneSVG(46):illuLune(46)}</button></div>
     <div class="ligne-salam"><div class="salam">${esc(S.prenom?t('salam',{n:S.prenom}):t('salamSeul'))}</div>
       <div class="entete-boutons"><button class="rond" onclick="ouvrirParametres()" aria-label="${t('parametres')}">${ic('reglages')}</button></div></div>`+bandeau();
   if(R&&(R.etat==='pendant'||R.etat==='fini')){
-    const D=ramDonnees(R.an),nbJ=Object.keys(D.jours).length;
+    const D=ramDonnees(R.an),nbJ=ramValides(D);
     h+=`<div class="carte ramadan-grand"><div class="illu">${moucharabieh(150)}</div>
       <div class="surtitre">${ic('lanterne','sm')} ${t('defiRam',{an:R.an})}</div>
       <h2>${R.etat==='pendant'?t('ramJourDu',{n:Math.min(R.jour,30)}):t('ramTermine')}</h2>
@@ -236,7 +241,7 @@ function dessinerAccueil(){
   h+=`<div class="grille-ic">${T.map(([i2,c,lib,act,pastille])=>`<button class="tuile-ic t-${c} ${pastille==='verrou'?'verrou':''}" ${act?`onclick="${act}"`:'disabled'}>
       <span class="rond-ic">${ic(pastille==='verrou'?'cadenas':i2,'lg')}</span><span class="lib">${lib}</span>
       ${pastille&&pastille!=='verrou'?`<span class="pastille-num ${pastille==='ok'?'ok':''}">${pastille==='ok'?ic('check','sm'):esc(pastille)}</span>`:''}</button>`).join('')}</div>
-    <div class="mini-stats"><span>${ic('etoile','sm')} <b>${S.points}</b> ${t('points',{n:S.points})}</span><span>${ic('flamme','sm')} <b>${S.serie}</b> ${t('serie',{n:S.serie})}</span><span>${ic('ampoule','sm')} <b>${apprisTotal()}</b> ${t('appris',{n:apprisTotal()})}</span></div>`;
+    <div class="mini-stats"><span>${ic('etoile','sm')} <b>${S.points}</b> ${t('points',{n:S.points})}</span><span>${ic('flamme','sm')} <b>${serieVue()}</b> ${t('serie',{n:serieVue()})}</span><span>${ic('ampoule','sm')} <b>${apprisTotal()}</b> ${t('appris',{n:apprisTotal()})}</span></div>`;
   $('e-accueil').innerHTML=h;
 }
 
@@ -275,7 +280,7 @@ function ouvrirRamadan(){
   const D=ramDonnees(R.an);
   $('e-ramadan').innerHTML=boutonRetour("aller('accueil')")+`<div class="heros" style="padding-top:0">${heros(130)}</div>
     <div class="surtitre" style="justify-content:center">${ic('lanterne','sm')} ${t('defiRam',{an:R.an})}</div>
-    <h1 style="text-align:center;margin-top:6px">${R.etat==='pendant'?t('jourSur',{n:Math.min(R.jour,30)}):R.etat==='fini'?t('ramFini'):t('jMoins',{n:R.reste})}</h1>
+    <h1 style="text-align:center;margin-top:6px">${R.etat==='pendant'?t('jourSur',{n:Math.min(R.jour,30)}):R.etat==='fini'?t(R.jour===30?'ramTermine':'ramFini'):t('jMoins',{n:R.reste})}</h1>
     <p class="doux" style="text-align:center;margin-top:8px;line-height:1.6">${R.etat==='pendant'?t('ramPendant',{q:NB_FINAL}):R.etat==='fini'?t('ramApres'):t('ramAvant',{d:dateLoc(R.debut)})}</p>
     <div class="carte"><div class="grille" id="grille"></div>
     <div class="legende"><span><svg viewBox="0 0 24 24" width="10" height="10" style="color:#a94e2d">${ETOILE4}</svg> ${t('nuitsImpaires')}</span></div></div>`;
@@ -294,7 +299,7 @@ function ouvrirRamadan(){
       return `<div class="ligne-theme ${ok?'':'verrou'}" ${ok?`onclick="ouvrirSemaine(${w})"`:''}><div class="pastille">${ic(!ok?'cadenas':sc!==undefined?'check':'calendrier')}</div>
       <div class="milieu"><b>${t('semaine',{n:w+1})}</b><div class="petit">${t('joursAB',{a,b})} · ${sc!==undefined?t('semFaite',{s:sc+' / '+NB_SEMAINE}):ok?t('quizSemaine'):t('ouvertJour',{n:b})}</div></div>${ok?ic('droite','sm'):''}</div>`}).join('')+
     `<div class="ligne-theme ${ramOuvert(R,30)?'':'verrou'}" ${ramOuvert(R,30)?'onclick="ouvrirRevisionFinale()"':''}><div class="pastille">${ic(ramOuvert(R,30)?'trophee':'cadenas')}</div>
-      <div class="milieu"><b>${t('revFinale')}</b><div class="petit">${ramOuvert(R,30)?t('revFinaleInfo',{n:NB_FINAL}):t('ouvertJour',{n:30})}</div></div>${ramOuvert(R,30)?ic('droite','sm'):''}</div></div>`);
+      <div class="milieu"><b>${t('revFinale')}</b><div class="petit">${ramOuvert(R,30)?t('revFinaleInfo',{n:NB_FINAL}):t('ouvertJour',{n:29})}</div></div>${ramOuvert(R,30)?ic('droite','sm'):''}</div></div>`);
   aller('ramadan');
 }
 
@@ -375,9 +380,11 @@ function lancerFinal(R){
   if(D.final!==null&&!DEMO){montrerResultat(D.final,NB_FINAL,t('gqDeja'),t('gqEnreg'),'ouvrirRamadan()');return}
   lancerQuiz(tirage(PROG_RAMADAN,NB_FINAL),t('gqTitre'),{mode:'final',an:R.an});
 }
+// 2026-12-22 : révision et bilan ne posent que des questions de leçons ouvertes à la personne (ni verrouillées, ni payantes sans Darsi Plus)
+function accessible(id){return fait(id)||(ouverte(id)&&PLUS.peut(id))}
 function lancerRevision(){
   const faites=LECONS.filter(l=>fait(l.id)).flatMap(l=>questionsDe(l.id));
-  const base=faites.length>=NB_REVISION?faites:LECONS.flatMap(l=>questionsDe(l.id));
+  const base=faites.length>=NB_REVISION?faites:LECONS.filter(l=>accessible(l.id)).flatMap(l=>questionsDe(l.id));
   const faibles=Object.keys(CATS).filter(k=>pct('moi',k)!==null).sort((a,b)=>pct('moi',a)-pct('moi',b)).slice(0,2);
   const prio=moinsVues(base.filter(q=>faibles.includes(q.cat))).slice(0,3);
   lancerQuiz(melanger(prio.concat(moinsVues(base.filter(q=>!prio.includes(q))).slice(0,NB_REVISION-prio.length))),t('revision'),{mode:'revision'});
@@ -462,10 +469,12 @@ function enregistrer(){
 }
 function activite(){
   const k=dateCle();if(S.dernier===k)return 0;
-  const hier=dateCle(new Date(aujourdhui()-864e5));
+  const h=aujourdhui();h.setDate(h.getDate()-1);const hier=dateCle(h);   // 2026-12-22 : jamais « moins 24 h » (faux au changement d'heure)
   S.serie=(S.dernier===hier)?S.serie+1:1;S.dernier=k;
   return S.serie>1?BONUS_SERIE*Math.min(S.serie,10):0;
 }
+// Série affichée : 0 si un jour a été manqué (S.serie n'est recalculée qu'au prochain quiz)
+function serieVue(){const h=aujourdhui();h.setDate(h.getDate()-1);return S.dernier===dateCle()||S.dernier===dateCle(h)?S.serie:0}
 function finir(){
   $('q-barre').style.width='100%';
   if(CTX.mode==='defi'){DEFI.rep=DEFI.rep.concat(REP);sauver();finTour();return}
@@ -561,7 +570,7 @@ function ouvrirRevisionFinale(){
 }
 // Toute l'année : les leçons faites ces 7 derniers jours
 function cleSemaine(){const d=aujourdhui();d.setDate(d.getDate()-((d.getDay()+6)%7));return dateCle(d)}
-function leconsSemaine(){const lim=dateCle(new Date(aujourdhui()-6*864e5)),D=S.datesLecons||{};return ORDRE.filter(id=>D[id]&&D[id]>=lim)}
+function leconsSemaine(){const l0=aujourdhui();l0.setDate(l0.getDate()-6);const lim=dateCle(l0),D=S.datesLecons||{};return ORDRE.filter(id=>D[id]&&D[id]>=lim)}
 function ouvrirHebdo(){
   const ids=leconsSemaine(),n=Math.min(NB_HEBDO,ids.flatMap(questionsDe).length);
   ouvrirRecap({ic:'calendrier',surtitre:t('revHebdo'),titre:t('revHebdoInfo',{n:ids.length}),intro:t('recapIntro'),groupes:[{ids:ids.map(id=>({id}))}],
@@ -720,14 +729,17 @@ function afficherBilan(id){
     h+=`<div class="carte"><div class="ligne-fort"><div class="pastille">${ic('medaille')}</div><div><div class="petit" style="margin:0">${t('pointFort')}</div><b>${nomCat(fort.k)}</b></div></div>
       <div class="ligne-fort"><div class="pastille">${ic('cible')}</div><div><div class="petit" style="margin:0">${t('aTravailler')}</div><b>${nomCat(faible.k)}</b></div></div></div>`;
   }else h+=`<div class="carte doux">${t('bilanVide')}</div>`;
-  if(id==='moi')h+=`<button class="btn" onclick="lancerBilan()">${t('faireBilan',{n:NB_BILAN_THEME*Object.keys(CATS).length})}</button>`;
+  if(id==='moi')h+=`<button class="btn" onclick="lancerBilan()">${t('faireBilan',{n:questionsBilan().length})}</button>`;
   $('e-bilan').innerHTML=h;aller('bilan');
 }
 function retourBilan(){RETOUR==='famille'?ouvrirFamille():aller('accueil')}
-function lancerBilan(){
-  const tout=toutesQuestions();let liste=[];
+function questionsBilan(){
+  const tout=LECONS.filter(l=>accessible(l.id)).flatMap(l=>questionsDe(l.id)).concat(S.groupe?S.groupe.questions:[]);let liste=[];
   Object.keys(CATS).forEach(k=>{liste=liste.concat(melanger(tout.filter(q=>q.cat===k)).slice(0,NB_BILAN_THEME))});
-  lancerQuiz(melanger(liste),t('bilanTitre'),{mode:'bilan'});
+  return melanger(liste);
+}
+function lancerBilan(){
+  lancerQuiz(questionsBilan(),t('bilanTitre'),{mode:'bilan'});
 }
 
 /* ---------- Famille (sur un même téléphone) ---------- */
@@ -831,7 +843,7 @@ function bilanGroupe(){
 }
 
 /* ---------- Paramètres & documents ---------- */
-const DOCS_LISTE=[['apropos','lune'],['methode','livre'],['cgu','parchemin'],['confidentialite','cadenas'],['mentions','repere'],['reglement','trophee'],['credits','plume']];
+const DOCS_LISTE=[['apropos','lune'],['methode','livre'],['cgu','parchemin'],['confidentialite','cadenas'],['mentions','repere'],['credits','plume']];   // 2026-12-22 : « reglement » retiré tant que les récompenses ne sont pas décidées (textes gardés dans contenu/legal-*.js)
 function ouvrirParametres(section){
   $('e-parametres').innerHTML=boutonRetour("aller('accueil')")+`<div class="surtitre">${ic('reglages','sm')} ${NOM_APP}</div><h2>${t('parametres')}</h2>
     <div class="carte"><h3 class="titre-carte">${t('profil')}</h3>
@@ -862,6 +874,7 @@ function enregistrerPrenom(){
 function reinitialiser(){
   if(!confirm(t('reinitConfirm')))return;
   Object.assign(S,{lecons:{},ram:{},points:0,serie:0,dernier:null,revision:null,stats:{},datesLecons:{},hebdo:null});
+  ['acquis','niveau','tr','appris','erreurs','vus','perles'].forEach(k=>delete S[k]);RAPPELS_CACHE=null;   // 2026-12-22 : leçons connues, niveau et trophées aussi
   sauver();aller('accueil');
 }
 function ouvrirDoc(k){
@@ -1170,7 +1183,11 @@ function majBoussole(){
 }
 
 // Le bandeau se met à jour toutes les 30 s (date, informations du jour)
-setInterval(()=>{const b=$('bandeau');if(b&&$('e-accueil').classList.contains('actif'))b.outerHTML=bandeau()},30000);
+// 2026-12-22 : si le jour a changé (appli laissée ouverte la nuit), tout l'accueil est refait, aussi au retour au premier plan
+let JOUR_ACC=dateCle();
+function majAccueil(){const b=$('bandeau');if(!b||!$('e-accueil').classList.contains('actif'))return;
+  if(JOUR_ACC!==dateCle()){dessinerAccueil();if(typeof prMaj==='function')prMaj();accFixe()}else b.outerHTML=bandeau()}
+setInterval(majAccueil,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)majAccueil()});
 function rafraichirLieu(){if($('e-qibla').classList.contains('actif'))ouvrirQibla()}
 
 /* ---------- Sélecteur de langue : globe + drapeau, liste déroulante ---------- */
@@ -1216,7 +1233,7 @@ function tuileInv(d){const fav=favoris().includes(d.id);
     <span class="tuile-titre">${esc(d.titre)}</span><button class="fav ${fav?'on':''}" onclick="event.stopPropagation();basculerFavori('${d.id}')" aria-label="${t('favori')}">${ic('etoile_v','sm')}</button></div>`}
 function basculerFavori(id,detail){const F=favoris(),i=F.indexOf(id);i<0?F.push(id):F.splice(i,1);sauver();detail?ouvrirInvocation(id):dessinerInv()}
 function refCourte(cle){const [ty,a,b]=cle.split(':');
-  if(ty==='q'){const v=QURAN[a+':'+b];return v?t('coran')+' · '+t('refVerset',{nom:S.langue==='ar'?v.nom.ar:v.nom.lat,s:v.s,v:v.v}):''}
+  if(ty==='q'){const v=QURAN[a+':'+b];return v?t('coran')+' · '+t('refVerset',{nom:nomSourate(v),s:v.s,v:v.v}):''}
   if(ty==='h'){const h=HADITHS[a];return h?refsHadith(h.refs):''}return ''}
 function rosace(){const p=(r1,r2)=>[...Array(16).keys()].map(i=>{const a=i*Math.PI/8,r=i%2?r2:r1;return (60+r*Math.sin(a)).toFixed(1)+','+(60-r*Math.cos(a)).toFixed(1)}).join(' ');
   return `<svg viewBox="0 0 120 120" class="rosace"><polygon points="${p(58,46)}"/><rect x="22" y="22" width="76" height="76"/><rect x="22" y="22" width="76" height="76" transform="rotate(45 60 60)"/><circle cx="60" cy="60" r="34"/></svg>`}

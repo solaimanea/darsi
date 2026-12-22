@@ -22,13 +22,14 @@ Object.keys(NV_TXT).forEach(l=>Object.assign(I18N[l],NV_TXT[l]));
 const NV_CORR={fr:{nv_score:"{ok} bonne(s) réponse(s) sur {n}",nv_corr:"Correction",nv_toi:"Ta réponse",nv_bonne:"Bonne réponse",nv_passe:"Tu as passé cette question"},en:{nv_score:"{ok} correct answer(s) out of {n}",nv_corr:"Answers",nv_toi:"Your answer",nv_bonne:"Correct answer",nv_passe:"You skipped this question"},ar:{nv_score:"{ok} إجابة صحيحة من {n}",nv_corr:"التصحيح",nv_toi:"إجابتك",nv_bonne:"الإجابة الصحيحة",nv_passe:"لم تُجب عن هذا السؤال"},id:{nv_score:"{ok} jawaban benar dari {n}",nv_corr:"Pembahasan",nv_toi:"Jawabanmu",nv_bonne:"Jawaban benar",nv_passe:"Kamu melewati pertanyaan ini"},ms:{"nv_score":"{ok} jawapan betul daripada {n}","nv_corr":"Pembetulan","nv_toi":"Jawapan anda","nv_bonne":"Jawapan betul","nv_passe":"Anda melangkau soalan ini"},ur:{"nv_score":"{n} میں سے {ok} درست جواب","nv_corr":"تصحیح","nv_toi":"آپ کا جواب","nv_bonne":"درست جواب","nv_passe":"آپ نے یہ سوال چھوڑ دیا"},bn:{"nv_score":"{n}টির মধ্যে {ok}টি সঠিক উত্তর","nv_corr":"সংশোধন","nv_toi":"আপনার উত্তর","nv_bonne":"সঠিক উত্তর","nv_passe":"আপনি এই প্রশ্নটি বাদ দিয়েছেন"},fa:{"nv_score":"{ok} پاسخ درست از {n}","nv_corr":"تصحیح","nv_toi":"پاسخ شما","nv_bonne":"پاسخ درست","nv_passe":"از این پرسش رد شدید"},ru:{"nv_score":"Правильных ответов: {ok} из {n}","nv_corr":"Разбор","nv_toi":"Твой ответ","nv_bonne":"Правильный ответ","nv_passe":"Ты пропустил этот вопрос"},ha:{"nv_score":"Amsoshi {ok} daidai cikin {n}","nv_corr":"Gyara","nv_toi":"Amsarka","nv_bonne":"Amsa daidai","nv_passe":"Ka tsallake wannan tambaya"},sw:{"nv_score":"Majibu sahihi {ok} kati ya {n}","nv_corr":"Masahihisho","nv_toi":"Jibu lako","nv_bonne":"Jibu sahihi","nv_passe":"Uliruka swali hili"},tr:{nv_score:"{n} sorudan {ok} doğru cevap",nv_corr:"Düzeltme",nv_toi:"Senin cevabın",nv_bonne:"Doğru cevap",nv_passe:"Bu soruyu geçtin"},de:{nv_score:"{ok} von {n} richtig",nv_corr:"Auflösung",nv_toi:"Deine Antwort",nv_bonne:"Richtige Antwort",nv_passe:"Du hast diese Frage übersprungen"},nl:{nv_score:"{ok} van de {n} goed",nv_corr:"Correctie",nv_toi:"Jouw antwoord",nv_bonne:"Juiste antwoord",nv_passe:"Je hebt deze vraag overgeslagen"},es:{nv_score:"{ok} respuesta(s) correcta(s) de {n}",nv_corr:"Corrección",nv_toi:"Tu respuesta",nv_bonne:"Respuesta correcta",nv_passe:"Saltaste esta pregunta"},it:{nv_score:"{ok} risposte giuste su {n}",nv_corr:"Correzione",nv_toi:"La tua risposta",nv_bonne:"Risposta giusta",nv_passe:"Hai saltato questa domanda"}};
 Object.keys(NV_CORR).forEach(l=>Object.assign(I18N[l],NV_CORR[l]));
 const NV_HORS=new Set(['a-gagner','a-riba','a-depenser','a-commerce','n-intro','n-rahma','n-pardon','n-unique','q-asr','q-fil','q-kawthar','q-falaq','f-qadar','c-revelation','c-fatiha','m-verite','m-voisin']);
-const nvThemes=()=>Object.keys(CATS).filter(k=>parTheme(k).length&&!parTheme(k).some(l=>NV_HORS.has(l.id)));
-const nvReperes=k=>{const n=parTheme(k).length;return [...new Set([0,n>>1,n-1])]};
+const nvLecons=k=>parTheme(k).filter(l=>!NV_HORS.has(l.id));   // 2026-12-22 : on retire les leçons ajoutées après, plus le thème entier
+const nvThemes=()=>Object.keys(CATS).filter(k=>nvLecons(k).length);
+const nvReperes=k=>{const n=nvLecons(k).length;return [...new Set([0,n>>1,n-1])]};
 const nvQ=id=>lecon(id).quiz.find(q=>Array.isArray(q.c)&&typeof q.b==='number');
 let NV=null;
 
 function nvIntro(){
-  $('e-niveau').innerHTML=`<div class="carte" style="text-align:center"><div class="pastille" style="margin:0 auto 10px">${ic('cible')}</div>
+  NV=null;$('e-niveau').innerHTML=(S.nvAFaire?'':boutonRetour('ouvrirParametres()'))+`<div class="carte" style="text-align:center"><div class="pastille" style="margin:0 auto 10px">${ic('cible')}</div>
     <h2>${t('nv_titre')}</h2><p class="doux">${t('nv_intro',{app:NOM_APP})}</p></div>
     <button class="btn" onclick="nvLancer()">${t('nv_go')}</button>
     <button class="btn sec" style="margin-top:10px" onclick="nvPasser()">${t('nv_passer')}</button>`;
@@ -36,7 +37,7 @@ function nvIntro(){
 }
 function nvLancer(){NV={th:nvThemes(),ti:0,st:0,n:0,ok:0,max:{},rep:[]};nvQuestion()}
 function nvQuestion(){
-  const k=NV.th[NV.ti],r=nvReperes(k)[NV.st],q=nvQ(parTheme(k)[r].id);
+  const k=NV.th[NV.ti],r=nvReperes(k)[NV.st],q=nvQ(nvLecons(k)[r].id);
   if(!q)return nvRepondre(-1);
   NV.q={k,r,bon:q.b,q};NV.n++;
   $('e-niveau').innerHTML=`<div class="surtitre">${ic(CATS[k],'sm')} ${esc(nomCat(k))}</div><div class="compteur">${t('nv_q',{n:NV.n})}</div>
@@ -56,7 +57,7 @@ function nvRepondre(o,el){
 }
 function nvFin(){
   const tot=NV.th.reduce((s,k)=>s+nvReperes(k).length,0),p=NV.ok/tot,niv=p<.25?'d':p<.65?'m':'a',A={};
-  Object.entries(NV.max).forEach(([k,r])=>parTheme(k).slice(0,r+1).forEach(l=>A[l.id]=true));
+  Object.entries(NV.max).forEach(([k,r])=>nvLecons(k).slice(0,r+1).forEach(l=>A[l.id]=true));
   const R=NV.rep||[],bons=R.filter(x=>x.o===x.q.b).length;
   S.acquis=nvBloc(A);S.niveau=niv;delete S.nvAFaire;sauver();NV=null;const n=Object.keys(A).length;
   $('e-niveau').innerHTML=`<div class="carte" style="text-align:center"><div class="pastille" style="margin:0 auto 10px">${ic('cible')}</div>

@@ -25,7 +25,7 @@ Object.keys(NQ_TXT).forEach(l=>{if(I18N[l])Object.assign(I18N[l],NQ_TXT[l])});
 
 const NQ_ID=73000,NQ_JOURS=7,NQ_APRES_MAGHRIB=30;
 const nqHeure=()=>/^\d\d:\d\d$/.test(S.rappelQzH||'')?S.rappelQzH:'20:00';
-function nqRamadan(d){const c=dateCle(d);return RAMADANS.some(R=>{const j=Math.floor((new Date(c+'T12:00:00')-new Date(R.debut+'T12:00:00'))/864e5);return j>=0&&j<30})}
+function nqRamadan(d){const c=dateCle(d);return RAMADANS.some(R=>{const j=Math.round((new Date(c+'T12:00:00')-new Date(R.debut+'T12:00:00'))/864e5);return j>=0&&j<ramDuree(R)})}
 /** Heure du rappel pour un jour donné : 30 min après le Maghrib pendant le Ramadan (si la position est connue), sinon l'heure choisie. */
 function nqQuand(jour){
   if(nqRamadan(jour)){const L=lieuQibla();if(L){const m=prHeures(jour,L.lat,L.lon).maghrib;if(m&&!isNaN(m))return new Date(m.getTime()+NQ_APRES_MAGHRIB*6e4)}}

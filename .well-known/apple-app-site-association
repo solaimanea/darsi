@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["FY6A99XNWH.com.jinastudios.darsi"],
+        "components": [
+          { "/": "*", "?": { "groupe": "?*" }, "comment": "invitations de groupe seulement" }
+        ]
+      }
+    ]
+  }
+}

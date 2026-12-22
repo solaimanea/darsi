@@ -69,7 +69,7 @@ const TR_DEF=[
  ['dhikr','lune','tr_soi',()=>trS().soi,[1,7,30]],
  ['coran','son','tr_ec',()=>trS().ec,[10,100,500,2000]],
  ['inv','coeur','tr_inv',()=>trS().inv,[50,500,2000]],
- ['ramadan','lune','tr_ramJ',()=>Object.values(S.ram||{}).reduce((s,d)=>s+Object.keys(d.jours||{}).length,0),[1,10,30]],
+ ['ramadan','lune','tr_ramJ',()=>Object.values(S.ram||{}).reduce((s,d)=>s+ramValides(d),0),[1,10,30]],
  ['ramadan','trophee','tr_ramF',()=>Object.values(S.ram||{}).some(d=>d.final!==null&&d.final!==undefined)?1:0,[1]],
  ['famille','famille','tr_groupe',()=>(S.gl&&S.gl.length)||S.groupe?1:0,[1]]
 ];

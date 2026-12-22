@@ -22,7 +22,7 @@ const CP_P=n=>CP_NATIF&&Capacitor.Plugins?Capacitor.Plugins[n]:null;
 
 /* ---------- Session ---------- */
 function cpSession(){try{return JSON.parse(localStorage.getItem(CP_CLE)||'null')}catch(e){return null}}
-function cpGarder(s){try{s?localStorage.setItem(CP_CLE,JSON.stringify(s)):localStorage.removeItem(CP_CLE)}catch(e){}}
+function cpGarder(s){try{if(s)localStorage.setItem(CP_CLE,JSON.stringify(s));else{localStorage.removeItem(CP_CLE);localStorage.removeItem('darsi-sauve')}}catch(e){}}   // déconnecté : à la prochaine connexion, on relit la sauvegarde avant d'envoyer
 async function cpAuth(chemin,corps){
   const r=await fetch(DARSI_EN_LIGNE.url+'/auth/v1/'+chemin,{method:'POST',headers:{'Content-Type':'application/json',apikey:DARSI_EN_LIGNE.key},body:JSON.stringify(corps)});
   const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.msg||j.error_description||j.error||('auth '+r.status));return j;
@@ -52,38 +52,81 @@ async function cpNonce(){
 }
 
 /* ---------- Sauvegarde de la progression ---------- */
-// On garde tout ce que l'appli range sur le téléphone, sauf la session et le déblocage (suivis à part).
-const CP_EXCLUS=new Set([CP_CLE,'darsi-plus']);
-function cpInstantane(){const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!CP_EXCLUS.has(k))o[k]=localStorage.getItem(k)}}catch(e){}return o}
-// Fusion : les nombres gardent le plus grand (leçons, points, compteurs), le reste garde ce qui est sur ce téléphone.
+// 2026-12-22 : on envoie seulement la progression, les couleurs et le code Darsi Plus (liste fermée : une nouvelle donnée ne part jamais par surprise).
+// Restent toujours sur le téléphone (CP_LOCAL) : la position, la mosquée et les questions à l'imam, le code d'imam, les signalements à envoyer, la demande de notifications.
+const CP_GARDE=new Set([CLE,'darsi-theme','darsi-icone','darsi-plus-code']),CP_LOCAL=['lieu','imam','espaceImam','signalements','demandeNotif'];
+const cpEpurer=v=>{const e=JSON.parse(v)||{};CP_LOCAL.forEach(k=>delete e[k]);return e};
+function cpInstantane(){const o={};for(const k of CP_GARDE)try{const v=localStorage.getItem(k);if(v!==null)o[k]=k===CLE?JSON.stringify(cpEpurer(v)):v}catch(e){}return o}
+// Fusion : les nombres gardent le plus grand (leçons, points, compteurs), les dates la plus récente, le reste garde ce qui est sur ce téléphone.
+const CP_DATE=/^\d{4}-\d\d-\d\d$/;
 function cpFusion(a,b){
   if(typeof a==='number'&&typeof b==='number')return Math.max(a,b);
+  if(CP_DATE.test(a)&&CP_DATE.test(b))return a>b?a:b;
   if(a&&b&&typeof a==='object'&&typeof b==='object'&&!Array.isArray(a)&&!Array.isArray(b)){
     const o={...b};for(const k in a)o[k]=k in b?cpFusion(a[k],b[k]):a[k];return o}
   return (a===undefined||a===null||a==='')?b:a;
 }
-async function cpEnvoyer(){
-  const s=cpSession();if(!s)return;
-  await cpRest('dz_sauvegardes?on_conflict=compte',{method:'POST',headers:{Prefer:'resolution=merge-duplicates'},
-    body:JSON.stringify({compte:s.id,donnees:cpInstantane(),maj:new Date().toISOString()})});
+// La progression entière (a = ce téléphone, b = en ligne) : ce qui appartient à un jour n'est jamais mélangé avec un autre jour (2026-12-22)
+function cpFusionS(a,b){
+  const o=cpFusion(a,b),union=(x,y)=>[...new Set([...(Array.isArray(x)?x:[]),...(Array.isArray(y)?y:[])])];
+  if(a.dhikr&&b.dhikr&&a.dhikr.j!==b.dhikr.j)o.dhikr=b.dhikr.j===dhJourCle()?b.dhikr:a.dhikr;   // adhkar : le compte d'aujourd'hui seulement
+  if(a.appris&&b.appris&&a.appris.j!==b.appris.j)o.appris={...((a.appris.j||'')>(b.appris.j||'')?a:b).appris,total:o.appris.total};
+  if(a.favInv||b.favInv)o.favInv=union(a.favInv,b.favInv);
+  if(a.tr&&b.tr&&(a.tr.ok||b.tr.ok))o.tr.ok=union(a.tr.ok,b.tr.ok);
+  if(a.gl||b.gl)o.gl=a.gl||b.gl;   // un groupe entier, jamais un mélange de deux
+  // Série : les deux périodes se touchent = une seule série ; sinon celle qui finit le plus tard
+  if(a.dernier&&b.dernier){const n=x=>Math.round(Date.parse(x.dernier+'T00:00:00Z')/864e5),fa=n(a),fb=n(b),da=fa-(a.serie||1)+1,db=fb-(b.serie||1)+1;
+    o.serie=da<=fb+1&&db<=fa+1?Math.max(fa,fb)-Math.min(da,db)+1:(fa>fb?a:b).serie}
+  if(o.niveau!==undefined)delete o.nvAFaire;
+  return o;
 }
+/* 2026-12-22 : une sauvegarde pas encore lue n'est JAMAIS remplacée. CP_ETAT = {id: compte, maj: date de la dernière version lue ou écrite par CE téléphone, rate: dernier envoi raté}.
+   Avant d'envoyer, on compare avec la date en ligne : différente (nouveau téléphone, autre téléphone, vieux téléphone rouvert) = on lit et on fusionne d'abord. */
+const CP_ETAT='darsi-sauve';
+const cpEtat=()=>{try{return JSON.parse(localStorage.getItem(CP_ETAT))||{}}catch(e){return {}}},cpNoter=o=>{try{localStorage.setItem(CP_ETAT,JSON.stringify(o))}catch(e){}};
+const cpSauvee=()=>{const s=cpSession(),e=cpEtat();return !!(s&&e.id===s.id&&e.maj&&!e.rate)};
+let cpVerif=0,cpFile=Promise.resolve();   // heure de la dernière comparaison ; une seule synchronisation à la fois
+async function cpSynchro(){
+  const s=cpSession();if(!s)return;const e=cpEtat(),connu=e.id===s.id&&!!e.maj;
+  try{
+    if(!connu||Date.now()-cpVerif>6e5){
+      const lu=connu?await cpRest('dz_sauvegardes?select=maj'):null;
+      if(!lu||!lu[0]||Date.parse(lu[0].maj)!==Date.parse(e.maj)){
+        const r=await cpRest('dz_sauvegardes?select=donnees,maj'),x=cpSession();if(!x||x.id!==s.id)return;   // compte changé pendant la lecture
+        if(r&&r[0]&&r[0].donnees)cpFusionner(r[0].donnees,connu);
+      }
+      cpVerif=Date.now();
+    }
+    const maj=new Date().toISOString(),donnees=cpInstantane();if(!donnees[CLE])return;clearTimeout(cpMinuteur);
+    await cpRest('dz_sauvegardes?on_conflict=compte',{method:'POST',headers:{Prefer:'resolution=merge-duplicates'},body:JSON.stringify({compte:s.id,donnees,maj})});
+    const y=cpSession();if(y&&y.id===s.id)cpNoter({id:s.id,maj});
+  }catch(err){if(cpSession())cpNoter({...cpEtat(),rate:1});throw err}
+}
+function cpEnvoyer(){return cpFile=cpFile.catch(()=>{}).then(cpSynchro)}
 // À la connexion : on récupère la sauvegarde du compte et on la fusionne avec ce téléphone.
-async function cpRecuperer(){
-  const r=await cpRest('dz_sauvegardes?select=donnees');const d=r&&r[0]&&r[0].donnees;
-  if(d){
-    for(const k in d){if(CP_EXCLUS.has(k))continue;let loc=null;try{loc=localStorage.getItem(k)}catch(e){}
-      let v=d[k];
-      if(loc!==null&&loc!==v){try{v=JSON.stringify(cpFusion(JSON.parse(loc),JSON.parse(v)))}catch(e){v=loc}}
-      try{localStorage.setItem(k,v)}catch(e){}}
-    try{Object.assign(S,JSON.parse(localStorage.getItem(CLE)||'{}'))}catch(e){}
-  }
-  await cpEnvoyer();return !!d;
+function cpRecuperer(){cpVerif=0;return cpEnvoyer()}
+function cpFusionner(d,connu){
+  sauver();const avant=JSON.stringify(S);
+  if(d[CLE])Object.assign(S,cpFusionS(S,cpEpurer(d[CLE])));   // une erreur ici arrête tout : rien n'est envoyé par-dessus
+  if(S.niveau!==undefined)delete S.nvAFaire;
+  // Réglages rangés à part : repris seulement à la première lecture, s'ils n'ont pas été choisis sur ce téléphone
+  if(!connu)for(const k of CP_GARDE)if(k!==CLE&&typeof d[k]==='string')try{if(localStorage.getItem(k)===null){localStorage.setItem(k,d[k]);if(k==='darsi-theme')THEME.choisir(d[k])}}catch(e){}
+  if(JSON.stringify(S)!==avant){sauver();cpRedessiner()}
 }
-// Envoi automatique, sans bloquer : 20 s après le dernier changement, et quand on quitte l'appli.
+// Redessine l'écran affiché après une fusion ; un quiz, un compteur, une lecture ou une saisie en cours ne sont pas touchés.
+function cpRedessiner(){
+  const e=document.querySelector('.ecran.actif'),f=document.activeElement;if(!e||f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;
+  const F={accueil:()=>dessinerAccueil(),parametres:()=>ouvrirParametres(),invocations:()=>dessinerInv(),dhikr:()=>DH_ID===null&&ouvrirDhikr(),
+    parcours:()=>ouvrirChemin(),distinctions:()=>ouvrirDistinctions(),famille:()=>ouvrirFamille()}[e.id.slice(2)];
+  if(F){const y=scrollY;try{F()}catch(x){}scrollTo(0,y)}
+}
+// Envoi automatique, sans bloquer : 20 s après le dernier changement, et quand on quitte l'appli. Raté = nouvel essai 2 min après et dès que le réseau revient.
 let cpMinuteur=null;
-function cpPlanifier(){if(!cpSession())return;clearTimeout(cpMinuteur);cpMinuteur=setTimeout(()=>cpEnvoyer().catch(()=>{}),20000)}
+function cpAuto(){return cpEnvoyer().catch(()=>{if(!cpSession())return;clearTimeout(cpMinuteur);cpMinuteur=setTimeout(cpAuto,12e4)})}
+function cpPlanifier(){if(!cpSession())return;clearTimeout(cpMinuteur);cpMinuteur=setTimeout(cpAuto,20000)}
 if(typeof sauver==='function'){const _cpSauver=sauver;sauver=function(){_cpSauver();cpPlanifier()}}
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&cpSession()){clearTimeout(cpMinuteur);cpEnvoyer().catch(()=>{})}});
+document.addEventListener('visibilitychange',()=>{if(!cpSession())return;if(document.hidden){clearTimeout(cpMinuteur);cpAuto()}else if(Date.now()-cpVerif>6e5)cpAuto()});
+addEventListener('online',()=>{if(cpSession()&&!cpSauvee())cpAuto()});
 
 /* ---------- Achats (RevenueCat) ---------- */
 const ACHATS={
@@ -95,34 +138,54 @@ const ACHATS={
   async _demarrer(){
     const P=CP_P('Purchases');if(!P||!this.cle())return;
     try{
-      if(!this._config){const s=cpSession();await P.configure({apiKey:this.cle(),appUserID:s&&s.id||undefined});this._config=true;
-      P.addCustomerInfoUpdateListener(i=>this.appliquer(i));}
-      const r=await P.getCustomerInfo();this.appliquer(r.customerInfo);
+      // 2026-12-22 : sans identifiant, le module reprend celui qu'il a gardé sur le téléphone ; s'il n'est pas celui du compte connecté, on les relie (logIn garde l'achat déjà fait)
+      if(!this._config){await P.configure({apiKey:this.cle()});this._config=true;
+      P.addCustomerInfoUpdateListener(i=>{if(!this._gel&&!this._aRetrouver())this.appliquer(i)});}
+      const s=cpSession();if(s){const u=await P.getAppUserID();if(u&&u.appUserID!==s.id)await this.lier(s.id)}
+      if(this._aRetrouver())await this._retrouver(P);else{const r=await P.getCustomerInfo();this.appliquer(r.customerInfo)}
       const o=await P.getOfferings();const cur=o&&o.current;
       this.paquets=cur?cur.availablePackages||[]:[];this.pret=this.paquets.length>0;
     }catch(e){this.pret=false}
   },
   // Le droit « plus » actif = Darsi Plus. Abonnement arrêté = on le retire (l'achat à vie, lui, reste toujours actif).
   appliquer(info){
-    if(!info||!info.entitlements)return;const a=!!(info.entitlements.active&&info.entitlements.active[COMPTE_CFG.droit]);
+    if(!info||!info.entitlements)return;const a=this.aDroit(info);
     const avant=PLUS.actif();try{a?localStorage.setItem(PLUS_CLE,'1'):localStorage.removeItem(PLUS_CLE)}catch(e){}
-    if(avant!==a){const e=document.querySelector('.ecran.actif');if(e&&e.id==='e-accueil')dessinerAccueil();else if(e&&e.id==='e-parametres')ouvrirParametres()}
+    if(avant!==PLUS.actif()){const e=document.querySelector('.ecran.actif');if(e&&e.id==='e-accueil')dessinerAccueil();else if(e&&e.id==='e-parametres')ouvrirParametres()}
   },
+  aDroit(info){return !!(info&&info.entitlements&&info.entitlements.active&&info.entitlements.active[COMPTE_CFG.droit])},
+  ouvert(){try{return localStorage.getItem(PLUS_CLE)==='1'}catch(e){return false}},   // Darsi Plus ouvert par un achat (un code est gardé à part)
   // m = mois | an | vie
   paquet(m){const T={mois:'MONTHLY',an:'ANNUAL',vie:'LIFETIME'}[m];return this.paquets.find(p=>p.packageType===T)||null},
   async acheter(m){
     const P=CP_P('Purchases'),p=this.paquet(m);if(!P||!p)return 'erreur';
-    try{const r=await P.purchasePackage({aPackage:p});this.appliquer(r.customerInfo);return PLUS.actif()?'ok':'erreur'}
-    catch(e){return e&&(e.userCancelled||/cancel/i.test(String(e.code||e.message)))?'annule':'erreur'}
+    try{const r=await P.purchasePackage({aPackage:p});this._attendre(false);this.appliquer(r.customerInfo);return this.ouvert()?'ok':'erreur'}
+    catch(e){return this._annule(e)?'annule':'erreur'}
   },
+  // Annulé par la personne : iPhone = userCancelled, Android = code « 1 » et message « Purchase was cancelled. »
+  _annule(e){return !!e&&(e.userCancelled===true||String(e.code)==='1'||/cancel/i.test(e.code+' '+e.message))},
+  // 'ok' | 'aucun' (le magasin a répondu : pas d'achat) | 'erreur' (pas de réseau, magasin en panne) | 'annule'
   async restaurer(){
-    const P=CP_P('Purchases');if(!P)return false;
-    try{const r=await P.restorePurchases();this.appliquer(r.customerInfo);return PLUS.actif()}catch(e){return false}
+    const P=CP_P('Purchases');if(!P)return 'erreur';
+    try{if(!this._config)await this.demarrer();const r=await P.restorePurchases();this._attendre(false);this.appliquer(r.customerInfo);return this.ouvert()?'ok':'aucun'}catch(e){return this._annule(e)?'annule':'erreur'}
   },
   // Identifiant d'achat RevenueCat, envoyé au serveur qui vérifie Darsi Plus auprès de RevenueCat (création de groupe).
   async idAchat(){const P=CP_P('Purchases');if(!P||!this.cle())return '';try{await this.demarrer();const r=await P.getAppUserID();return r&&r.appUserID||''}catch(e){return ''}},
-  async lier(id){const P=CP_P('Purchases');if(!P||!this.cle())return;try{const r=await P.logIn({appUserID:id});this.appliquer(r.customerInfo)}catch(e){}},
-  async delier(){const P=CP_P('Purchases');if(!P||!this.cle())return;try{await P.logOut()}catch(e){}},
+  /* 2026-12-22 : Darsi Plus payé ne se referme jamais sans raison. Changer d'identifiant (logIn, logOut) annonce d'abord « aucun achat » :
+     on ignore cette annonce (_gel), on demande au magasin de rattacher l'achat, et on n'applique que la réponse finale.
+     Pas de réseau à ce moment-là : Darsi Plus reste ouvert et on redemande au prochain démarrage (marque darsi-plus-attente). */
+  _aRetrouver(){try{return localStorage.getItem('darsi-plus-attente')==='1'}catch(e){return false}},
+  _attendre(v){try{v?localStorage.setItem('darsi-plus-attente','1'):localStorage.removeItem('darsi-plus-attente')}catch(e){}},
+  async _retrouver(P){const g=this._gel;this._gel=true;
+    try{await P.syncPurchases();const r=await P.getCustomerInfo();this._attendre(false);this.appliquer(r.customerInfo)}catch(e){this._attendre(true)}finally{this._gel=g}},
+  async lier(id){const P=CP_P('Purchases');if(!P||!this.cle())return;const avant=this.ouvert();this._gel=true;
+    try{const r=await P.logIn({appUserID:id});
+      if(!avant||this.aDroit(r.customerInfo))this.appliquer(r.customerInfo);
+      else{this._attendre(true);const x=await P.restorePurchases();this._attendre(false);this.appliquer(x.customerInfo)}
+    }catch(e){}finally{this._gel=false}},
+  // Compte supprimé : l'achat revient à ce téléphone, sans compte
+  async delier(){const P=CP_P('Purchases');if(!P||!this.cle())return;const avant=this.ouvert();this._gel=true;
+    try{await P.logOut();if(avant)await this._retrouver(P)}catch(e){if(avant)this._attendre(true)}finally{this._gel=false}},
 };
 
 /* ---------- Connexion Apple / Google ---------- */
@@ -144,7 +207,7 @@ const CPT={
       const r=await SL.login({provider:'apple',options:{scopes:['email'],nonce:n.h}});jeton=r.result&&r.result.idToken;
     }else{
       await SL.initialize({google:{webClientId:COMPTE_CFG.googleWeb,iOSClientId:COMPTE_CFG.googleIos,iOSServerClientId:COMPTE_CFG.googleWeb,mode:'online'}});
-      const r=await SL.login({provider:'google',options:{scopes:['email'],nonce:n.h}});jeton=r.result&&r.result.idToken;
+      const r=await SL.login({provider:'google',options:{nonce:n.h,...(CP_OS==='ios'?{scopes:['email']}:{})}});jeton=r.result&&r.result.idToken;   // 2026-12-22 : sur Android, « scopes » est refusé par le module ; l'adresse e-mail est déjà demandée d'office
     }
     if(!jeton)throw new Error('annule');
     const j=await cpAuth('token?grant_type=id_token',{provider:f,id_token:jeton,nonce:n.brut});
@@ -164,25 +227,26 @@ const CPT={
     await this.apres(s);if(this._suite)this._suite(true);
   },
   async apres(s){
-    await ACHATS.lier(s.id);
+    if(!ACHATS._config)await ACHATS.demarrer();await ACHATS.lier(s.id);
     try{await cpRecuperer()}catch(e){}
     vibrer([20,40,20]);return 'ok';
   },
   async deconnecter(){
     try{await cpEnvoyer()}catch(e){}
     try{const a=await cpJeton();a&&await fetch(DARSI_EN_LIGNE.url+'/auth/v1/logout',{method:'POST',headers:{apikey:DARSI_EN_LIGNE.key,Authorization:'Bearer '+a}})}catch(e){}
-    cpGarder(null);await ACHATS.delier();
+    cpGarder(null);clearTimeout(cpMinuteur);   // 2026-12-22 : pas de logOut RevenueCat : ce téléphone garde son identifiant d'achat, Darsi Plus reste ouvert
   },
   // Supprime le compte et sa sauvegarde sur le serveur. La progression reste sur ce téléphone ; l'achat reste chez Apple/Google.
   async supprimer(){
     const a=await cpJeton();if(!a)throw new Error('non_connecte');
     const r=await fetch(DARSI_EN_LIGNE.url+'/rest/v1/rpc/dz_supprimer_compte',{method:'POST',headers:{'Content-Type':'application/json',apikey:DARSI_EN_LIGNE.key,Authorization:'Bearer '+a},body:'{}'});
     if(!r.ok)throw new Error('supprimer '+r.status);
-    cpGarder(null);await ACHATS.delier();
+    cpGarder(null);clearTimeout(cpMinuteur);await ACHATS.delier();
   },
 };
 (()=>{const A=CP_P('App');if(A)A.addListener('appUrlOpen',e=>{if(e&&e.url&&e.url.startsWith(COMPTE_CFG.retour))CPT.retourWeb(e.url)})})();
-if(cpSession())cpEnvoyer().catch(()=>{});
+// Au démarrage : lire et fusionner avant le premier envoi, une fois tous les écrans chargés
+if(cpSession()){if(document.readyState==='complete')cpAuto();else addEventListener('load',()=>cpAuto())}
 
 /* ---------- Textes (9 langues) ---------- */
 const CP_K=['mois','an','vie','parMois','parAn','fondateur','restaurer','restaureOk','restaureNon','erreur','legal','propT','propTxt','apple','google','plustard','compte','sans','avec','sauve','deco','suppr','supprQ','erreurCo','bientot','cgu','conf','appleNote'];
@@ -197,3 +261,22 @@ nl:['1 maand','1 jaar','Levenslang','/ maand','/ jaar','Oprichtersprijs tot Rama
 es:['1 mes','1 año','De por vida','/ mes','/ año','Precio fundador hasta Ramadán, después 39,99 €','Restaurar compras','Darsi Plus se ha restaurado.','No se encontró ninguna compra en esta cuenta de Apple o Google.','La compra no se completó. Inténtalo de nuevo en un momento.','Las suscripciones se renuevan automáticamente. Puedes cancelarlas cuando quieras en los ajustes de tu cuenta de Apple o Google.','Conserva todo si cambias de teléfono','Inicia sesión con Apple o Google: tu compra y tu progreso te acompañan, incluso a un teléfono de otra marca. Es opcional.','Continuar con Apple','Continuar con Google','Más tarde','Mi cuenta','Opcional: inicia sesión para recuperar tu compra y tu progreso en otro teléfono, incluso de otra marca.','Sesión iniciada con {f}','Tu progreso está guardado.','Cerrar sesión','Eliminar mi cuenta','¿Eliminar tu cuenta? Tu copia en línea se borrará. Tu progreso se queda en este teléfono y tu compra sigue vinculada a tu cuenta de Apple o Google.','No se pudo iniciar sesión. Inténtalo de nuevo.','El inicio de sesión estará disponible pronto.','Condiciones','Privacidad','¿Quizá algún día pases a Android? Elige Google. Con Apple, tendrás que escribirnos a support@getdarsi.com para recuperar tu compra.'],
 it:['1 mese','1 anno','A vita','/ mese','/ anno','Prezzo fondatore fino al Ramadan, poi 39,99 €','Ripristina acquisti','Darsi Plus è stato ripristinato.','Nessun acquisto trovato su questo account Apple o Google.','L\'acquisto non è andato a buon fine. Riprova tra un momento.','Gli abbonamenti si rinnovano automaticamente. Puoi disdirli quando vuoi nelle impostazioni del tuo account Apple o Google.','Tieni tutto se cambi telefono','Accedi con Apple o Google: il tuo acquisto e i tuoi progressi ti seguono, anche su un telefono di un\'altra marca. È facoltativo.','Continua con Apple','Continua con Google','Più tardi','Il mio account','Facoltativo: accedi per ritrovare il tuo acquisto e i tuoi progressi su un altro telefono, anche di un\'altra marca.','Accesso con {f}','I tuoi progressi sono salvati.','Esci','Elimina il mio account','Eliminare il tuo account? Il backup online verrà cancellato. I tuoi progressi restano su questo telefono e il tuo acquisto resta collegato al tuo account Apple o Google.','Accesso non riuscito. Riprova.','L\'accesso sarà presto disponibile.','Termini','Privacy','Un giorno potresti passare ad Android? Scegli Google. Con Apple, dovrai scriverci a support@getdarsi.com per recuperare il tuo acquisto.']};
 for(const l in CP_TXT)if(I18N[l])CP_K.forEach((k,i)=>{I18N[l]['cp_'+k]=CP_TXT[l][i]});
+// 2026-12-22 : deux textes ajoutés (16 langues) : la sauvegarde n'est pas encore partie ; le magasin n'a pas répondu à « Restaurer »
+const CP_TXT2={
+fr:["La sauvegarde n'est pas encore à jour. Elle partira dès que possible.","Le magasin ne répond pas. Vérifiez votre connexion et réessayez."],
+en:["Your backup is not up to date yet. It will be sent as soon as possible.","The store is not responding. Check your connection and try again."],
+ar:["نسختك الاحتياطية غير محدّثة بعد. ستُرسل في أقرب وقت ممكن.","المتجر لا يستجيب. تحقق من اتصالك وحاول مرة أخرى."],
+id:["Cadanganmu belum diperbarui. Cadangan akan dikirim secepatnya.","Toko tidak merespons. Periksa koneksimu dan coba lagi."],
+ms:["Sandaran anda belum dikemas kini. Ia akan dihantar secepat mungkin.","Kedai aplikasi tidak memberi respons. Semak sambungan anda dan cuba lagi."],
+tr:["Yedeğin henüz güncel değil. En kısa sürede gönderilecek.","Mağaza yanıt vermiyor. Bağlantını kontrol et ve tekrar dene."],
+de:["Deine Sicherung ist noch nicht aktuell. Sie wird so bald wie möglich gesendet.","Der Store antwortet nicht. Prüfe deine Verbindung und versuche es noch einmal."],
+nl:["Je back-up is nog niet bijgewerkt. Hij wordt zo snel mogelijk verstuurd.","De winkel reageert niet. Controleer je verbinding en probeer het opnieuw."],
+es:["Tu copia de seguridad aún no está al día. Se enviará lo antes posible.","La tienda no responde. Comprueba tu conexión e inténtalo de nuevo."],
+it:["Il tuo backup non è ancora aggiornato. Partirà appena possibile.","Lo store non risponde. Controlla la connessione e riprova."],
+ur:["آپ کا بیک اپ ابھی تازہ نہیں ہوا۔ یہ جلد از جلد بھیج دیا جائے گا۔","اسٹور جواب نہیں دے رہا۔ اپنا کنکشن دیکھیں اور دوبارہ کوشش کریں۔"],
+bn:["তোমার ব্যাকআপ এখনো হালনাগাদ হয়নি। যত দ্রুত সম্ভব পাঠানো হবে।","স্টোর সাড়া দিচ্ছে না। তোমার সংযোগ দেখে আবার চেষ্টা করো।"],
+fa:["نسخهٔ پشتیبان شما هنوز به‌روز نیست. در اولین فرصت فرستاده می‌شود.","فروشگاه پاسخ نمی‌دهد. اتصال خود را بررسی کنید و دوباره تلاش کنید."],
+ru:["Резервная копия ещё не обновлена. Она будет отправлена при первой возможности.","Магазин не отвечает. Проверьте соединение и попробуйте ещё раз."],
+ha:["Ba a sabunta ajiyarka ba tukuna. Za a aika da ita da wuri-wuri.","Kantin bai amsa ba. Duba haɗin intanet ɗinka ka sake gwadawa."],
+sw:["Nakala yako ya akiba bado haijasasishwa. Itatumwa mapema iwezekanavyo.","Duka halijibu. Angalia muunganisho wako kisha ujaribu tena."]};
+for(const l in CP_TXT2)if(I18N[l]){I18N[l].cp_sauveAtt=CP_TXT2[l][0];I18N[l].cp_restaureErr=CP_TXT2[l][1]}

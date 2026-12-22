@@ -1,4 +1,4 @@
-/* Darsi — lien d'invitation ?groupe=CODE (WhatsApp) : le code se remplit tout seul, sur le web comme dans l'appli Android.
+/* Darsi — lien d'invitation ?groupe=CODE (WhatsApp) : le code se remplit tout seul, sur le web comme dans l'appli Android et iPhone.
    Android : InvitationPlugin.java donne l'adresse touchée. Chargé après groupes.js et ramadan-soir.js. */
 'use strict';
 const INV_TXT={
@@ -32,6 +32,15 @@ function invTraiter(){
 function invFenetre(texte){setTimeout(()=>alert(texte),60)}   // reste à l'écran jusqu'à ce qu'on l'ait lu
 function invRecevoir(adresse){const c=invCode(adresse);if(!c)return;S.invite=c;sauver();invTraiter()}
 
+// iPhone (2026-12-22) : lien https://app.getdarsi.com/?groupe=CODE ouvert dans l'appli (lien universel). « appUrlOpen » si l'appli tourne ;
+// au démarrage, un autre fichier a pu recevoir l'événement avant nous : getLaunchUrl. Une même adresse de démarrage n'est lue qu'une fois.
+function invIphone(){const C=window.Capacitor,A=C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.App;if(!A)return;
+  const prendre=(u,depart)=>{if(!/^https:\/\/app\.getdarsi\.com\//.test(u||''))return;
+    try{if(depart&&sessionStorage.getItem('inv-lien')===u)return;sessionStorage.setItem('inv-lien',u)}catch(e){}
+    invRecevoir(u)};
+  A.addListener('appUrlOpen',e=>prendre(e&&e.url));
+  if(A.getLaunchUrl)A.getLaunchUrl().then(r=>prendre(r&&r.url,true)).catch(()=>{})}
+
 const _invCommencer=commencer;
 commencer=function(){_invCommencer();if(S.invite)invTraiter()};
 (function(){
@@ -39,7 +48,7 @@ commencer=function(){_invCommencer();if(S.invite)invTraiter()};
   if(c){S.invite=c;sauver();history.replaceState(null,'',location.pathname)}
   invTraiter();
   const P=window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()&&Capacitor.Plugins&&Capacitor.Plugins.Invitation;
-  if(!P)return;
+  if(!P)return invIphone();
   const lire=()=>P.lire().then(r=>{if(r&&r.url)invRecevoir(r.url)}).catch(()=>{});
   P.addListener('lien',lire);lire();
 })();
