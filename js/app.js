@@ -888,7 +888,7 @@ function enregistrerPrenom(){
 function reinitialiser(){
   if(!confirm(t('reinitConfirm')))return;
   Object.assign(S,{lecons:{},ram:{},points:0,serie:0,dernier:null,revision:null,stats:{},datesLecons:{},hebdo:null});
-  ['acquis','niveau','tr','appris','erreurs','vus','perles'].forEach(k=>delete S[k]);RAPPELS_CACHE=null;   // 2026-12-22 : leçons connues, niveau et trophées aussi
+  ['acquis','niveau','tr','appris','erreurs','vus','perles','filV'].forEach(k=>delete S[k]);RAPPELS_CACHE=null;   // 2026-12-22 : leçons connues, niveau et trophées aussi ; 2026-12-23 : cartes déjà vues
   sauver();aller('accueil');
 }
 function ouvrirDoc(k){
@@ -899,6 +899,9 @@ function ouvrirDoc(k){
     ${D.sections.map(s=>(s.h?`<h3>${esc(s.h)}</h3>`:'')+s.p.map(p=>`<p>${esc(p.replace('{CORAN}',coran).replace(/\{APP\}/g,NOM_APP))}</p>`).join('')).join('')}</div>`;
   if(k==='credits')$('e-doc').insertAdjacentHTML('beforeend',`<div class="carte"><h3>${esc(t('pf_credits'))}</h3>${FONDS.map(z=>{const c=FOND_CREDITS[z[0]],l=c[1].startsWith('CC0')?'https://creativecommons.org/publicdomain/zero/1.0/':'https://creativecommons.org/licenses/by/'+c[1].split(' ')[2]+'/';
     return `<p class="petit">${esc(S.langue==='fr'?z[2]:z[3])} — <a href="${esc(c[2])}" target="_blank" rel="noopener">${esc(c[0])}</a>, <a href="${l}" target="_blank" rel="noopener">${esc(c[1])}</a></p>`}).join('')}</div>`);
+  // 2026-12-23 : la page du site est corrigée sans attendre une mise à jour de l'appli
+  if(k==='confidentialite')$('e-doc').insertAdjacentHTML('beforeend',`<div class="carte">${[['confAjour','confidentialite','parchemin'],['cp_suppr','supprimer-compte','profil']].map(([c,u,i])=>`<a class="ligne-theme" href="https://getdarsi.com/${u}" target="_blank" rel="noopener">
+    <div class="pastille">${ic(i)}</div><div class="milieu"><b>${esc(t(c))}</b><div class="petit"><span dir="ltr">getdarsi.com/<wbr>${u}</span></div></div>${ic('droite','sm')}</a>`).join('')}</div>`);
   aller('doc');
 }
 

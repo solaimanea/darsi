@@ -85,8 +85,9 @@ const PLUS={
       <p class="po-legal petit">${esc(t('cp_legal'))} <a href="#" onclick="PLUS.doc('cgu');return false">${esc(t('cp_cgu'))}</a> · <a href="#" onclick="PLUS.doc('confidentialite');return false">${esc(t('cp_conf'))}</a></p>`;
   },
   // Conditions et Confidentialité : la fenêtre se ferme, le document s'ouvre, et « Retour » ramène au même écran avec la fenêtre (2026-12-22)
-  doc(k){const e=document.querySelector('.ecran.actif'),d=this._doc={ecran:e?e.id.slice(2):'accueil',y:scrollY,raison:this._raison||null},z=$('plus-offre');if(z)z.remove();
-    ouvrirDoc(k);const b=$('e-doc').querySelector('.retour');if(b)b.onclick=()=>{aller(d.ecran);scrollTo(0,d.y);PLUS.offre(d.raison)}},
+  // 2026-12-23 : aussi depuis la fenêtre du compte (« Retour » la rouvre) et depuis « Mon compte » (pas de fenêtre : retour normal aux Paramètres)
+  doc(k){const e=document.querySelector('.ecran.actif'),d=this._doc={ecran:e?e.id.slice(2):'accueil',y:scrollY,raison:this._raison||null},z=$('plus-offre'),compte=z&&z.querySelector('#cp-tard');if(z)z.remove();
+    ouvrirDoc(k);const b=$('e-doc').querySelector('.retour');if(b&&z)b.onclick=()=>{aller(d.ecran);scrollTo(0,d.y);compte?PLUS.proposerCompte():PLUS.offre(d.raison)}},
   // Après l'achat : compte FACULTATIF pour garder l'achat et la progression sur un autre téléphone
   proposerCompte(){
     if(!CPT.fournisseurs().length)return;
@@ -96,7 +97,9 @@ const PLUS={
     document.body.appendChild(z);const fermer=()=>{z.classList.add('sort');setTimeout(()=>z.remove(),250)};
     z.querySelector('#cp-tard').onclick=fermer;PLUS.brancherCompte(z,fermer);
   },
-  boutonsCompte(){return `<div class="cp-boutons">${CPT.fournisseurs().map(f=>`<button class="cp-btn cp-${f}" data-fourn="${f}">${ic(f==='apple'?'apple':'google','sm')}<span>${esc(t('cp_'+f))}</span></button>`).join('')}</div>${CPT.fournisseurs().includes('apple')?`<p class="cp-note petit">${esc(t('cp_appleNote'))}</p>`:''}`},
+  // 2026-12-23 : avant les boutons, ce que contient la sauvegarde ; se connecter = être d'accord (elle montre une pratique religieuse)
+  boutonsCompte(){return `<p class="cp-note cp-accord">${esc(t('cp_accord'))} <a href="#" onclick="PLUS.doc('confidentialite');return false">${esc(t('doc_confidentialite'))}</a></p>
+    <div class="cp-boutons">${CPT.fournisseurs().map(f=>`<button class="cp-btn cp-${f}" data-fourn="${f}">${ic(f==='apple'?'apple':'google','sm')}<span>${esc(t('cp_'+f))}</span></button>`).join('')}</div>${CPT.fournisseurs().includes('apple')?`<p class="cp-note petit">${esc(t('cp_appleNote'))}</p>`:''}`},
   brancherCompte(z,fini){
     z.querySelectorAll('[data-fourn]').forEach(b=>b.onclick=async()=>{
       const info=z.querySelector('#cp-info');
@@ -263,7 +266,8 @@ ouvrirParametres=function(section){_plParam(section);
       // Pas encore sauvegardé : on réessaie tout de suite, et la phrase suit le vrai résultat (2026-12-22)
       if(se&&!cpSauvee())cpEnvoyer().then(()=>{const e=$('cp-etat');if(e&&cpSauvee())e.textContent=t('cp_sauve')}).catch(()=>{});
       const d=$('cp-deco');if(d)d.onclick=async()=>{await CPT.deconnecter();ouvrirParametres()};
-      const x=$('cp-suppr');if(x)x.onclick=async()=>{if(!confirm(t('cp_supprQ')))return;try{await CPT.supprimer()}catch(e){alert(t('cp_erreurCo'))}ouvrirParametres()};
+      // 2026-12-23 : la question dit aussi, s'il y a un groupe, que la place y est effacée ; le serveur peut mettre quelques secondes : pas de 2e appui
+      const x=$('cp-suppr');if(x)x.onclick=async()=>{if(!confirm(t('cp_supprQ')+(S.gl?'\n\n'+t('cp_supprGl'):'')))return;x.disabled=true;x.style.opacity=.5;try{await CPT.supprimer()}catch(e){alert(t('imamErreur'))}ouvrirParametres()};
       const r=$('cp-restaurer');if(r)r.onclick=async()=>{const r=await ACHATS.restaurer();if(r!=='annule')alert(t(PLUS_REST[r]));ouvrirParametres()};}
   }
   if(!a)document.querySelectorAll('#choix-theme button').forEach(b=>{if(!PLUS.couleurLibre(b.dataset.th)&&!b.querySelector('.pl-cad')){b.classList.add('pl-verrou');b.querySelector('.th-rond').insertAdjacentHTML('beforeend',PL_CADENAS())}});

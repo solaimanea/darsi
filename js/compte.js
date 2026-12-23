@@ -54,8 +54,9 @@ async function cpNonce(){
 /* ---------- Sauvegarde de la progression ---------- */
 // 2026-12-22 : on envoie seulement la progression, les couleurs et le code Darsi Plus (liste fermée : une nouvelle donnée ne part jamais par surprise).
 // Restent toujours sur le téléphone (CP_LOCAL) : la position, la mosquée et les questions à l'imam, le code d'imam, les signalements à envoyer, la demande de notifications.
-const CP_GARDE=new Set([CLE,'darsi-theme','darsi-icone','darsi-plus-code']),CP_LOCAL=['lieu','imam','espaceImam','signalements','demandeNotif'];
-const cpEpurer=v=>{const e=JSON.parse(v)||{};CP_LOCAL.forEach(k=>delete e[k]);return e};
+// 2026-12-23 : aussi ce qui est lu dans Sunnati (vuPartage), l'ancien groupe familial (groupe : prénoms et questions d'avant le 25/11, sans écran depuis) et la copie du classement (gl.vue : pseudos des autres, le serveur la redonne). L'accès au groupe (gl.jeton) part : il rend la place sur un nouveau téléphone, et le serveur l'efface avec le compte.
+const CP_GARDE=new Set([CLE,'darsi-theme','darsi-icone','darsi-plus-code']),CP_LOCAL=['lieu','imam','espaceImam','signalements','demandeNotif','vuPartage','groupe'];
+const cpEpurer=v=>{const e=JSON.parse(v)||{};CP_LOCAL.forEach(k=>delete e[k]);if(e.gl)delete e.gl.vue;return e};
 function cpInstantane(){const o={};for(const k of CP_GARDE)try{const v=localStorage.getItem(k);if(v!==null)o[k]=k===CLE?JSON.stringify(cpEpurer(v)):v}catch(e){}return o}
 // Fusion : les nombres gardent le plus grand (leçons, points, compteurs), les dates la plus récente, le reste garde ce qui est sur ce téléphone.
 const CP_DATE=/^\d{4}-\d\d-\d\d$/;
@@ -140,9 +141,9 @@ const ACHATS={
     try{
       // 2026-12-22 : sans identifiant, le module reprend celui qu'il a gardé sur le téléphone ; s'il n'est pas celui du compte connecté, on les relie (logIn garde l'achat déjà fait)
       if(!this._config){await P.configure({apiKey:this.cle()});this._config=true;
-      P.addCustomerInfoUpdateListener(i=>{if(!this._gel&&!this._aRetrouver())this.appliquer(i)});}
+      P.addCustomerInfoUpdateListener(i=>{if(!this._aRetrouver())this.voir(P,i)});}
       const s=cpSession();if(s){const u=await P.getAppUserID();if(u&&u.appUserID!==s.id)await this.lier(s.id)}
-      if(this._aRetrouver())await this._retrouver(P);else{const r=await P.getCustomerInfo();this.appliquer(r.customerInfo)}
+      if(this._aRetrouver())await this._retrouver(P);else{const r=await P.getCustomerInfo();await this.voir(P,r.customerInfo)}
       const o=await P.getOfferings();const cur=o&&o.current;
       this.paquets=cur?cur.availablePackages||[]:[];this.pret=this.paquets.length>0;
     }catch(e){this.pret=false}
@@ -153,6 +154,9 @@ const ACHATS={
     const avant=PLUS.actif();try{a?localStorage.setItem(PLUS_CLE,'1'):localStorage.removeItem(PLUS_CLE)}catch(e){}
     if(avant!==PLUS.actif()){const e=document.querySelector('.ecran.actif');if(e&&e.id==='e-accueil')dessinerAccueil();else if(e&&e.id==='e-parametres')ouvrirParametres()}
   },
+  // 2026-12-23 : Darsi Plus ouvert ici, mais plus d'achat chez RevenueCat : la fiche a pu partir avec le compte (supprimé par e-mail, depuis un autre téléphone, ou réponse du serveur perdue).
+  // On redemande une fois au magasin avant de refermer ; un abonnement arrêté ou remboursé se ferme quand même. Une demande déjà en cours (_gel) appliquera elle-même la réponse finale.
+  voir(P,info){if(this._gel)return;return info&&info.entitlements&&this.ouvert()&&!this.aDroit(info)?this._retrouver(P):this.appliquer(info)},
   aDroit(info){return !!(info&&info.entitlements&&info.entitlements.active&&info.entitlements.active[COMPTE_CFG.droit])},
   ouvert(){try{return localStorage.getItem(PLUS_CLE)==='1'}catch(e){return false}},   // Darsi Plus ouvert par un achat (un code est gardé à part)
   // m = mois | an | vie
@@ -237,11 +241,14 @@ const CPT={
     cpGarder(null);clearTimeout(cpMinuteur);   // 2026-12-22 : pas de logOut RevenueCat : ce téléphone garde son identifiant d'achat, Darsi Plus reste ouvert
   },
   // Supprime le compte et sa sauvegarde sur le serveur. La progression reste sur ce téléphone ; l'achat reste chez Apple/Google.
+  // 2026-12-23 : la place dans le groupe de quiz part aussi. Le serveur l'efface avec le compte (accès lu dans la sauvegarde) ; on la quitte aussi d'ici, pour un groupe pas encore sauvegardé. Déjà effacée = refus « jeton », sans importance.
   async supprimer(){
     const a=await cpJeton();if(!a)throw new Error('non_connecte');
     const r=await fetch(DARSI_EN_LIGNE.url+'/rest/v1/rpc/dz_supprimer_compte',{method:'POST',headers:{'Content-Type':'application/json',apikey:DARSI_EN_LIGNE.key,Authorization:'Bearer '+a},body:'{}'});
     if(!r.ok)throw new Error('supprimer '+r.status);
-    cpGarder(null);clearTimeout(cpMinuteur);await ACHATS.delier();
+    cpGarder(null);clearTimeout(cpMinuteur);
+    if(S.gl){rpc('dz_g_quitter',{p_jeton:S.gl.jeton}).catch(()=>{});S.gl=null;GL=null;FQ=null;sauver();nqProgrammer()}   // le téléphone oublie le groupe et ses rappels
+    await ACHATS.delier();
   },
 };
 (()=>{const A=CP_P('App');if(A)A.addListener('appUrlOpen',e=>{if(e&&e.url&&e.url.startsWith(COMPTE_CFG.retour))CPT.retourWeb(e.url)})})();
@@ -280,3 +287,22 @@ ru:["Резервная копия ещё не обновлена. Она буд
 ha:["Ba a sabunta ajiyarka ba tukuna. Za a aika da ita da wuri-wuri.","Kantin bai amsa ba. Duba haɗin intanet ɗinka ka sake gwadawa."],
 sw:["Nakala yako ya akiba bado haijasasishwa. Itatumwa mapema iwezekanavyo.","Duka halijibu. Angalia muunganisho wako kisha ujaribu tena."]};
 for(const l in CP_TXT2)if(I18N[l]){I18N[l].cp_sauveAtt=CP_TXT2[l][0];I18N[l].cp_restaureErr=CP_TXT2[l][1]}
+// 2026-12-23 : deux textes ajoutés (16 langues) : ce que contient la sauvegarde, avec l'accord donné en se connectant ; la place dans le groupe effacée avec le compte
+const CP_TXT3={
+fr:["En vous connectant, vous acceptez que notre serveur conserve votre sauvegarde\u00a0: prénom, leçons, scores, adhkar, invocations favorites et défi du Ramadan.","Votre place dans le groupe de quiz sera effacée aussi\u00a0: pseudo, scores et questions."],
+en:["By signing in, you agree to let our server keep your backup: first name, lessons, scores, adhkar, favourite duas and Ramadan challenge.","Your place in the quiz group will be erased too: nickname, scores and questions."],
+ar:["بتسجيل الدخول، توافق على أن يحفظ خادمنا نسختك الاحتياطية: الاسم والدروس والنتائج والأذكار والأدعية المفضلة وتحدي رمضان.","سيُمحى أيضًا مكانك في مجموعة المسابقة: الاسم المستعار والنتائج والأسئلة."],
+id:["Dengan masuk, kamu setuju server kami menyimpan cadanganmu: nama depan, pelajaran, skor, zikir, doa favorit, dan tantangan Ramadan.","Tempatmu di grup kuis juga akan dihapus: nama panggilan, skor, dan pertanyaan."],
+ms:["Dengan log masuk, anda bersetuju pelayan kami menyimpan sandaran anda: nama pertama, pelajaran, skor, zikir, doa kegemaran dan cabaran Ramadan.","Tempat anda dalam kumpulan kuiz juga akan dipadam: nama samaran, skor dan soalan."],
+tr:["Giriş yaparak yedeğinin sunucumuzda saklanmasını kabul etmiş olursun: ad, dersler, puanlar, zikirler, favori dualar ve Ramazan yarışması.","Yarışma grubundaki yerin de silinir: takma ad, puanlar ve sorular."],
+de:["Mit der Anmeldung stimmst du zu, dass unser Server deine Sicherung speichert: Vorname, Lektionen, Punkte, Adhkar, Lieblings-Bittgebete und Ramadan-Challenge.","Dein Platz in der Quizgruppe wird ebenfalls gelöscht: Spitzname, Punkte und Fragen."],
+nl:["Door in te loggen ga je ermee akkoord dat onze server je back-up bewaart: voornaam, lessen, scores, adhkar, favoriete smeekbeden en Ramadan-uitdaging.","Je plaats in de quizgroep wordt ook gewist: bijnaam, scores en vragen."],
+es:["Al iniciar sesión, aceptas que nuestro servidor guarde tu copia de seguridad: nombre, lecciones, puntuaciones, adhkar, súplicas favoritas y reto de Ramadán.","Tu lugar en el grupo del cuestionario también se borrará: apodo, puntuaciones y preguntas."],
+it:["Accedendo, accetti che il nostro server conservi il tuo backup: nome, lezioni, punteggi, adhkar, invocazioni preferite e sfida del Ramadan.","Verrà cancellato anche il tuo posto nel gruppo del quiz: soprannome, punteggi e domande."],
+ur:["سائن اِن کر کے آپ رضامندی دیتے ہیں کہ ہمارا سرور آپ کا بیک اپ محفوظ رکھے: نام، اسباق، اسکور، اذکار، پسندیدہ دعائیں اور رمضان کا چیلنج۔","کوئز گروپ میں آپ کی جگہ بھی مٹا دی جائے گی: فرضی نام، اسکور اور سوالات۔"],
+bn:["সাইন ইন করলে আপনি সম্মতি দেন যে আমাদের সার্ভার আপনার ব্যাকআপ রাখবে: নাম, পাঠ, স্কোর, জিকির, প্রিয় দোয়া ও রমজান চ্যালেঞ্জ।","কুইজ গ্রুপে আপনার জায়গাও মুছে যাবে: ডাকনাম, স্কোর ও প্রশ্ন।"],
+fa:["با ورود به حساب، می‌پذیرید که سرور ما نسخهٔ پشتیبان شما را نگه دارد: نام، درس‌ها، امتیازها، اذکار، دعاهای برگزیده و چالش رمضان.","جای شما در گروه مسابقه هم پاک می‌شود: نام مستعار، امتیازها و پرسش‌ها."],
+ru:["Входя в аккаунт, вы соглашаетесь с тем, что наш сервер хранит вашу резервную копию: имя, уроки, результаты, азкары, избранные дуа и рамаданский челлендж.","Ваше место в группе викторины тоже будет удалено: псевдоним, очки и вопросы."],
+ha:["Idan ka shiga, ka yarda sabarmu ta riƙe ajiyarka: sunan farko, darussa, maki, adhkar, addu'o'in da ka fi so da ƙalubalen Ramadan.","Haka kuma za a goge matsayinka a rukunin quiz: laƙabi, maki da tambayoyi."],
+sw:["Ukiingia, unakubali seva yetu ihifadhi nakala yako ya akiba: jina la kwanza, masomo, alama, adhkar, dua unazopenda na changamoto ya Ramadhani.","Nafasi yako kwenye kikundi cha chemsha bongo pia itafutwa: jina la utani, alama na maswali."]};
+for(const l in CP_TXT3)if(I18N[l]){I18N[l].cp_accord=CP_TXT3[l][0];I18N[l].cp_supprGl=CP_TXT3[l][1]}

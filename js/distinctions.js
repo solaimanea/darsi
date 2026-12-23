@@ -71,7 +71,7 @@ const TR_DEF=[
  ['inv','coeur','tr_inv',()=>trS().inv,[50,500,2000]],
  ['ramadan','lune','tr_ramJ',()=>Object.values(S.ram||{}).reduce((s,d)=>s+ramValides(d),0),[1,10,30]],
  ['ramadan','trophee','tr_ramF',()=>Object.values(S.ram||{}).some(d=>d.final!==null&&d.final!==undefined)?1:0,[1]],
- ['famille','famille','tr_groupe',()=>(S.gl&&S.gl.length)||S.groupe?1:0,[1]]
+ ['famille','famille','tr_groupe',()=>S.gl||S.groupe||(trS().ok||[]).includes('tr_groupe_1')?1:0,[1]]   // S.gl est un objet (groupe en ligne) ; une fois gagné, il reste gagné même si l'on quitte le groupe
 ];
 const TR_PALIERS=['bronze','argent','or','diamant','rubis'];
 // Liste à plat : {id, fam, ic, nom, n, max, ok, rang}
