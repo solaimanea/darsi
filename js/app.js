@@ -309,7 +309,7 @@ function ouvrirLecon(id,ram=null,retour=null){
   $('e-lecon').innerHTML=boutonRetour(retour||(ram?'ouvrirRamadan()':"aller('accueil')"))+`<div class="lecon">
     <div class="surtitre">${ram?ic('lanterne','sm')+' '+t('ramJour',{n:ram.jour}):ic(CATS[m.cat],'sm')+' '+nomCat(m.cat)}</div><h2>${esc(L.titre)}</h2>
     <div class="frise"></div>
-    ${L.repli?`<p class="avis">${t('contenuFr')}</p>`:S.langue!=='fr'?`<p class="avis">${t('aRelire')}</p>`:''}
+    ${L.repli?`<p class="avis">${t('contenuFr')}</p>`:''}
     ${L.texte.map(p=>`<p class="txt">${esc(p)}</p>`).join('')}
     <div class="retenir">${ic('ampoule')}<div>${t('aRetenir')}<br><span style="font-weight:500">${esc(L.retenir)}</span></div></div>
     <div class="surtitre" style="margin-top:22px">${ic('parchemin','sm')} ${t('sources')}</div>${rendreSources(L.sources)}</div>
@@ -362,12 +362,25 @@ function lancerQuiz(questions,titre,ctx){
     rap.forEach(q=>questions.splice(1+Math.floor(Math.random()*questions.length),0,q))}
   Q=questions;TOT=Q.reduce((a,it)=>a+poids(it),0);qi=0;bonnes=0;PTS=0;CTX=ctx;JOUEUR=ctx.joueur||'moi';REP=[];
   const icone={defi:'cible',bilan:'graphe',revision:'cible',final:'trophee',semaine:'calendrier',hebdo:'calendrier'}[ctx.mode]||'livre';
-  $('e-quiz').innerHTML=`<div class="quiz-tete">${boutonRetour("aller('accueil')",'quitter')}<span class="chrono" id="chrono"></span></div>
+  $('e-quiz').innerHTML=`<div class="quiz-tete">${boutonRetour('quitterQuiz()','quitter')}<span class="chrono" id="chrono"></span></div>
     <div class="surtitre">${ic(icone,'sm')} ${esc(titre)}</div><div class="barre"><i id="q-barre"></i></div>
     <div class="compteur" id="q-compteur"></div><div class="question" id="q-texte"></div><p class="consigne" id="q-consigne"></p><div id="q-choix"></div>
     <p class="note-fin">${ic('ampoule','sm')} ${t('reponsesFin')}</p>
     <div class="bas"><button class="btn" id="q-suivant" onclick="enregistrer()"></button></div>`;
   aller('quiz');afficherQuestion();
+}
+/* 2026-12-23 : quitter (bouton, geste, Retour d'Android) demande d'abord, dès qu'une réponse serait perdue
+   (à plusieurs sur un téléphone : aussi celles des joueurs déjà passés). Le chrono du Grand Quiz continue. */
+function quitterQuiz(){
+  if(!REP.length&&!(CTX.mode==='defi'&&DEFI.rep.length)&&!$('q-choix').querySelector('.choix.sel,.paire-q.liee')){aller('accueil');return}
+  if($('q-sortie'))return;
+  if(!window.HTMLDialogElement){if(confirm(t('qz_quitterQ')))aller('accueil');return}   // iPhone avant iOS 15.4 : pas de <dialog>, on resterait bloqué dans le quiz
+  const d=document.createElement('dialog');d.className='sig';d.id='q-sortie';d.setAttribute('aria-labelledby','q-sortie-t');
+  d.innerHTML=`<form method="dialog"><h2 id="q-sortie-t" style="margin-bottom:16px">${esc(t('qz_quitterQ'))}</h2>
+    <button class="btn">${esc(t('qz_suite'))}</button><button type="button" class="btn secondaire">${esc(t('quitter'))}</button></form>`;
+  d.querySelector('.secondaire').onclick=()=>{d.close();aller('accueil')};
+  d.onclose=()=>d.remove();d.onclick=e=>{if(e.target===d)d.close()};
+  document.body.appendChild(d);d.showModal();
 }
 // Une question par leçon (pour tout couvrir), puis complément au hasard jusqu'à n
 function tirage(ids,n){
@@ -476,6 +489,7 @@ function activite(){
 // Série affichée : 0 si un jour a été manqué (S.serie n'est recalculée qu'au prochain quiz)
 function serieVue(){const h=aujourdhui();h.setDate(h.getDate()-1);return S.dernier===dateCle()||S.dernier===dateCle(h)?S.serie:0}
 function finir(){
+  if($('q-sortie'))$('q-sortie').close();   // le chrono a fini le Grand Quiz pendant la question « Quitter ? »
   $('q-barre').style.width='100%';
   if(CTX.mode==='defi'){DEFI.rep=DEFI.rep.concat(REP);sauver();finTour();return}
   REP.forEach(x=>{noterErreur(x.q,x.juste);vue(x.q)});   // erreurs à revoir dans Découvrir
@@ -703,7 +717,7 @@ function ouvrirCalendrier(dec){
         :`<p class="petit">${t('aucunEvt')}</p>`}</div>
     <div class="carte"><h3 class="titre-carte">${t('chaqueSemaine')}</h3>${FETES_SEMAINE.map(f=>`<details class="evt"><summary><div class="pastille">${ic(f.ic)}</div>
       <div class="milieu"><b>${t('cal_'+f.id)}</b></div>${ic('droite','sm')}</summary><p class="explic">${esc(texteFete(f.id))}</p>${rendreSources(f.src)}</details>`).join('')}</div>
-    <p class="petit" style="text-align:center;margin-top:12px">${t('calIntro')}</p>${S.langue==='fr'?'':!contenu().calendrier?`<p class="avis">${t('docFr')}</p>`:`<p class="avis">${t('aRelire')}</p>`}`;
+    <p class="petit" style="text-align:center;margin-top:12px">${t('calIntro')}</p>${S.langue==='fr'||contenu().calendrier?'':`<p class="avis">${t('docFr')}</p>`}`;
   if(!$('e-calendrier').classList.contains('actif'))aller('calendrier');
 }
 
@@ -881,7 +895,7 @@ function ouvrirDoc(k){
   const D=(DOCS_LG[S.langue]||{})[k]||DOCS[k],trad=S.langue!=='fr'&&!!(DOCS_LG[S.langue]||{})[k],coran=Object.entries(TRADUCTEURS_CORAN).map(([l,n])=>(LANGUES.find(x=>x.code===l)||{nom:l}).nom+' — '+n).join(' ; ');
   $('e-doc').innerHTML=boutonRetour('ouvrirParametres()')+`<div class="doc"><div class="surtitre">${ic('parchemin','sm')} ${t('informations')}</div>
     <h2>${esc(D.titre.replace(/\{APP\}/g,NOM_APP))}</h2><p class="maj">${t('majLe',{d:dateLoc(D.maj)})}</p>
-    ${S.langue==='fr'?'':trad?`<p class="avis">${t('aRelire')}</p>`:`<p class="avis">${t('docFr')}</p>`}<div class="frise"></div>
+    ${S.langue==='fr'||trad?'':`<p class="avis">${t('docFr')}</p>`}<div class="frise"></div>
     ${D.sections.map(s=>(s.h?`<h3>${esc(s.h)}</h3>`:'')+s.p.map(p=>`<p>${esc(p.replace('{CORAN}',coran).replace(/\{APP\}/g,NOM_APP))}</p>`).join('')).join('')}</div>`;
   if(k==='credits')$('e-doc').insertAdjacentHTML('beforeend',`<div class="carte"><h3>${esc(t('pf_credits'))}</h3>${FONDS.map(z=>{const c=FOND_CREDITS[z[0]],l=c[1].startsWith('CC0')?'https://creativecommons.org/publicdomain/zero/1.0/':'https://creativecommons.org/licenses/by/'+c[1].split(' ')[2]+'/';
     return `<p class="petit">${esc(S.langue==='fr'?z[2]:z[3])} — <a href="${esc(c[2])}" target="_blank" rel="noopener">${esc(c[0])}</a>, <a href="${l}" target="_blank" rel="noopener">${esc(c[1])}</a></p>`}).join('')}</div>`);
@@ -1018,6 +1032,8 @@ function lieuFuseau(){
 }
 function lieuQibla(){return S.lieu&&S.lieu.gps?S.lieu:(S.lieu||lieuFuseau()||null)}   // GPS > ancienne ville choisie > fuseau horaire
 let GEO_ID=null,GEO_FIN=null,GPS_ECHEC=false;
+// 2026-12-23 : l'appli Android ne demande plus que la position approchée (environ 2 km) : la position précise y serait refusée
+const GEO_APPROX=!!(window.Capacitor&&Capacitor.getPlatform&&Capacitor.getPlatform()==='android');
 /* Avant de prier : rappel de l'invocation d'après les ablutions (texte complet, phonétique et source dans sa page) */
 function rappelAblutions(){
   const d=listeInv().find(x=>x.id==='wudu');if(!d)return '';
@@ -1082,7 +1098,7 @@ function infoQibla(L,q){
   if(!L)return `<span class="puce">${ic('repere','sm')} ${t('qPosCourt')}</span>`;
   const lieu=L.gps?t('maPositionNom'):L.nom+(L.approx?' ('+t('qEnviron')+')':'');
   return `<span class="puce">${ic('repere','sm')} ${esc(lieu)}</span>
-    <span class="puce ${L.gps?'ok':''}">${ic(L.gps?'check':'chrono','sm')} ${t(L.gps?'qGpsCourt':GPS_ECHEC?'qSansGpsCourt':'qApproxCourt')}</span>
+    <span class="puce ${L.gps?'ok':''}">${ic(L.gps?'check':'chrono','sm')} ${t(L.gps?(GEO_APPROX?'qApproxCourt':'qGpsCourt'):GPS_ECHEC?'qSansGpsCourt':'qApproxCourt')}</span>
     <span class="puce">${ic('kaaba','sm')} ${Math.round(q)}° ${esc(nomDir(q))}</span>
     <span class="puce" id="q-prec">${textePrecision()}</span>
     <span class="puce discrete">${t('qiblaDist',{km:distanceKaaba(L.lat,L.lon).toLocaleString(S.langue)})}</span>`;
@@ -1100,9 +1116,9 @@ function suivreGPS(){
     const L=S.lieu,q=directionQibla(L.lat,L.lon);
     const c=$('cadran');if(c)c.innerHTML=cadranSVG(q);
     $('q-info').innerHTML=infoQibla(L,q);ETAT_Q='';majBoussole();
-    if(p.coords.accuracy<2000)stop();
+    if(p.coords.accuracy<(GEO_APPROX?5000:2000))stop();
   },()=>{GPS_ECHEC=true;const L=lieuQibla(),z=$('q-info');if(z&&!(S.lieu&&S.lieu.gps))z.innerHTML=infoQibla(L,L?directionQibla(L.lat,L.lon):null);stop()},
-  {enableHighAccuracy:true,timeout:60000,maximumAge:300000});
+  {enableHighAccuracy:!GEO_APPROX,timeout:60000,maximumAge:300000});
   GEO_FIN=setTimeout(stop,120000);
 }
 let BOUSSOLE_TOUCHER=false,EVT_BOUSSOLE=null,CIBLE=null,ROT=null,RAF=0,ETAT_Q='';
@@ -1215,7 +1231,7 @@ function ouvrirInvocations(){INV_RETOUR=null;   // 2026-11-23 : ouverte depuis D
   $('e-invocations').innerHTML=`<div class="tete-inv"><div><div class="surtitre">${ic('doua','sm')} ${t('tab_invocations')}</div><h2>${t('invTitre')}</h2></div>
       <button class="rond" onclick="S.vueInv=S.vueInv==='liste'?'grille':'liste';sauver();ouvrirInvocations()" aria-label="${t('changerVue')}">${ic(S.vueInv==='liste'?'grille':'liste')}</button></div>
     <label class="recherche">${ic('loupe','sm')}<input id="inv-q" type="search" placeholder="${t('rechercheInv')}" value="${esc(RECH)}" autocomplete="off" enterkeyhint="search"></label>
-    ${S.langue==='fr'?'':!contenu().invocations?`<p class="avis">${t('docFr')}</p>`:`<p class="avis">${t('aRelire')}</p>`}<div id="inv-res"></div>`;
+    ${S.langue==='fr'||contenu().invocations?'':`<p class="avis">${t('docFr')}</p>`}<div id="inv-res"></div>`;
   $('inv-q').addEventListener('input',e=>{RECH=e.target.value;dessinerInv()});
   dessinerInv();aller('invocations');
 }

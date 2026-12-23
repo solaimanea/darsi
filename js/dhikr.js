@@ -142,7 +142,6 @@ function ouvrirDhikr(retour){
   $('e-dhikr').innerHTML=(DH_RETOUR?boutonRetour(DH_RETOUR):'')+`<div class="surtitre">${ic('tasbih','sm')} ${t('tab_dhikr')}</div><h2>${t('dh_titre')}</h2>
     <p class="doux">${n===A.length?t('dh_fini'):t('dh_sous')}</p>${n===A.length?'':`<p class="petit dh-astuce">${t('dh_astuce')}</p>`}
     <div class="dh-total"><div class="barre"><i style="width:${n/A.length*100}%"></i></div><b>${t('dh_fait',{n,m:A.length})}</b></div>
-    ${S.langue==='fr'?'':`<p class="avis">${t('aRelire')}</p>`}
     ${DHIKR.map(g=>`<div class="carte dh-groupe"><h3 class="titre-carte">${ic(g.ic,'sm')} ${t('dh_'+g.m)}${dhOuvert(g.m)?'':` <small class="dh-des">${t('dh_des',{h:dhHeure(g.m==='soir'?dhBornes().maghrib:dhBornes().fajr)})}</small>`}</h3>${g.l.map(d=>{const f=dhFini(d),tot=d.p.reduce((s,x)=>s+x[1],0),c=d.p.reduce((s,[,q],i)=>s+(q?Math.min(q,dhN(d,i)):dhN(d,i)),0);
       return `<button class="dh-ligne ${f?'fait':''}" data-dh="${d.id}" onclick="ouvrirCompteur('${d.id}')"><span class="dh-rond" ${dhLibre(d)?'':`role="checkbox" aria-checked="${f}" aria-label="${esc(t('dh_cocher'))}" onclick="event.stopPropagation();dhCocher('${d.id}')"`}>${f?ic('check','sm'):dhAnneau(tot?c/tot:0)}</span><span class="dh-nom" ${d.titre?'':'dir="auto"'}>${esc(dhTitre(d))}</span><b dir="ltr">${dhLibre(d)?c:c+' / '+tot}</b></button>`}).join('')}</div>`).join('')}
     <p class="petit" style="text-align:center;margin-top:12px">${t('dh_note')}</p>`;

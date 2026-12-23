@@ -52,7 +52,10 @@ function ouvrirLune(){
   const now=new Date(),a=luAge(now),j=n=>fmt(new Date(+now+n*864e5),{weekday:'long',day:'numeric',month:'long'});
   const hp=(LU_P/2-a+LU_P)%LU_P,nv=LU_P-a,h=hijriDe(now),jh=h?h.day:null;
   // 2026-12-22 : le 13 Dhou al-Hijja est un jour de tachriq (jeûne interdit, Muslim 1141) : jamais annoncé comme jour blanc à jeûner
-  const tach=h&&(h.month===12&&jh<=13||h.month===11&&jh>15);let bl='';if(jh&&!tach){bl=jh>=13&&jh<=15?t('lu_auj',{n:jh-12}):jh===12?t('lu_demain'):t('lu_dans',{n:jh<12?13-jh:Math.round(LU_P-jh+13)})}
+  // 2026-12-23 : rien de tout le mois de Dhou al-Hijja, et même règle que le calendrier (FETES : ni Ramadan, ni Dhou al-Hijja)
+  // après le 15 : le 13 suivant se lit dans le calendrier (la moyenne des mois donnait un jour de trop après un mois de 29 jours)
+  const dans13=()=>{for(let k=1;k<45;k++){const d=new Date(now);d.setDate(d.getDate()+k);if(hijriDe(d).day===13)return k}};
+  const mb=jh>15?h.month%12+1:h&&h.month,annonce=jh&&h.month!==12&&FETES.some(f=>f.id==='blancs'&&f.m===mb);let bl='';if(annonce){bl=jh>=13&&jh<=15?t('lu_auj',{n:jh-12}):jh===12?t('lu_demain'):t('lu_dans',{n:jh<12?13-jh:dans13()})}
   const ligne=(k,v)=>`<div class="lu-ligne"><span class="doux">${t(k)}</span><b>${v}</b></div>`;
   $('e-lune').innerHTML=boutonRetour("aller('accueil')")+`<div class="surtitre">${ic('lune','sm')} ${t('lu_titre')}</div>
     <div class="lu-grande">${luneSVG(170,a)}</div>

@@ -7,7 +7,8 @@
   const RTL=()=>document.documentElement.dir==='rtl',actif=()=>document.querySelector('.ecran.actif');
   const bouton=()=>{const e=actif();return e&&e.querySelector('.retour:not([data-exclure]):not([data-suppr])')};
   // 2026-12-22 : un quiz commencé ne se quitte que par son bouton (le geste effaçait les réponses sans demander)
-  const enQuiz=()=>{const n=actif()&&actif().id;return n==='e-quiz'||n==='e-relais'||(n==='e-niveau'&&!!NV)};
+  // 2026-12-23 : le bouton « Quitter » d'un quiz demande maintenant lui-même (quitterQuiz) → le geste et la touche Retour passent par lui
+  const quiz=()=>!!actif()&&actif().id==='e-quiz',enQuiz=()=>{const n=actif()&&actif().id;return n==='e-relais'||(n==='e-niveau'&&!!NV)};
   const EXCLUS='.dh-cercle,#cpt,.choix,.dv-m,input,select,textarea';
 
   /* ---------- Pile des pages quittées : nom de l'écran, position, copie ---------- */
@@ -30,7 +31,7 @@
     avant=null;return _aller.apply(this,arguments)};
 
   /* ---------- Geste ---------- */
-  let x0=null,y0=0,dx=0,lance=false,W=0,dessous=null,ec=null;
+  let x0=null,y0=0,dx=0,lance=false,qz=false,W=0,dessous=null,ec=null;
   const defileCote=el=>{for(;el&&el!==document.body;el=el.parentElement){const s=getComputedStyle(el);
     if(/auto|scroll/.test(s.overflowX)&&el.scrollWidth>el.clientWidth+2)return true}return false};
   function poserDessous(){
@@ -45,14 +46,15 @@
       dessous.style.transition=anim?'clip-path .24s cubic-bezier(.2,.8,.2,1)':'none';
       dessous.style.clipPath=RTL()?`inset(0 0 0 ${W-d}px)`:`inset(0 ${W-d}px 0 0)`;dessous.style.setProperty('--gr-o',((1-p)*.35).toFixed(3))}}
   function nettoyer(){if(ec){ec.style.transition='';ec.style.transform=''}if(dessous)dessous.remove();dessous=null;ec=null}
-  addEventListener('touchstart',e=>{x0=null;lance=false;dx=0;if(e.touches.length!==1||!bouton()||ec||enQuiz())return;
+  addEventListener('touchstart',e=>{x0=null;lance=false;dx=0;if(e.touches.length!==1||!bouton()||ec||enQuiz()||document.querySelector('dialog[open]'))return;
     const t=e.target;if(t.closest('input,textarea,select,[contenteditable],.dv-m')||defileCote(t))return;
-    x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+    x0=e.touches[0].clientX;y0=e.touches[0].clientY;qz=quiz()},{passive:true});
   addEventListener('touchmove',e=>{if(x0===null)return;let d=e.touches[0].clientX-x0;if(RTL())d=-d;const dy=Math.abs(e.touches[0].clientY-y0);
     if(!lance){if(dy>12&&dy>Math.abs(d)){x0=null;return}if(!(d>14&&d>dy*1.4))return;
-      lance=true;W=innerWidth;ec=actif();poserDessous();x0+=RTL()?-14:14;d-=14}
-    dx=Math.max(0,d);dessiner(dx,false)},{passive:true});
+      lance=true;W=innerWidth;if(!qz){ec=actif();poserDessous()}x0+=RTL()?-14:14;d-=14}
+    dx=Math.max(0,d);if(!qz)dessiner(dx,false)},{passive:true});
   const fin=()=>{if(x0===null||!lance){x0=null;lance=false;return}x0=null;lance=false;
+    if(qz){if(dx>=Math.min(110,W*.3)&&quiz())bouton().click();return}   // quiz : rien ne glisse, on demande
     if(dx<Math.min(110,W*.3)){dessiner(0,true);setTimeout(nettoyer,250);return}
     dessiner(W,true);
     setTimeout(()=>{const b=bouton(),e=ec;
