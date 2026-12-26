@@ -310,7 +310,7 @@ lecons:{
   {q:"Menurut Ayat Kursi, adakah Allah dikuasai oleh rasa mengantuk atau tidur?",c:["Tidak, Dia tidak dikuasai oleh mengantuk dan tidur","Ya, pada waktu malam","Ya, kadang-kadang","Hanya tidur"],b:0,e:"Allah Maha Hidup, Maha Berdiri dengan sendiri-Nya.",s:['q:2:255']},
   {q:"Apakah maksud “Allahus-samad” dalam surah Al-Ikhlas?",c:["Allah ialah tempat bergantung semua makhluk, dan Dia tidak memerlukan sesiapa","Allah ialah Pencipta langit","Allah ialah Maha Pengampun","Allah ialah Hakim"],b:0,e:"As-Samad ialah salah satu nama Allah.",s:['q:112:2']},
   {q:"Apakah maksud nama surah “Al-Ikhlas”?",c:["Pengesaan yang murni, keikhlasan","Fajar","Kemenangan","Manusia"],b:0,e:"Ia membersihkan iman daripada sebarang pensyirikan.",s:['f:ikhlas']},
-  {q:"Menurut Ayat Kursi, apakah yang diberikan oleh Allah daripada ilmu-Nya kepada makhluk-Nya?",c:["Hanya apa yang dikehendaki-Nya","Seluruh ilmu-Nya","Tiada sama sekali","Separuh"],b:0,e:"“…sedang mereka tidak mengetahui sesuatu pun dari (kandungan) ilmu Allah melainkan apa yang Allah kehendaki (memberitahu kepadanya).” (Abdullah Muhammad Basmeih)",s:['q:2:255']}
+  {q:"Menurut Ayat Kursi, apakah yang diberikan oleh Allah daripada ilmu-Nya kepada makhluk-Nya?",c:["Hanya apa yang dikehendaki-Nya","Seluruh ilmu-Nya","Tiada sama sekali","Separuh"],b:0,e:"“…sedang mereka tidak mengetahui sesuatu pun dari ilmuNya melainkan apa yang Dia kehendaki (memberitahu kepadanya).” (Abdullah Muhammad Basmeih)",s:['q:2:255']}
  ]},
 
 /* ===================== PARA NABI ===================== */
